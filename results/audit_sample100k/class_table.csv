@@ -1,0 +1,10 @@
+class,raw_n,valid_n,duplicate_n,conflict_n,n_raw_subtypes
+Benign,2357,2357,1,1,1
+DDoS,72009,72008,7548,1977,12
+DoS,17379,17378,1458,1755,4
+Mirai,5596,5596,0,0,3
+Recon,1574,1574,0,0,5
+Spoofing,1004,1004,16,4,2
+Web-Based,59,59,0,0,6
+Brute Force,22,22,0,0,1
+Toplam,100000,99998,9023,3737,34

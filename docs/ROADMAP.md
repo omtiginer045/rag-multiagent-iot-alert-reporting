@@ -68,9 +68,10 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `requirements.txt`, `README.md`, `CLAUDE.md`, `.gitignore`, `configs/protocol.yaml`, `results/env_info.json` (`src/env_info.py`), `docs/AI_USAGE.md`, `docs/ethics.md`, `docs/limitations.md`, `results/02_env/stage_report.md`
 
-**Sonraki oturum notu (henüz YAPILMADI):**
-- `src/data_audit.py`'yi 45M satır için güncelle: **chunk'lı okuma** (16 GB RAM), float32, **büyük/küçük harf duyarsız etiket eşleme**, `binary_label`'ı feature'lardan dışlama, CSV yolunu ve sütunları `configs/protocol.yaml`'dan okuma.
-- Öğrenci önce **100 bin satırlık kesitte**, sonra **full veride** çalıştıracak.
+**data_audit.py güncellemesi (2026-12-21, kod yazıldı — öğrenci çalıştıracak):**
+- ☑ `src/data_audit.py`: chunk'lı okuma, büyük/küçük harf duyarsız eşleme, `binary_label` dışlama, ayarlar `protocol.yaml`'dan; satır-grup dosyası `data/interim/` altında Parquet.
+- ☑ Öğrenci 100 bin satırlık kesitte çalıştırdı (`results/audit_sample100k/`, run `audit_20261221T211002Z`).
+- ☐ Öğrenci full veride çalıştırdı (`results/audit/`).
 
 ## 03 — Veri denetimi ve sınıflar · Bekliyor
 

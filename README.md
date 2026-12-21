@@ -59,11 +59,20 @@ python src/env_info.py            # donanım + sürüm kaydı -> results/env_inf
 
 ## Aşama 03 — Veri denetimi
 
-> `src/data_audit.py` 45M satırlık CSV için chunk'lı okuma ve büyük/küçük harf duyarsız etiket eşlemesiyle
-> güncellenecektir (bkz. ROADMAP, Aşama 02 notu). Güncel çalıştırma komutları o güncellemeyle birlikte verilecek.
+`src/data_audit.py` CSV yolunu, etiket sütununu ve dışlanan sütunları `configs/protocol.yaml`'dan okur;
+45M satırı chunk'larla işler, etiketleri büyük/küçük harf duyarsız eşler.
 
-Çıktılar (`results/audit/`): `dataset_manifest.json`, `raw_label_inventory.csv`, `feature_dictionary.csv`,
-`class_table.csv`, `conflict_groups.csv`, satır feature hash dosyası (split aşamasında kullanılır), `audit_report.md`.
+```powershell
+# 1) 100 bin satırlık kesit
+python src/data_audit.py --nrows 100000 --no-sha --mapping configs/label_mapping_DRAFT.csv --out results/audit_sample100k
+# 2) Tam veri
+python src/data_audit.py --mapping configs/label_mapping_DRAFT.csv --out results/audit
+```
+
+Çıktılar (`results/audit/`): `dataset_manifest.json`, `raw_label_inventory.csv`, `mapping_verification.csv`,
+`feature_dictionary.csv`, `class_table.csv`, `subtype_table.csv`, `conflict_groups.csv`, `conflict_class_pairs.csv`,
+`audit_report.md`. Satır-grup hash dosyası (split aşamasında kullanılır) Git dışında:
+`data/interim/<out klasörü>/row_feature_hash.parquet`.
 Betik veriyi değiştirmez ve silmez; eşlenemeyen etiket varsa durur.
 
 ## Kurallar
