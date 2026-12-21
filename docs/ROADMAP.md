@@ -12,7 +12,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 |---|---|---|---|
 | 01 | Araştırma soruları ve protokol kaydı | Bekliyor | G1 |
 | 02 | Çalışma ortamı ve dosya yapısı | **Devam ediyor** | — |
-| 03 | Veri denetimi ve sınıflar | Bekliyor | G1 |
+| 03 | Veri denetimi ve sınıflar | **Devam ediyor** (danışman kararı bekleniyor) | G1 |
 | 04 | %70 / %15 / %15 bölme ve leakage | Bekliyor | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | Bekliyor | — |
 | 06 | Dört deep learning modeli | Bekliyor | G2 |
@@ -48,6 +48,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
 | Etik kurul gerekliliği | 12, 15 | Cevap bekleniyor |
 | Etiket eşlemesi onayı (`configs/label_mapping_DRAFT.csv`) | 03 | Cevap bekleniyor |
+| Çelişkili gruplar, duplicate, boş etiket, Inf/NaN, negatif IAT (`results/03_audit/stage_report.md`) | 03–04 | Sorulacak |
 | Protokol tutarsızlıkları (a)–(c) (`docs/protocol.md` sonu) | 01 | Cevap bekleniyor |
 
 ---
@@ -71,12 +72,12 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 **data_audit.py güncellemesi (2026-12-21, kod yazıldı — öğrenci çalıştıracak):**
 - ☑ `src/data_audit.py`: chunk'lı okuma, büyük/küçük harf duyarsız eşleme, `binary_label` dışlama, ayarlar `protocol.yaml`'dan; satır-grup dosyası `data/interim/` altında Parquet.
 - ☑ Öğrenci 100 bin satırlık kesitte çalıştırdı (`results/audit_sample100k/`, run `audit_20261221T211002Z`).
-- ☐ Öğrenci full veride çalıştırdı (`results/audit/`).
+- ☑ Öğrenci full veride çalıştırdı (`results/audit/`, run `audit_20261221T211852Z`).
 
-## 03 — Veri denetimi ve sınıflar · Bekliyor
+## 03 — Veri denetimi ve sınıflar · **Devam ediyor**
 
 - ☐ CSV, 8 ana sınıf ve alt tür eşlemesi doğrulandı.
-- ☐ Feature sözlüğü ve audit raporu var.
+- ☑ Feature sözlüğü ve audit raporu var.
 - ☐ Dışlanan kayıtların gerekçesi ve sayısı kayıtlı.
 
 **Üretilecek dosyalar:** `results/audit/dataset_manifest.json` (SHA-256, satır/sütun, boyut), `raw_label_inventory.csv`, `feature_dictionary.csv`, `class_table.csv` (Ham N / Geçerli N / Duplicate N / Çelişki N), `conflict_groups.csv`, `row_feature_hash` (Parquet), `audit_report.md`; `configs/label_mapping.csv` (danışman onaylı), `results/03_audit/stage_report.md`

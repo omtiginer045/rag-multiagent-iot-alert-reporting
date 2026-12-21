@@ -29,9 +29,19 @@ Bağımsız senaryo sayısı 1 olduğundan **anlamlılık testi ve genelleme idd
 niteliğindedir. Ayrıca bu 7 kayıt Benign kaynaklı false positive performansını ölçmez ve rastgele örnekler aynı olay
 kampanyasına ait değildir.
 
+### L5 — Aynı feature vektörünün farklı etiket taşıması (Aşama 03)
+Tam veri denetiminde 450.942 grupta (13.275.481 satır, %29,49) birebir aynı feature vektörü birden fazla ana sınıf
+taşımaktadır; grupların %99,74'ü DDoS + DoS'tur. Çelişkili satır payı DDoS'ta %29,47, DoS'ta %47,25'tir. Bu satırlar
+yalnız 39 feature ile kesin olarak ayrılamaz; **DDoS ve DoS başarımı ile Macro-F1 için veri kaynaklı bir üst sınır** oluşur.
+Bu sınırın değeri henüz hesaplanmamıştır. İşleme kararı: `[TODO: danışman onayı]`
+
+### L6 — Yüksek duplicate oranı (Aşama 03)
+Satırların %54,7'si (24.636.998) fazla kopyadır. Kopyalar silinmezse metrikler sık tekrar eden vektörlere daha çok
+ağırlık verir. İşleme kararı: `[TODO: danışman onayı]`
+
 ## Eklenecek sınırlılıklar (aşamalara göre)
-- Aşama 03: dışlanan / çelişkili kayıtlar ve sınıf etkisi — `[TODO]`
-- Aşama 05: aşırı sınıf dengesizliği (Brute Force, Web-Based ≈ %0,03–0,05), yeniden örnekleme yasağı — `[TODO: sayılar]`
+- Aşama 03: dışlanan kayıtlar (etiketi boş 9 satır önerildi) — `[TODO: danışman kararı]`
+- Aşama 05: aşırı sınıf dengesizliği (Web-Based %0,053; Brute Force %0,028), yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
 - Aşama 07: Random Search bütçesi / alt örnekle tuning (danışman kararına göre) — `[TODO]`
 - Aşama 08: GPU kaynaklı nondeterminism — `[TODO]`
 - Aşama 11: 2023 trafiği ile güncel CVE bilgisi arasındaki zaman farkı — `[TODO]`

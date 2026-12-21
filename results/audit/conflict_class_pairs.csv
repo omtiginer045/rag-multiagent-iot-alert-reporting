@@ -1,0 +1,18 @@
+classes,n_groups
+DDoS|DoS,449767
+Benign|Spoofing,437
+Recon|Spoofing,286
+Benign|Recon,168
+Benign|Recon|Spoofing,165
+Benign|Recon|Spoofing|Web-Based,54
+Spoofing|Web-Based,17
+Recon|Spoofing|Web-Based,9
+Benign|Spoofing|Web-Based,9
+Benign|Brute Force|Recon|Spoofing|Web-Based,8
+Benign|Web-Based,8
+Recon|Web-Based,5
+Benign|Brute Force,4
+Brute Force|Recon,2
+Benign|Brute Force|Spoofing,1
+Benign|Brute Force|Recon|Spoofing,1
+Benign|Brute Force|Spoofing|Web-Based,1

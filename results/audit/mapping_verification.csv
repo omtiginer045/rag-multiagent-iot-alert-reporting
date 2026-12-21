@@ -1,0 +1,35 @@
+raw_label,main_class,source,verification,approved_by,seen_in_data,n_rows
+DDOS-ICMP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,6893259
+DDOS-UDP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,5181027
+DDOS-TCP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,4306086
+DDOS-SYN_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,3886130
+DDOS-PSHACK_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,3920372
+DDOS-RSTFINFLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,3872808
+DDOS-SYNONYMOUSIP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,3445659
+DDOS-ICMP_FRAGMENTATION,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,433157
+DDOS-UDP_FRAGMENTATION,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,274909
+DDOS-ACK_FRAGMENTATION,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,272793
+DDOS-HTTP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,27597
+DDOS-SLOWLORIS,DDoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,22400
+DOS-UDP_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,3177323
+DOS-TCP_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,2558256
+DOS-SYN_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,1942176
+DOS-HTTP_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,68799
+MIRAI-GREETH_FLOOD,Mirai,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,949381
+MIRAI-UDPPLAIN,Mirai,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,852695
+MIRAI-GREIP_FLOOD,Mirai,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,719655
+VULNERABILITYSCAN,Recon,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,357583
+RECON-HOSTDISCOVERY,Recon,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,128677
+RECON-OSSCAN,Recon,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,93970
+RECON-PORTSCAN,Recon,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,78730
+RECON-PINGSWEEP,Recon,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample (100k kesit; audit_20261221T211002Z),,True,2161
+MITM-ARPSPOOFING,Spoofing,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,294469
+DNS_SPOOFING,Spoofing,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,171468
+SQLINJECTION,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,5022
+UPLOADING_ATTACK,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,1196
+COMMANDINJECTION,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,5168
+BACKDOOR_MALWARE,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,3078
+XSS,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,3705
+BROWSERHIJACKING,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample (100k kesit; audit_20261221T211002Z),,True,5630
+DICTIONARYBRUTEFORCE,Brute Force,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,12522
+BENIGN,Benign,Neto et al. 2023 (Sensors 23(13):5941),seen_in_sample,,True,1051373
