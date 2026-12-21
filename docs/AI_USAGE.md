@@ -19,6 +19,7 @@ Protokol Bölüm 15 (Etik ve araştırma bütünlüğü): *"Yapay zekâ yardım�
 - Kod yazma (betik iskeletleri, fonksiyonlar), kodun açıklanması ve hata ayıklama önerileri.
 - Doküman taslakları (README, ROADMAP, CLAUDE.md, protokolün Markdown karşılığı, etik/sınırlılık iskeletleri).
 - Öğrencinin paylaştığı çıktıların yorumlanmasına yardım.
+- Aşama dallarını açmak (`asama-NN-<konu>`).
 - Commit başlığı/açıklaması ve aşama sonu PR başlığı/açıklaması metinlerinin yazımı.
 
 ### Yapay zekânın YAPMADIĞI
@@ -44,3 +45,4 @@ Protokol Bölüm 15 (Etik ve araştırma bütünlüğü): *"Yapay zekâ yardım�
 | 2026-12-22 | 03 | Öğrencinin paylaştığı 100k kesit raporu yorumlandı; rapor tablosundaki `\|` biçim hatası düzeltildi, conflict_groups.csv Git dışına alındı, iki etiketin yazımı mapping taslağında doğrulandı olarak işaretlendi. Betik çalıştırılmadı (yalnız py_compile). | 100k kesit koşusunu tamamladı ve raporu paylaştı; full veri koşusunu yapacak. | src/data_audit.py, .gitignore, configs/label_mapping_DRAFT.csv, docs/ROADMAP.md, docs/AI_USAGE.md |
 | 2026-12-22 | 03 | Öğrencinin paylaştığı tam veri denetim raporu yorumlandı; toplamlar ve yüzdeler paylaşılan sayılardan hesaplandı. Aşama 03 raporu taslağı, L5–L6 sınırlılıkları ve danışman soruları yazıldı. Betik çalıştırılmadı, veri açılmadı. | Tam veri denetimini çalıştırdı, raporu ve boş etiketli satır listesini paylaştı; kararları danışmana soracak. | results/03_audit/stage_report.md, docs/limitations.md, docs/ROADMAP.md, docs/AI_USAGE.md |
 | 2026-12-22 | 03→04 | Danışman kararları rapora, protocol.yaml'a, deviation_log.csv'ye ve onaylı label_mapping.csv'ye işlendi. `src/split_data.py` yazıldı. Betik çalıştırılmadı (yalnız sözdizimi kontrolü). | Danışman onayını aldı ve aktardı; split betiğini kesitte ve tam veride çalıştıracak. | configs/, src/split_data.py, results/03_audit/stage_report.md, docs/, README.md, .gitignore |
+| 2026-12-22 | 04 | Öğrencinin paylaştığı kesit ve tam split raporları yorumlandı, toplamlar Aşama 03 ile karşılaştırıldı; Aşama 04 raporu yazıldı. Betik çalıştırılmadı, veri açılmadı. | Split'i kesitte ve tam veride çalıştırdı, çıktıları paylaştı; G1 onayını danışmandan alacak. | results/04_split/stage_report.md, docs/ROADMAP.md, docs/limitations.md, docs/AI_USAGE.md, CLAUDE.md |

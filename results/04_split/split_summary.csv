@@ -1,0 +1,4 @@
+split,n_rows,actual_pct,target_pct,n_groups,largest_group,n_conflict_rows,conflict_pct,n_non_finite_rows
+train,31513461,70.0,70.0,14267593,1110,9292834,29.4885,730
+val,6752887,15.0,15.0,3057320,1156,1991324,29.4885,177
+test,6752886,15.0,15.0,3057323,1024,1991323,29.4885,84

@@ -25,6 +25,9 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
   Claude `git commit`, `git push`, PR açma/merge komutlarını çalıştırmaz.
   Claude'un görevi: değişen dosya listesi + **commit başlığı ve açıklaması**, aşama sonunda da
   **PR başlığı ve açıklaması** yazmak. Okuma amaçlı git komutları (`status`, `diff`, `log`) serbesttir.
+- **Dalı Claude açar:** Her aşamanın/işin başında, ilk dosya değişikliğinden **önce**, güncel `main`'den
+  `asama-NN-<konu>` dalı açılır (`git switch -c`) ve bütün değişiklikler orada yapılır. `main` üzerinde
+  dosya değiştirilmez. Önceki PR birleşmeden yeni dal açılacaksa önce öğrenciye sorulur.
 - Her AI katkısı `docs/AI_USAGE.md` günlüğüne tarihli olarak eklenir.
 
 ## 2. Veri ve bütünlük kuralları
@@ -46,7 +49,7 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 - Commit mesajı formatı: **`Aşama NN: <açıklama>`** (örn. `Aşama 02: ortam ve depo dokümanları`);
   başlığın altına madde madde açıklama. Claude yazar, öğrenci commit/push eder.
 - Aşama sonunda Claude **PR başlığı ve açıklaması** hazırlar (özet, değişen dosyalar, kontrol listesi durumu,
-  açık konular/sapmalar); PR'ı öğrenci açar ve yönetir.
+  açık konular/sapmalar); PR'ı öğrenci açar ve birleştirir.
 
 ## 4. Danışman cevabı beklenen konular (cevap gelene kadar ilgili aşamaya geçme)
 

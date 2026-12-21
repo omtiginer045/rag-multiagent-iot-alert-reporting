@@ -1,0 +1,21 @@
+group_id,n_rows,split,classes
+19938152,1156,val,Benign + Recon + Spoofing + Web-Based
+706608,1110,train,Benign + Recon + Spoofing + Web-Based
+18536214,1044,train,DDoS
+13555863,1030,val,DDoS
+4260297,1024,test,DDoS
+14468679,1023,train,DDoS
+1595509,1007,train,DDoS
+19150565,1006,train,DDoS
+364128,1001,train,DDoS
+18122575,1001,test,DDoS
+20118747,999,val,DDoS
+17895709,998,train,DDoS
+16178597,997,train,DDoS
+1689816,996,test,DDoS
+16807950,996,train,DDoS
+17856280,996,train,DDoS
+20293569,996,train,DDoS
+129577,993,train,DDoS
+4364779,993,val,DDoS
+18256699,993,train,DDoS
