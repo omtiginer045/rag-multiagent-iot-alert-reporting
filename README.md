@@ -89,6 +89,20 @@ python src/split_data.py
 Çıktılar: `results/04_split/` (manifest, dağılım, kesişim kontrolleri, rapor) ve Git dışında `data/splits/`
 (ID listeleri). `data/splits/private/test_labels.parquet` G3 onayına kadar açılmaz.
 
+### Near-duplicate denetimi
+
+`src/near_duplicate.py` val/test vektörlerinin train'de neredeyse aynısı olma oranını ölçer; split'i değiştirmez,
+etiket sütunlarını okumaz. Seviyeler `configs/protocol.yaml` içindeki `near_duplicate` bölümündedir.
+
+```powershell
+# 1) 100k kesit üzerinde deneme (oranlar tam veriyi temsil etmez)
+python src/near_duplicate.py --audit-dir results/audit_sample100k --split-dir results/04_split_sample --out results/04_split_sample/near_duplicate --allow-partial
+# 2) Tam veri
+python src/near_duplicate.py
+```
+
+Çıktılar: `results/04_split/near_duplicate/`.
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

@@ -23,6 +23,13 @@ split:
   group: feature_hash                # CSV'de session/pcap/zaman bilgisi yok
   ratio_tolerance_pp: 0.1            # hedef orandan sapma uyarı eşiği (yüzde puan)
 
+# Near-duplicate denetimi (Aşama 04): yalnız ölçüm, split'i değiştirmez.
+# Değerler sonuç görülmeden sabitlendi (2026-12-22); sonuca göre değiştirilmez.
+near_duplicate:
+  method: round_significant_digits     # yuvarla + data_audit.py ile aynı çift hash
+  significant_digits: [6, 4, 3, 2]
+  primary_digits: 3                    # raporda öne çıkarılacak seviye
+
 preprocessing:
   imputer: median
   scaler: standard

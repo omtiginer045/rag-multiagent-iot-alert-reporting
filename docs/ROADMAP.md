@@ -91,7 +91,13 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 - ☑ Sınıf dağılımları ve oranlar raporlandı.
 - ☑ Kısıtlar ve doğrulanamayan leakage türleri açıkça yazıldı.
 
-**Üretilecek dosyalar:** `data/splits/train_ids.csv`, `val_ids.csv`, `test_ids.csv` (test etiketleri ayrı dosyada), `results/04_split/split_manifest.json`, `split_class_distribution.csv`, `overlap_checks.json`, `docs/limitations.md` güncellemesi, `results/04_split/stage_report.md`
+**Near-duplicate denetimi (2026-12-22; yalnız ölçüm, split'i değiştirmez):**
+- ☑ Yöntem ve seviyeler sonuç görülmeden `configs/protocol.yaml`'da sabitlendi (6, 4, 3, 2 anlamlı basamak; ana seviye 3).
+- ☑ `src/near_duplicate.py` yazıldı (yalnız sözdizimi kontrolü yapıldı).
+- ☑ Öğrenci 100 bin satırlık kesitte çalıştırdı (iç kontroller geçti).
+- ☐ Öğrenci tam veride çalıştırdı; sonuç `docs/limitations.md` (L1) ve aşama raporuna işlendi.
+
+**Üretilecek dosyalar:** `data/splits/train_ids.csv`, `val_ids.csv`, `test_ids.csv` (test etiketleri ayrı dosyada), `results/04_split/split_manifest.json`, `split_class_distribution.csv`, `overlap_checks.json`, `near_duplicate/` (tablolar, manifest, rapor), `docs/limitations.md` güncellemesi, `results/04_split/stage_report.md`
 
 ## 05 — Ön işleme ve sınıf dengesizliği · Bekliyor
 
