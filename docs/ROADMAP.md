@@ -12,8 +12,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 |---|---|---|---|
 | 01 | Araştırma soruları ve protokol kaydı | Bekliyor | G1 |
 | 02 | Çalışma ortamı ve dosya yapısı | **Devam ediyor** | — |
-| 03 | Veri denetimi ve sınıflar | **Devam ediyor** (danışman kararı bekleniyor) | G1 |
-| 04 | %70 / %15 / %15 bölme ve leakage | Bekliyor | **G1** |
+| 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
+| 04 | %70 / %15 / %15 bölme ve leakage | **Devam ediyor** | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | Bekliyor | — |
 | 06 | Dört deep learning modeli | Bekliyor | G2 |
 | 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
@@ -47,8 +47,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | İkinci kör değerlendirici | 14 | Cevap bekleniyor |
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
 | Etik kurul gerekliliği | 12, 15 | Cevap bekleniyor |
-| Etiket eşlemesi onayı (`configs/label_mapping_DRAFT.csv`) | 03 | Cevap bekleniyor |
-| Çelişkili gruplar, duplicate, boş etiket, Inf/NaN, negatif IAT (`results/03_audit/stage_report.md`) | 03–04 | Sorulacak |
+| Etiket eşlemesi onayı (`configs/label_mapping.csv`) | 03 | Onaylandı (2026-12-22) |
+| Çelişkili gruplar, duplicate, boş etiket, Inf/NaN, negatif IAT (`results/03_audit/stage_report.md`) | 03–05 | Öneriler onaylandı (2026-12-22) |
 | Protokol tutarsızlıkları (a)–(c) (`docs/protocol.md` sonu) | 01 | Cevap bekleniyor |
 
 ---
@@ -74,15 +74,17 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 - ☑ Öğrenci 100 bin satırlık kesitte çalıştırdı (`results/audit_sample100k/`, run `audit_20261221T211002Z`).
 - ☑ Öğrenci full veride çalıştırdı (`results/audit/`, run `audit_20261221T211852Z`).
 
-## 03 — Veri denetimi ve sınıflar · **Devam ediyor**
+## 03 — Veri denetimi ve sınıflar · **Tamamlandı**
 
-- ☐ CSV, 8 ana sınıf ve alt tür eşlemesi doğrulandı.
+- ☑ CSV, 8 ana sınıf ve alt tür eşlemesi doğrulandı.
 - ☑ Feature sözlüğü ve audit raporu var.
-- ☐ Dışlanan kayıtların gerekçesi ve sayısı kayıtlı.
+- ☑ Dışlanan kayıtların gerekçesi ve sayısı kayıtlı.
 
 **Üretilecek dosyalar:** `results/audit/dataset_manifest.json` (SHA-256, satır/sütun, boyut), `raw_label_inventory.csv`, `feature_dictionary.csv`, `class_table.csv` (Ham N / Geçerli N / Duplicate N / Çelişki N), `conflict_groups.csv`, `row_feature_hash` (Parquet), `audit_report.md`; `configs/label_mapping.csv` (danışman onaylı), `results/03_audit/stage_report.md`
 
-## 04 — %70 / %15 / %15 bölme ve leakage · Bekliyor
+## 04 — %70 / %15 / %15 bölme ve leakage · **Devam ediyor**
+
+`src/split_data.py` yazıldı (2026-12-22); öğrenci önce kesitte, sonra tam veride çalıştıracak.
 
 - ☐ Split manifestleri ve SHA-256 kayıtlı.
 - ☐ Üç set arasında ID ve exact feature hash overlap sıfır.

@@ -40,7 +40,7 @@ python src/env_info.py            # donanım + sürüm kaydı -> results/env_inf
   Orijinal 46-feature CICIoT2023'ten farklı bir sürümdür (bkz. [`docs/limitations.md`](docs/limitations.md)).
 - Ham CSV **repoya kopyalanmaz ve Git'e girmez**; yolu [`configs/protocol.yaml`](configs/protocol.yaml) içindedir.
 - `binary_label` hedefi ifşa ettiği için model girdisinden dışlanır.
-- Etiket eşlemesi (34 alt tür → 8 ana sınıf): [`configs/label_mapping_DRAFT.csv`](configs/label_mapping_DRAFT.csv) — danışman onayı bekliyor.
+- Etiket eşlemesi (34 alt tür → 8 ana sınıf): [`configs/label_mapping.csv`](configs/label_mapping.csv) — danışman onaylı.
 
 ## Klasör yapısı
 
@@ -74,6 +74,20 @@ python src/data_audit.py --mapping configs/label_mapping_DRAFT.csv --out results
 `audit_report.md`. Satır-grup hash dosyası (split aşamasında kullanılır) Git dışında:
 `data/interim/<out klasörü>/row_feature_hash.parquet`.
 Betik veriyi değiştirmez ve silmez; eşlenemeyen etiket varsa durur.
+
+## Aşama 04 — Split
+
+`src/split_data.py` ham CSV'yi okumaz; Aşama 03'ün satır-grup dosyasını kullanır. Aynı feature vektörü tek sette kalır.
+
+```powershell
+# 1) 100k kesit üzerinde deneme (gerçek split değil)
+python src/split_data.py --audit-dir results/audit_sample100k --allow-partial --out results/04_split_sample --splits-dir data/splits_sample
+# 2) Gerçek split
+python src/split_data.py
+```
+
+Çıktılar: `results/04_split/` (manifest, dağılım, kesişim kontrolleri, rapor) ve Git dışında `data/splits/`
+(ID listeleri). `data/splits/private/test_labels.parquet` G3 onayına kadar açılmaz.
 
 ## Kurallar
 

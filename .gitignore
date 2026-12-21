@@ -11,6 +11,10 @@ data/interim/
 # Tam veride 100 MB'ı aşabilir; özeti conflict_class_pairs.csv
 results/audit*/conflict_groups.csv
 *.parquet
+# Split ID listeleri büyük (onlarca milyon satır); SHA-256'ları split_manifest.json'da
+data/splits*/*
+!data/splits/.gitkeep
+results/04_split_sample/
 
 # Büyük çıktılar
 artifacts/checkpoints/

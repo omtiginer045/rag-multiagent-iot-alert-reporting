@@ -33,14 +33,15 @@ kampanyasına ait değildir.
 Tam veri denetiminde 450.942 grupta (13.275.481 satır, %29,49) birebir aynı feature vektörü birden fazla ana sınıf
 taşımaktadır; grupların %99,74'ü DDoS + DoS'tur. Çelişkili satır payı DDoS'ta %29,47, DoS'ta %47,25'tir. Bu satırlar
 yalnız 39 feature ile kesin olarak ayrılamaz; **DDoS ve DoS başarımı ile Macro-F1 için veri kaynaklı bir üst sınır** oluşur.
-Bu sınırın değeri henüz hesaplanmamıştır. İşleme kararı: `[TODO: danışman onayı]`
+Bu sınırın değeri henüz hesaplanmamıştır. İşleme kararı (danışman onaylı, 2026-12-22): satırlar silinmez, aynı grup aynı sette
+kalır; ana test sonucuna ek olarak çelişkisiz test alt kümesinde duyarlılık analizi verilir.
 
 ### L6 — Yüksek duplicate oranı (Aşama 03)
 Satırların %54,7'si (24.636.998) fazla kopyadır. Kopyalar silinmezse metrikler sık tekrar eden vektörlere daha çok
-ağırlık verir. İşleme kararı: `[TODO: danışman onayı]`
+ağırlık verir. İşleme kararı (danışman onaylı, 2026-12-22): kopyalar silinmez, aynı split grubuna atanır.
 
 ## Eklenecek sınırlılıklar (aşamalara göre)
-- Aşama 03: dışlanan kayıtlar (etiketi boş 9 satır önerildi) — `[TODO: danışman kararı]`
+- Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)
 - Aşama 05: aşırı sınıf dengesizliği (Web-Based %0,053; Brute Force %0,028), yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
 - Aşama 07: Random Search bütçesi / alt örnekle tuning (danışman kararına göre) — `[TODO]`
 - Aşama 08: GPU kaynaklı nondeterminism — `[TODO]`

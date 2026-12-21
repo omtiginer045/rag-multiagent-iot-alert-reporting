@@ -1,7 +1,7 @@
-# Aşama 03 — Veri denetimi: aşama raporu (TASLAK)
+# Aşama 03 — Veri denetimi: aşama raporu
 
-> Taslak AI yardımıyla yazıldı; tüm sayılar öğrencinin çalıştırdığı tam veri denetiminden alındı.
-> Aşama **tamamlanmadı**: aşağıdaki kararlar danışman onayı bekliyor.
+> AI yardımıyla yazıldı; tüm sayılar öğrencinin çalıştırdığı tam veri denetiminden alındı.
+> Danışman altı önerinin tamamıyla devam edilmesini onayladı (öğrenci aktarımı, 2026-12-22). Aşama **tamamlandı**.
 
 ## Koşu bilgisi
 
@@ -47,21 +47,21 @@ Ham N toplamı, etiketi boş 9 satırı içermez. Geçerli N: etiketi dolu ve t�
 6. **Fiziksel olarak şüpheli değer:** `IAT` 2 satırda negatif (min -0,017818).
 7. Sabit sütun, sayıya çevrilemeyen değer ve 64-bit hash çakışması bulunmadı.
 
-## Danışman kararı bekleyen konular
+## Danışman kararları
 
-| # | Konu | Öneri (karar danışmanındır) | Karar |
+| # | Konu | Öneri | Karar |
 |---|---|---|---|
-| 1 | Etiket eşlemesi (34 → 8) | `label_mapping_DRAFT.csv` olduğu gibi onaylansın | |
-| 2 | Çelişkili gruplar | Silmeden aynı split grubunda tut; testte ayrıca çelişkisiz alt kümede duyarlılık analizi ver. Karantina DoS'un %47,25'ini, DDoS'un %29,47'sini çıkarır | |
-| 3 | Aynı etiketli duplicate'ler | Silme; aynı split grubuna ata (protokolün birincil tercihi) | |
-| 4 | Etiketi boş 9 satır | Dışla; etiketsiz satır eğitim ve ölçümde kullanılamaz | |
-| 5 | Inf/NaN içeren 991 satır | Tut; Inf → NaN, median imputation yalnız train'de fit | |
-| 6 | Negatif `IAT` (2 satır) | Eksik değer say, 5. maddedeki gibi işle | |
+| 1 | Etiket eşlemesi (34 → 8) | `label_mapping_DRAFT.csv` olduğu gibi onaylansın | Onaylandı |
+| 2 | Çelişkili gruplar | Silmeden aynı split grubunda tut; testte ayrıca çelişkisiz alt kümede duyarlılık analizi ver. Karantina DoS'un %47,25'ini, DDoS'un %29,47'sini çıkarır | Onaylandı |
+| 3 | Aynı etiketli duplicate'ler | Silme; aynı split grubuna ata (protokolün birincil tercihi) | Onaylandı |
+| 4 | Etiketi boş 9 satır | Dışla; etiketsiz satır eğitim ve ölçümde kullanılamaz | Onaylandı |
+| 5 | Inf/NaN içeren 991 satır | Tut; Inf → NaN, median imputation yalnız train'de fit | Onaylandı |
+| 6 | Negatif `IAT` (2 satır) | Eksik değer say, 5. maddedeki gibi işle | Onaylandı |
 
-Bu aşamada hiçbir satır silinmedi veya değiştirilmedi.
+Ham dosyada hiçbir satır silinmedi veya değiştirilmedi. Dışlama split aşamasında, diğer işlemler ön işlemede uygulanır.
 
 ## Kontrol listesi
 
-- ☐ CSV, 8 ana sınıf ve alt tür eşlemesi doğrulandı. *(Veride doğrulandı; danışman onayı bekliyor.)*
+- ☑ CSV, 8 ana sınıf ve alt tür eşlemesi doğrulandı. *(`configs/label_mapping.csv`)*
 - ☑ Feature sözlüğü ve audit raporu var.
-- ☐ Dışlanan kayıtların gerekçesi ve sayısı kayıtlı. *(Öneri: 9 satır; karar bekliyor.)*
+- ☑ Dışlanan kayıtların gerekçesi ve sayısı kayıtlı. *(9 satır; etiketi boş.)*

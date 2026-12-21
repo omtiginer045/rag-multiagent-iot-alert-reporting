@@ -68,7 +68,7 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
   session/temporal leakage dışlanamaz → `docs/limitations.md`.
 - `CIC2023_DOS_DDOS_BENIGN_CLEAN.csv` yalnız 3 ana sınıf içerir → bu protokolde **KULLANILMAZ**.
 - `Downloads` altındaki diğer CICIoT klasörlerine/dosyalarına **dokunulmaz**.
-- Etiket eşlemesi: `configs/label_mapping_DRAFT.csv` (34 alt tür → 8 ana sınıf; danışman onayı bekliyor).
+- Etiket eşlemesi: `configs/label_mapping.csv` (34 alt tür → 8 ana sınıf; danışman onaylı, 2026-12-22).
   Etiket eşlemesi büyük/küçük harf duyarsız yapılmalı.
 
 ## 6. Donanım ve teknik kısıtlar
