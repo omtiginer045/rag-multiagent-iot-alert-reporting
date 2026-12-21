@@ -1,0 +1,20 @@
+# Veri ve gizli bilgiler (protokol Bölüm 02)
+data/raw/*
+!data/raw/.gitkeep
+*.csv.gz
+.env
+*.key
+secrets/
+gold*.csv
+
+# Büyük çıktılar
+artifacts/checkpoints/
+*.h5
+*.keras
+*.pt
+
+# Python / notebook
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/

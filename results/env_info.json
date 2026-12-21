@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-12-16T20:46:02+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.6",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cpu_count": 20,
+  "ram_gb": 16.78,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 610.91",
+  "cuda": null,
+  "git_commit": null,
+  "packages": {
+    "numpy": "2.4.5",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "jsonschema": "4.26.0"
+  }
+}

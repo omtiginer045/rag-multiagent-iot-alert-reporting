@@ -1,0 +1,18 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=15.0          # Parquet ara dosyaları (16 GB RAM; chunk'lı okuma + float32)
+scikit-learn>=1.4
+tabulate>=0.9
+psutil>=5.9
+matplotlib>=3.8
+seaborn>=0.13
+pyyaml>=6.0
+
+# --- Framework: PyTorch (protocol.yaml -> framework: pytorch) ---
+# torch CUDA sürümü PyPI'dan değil, PyTorch index'inden ayrı kurulur (RTX 3050, CUDA 12.4):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# Kurulum sonrası kontrol: python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+# (TensorFlow kullanılmıyor: Windows'ta native GPU desteği yok.)
+
+# Aşama 11-12:
+# faiss-cpu  google-genai  jsonschema

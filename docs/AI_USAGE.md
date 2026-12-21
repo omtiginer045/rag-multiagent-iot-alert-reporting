@@ -1,0 +1,41 @@
+# Yapay Zekâ Kullanım Beyanı (AI_USAGE)
+
+Protokol Bölüm 15 (Etik ve araştırma bütünlüğü): *"Yapay zekâ yardımı, model/API sürümü ve öğrencinin katkısı açıklanır."*
+
+## Kullanılan araç
+
+| Alan | Değer |
+|---|---|
+| Araç | Claude Code (Anthropic), Claude desktop uygulaması |
+| Model | Claude Opus 5.5 (`claude-opus-5-5`) |
+| Kullanım biçimi | Yerel depoda dosya oluşturma/düzenleme, kod yazma, açıklama |
+
+> Not: Bu bölüm, projenin **deney katmanında** kullanılacak LLM'den (Gemini, Bölüm 12) ayrıdır.
+> Ajan mimarilerindeki LLM kullanımı Bölüm 12–13 loglarında ayrıca belgelenir.
+
+## Rol dağılımı
+
+### Yapay zekânın rolü
+- Kod yazma (betik iskeletleri, fonksiyonlar), kodun açıklanması ve hata ayıklama önerileri.
+- Doküman taslakları (README, ROADMAP, CLAUDE.md, protokolün Markdown karşılığı, etik/sınırlılık iskeletleri).
+- Öğrencinin paylaştığı çıktıların yorumlanmasına yardım.
+- Commit başlığı/açıklaması ve aşama sonu PR başlığı/açıklaması metinlerinin yazımı.
+
+### Yapay zekânın YAPMADIĞI
+- Hiçbir deney betiğini çalıştırmadı (veri denetimi, split, ön işleme, eğitim, Random Search, test, alert, RAG, ajan koşuları, değerlendirme).
+- Ham veri, split, tahmin veya gold dosyalarını açmadı/okumadı.
+- Sonuç, sayı veya metrik üretmedi/uydurmadı.
+- Danışman onayı gerektiren kararları vermedi.
+- Commit, push veya PR işlemi yapmadı (bunları öğrenci yapar).
+
+### Öğrencinin rolü (Ömer Coşkun)
+- **Tüm deneyleri çalıştırmak**; sonuçları üretmek ve doğrulamak.
+- Yapay zekâ tarafından yazılan kodu incelemek, anlamak, gerekirse düzeltmek ve onaylamak.
+- Metodolojik kararlar, danışmanla iletişim, sapma kayıtları ve onaylar.
+- Commit, push ve PR işlemleri; akademik raporun yazımı ve sonuçların yorumu.
+
+## Kullanım günlüğü
+
+| Tarih | Aşama | AI'ın yaptığı | Öğrencinin yaptığı / onayı | Etkilenen dosyalar |
+|---|---|---|---|---|
+| 2026-12-21 | 02 | Depo yapısı kontrolü; CLAUDE.md, docs/protocol.md (docx'ten betikle birebir metin çıkarımı), ROADMAP, AI_USAGE, ethics/limitations iskeletleri; protocol.yaml, label_mapping_DRAFT.csv, requirements.txt, README güncellemesi. Hiçbir deney/veri dosyası çalıştırılmadı/açılmadı. | Görev tanımı, etiket listesi ve veri bağlamını sağladı; değişiklikleri inceleyip commit/push işlemini kendisi yapacak. | CLAUDE.md, README.md, requirements.txt, configs/protocol.yaml, configs/label_mapping_DRAFT.csv, docs/protocol.md, docs/ROADMAP.md, docs/AI_USAGE.md, docs/ethics.md, docs/limitations.md |

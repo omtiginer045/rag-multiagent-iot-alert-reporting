@@ -1,0 +1,43 @@
+# Protokol v2.1 sabitleri - değişiklik yalnız docs/deviation_log.csv kaydıyla
+dataset:
+  name: CICIoT2023
+  # 39-feature sürüm (orijinal 46-feature değil); ham CSV repoya kopyalanmaz, Git'e girmez
+  csv: C:/Users/ocosk/Downloads/CIC2023_FULL_MERGED.csv
+  label_col: multiclass_label         # 34 alt tür, BÜYÜK HARF; eşleme büyük/küçük harf duyarsız
+  excluded_cols: [binary_label]       # hedefi ifşa eder -> asla model girdisi değil
+  label_mapping: configs/label_mapping.csv   # danışman onayından sonra (taslak: label_mapping_DRAFT.csv)
+  classes: [Benign, DDoS, DoS, Mirai, Recon, Spoofing, Web-Based, Brute Force]
+
+split:
+  seed: 42
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  method: stratified_group_holdout   # grup: session/pcap varsa o, yoksa feature_hash
+
+preprocessing:
+  imputer: median
+  scaler: standard
+  class_weights: false
+  resampling: false
+
+framework: pytorch   # dört modelde aynı çatı (TF Windows'ta native GPU desteklemiyor)
+models: [DNN, 1D-CNN, LSTM, GRU]
+random_search:
+  seed: 123
+  valid_trials_per_model: 100
+  max_draws_per_model: 150
+  rerun_top_k: 5
+  rerun_seeds: [124, 125]
+  max_epochs: 100
+  patience: 12
+  monitor: val_macro_f1
+final_seeds: [11, 22, 33, 44, 55]
+
+alerts:
+  seed: 2026
+  per_attack_family: 1
+  n_alerts: 7
+
+agents:
+  architectures: [M0, M1, M2, M3, M4, M5]
+  repeats: {M0: 1, M1: 3, M2: 3, M3: 3, M4: 3, M5: 3}
+  rag_top_k: 5

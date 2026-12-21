@@ -1,0 +1,75 @@
+# RAG-Enhanced Multi-Agent Architectures for Evidence-Grounded IoT Intrusion Alert Reporting
+
+Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi deney deposu.
+**Öğrenci:** Ömer Coşkun · **Danışman:** Prof. Dr. Ayhan İstanbullu
+
+> **Deneyler öğrenci tarafından çalıştırılmıştır.** Bu depodaki tüm deney betikleri (veri denetimi, split,
+> ön işleme, eğitim, Random Search, test, alert üretimi, RAG/ajan koşuları, değerlendirme) öğrenci tarafından
+> çalıştırılmış; sonuçlar öğrenci tarafından üretilmiş ve doğrulanmıştır. Yapay zekâ yardımı kod ve doküman
+> taslağıyla sınırlıdır — ayrıntılar: [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+
+## Proje özeti
+
+1. **IDS karşılaştırması:** CICIoT2023 üzerinde dört derin öğrenme modeli (DNN, 1D-CNN, LSTM, GRU) 8 ana sınıfta
+   (Benign + 7 saldırı ailesi) Random Search ve beş bağımsız eğitim seed'i ile kontrollü olarak karşılaştırılır.
+   Birincil metrik **Macro-F1**; sınıf ağırlığı ve yeniden örnekleme kullanılmaz.
+2. **Raporlama:** Seçilen sabit IDS checkpoint'inin 7 saldırı ailesinden birer test kaydı için ürettiği JSON alert'ler
+   tek batch halinde altı mimariye verilir: M0 kural tabanlı, M1 tek LLM, M2 tek LLM + RAG, M3 çok ajan,
+   M4 çok ajan + RAG, M5 çok ajan + RAG + Supervisor. 16 konsolide rapor, kör insan değerlendirmesi ve
+   iddia bazlı metriklerle (unsupported claim rate, completeness, factual correctness) karşılaştırılır.
+
+Protokol: [`docs/protocol.md`](docs/protocol.md) (Deney Protokolü v2.1; bağlayıcı belge `docs/Omer_Deney_Protokolu_FINAL_v2_1.docx`)
+· Yol haritası: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+
+## Kurulum
+
+Ortam: Windows 11, Python 3.12.6, NVIDIA RTX 3050 Laptop (4 GB), 16 GB RAM. Framework: **PyTorch**.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+python src/env_info.py            # donanım + sürüm kaydı -> results/env_info.json
+```
+
+## Veri
+
+- Kaynak: `CIC2023_FULL_MERGED.csv` (≈45 milyon satır, 39 feature + `multiclass_label` + `binary_label`).
+  Orijinal 46-feature CICIoT2023'ten farklı bir sürümdür (bkz. [`docs/limitations.md`](docs/limitations.md)).
+- Ham CSV **repoya kopyalanmaz ve Git'e girmez**; yolu [`configs/protocol.yaml`](configs/protocol.yaml) içindedir.
+- `binary_label` hedefi ifşa ettiği için model girdisinden dışlanır.
+- Etiket eşlemesi (34 alt tür → 8 ana sınıf): [`configs/label_mapping_DRAFT.csv`](configs/label_mapping_DRAFT.csv) — danışman onayı bekliyor.
+
+## Klasör yapısı
+
+| Klasör / dosya | İçerik |
+|---|---|
+| `CLAUDE.md` | AI asistanı için bağlayıcı proje kuralları |
+| `configs/` | `protocol.yaml` (seed ve sabitler), `label_mapping*.csv`, search space, best params |
+| `data/raw/` | Orijinal veri (salt okunur, **Git dışında**) |
+| `data/splits/` | train/val/test ID listeleri |
+| `src/` | Betikler (audit, split, preprocess, modeller, ajanlar) |
+| `artifacts/` | scaler, label encoder, checkpoint, manifest |
+| `results/` | audit, trial, metrik, tahmin, rapor, maliyet çıktıları; `results/<aşama>/stage_report.md` |
+| `knowledge/` | RAG kaynak manifesti ve dondurulmuş indeks |
+| `figures/` | 400 dpi PNG + PDF/SVG |
+| `docs/` | `protocol.md`, `ROADMAP.md`, `deviation_log.csv`, `AI_USAGE.md`, `ethics.md`, `limitations.md` |
+
+## Aşama 03 — Veri denetimi
+
+> `src/data_audit.py` 45M satırlık CSV için chunk'lı okuma ve büyük/küçük harf duyarsız etiket eşlemesiyle
+> güncellenecektir (bkz. ROADMAP, Aşama 02 notu). Güncel çalıştırma komutları o güncellemeyle birlikte verilecek.
+
+Çıktılar (`results/audit/`): `dataset_manifest.json`, `raw_label_inventory.csv`, `feature_dictionary.csv`,
+`class_table.csv`, `conflict_groups.csv`, satır feature hash dosyası (split aşamasında kullanılır), `audit_report.md`.
+Betik veriyi değiştirmez ve silmez; eşlenemeyen etiket varsa durur.
+
+## Kurallar
+
+- Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.
+- Test seti ve gold dosyaları G3 onayına kadar açılmaz.
+- Preprocessing yalnız train üzerinde fit edilir; seed'ler `configs/protocol.yaml`'dan okunur.
+- Protokoldeki her değişiklik `docs/deviation_log.csv`'ye yazılır.
+- Commit mesajı formatı: `Aşama NN: <açıklama>`.

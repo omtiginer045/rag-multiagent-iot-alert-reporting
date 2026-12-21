@@ -1,0 +1,200 @@
+# ROADMAP — Deney Protokolü v2.1 aşamaları
+
+Kaynak: `docs/protocol.md` (Deney Protokolü v2.1). Kontrol listesi maddeleri protokoldeki
+"Aşama kontrol listesi / teslim koşulu" metinleridir. **Bir aşamanın kontrol listesi bitmeden sonraki aşamaya geçilmez.**
+Deneyleri öğrenci çalıştırır (bkz. `CLAUDE.md`). Her aşama sonunda `results/<aşama>/stage_report.md` taslağı hazırlanır.
+
+Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
+
+## Özet tablo
+
+| Aşama | Başlık | Durum | Onay kapısı |
+|---|---|---|---|
+| 01 | Araştırma soruları ve protokol kaydı | Bekliyor | G1 |
+| 02 | Çalışma ortamı ve dosya yapısı | **Devam ediyor** | — |
+| 03 | Veri denetimi ve sınıflar | Bekliyor | G1 |
+| 04 | %70 / %15 / %15 bölme ve leakage | Bekliyor | **G1** |
+| 05 | Ön işleme ve sınıf dengesizliği | Bekliyor | — |
+| 06 | Dört deep learning modeli | Bekliyor | G2 |
+| 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
+| 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
+| 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
+| 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
+| 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
+| 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
+| 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
+| 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
+| 15 | Figürler, etik ve nihai teslim | Bekliyor | **G5** |
+
+## Onay kapıları (protokol Bölüm 16)
+
+| Kapı | Onaylanacak çıktı | Kapsadığı aşamalar | Durum |
+|---|---|---|---|
+| G1 | Protokol, veri audit ve split | 01–04 | Bekliyor |
+| G2 | Model araması ve final konfigürasyon | 05–07 | Bekliyor |
+| G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | Bekliyor |
+| G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
+| G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Bekliyor |
+
+> Test seti ve gold dosyaları **G3 onayına kadar açılmaz**.
+
+## Danışman cevabı beklenen konular
+
+| Konu | Etkilediği aşama | Durum |
+|---|---|---|
+| Random Search bütçesi (full veride ~460 eğitim çok uzun; alt örnekle tuning önerisi) | 07 | Cevap bekleniyor |
+| GPU sunucusu erişimi | 07–08 | Cevap bekleniyor |
+| İkinci kör değerlendirici | 14 | Cevap bekleniyor |
+| Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
+| Etik kurul gerekliliği | 12, 15 | Cevap bekleniyor |
+| Etiket eşlemesi onayı (`configs/label_mapping_DRAFT.csv`) | 03 | Cevap bekleniyor |
+| Protokol tutarsızlıkları (a)–(c) (`docs/protocol.md` sonu) | 01 | Cevap bekleniyor |
+
+---
+
+## 01 — Araştırma soruları ve protokol kaydı · Bekliyor
+
+- ☐ Araştırma soruları ve literatür matrisi hazır.
+- ☐ Protokol danışman onayından geçti ve sürümlendi.
+- ☐ Test erişim yetkisi ve açılma koşulları belirlendi.
+
+**Üretilecek dosyalar:** `docs/protocol.md`, `docs/literature_matrix.csv` (≥15 yayın; sorgu, tarih, dahil/dışlama ölçütleri), `docs/deviation_log.csv`, `results/01_plan/stage_report.md`
+
+## 02 — Çalışma ortamı ve dosya yapısı · **Devam ediyor**
+
+- ☐ Ortam yeniden kurulabiliyor.
+- ☐ Gizli anahtarlar ve veri Git dışında.
+- ☐ Notebook veya script baştan sona yeniden çalışabiliyor.
+
+**Üretilecek dosyalar:** `requirements.txt`, `README.md`, `CLAUDE.md`, `.gitignore`, `configs/protocol.yaml`, `results/env_info.json` (`src/env_info.py`), `docs/AI_USAGE.md`, `docs/ethics.md`, `docs/limitations.md`, `results/02_env/stage_report.md`
+
+**Sonraki oturum notu (henüz YAPILMADI):**
+- `src/data_audit.py`'yi 45M satır için güncelle: **chunk'lı okuma** (16 GB RAM), float32, **büyük/küçük harf duyarsız etiket eşleme**, `binary_label`'ı feature'lardan dışlama, CSV yolunu ve sütunları `configs/protocol.yaml`'dan okuma.
+- Öğrenci önce **100 bin satırlık kesitte**, sonra **full veride** çalıştıracak.
+
+## 03 — Veri denetimi ve sınıflar · Bekliyor
+
+- ☐ CSV, 8 ana sınıf ve alt tür eşlemesi doğrulandı.
+- ☐ Feature sözlüğü ve audit raporu var.
+- ☐ Dışlanan kayıtların gerekçesi ve sayısı kayıtlı.
+
+**Üretilecek dosyalar:** `results/audit/dataset_manifest.json` (SHA-256, satır/sütun, boyut), `raw_label_inventory.csv`, `feature_dictionary.csv`, `class_table.csv` (Ham N / Geçerli N / Duplicate N / Çelişki N), `conflict_groups.csv`, `row_feature_hash` (Parquet), `audit_report.md`; `configs/label_mapping.csv` (danışman onaylı), `results/03_audit/stage_report.md`
+
+## 04 — %70 / %15 / %15 bölme ve leakage · Bekliyor
+
+- ☐ Split manifestleri ve SHA-256 kayıtlı.
+- ☐ Üç set arasında ID ve exact feature hash overlap sıfır.
+- ☐ Sınıf dağılımları ve oranlar raporlandı.
+- ☐ Kısıtlar ve doğrulanamayan leakage türleri açıkça yazıldı.
+
+**Üretilecek dosyalar:** `data/splits/train_ids.csv`, `val_ids.csv`, `test_ids.csv` (test etiketleri ayrı dosyada), `results/04_split/split_manifest.json`, `split_class_distribution.csv`, `overlap_checks.json`, `docs/limitations.md` güncellemesi, `results/04_split/stage_report.md`
+
+## 05 — Ön işleme ve sınıf dengesizliği · Bekliyor
+
+- ☐ Scaler/imputer yalnız train üzerinde fit edildi.
+- ☐ Ön işleme nesneleri ve feature sırası saklandı.
+- ☐ Validation/test dağılımı değiştirilmedi.
+- ☐ Tensor şekilleri ve etiket kodları doğrulandı.
+
+**Üretilecek dosyalar:** `artifacts/preprocess/imputer.pkl`, `scaler.pkl`, `label_encoder.json`, `feature_order.json`, işlenmiş Parquet dosyaları (Git dışında), `results/05_preprocess/stage_report.md`
+
+## 06 — Dört deep learning modeli · Bekliyor
+
+- ☐ Dört model çalışıyor; model summary dosyaları hazır.
+- ☐ Softmax ve loss uyumlu.
+- ☐ Gerçek zaman serisi bulunmuyorsa sınırlama açık.
+
+**Üretilecek dosyalar:** `src/models.py` (PyTorch), `results/06_models/model_summaries/*.txt`, `smoke_test.json`, `majority_baseline.json`, `results/06_models/stage_report.md`
+
+## 07 — Random Search ve hiperparametre seçimi · Bekliyor
+
+> Bütçe danışman kararına bağlı (bkz. "Danışman cevabı beklenen konular").
+
+- ☐ Her mimari eşit arama bütçesi aldı; tüm değerler sonlu ve sınırlandırılmış.
+- ☐ Tuning sadece train/validation kullandı.
+- ☐ Best params, trial tablosu, search grafik ve seçim kuralı kayıtlı.
+
+**Üretilecek dosyalar:** `configs/search_space.yaml`, `results/07_search/search_trials.csv`, `configs/best_params.json`, `figures/F3_random_search.*`, `results/07_search/stage_report.md`
+
+## 08 — Beş bağımsız eğitim ve model kilidi · Bekliyor
+
+- ☐ 20 model checkpoint'i ve eğitim logları hazır.
+- ☐ Seçim yalnız validation ile yapıldı.
+- ☐ Agent checkpoint ID ve SHA-256 donduruldu.
+- ☐ Test açılma kaydı oluşturuldu.
+
+**Üretilecek dosyalar:** `artifacts/checkpoints/<model>_seed<NN>.pt` (Git dışında), `results/08_final/training_logs/`, `artifacts/checkpoint_manifest.json`, `results/08_final/test_opening_record.md`, `figures/F4_learning_curves.*`, `results/08_final/stage_report.md`
+
+## 09 — IDS metrikleri ve sonuç tabloları · Bekliyor
+
+- ☐ Üç split için metrikler ve 20 koşunun ham skorları var.
+- ☐ Her sınıfın skorları, confusion matrix ve PR/ROC grafikleri hazır.
+
+**Üretilecek dosyalar:** `results/09_ids/metrics.csv`, `per_class_metrics.csv`, `predictions.csv`, `probabilities.csv`, `confusion_matrices/`, `latency.csv`, T1 tablosu, `figures/F5–F7.*`, `results/09_ids/stage_report.md`
+
+## 10 — Test örnekleri ve JSON alert üretimi · Bekliyor
+
+- ☐ Yedi saldırı ailesinden birer benzersiz test kaydı; toplam 7, Benign yok.
+- ☐ Gold label, label kodu ve cevap anahtarı alert'te yok.
+- ☐ Aynı yedi kayıt içeren tek JSON batch tüm mimarilere gönderilecek.
+
+**Üretilecek dosyalar:** `results/10_alerts/selection_rule.md` (test açılmadan önce), `alerts_batch.json`, `alert_schema.json`, `alert_manifest.json` (hash), `gold.csv` (private, Git dışında), `results/10_alerts/stage_report.md`
+
+## 11 — RAG bilgi tabanı ve güncellik · Bekliyor
+
+- ☐ Kaynak snapshot ve indeks tekrar oluşturulabiliyor.
+- ☐ RAG ayarları validation pilotunda sabitlendi.
+- ☐ CVE eşleştirme ve kaynak atfı kuralları tanımlandı.
+
+**Üretilecek dosyalar:** `knowledge/source_manifest.csv` (URL, ID, tarih, SHA-256, lisans), `knowledge/chunks.parquet`, `knowledge/index.faiss`, `configs/rag.yaml`, `results/11_rag/stage_report.md`
+
+## 12 — Karşılaştırılacak ajan mimarileri · Bekliyor
+
+- ☐ Altı konfigürasyon aynı giriş ve final schema ile çalışıyor.
+- ☐ Model ve prompt sürümleri donduruldu. Gemini model ID, SDK, kota, anonimleştirme ve çağrı logları doğrulandı.
+- ☐ Gerçek ağda otomatik aksiyon yok.
+
+**Üretilecek dosyalar:** `src/agents/` (M0–M5), `configs/agents.yaml`, `prompts/*.md`, `configs/report_schema.json`, `results/12_agents/stage_report.md`
+
+## 13 — Agent deney yürütümü ve değerlendirme · Bekliyor
+
+- ☐ Pilot ve final alert setleri ayrıldı.
+- ☐ Hata ve maliyet kayıtları tutuldu.
+- ☐ Tüm mimariler için aynı rubrik uygulandı.
+
+**Üretilecek dosyalar:** `results/13_runs/pilot/`, `results/13_runs/final/reports/*.json|md` (16 rapor), `run_log.csv`, `agent_messages/`, `retrieval_logs/`, `results/13_runs/stage_report.md`
+
+## 14 — Ground truth ve istatistiksel analiz · Bekliyor
+
+- ☐ Gold, judge ve test sistemleri ayrıldı.
+- ☐ İnsan değerlendirme ve agreement raporu hazır.
+- ☐ Pilot için betimleyici analiz; genişletilmiş deneyde eşleşmiş analiz planı hazır.
+
+Ek B kontrol listesi:
+- ☐ Gold referans, rubrik ve ağırlıklar kilitli.
+- ☐ 16 rapor aynı batch ve şema üzerinden üretildi.
+- ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır.
+- ☐ Her oran için pay/payda, N/A ve hata sayıları kayıtlı.
+
+**Üretilecek dosyalar:** `results/14_eval/gold_references/` (private), `claims.csv`, `review_scores.csv`, `agreement.json` (weighted kappa), `report_metrics.csv`, T2–T3 tabloları, `results/14_eval/stage_report.md`
+
+## 15 — Figürler, etik ve nihai teslim · Bekliyor
+
+- ☐ README, ortam, protokol ve değişiklik günlüğü.
+- ☐ Audit, split manifesti, preprocessing ve hash dosyaları.
+- ☐ Random Search tüm trial'lar, 20 checkpoint, ham skorlar.
+- ☐ Dondurulmuş alert manifesti, RAG kaynakları, prompts ve raporlar.
+- ☐ Judge rubric, gold referans, insan puanları ve istatistik kodu.
+- ☐ 400 dpi figürler ve vektör kaynaklar, akademik final raporu.
+
+Ek F son teslim kontrolü (bkz. tutarsızlık (a): F12 dahil edilmeli):
+- ☐ 8 sınıf, sabit %70/%15/%15 split ve leakage audit
+- ☐ Sınırlandırılmış Random Search, 4 model × 5 seed, tüm split metrikleri
+- ☐ 7 test girdisi, tek batch, 16 konsolide rapor; final prompt ve RAG snapshot kilitli
+- ☐ Gold referans, iki kör puanlayıcı, SRQS ve objektif metrikler
+- ☐ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
+- ☐ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
+- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı
+- ☐ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
+
+**Üretilecek dosyalar:** `figures/F1–F12.{png,pdf}` (400 dpi + vektör) ve üretim kodu, `docs/ethics.md`, `docs/limitations.md`, `docs/AI_USAGE.md`, final akademik rapor, `results/15_final/stage_report.md`
