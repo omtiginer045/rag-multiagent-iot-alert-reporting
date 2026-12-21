@@ -7,10 +7,10 @@
 
 ### L1 — Hash tabanlı split (Aşama 04)
 Kullanılan CSV'de zaman, session, cihaz veya pcap bilgisi yoktur. Bu nedenle split, protokol Bölüm 04 gereği
-**feature-hash gruplu stratified holdout** ile yapılacaktır. Bu yöntem yalnızca **birebir aynı feature vektörlerinin**
+**feature-hash gruplu stratified holdout** ile yapılmıştır (`results/04_split/stage_report.md`). Bu yöntem yalnızca **birebir aynı feature vektörlerinin**
 (exact duplicate) setler arasında paylaşılmasını önler. **Session, cihaz ve zamansal (temporal) leakage dışlanamaz**;
 aynı oturumdan gelen benzer akışlar farklı setlere düşebilir ve test performansı iyimser olabilir.
-Near-duplicate denetimi: `[TODO: Aşama 04]`
+Near-duplicate denetimi yapılmamıştır; neredeyse aynı vektörler farklı setlerde bulunabilir.
 
 ### L2 — 39-feature veri sürümü (Aşama 03)
 Kullanılan `CIC2023_FULL_MERGED.csv`, orijinal 46-feature CICIoT2023 yayınından farklıdır:

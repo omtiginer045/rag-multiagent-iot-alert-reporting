@@ -13,7 +13,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 01 | Araştırma soruları ve protokol kaydı | Bekliyor | G1 |
 | 02 | Çalışma ortamı ve dosya yapısı | **Devam ediyor** | — |
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
-| 04 | %70 / %15 / %15 bölme ve leakage | **Devam ediyor** | **G1** |
+| 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (G1 onayı bekleniyor) | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | Bekliyor | — |
 | 06 | Dört deep learning modeli | Bekliyor | G2 |
 | 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
@@ -82,14 +82,14 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `results/audit/dataset_manifest.json` (SHA-256, satır/sütun, boyut), `raw_label_inventory.csv`, `feature_dictionary.csv`, `class_table.csv` (Ham N / Geçerli N / Duplicate N / Çelişki N), `conflict_groups.csv`, `row_feature_hash` (Parquet), `audit_report.md`; `configs/label_mapping.csv` (danışman onaylı), `results/03_audit/stage_report.md`
 
-## 04 — %70 / %15 / %15 bölme ve leakage · **Devam ediyor**
+## 04 — %70 / %15 / %15 bölme ve leakage · **Tamamlandı** (G1 onayı bekleniyor)
 
-`src/split_data.py` yazıldı (2026-12-22); öğrenci önce kesitte, sonra tam veride çalıştıracak.
+Öğrenci `src/split_data.py`'yi tam veride çalıştırdı (2026-12-22, run `split_20261221T221344Z`). Split sabittir.
 
-- ☐ Split manifestleri ve SHA-256 kayıtlı.
-- ☐ Üç set arasında ID ve exact feature hash overlap sıfır.
-- ☐ Sınıf dağılımları ve oranlar raporlandı.
-- ☐ Kısıtlar ve doğrulanamayan leakage türleri açıkça yazıldı.
+- ☑ Split manifestleri ve SHA-256 kayıtlı.
+- ☑ Üç set arasında ID ve exact feature hash overlap sıfır.
+- ☑ Sınıf dağılımları ve oranlar raporlandı.
+- ☑ Kısıtlar ve doğrulanamayan leakage türleri açıkça yazıldı.
 
 **Üretilecek dosyalar:** `data/splits/train_ids.csv`, `val_ids.csv`, `test_ids.csv` (test etiketleri ayrı dosyada), `results/04_split/split_manifest.json`, `split_class_distribution.csv`, `overlap_checks.json`, `docs/limitations.md` güncellemesi, `results/04_split/stage_report.md`
 
