@@ -22,10 +22,12 @@
 - Session, cihaz ve zaman sızıntısı dışlanamıyor.
 
 ## Onay istenen konular
-1. Protokol v2.1 ve tutarsızlık (a)–(c) için öneriler.
-2. Veri denetimi ve split'in sabitlenmesi.
-3. Test erişim koşulları (`docs/test_access_policy.md`); test setinin ön işlemesinin açılıştan sonraya bırakılması dahil.
-4. Near-duplicate denetiminin yöntemi ve seviyeleri (`docs/deviation_log.csv`, 4. kayıt).
-5. Aşama 09'da near-duplicate eşi olmayan test alt kümesinde ek duyarlılık analizi.
+1. Veri denetimi ve split'in sabitlenmesi.
+2. Testin açılma koşulları listesi (`docs/test_access_policy.md`, Bölüm 4).
+
+## Daha önce onaylananlar (2026-12-22, öğrenci aktarımı)
+- Protokol v2.1 ve tutarsızlık (a)–(c) için öneriler.
+- Test yalnız yazılı G3 onayıyla açılır; test ön işlemesi açılıştan sonra yapılır.
+- Near-duplicate denetiminin yöntemi; split sabit kalır, Aşama 09'da eşi olmayan test alt kümesinde ek analiz verilir.
 
 Onay: … · Tarih: …

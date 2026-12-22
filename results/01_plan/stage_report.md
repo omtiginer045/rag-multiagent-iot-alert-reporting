@@ -10,9 +10,9 @@
 | Sabitler (seed, oran, arama bütçesi, tekrar sayısı) | `configs/protocol.yaml` | Git'te kayıtlı |
 | Tarama sorguları ve ölçütler | `docs/literature_search.md` | Taslak; sorgular denenmedi |
 | Literatür matrisi | `docs/literature_matrix.csv` | 24 aday; analiz sütunları boş |
-| Test erişim yetkisi ve açılma koşulları | `docs/test_access_policy.md` | Taslak; danışman onayı bekleniyor |
-| Sapma kaydı | `docs/deviation_log.csv` | 4 kayıt; `approved_by` boş |
-| Protokol tutarsızlıkları (a)–(c) | `docs/protocol.md` sonu | Danışman cevabı bekleniyor |
+| Test erişim yetkisi ve açılma koşulları | `docs/test_access_policy.md` | Temel kurallar onaylandı; ayrıntılı liste G1 özetinde |
+| Sapma kaydı | `docs/deviation_log.csv` | 7 kayıt; hepsinin onaylayanı yazılı |
+| Protokol tutarsızlıkları (a)–(c) | `docs/protocol.md` sonu | Öneriler onaylandı |
 
 ## Literatür taraması
 
@@ -30,14 +30,17 @@
 
 | Konu | Karar | Tarih |
 |---|---|---|
-| Protokol v2.1 | … | … |
-| Tutarsızlık (a): son kontrol F1–F12'yi kapsar | … | … |
-| Tutarsızlık (b): puan çıpaları Ek B, ağırlıklar Ek A | … | … |
-| Tutarsızlık (c): "araştırma ekibi" ve "öğretim ekibi" aynı veri sağlayıcı | … | … |
-| Test erişim koşulları | … | … |
+| Protokol v2.1 | Onaylandı | 2026-12-22 |
+| Tutarsızlık (a): son kontrol F1–F12'yi kapsar | Onaylandı | 2026-12-22 |
+| Tutarsızlık (b): puan çıpaları Ek B, ağırlıklar Ek A | Onaylandı | 2026-12-22 |
+| Tutarsızlık (c): "araştırma ekibi" ve "öğretim ekibi" aynı veri sağlayıcı | Onaylandı | 2026-12-22 |
+| Test yalnız yazılı G3 onayıyla açılır; test ön işlemesi açılıştan sonra | Onaylandı | 2026-12-22 |
+| Near-duplicate: split sabit kalır, Aşama 09'da ek analiz verilir | Onaylandı | 2026-12-22 |
+
+Kararları öğrenci aktardı.
 
 ## Kontrol listesi
 
 - ☐ Araştırma soruları ve literatür matrisi hazır.
-- ☐ Protokol danışman onayından geçti ve sürümlendi.
-- ☐ Test erişim yetkisi ve açılma koşulları belirlendi.
+- ☑ Protokol danışman onayından geçti ve sürümlendi. *(v2.1, 2026-12-22)*
+- ☑ Test erişim yetkisi ve açılma koşulları belirlendi.

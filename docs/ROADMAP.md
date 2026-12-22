@@ -49,17 +49,17 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | Etik kurul gerekliliği | 12, 15 | Cevap bekleniyor |
 | Etiket eşlemesi onayı (`configs/label_mapping.csv`) | 03 | Onaylandı (2026-12-22) |
 | Çelişkili gruplar, duplicate, boş etiket, Inf/NaN, negatif IAT (`results/03_audit/stage_report.md`) | 03–05 | Öneriler onaylandı (2026-12-22) |
-| Protokol tutarsızlıkları (a)–(c) (`docs/protocol.md` sonu) | 01 | Cevap bekleniyor |
-| Test erişim koşulları (`docs/test_access_policy.md`) | 01, 05, 08 | Danışmana sorulacak |
-| Near-duplicate oranı yüksek: eşi olmayan test alt kümesinde ek duyarlılık analizi (`results/04_split/stage_report.md`) | 09 | Danışmana sorulacak |
+| Protokol tutarsızlıkları (a)–(c) (`docs/protocol.md` sonu) | 01 | Öneriler onaylandı (2026-12-22) |
+| Test erişim koşulları (`docs/test_access_policy.md`) | 01, 05, 08 | Temel kurallar onaylandı (2026-12-22) |
+| Near-duplicate oranı yüksek: eşi olmayan test alt kümesinde ek duyarlılık analizi (`results/04_split/stage_report.md`) | 09 | Onaylandı (2026-12-22) |
 
 ---
 
 ## 01 — Araştırma soruları ve protokol kaydı · **Devam ediyor**
 
 - ☐ Araştırma soruları ve literatür matrisi hazır.
-- ☐ Protokol danışman onayından geçti ve sürümlendi.
-- ☐ Test erişim yetkisi ve açılma koşulları belirlendi.
+- ☑ Protokol danışman onayından geçti ve sürümlendi. *(v2.1, 2026-12-22)*
+- ☑ Test erişim yetkisi ve açılma koşulları belirlendi. *(`docs/test_access_policy.md`)*
 
 **Üretilecek dosyalar:** `docs/protocol.md`, `docs/literature_matrix.csv` (≥15 yayın), `docs/literature_search.md` (sorgu, tarih, dahil/dışlama ölçütleri), `docs/test_access_policy.md`, `docs/deviation_log.csv`, `results/01_plan/stage_report.md`, `results/01_plan/g1_summary.md`
 

@@ -16,6 +16,8 @@ basamağa yuvarlandığında test satırlarının %75,86'sının (benzersiz test
 (3 basamak, önceden sabitlenen ana seviye). Oran 4 basamakta %45,48, 6 basamakta %1,19'dur; validation oranları hemen
 hemen aynıdır. Bu nedenle test başarımı büyük ölçüde **train'dekine çok benzeyen akışlar üzerindeki başarımdır**; yeni
 ağ, cihaz veya saldırı koşullarına genelleme kanıtı sayılmaz ve iyimser olabilir. Split bu sonuca göre değiştirilmemiştir.
+Aşama 09'da ana sonuca ek olarak, 3 basamakta train'de eşi olmayan test alt kümesinde duyarlılık analizi verilecektir
+(danışman onaylı, 2026-12-22).
 
 Denetimin sınırları: yuvarlama sınırının iki yanına düşen yakın değerler sayılmaz; göreli ölçü, sıfıra yakın değerlerde
 modelin gördüğü benzerlikten katıdır. Eşleşme session sızıntısını kanıtlamaz (tekdüze trafik de benzer vektör üretir),
