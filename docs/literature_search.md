@@ -1,7 +1,7 @@
 # Literatür taraması — sorgu, ölçüt ve kayıt
 
-> AI yardımıyla hazırlanan **taslak**. Taramayı öğrenci yapar; tarih, sonuç sayısı ve kararlar öğrenci tarafından doldurulur.
-> Sorgular WoS ve Scopus'ta **denenmedi**. Protokol Bölüm 01: en az 15 doğrudan ilgili yayın.
+> AI yardımıyla hazırlanan **taslak**. Taramayı öğrenci yapar; sonuç sayıları öğrencinin çıktısından, eleme kararları AI önerisinden gelir; son karar öğrencinindir.
+> Q1–Q5 Scopus'ta çalıştırıldı (2026-12-23). WoS'a kampüs dışından erişilemedi (aşağıda). Protokol Bölüm 01: en az 15 doğrudan ilgili yayın.
 
 ## Sorgular
 
@@ -12,11 +12,16 @@
 | Q3 | RAG + güvenlik raporlama | `TS=(("retrieval-augmented generation" OR RAG) AND (cybersecurity OR "incident response" OR "security alert*" OR "threat intelligence"))` |
 | Q4 | LLM ajanları + güvenlik | `TS=(("multi-agent" OR agentic) AND ("large language model*" OR LLM) AND (cybersecurity OR "incident response" OR "security operations"))` |
 | Q5 | Rapor/LLM değerlendirmesi | `TS=(("large language model*" OR LLM) AND (hallucination OR groundedness OR faithfulness) AND evaluation AND (security OR "retrieval-augmented"))` |
+| Q5b | Q5'in daraltılmış hali | `TS=("retrieval-augmented generation" AND (groundedness OR faithfulness OR "hallucination detection" OR "factual consistency") AND (evaluation OR benchmark OR metric*))` |
+
+Q5 fazla genel kaldığı için (1144 sonuç) yalnız sonuç sayısına bakılarak daraltıldı; taramada Q5b kullanıldı.
 
 Scopus karşılığı: `TS=(` yerine `TITLE-ABS-KEY(` yazılır, parantez içi aynı kalır. Örnek:
 `TITLE-ABS-KEY("CICIoT2023" AND ("intrusion detection" OR "attack detection") AND ("deep learning" OR CNN OR LSTM OR GRU))`
 
-Filtre önerisi: 2023–2026, İngilizce, makale + bildiri. Q2 için yıl alt sınırı 2010 (temel eleştiri yayınları).
+Filtre: 2023–2026, İngilizce, makale + bildiri. Q2 için yıl alt sınırı 2010 (temel eleştiri yayınları).
+Scopus'ta filtre sorgunun sonuna yazılır (Q2'de `PUBYEAR > 2009`):
+`AND PUBYEAR > 2022 AND PUBYEAR < 2027 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(cp))`
 
 ## Dahil etme ölçütleri
 - Konu, sorgu gruplarından en az biriyle doğrudan ilgili.
@@ -33,10 +38,30 @@ Filtre önerisi: 2023–2026, İngilizce, makale + bildiri. Q2 için yıl alt s�
 | Tarih | Veri tabanı | Sorgu | Filtre | Sonuç | Başlık/özet elemesi sonrası | Dahil edilen |
 |---|---|---|---|---:|---:|---:|
 | … | WoS | Q1 | … | … | … | … |
-| … | Scopus | Q1 | … | … | … | … |
+| 2026-12-23 | Scopus | Q1 | 2023–2026, İngilizce, makale + bildiri | 227 | 4 | … |
+| 2026-12-23 | Scopus | Q2 | 2010–2026, İngilizce, makale + bildiri | 506 | 5 | … |
+| 2026-12-23 | Scopus | Q3 | 2023–2026, İngilizce, makale + bildiri | 348 | 11 | … |
+| 2026-12-23 | Scopus | Q4 | 2023–2026, İngilizce, makale + bildiri | 263 | 10 | … |
+| 2026-12-23 | Scopus | Q5 | 2023–2026, İngilizce, makale + bildiri | 1144 | daraltıldı, elenmedi | — |
+| 2026-12-23 | Scopus | Q5b | 2023–2026, İngilizce, makale + bildiri | 582 | 9 | … |
+
+"Eleme sonrası" sayıları, öğrencinin onayladığı AI önerilerine dayanır. Bir yayın birden çok sorguda sayılabilir; benzersiz toplam 27'dir (22 yeni, 5'i matriste vardı). "Dahil edilen" sütunu tam metin okunduktan sonra dolar.
+
+İndirilen beş listede 1926 kayıt, tekrarlar çıkınca **1862 benzersiz yayın** var (61'i birden çok sorguda). Scopus dosyaları özet metni içerdiği için repoya konmaz.
+
+**WoS erişimi (2026-12-23):** Uzaktan erişim uygulaması bağlıyken WoS, Clarivate tanıtım sayfasına yönlendirdi. WoS'un kurum doğrulama adresi (`webofknowledge.com`) uygulamanın yönlendirme listesinde yok. Tarama Scopus ile başladı; WoS erişim sağlanınca eklenecek.
+
+## Eleme listesi (`docs/literature_screening.csv`)
+- 1862 yayının tamamı elle elenmedi. AI yardımıyla başlık, özet ve anahtar kelimelerde konu terimleri aranıp puanlandı; her sorgunun ilk 40 kaydı listeye alındı.
+- Artı puan alan terimler: CICIoT2023, CNN/LSTM/GRU, çok sınıf, dengesizlik, macro-F1 (Q1); leakage, duplicate, etiket hatası, veri kalitesi (Q2); uyarı/olay raporu, SOC, kanıt, atıf, halüsinasyon, IoT (Q3–Q4); faithfulness, değerlendirme, LLM hakem, insan değerlendirmesi (Q5b). Başlıkta geçen terim 1,5 kat sayılır, atıf sayısı en fazla 1,5 puan ekler. Kapsam dışı terimler (ör. federated, tıp, sızma testi) puan düşürür.
+- `priority` = A: özeti AI tarafından okunup önerilen 20 yayın; üçü ilk 40 dışından eklendi. B: yalnız puana göre gelenler.
+- **Sınırlılık:** Puanlama, terimleri farklı yazılmış ilgili yayınları kaçırabilir. Bu, sistematik derleme değildir.
+- `decision` (`dahil` / `dışlandı`) ve `decision_reason` sütunları öğrencinin isteğiyle **AI önerisi** olarak dolduruldu (2026-12-23). `decision_basis` kararın özete mi yalnız başlığa mı dayandığını gösterir (46 özet, 147 başlık). **Öğrenci onayı: 2026-12-23, değişiklik yapılmadan.**
+- `dahil`, tam metin okumasına alındığı anlamına gelir; son karar matriste verilir. Gerekçesi "Yedek" ile başlayanlar, açılamayan bir yayının yerine alınabilir.
+- Dahil edilen 22 yeni yayın matrise L25–L46 olarak eklendi.
 
 ## Matris (`docs/literature_matrix.csv`)
-- 24 **aday** yayın içerir; WoS/Scopus taramasının yerine geçmez. `id_check`, başlık/yazar/DOI bilgisinin nereden doğrulandığını gösterir.
+- 46 **aday** yayın içerir: L01–L24 ön aramadan, L25–L46 Scopus taramasından. `id_check`, başlık/yazar/DOI bilgisinin nereden doğrulandığını gösterir.
 - Yayınların tam metni okunmadı. `why_suggested` yalnız başlık, özet veya arama özetine dayanır.
 - `data`, `split`, `model`, `rag_source`, `agent_role`, `metrics`, `limitations`, `research_gap` sütunlarını öğrenci tam metinden doldurur. İlgisi yoksa `N/A` yazılır.
 - `decision`: `dahil` / `dışlandı`; gerekçe `decision_reason` sütununa yazılır.

@@ -8,8 +8,8 @@
 |---|---|---|
 | Araştırma soruları (RQ1–RQ4) ve hipotezler (H1–H3) | `docs/protocol.md`, Bölüm 01 | Protokolde tanımlı |
 | Sabitler (seed, oran, arama bütçesi, tekrar sayısı) | `configs/protocol.yaml` | Git'te kayıtlı |
-| Tarama sorguları ve ölçütler | `docs/literature_search.md` | Taslak; sorgular denenmedi |
-| Literatür matrisi | `docs/literature_matrix.csv` | 24 aday; analiz sütunları boş |
+| Tarama sorguları ve ölçütler | `docs/literature_search.md` | Scopus'ta çalıştırıldı (2026-12-23); WoS açık |
+| Literatür matrisi | `docs/literature_matrix.csv` | 46 aday; analiz sütunları boş |
 | Test erişim yetkisi ve açılma koşulları | `docs/test_access_policy.md` | Temel kurallar onaylandı; ayrıntılı liste G1 özetinde |
 | Sapma kaydı | `docs/deviation_log.csv` | 7 kayıt; hepsinin onaylayanı yazılı |
 | Protokol tutarsızlıkları (a)–(c) | `docs/protocol.md` sonu | Öneriler onaylandı |
@@ -18,9 +18,9 @@
 
 | Alan | Değer |
 |---|---|
-| Tarama tarihi | … |
-| Veri tabanları | … |
-| Bulunan / elenen / dahil edilen | … / … / … |
+| Tarama tarihi | 2026-12-23 |
+| Veri tabanları | Scopus (WoS açık) |
+| Bulunan / tam metne alınan / dahil edilen | 1862 / 27 / … |
 | Tam metni okunan yayın | … (en az 15) |
 
 ## Araştırma boşluğu ve özgünlük
