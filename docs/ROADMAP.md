@@ -10,7 +10,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Aşama | Başlık | Durum | Onay kapısı |
 |---|---|---|---|
-| 01 | Araştırma soruları ve protokol kaydı | **Devam ediyor** | G1 |
+| 01 | Araştırma soruları ve protokol kaydı | **Tamamlandı** (G1 onayı bekleniyor) | G1 |
 | 02 | Çalışma ortamı ve dosya yapısı | **Tamamlandı** | — |
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (G1 onayı bekleniyor) | **G1** |
@@ -55,15 +55,15 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 ---
 
-## 01 — Araştırma soruları ve protokol kaydı · **Devam ediyor**
+## 01 — Araştırma soruları ve protokol kaydı · **Tamamlandı, G1 onayı bekleniyor**
 
-- ☐ Araştırma soruları ve literatür matrisi hazır.
+- ☑ Araştırma soruları ve literatür matrisi hazır. *(26 yayın okundu)*
 - ☑ Protokol danışman onayından geçti ve sürümlendi. *(v2.1, 2026-12-22)*
 - ☑ Test erişim yetkisi ve açılma koşulları belirlendi. *(`docs/test_access_policy.md`)*
 
 **Üretilecek dosyalar:** `docs/protocol.md`, `docs/literature_matrix.csv` (≥15 yayın), `docs/literature_search.md` (sorgu, tarih, dahil/dışlama ölçütleri), `docs/test_access_policy.md`, `docs/deviation_log.csv`, `results/01_plan/stage_report.md`, `results/01_plan/g1_summary.md`
 
-**Taslaklar hazır (2026-12-22):** matris 48 aday yayın içerir; 26 yayının analiz sütunları AI okumasıyla dolduruldu (2026-12-23). Scopus taraması yapıldı (2026-12-23), AI'ın eleme önerilerini öğrenci onayladı. Öğrencinin tam metin okuması ve WoS taraması açık.
+**Durum (2026-12-23):** matris 48 aday yayın içerir; 26 yayının analiz sütunları AI okumasıyla dolduruldu (2026-12-23). Scopus taraması yapıldı (2026-12-23), AI'ın eleme önerilerini öğrenci onayladı. Danışman yalnız Scopus taramasını yeterli buldu (2026-12-23, öğrenci aktarımı). Öğrenci 26 yayını okuduğunu bildirdi (2026-12-23).
 
 ## 02 — Çalışma ortamı ve dosya yapısı · **Tamamlandı**
 

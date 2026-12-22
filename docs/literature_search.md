@@ -1,7 +1,7 @@
 # Literatür taraması — sorgu, ölçüt ve kayıt
 
 > AI yardımıyla hazırlanan **taslak**. Taramayı öğrenci yapar; sonuç sayıları öğrencinin çıktısından, eleme kararları AI önerisinden gelir; son karar öğrencinindir.
-> Q1–Q5 Scopus'ta çalıştırıldı (2026-12-23). WoS'a kampüs dışından erişilemedi (aşağıda). Protokol Bölüm 01: en az 15 doğrudan ilgili yayın.
+> Q1–Q5 Scopus'ta çalıştırıldı (2026-12-23). WoS'a kampüs dışından erişilemedi; danışman yalnız Scopus'u yeterli buldu (aşağıda). Protokol Bölüm 01: en az 15 doğrudan ilgili yayın.
 
 ## Sorgular
 
@@ -37,19 +37,19 @@ Scopus'ta filtre sorgunun sonuna yazılır (Q2'de `PUBYEAR > 2009`):
 
 | Tarih | Veri tabanı | Sorgu | Filtre | Sonuç | Başlık/özet elemesi sonrası | Dahil edilen |
 |---|---|---|---|---:|---:|---:|
-| … | WoS | Q1 | … | … | … | … |
-| 2026-12-23 | Scopus | Q1 | 2023–2026, İngilizce, makale + bildiri | 227 | 4 | … |
-| 2026-12-23 | Scopus | Q2 | 2010–2026, İngilizce, makale + bildiri | 506 | 5 | … |
-| 2026-12-23 | Scopus | Q3 | 2023–2026, İngilizce, makale + bildiri | 348 | 11 | … |
-| 2026-12-23 | Scopus | Q4 | 2023–2026, İngilizce, makale + bildiri | 263 | 10 | … |
+| — | WoS | — | çalıştırılmadı (erişim yok; danışman kararı) | — | — | — |
+| 2026-12-23 | Scopus | Q1 | 2023–2026, İngilizce, makale + bildiri | 227 | 4 | 2 |
+| 2026-12-23 | Scopus | Q2 | 2010–2026, İngilizce, makale + bildiri | 506 | 5 | 3 |
+| 2026-12-23 | Scopus | Q3 | 2023–2026, İngilizce, makale + bildiri | 348 | 11 | 10 |
+| 2026-12-23 | Scopus | Q4 | 2023–2026, İngilizce, makale + bildiri | 263 | 10 | 8 |
 | 2026-12-23 | Scopus | Q5 | 2023–2026, İngilizce, makale + bildiri | 1144 | daraltıldı, elenmedi | — |
-| 2026-12-23 | Scopus | Q5b | 2023–2026, İngilizce, makale + bildiri | 582 | 9 | … |
+| 2026-12-23 | Scopus | Q5b | 2023–2026, İngilizce, makale + bildiri | 582 | 9 | 3 |
 
-"Eleme sonrası" sayıları, öğrencinin onayladığı AI önerilerine dayanır. Bir yayın birden çok sorguda sayılabilir; benzersiz toplam 27'dir (22 yeni, 5'i matriste vardı). "Dahil edilen" sütunu tam metin okunduktan sonra dolar.
+"Eleme sonrası" sayıları, öğrencinin onayladığı AI önerilerine dayanır. Bir yayın birden çok sorguda sayılabilir; benzersiz toplam 27'dir (22 yeni, 5'i matriste vardı). "Dahil edilen", okunup matriste `dahil` kararı alanlardır: benzersiz toplam 17. Kalan 10 yayının tam metni okunmadı.
 
 İndirilen beş listede 1926 kayıt, tekrarlar çıkınca **1862 benzersiz yayın** var (61'i birden çok sorguda). Scopus dosyaları özet metni içerdiği için repoya konmaz.
 
-**WoS erişimi (2026-12-23):** Uzaktan erişim uygulaması bağlıyken WoS, Clarivate tanıtım sayfasına yönlendirdi. WoS'un kurum doğrulama adresi (`webofknowledge.com`) uygulamanın yönlendirme listesinde yok. Tarama Scopus ile başladı; WoS erişim sağlanınca eklenecek.
+**WoS erişimi (2026-12-23):** Uzaktan erişim uygulaması bağlıyken WoS, Clarivate tanıtım sayfasına yönlendirdi. WoS'un kurum doğrulama adresi (`webofknowledge.com`) uygulamanın yönlendirme listesinde yok. Tarama yalnız Scopus ile yapıldı. Danışman bunu yeterli buldu (2026-12-23, öğrenci aktarımı).
 
 ## Eleme listesi (`docs/literature_screening.csv`)
 - 1862 yayının tamamı elle elenmedi. AI yardımıyla başlık, özet ve anahtar kelimelerde konu terimleri aranıp puanlandı; her sorgunun ilk 40 kaydı listeye alındı.
@@ -62,7 +62,7 @@ Scopus'ta filtre sorgunun sonuna yazılır (Q2'de `PUBYEAR > 2009`):
 
 ## Matris (`docs/literature_matrix.csv`)
 - 48 **aday** yayın içerir: L01–L24 ön aramadan, L25–L46 Scopus taramasından, L47–L48 özgünlük kontrolünden (2026-12-23): L48 arXiv aramasıyla, L47 onun kaynakçasından bulundu. `id_check`, başlık/yazar/DOI bilgisinin nereden doğrulandığını gösterir.
-- 26 yayının analiz sütunları dolu (L01–L04, L06, L16–L19, L22, L23, L25, L28, L29, L32–L37, L40, L43, L44, L46–L48). Tam metinleri veya ana bölümlerini AI okudu (2026-12-23); hangi bölümlerin okunduğu `read_date` sütunundadır. Öğrencinin kendi okuması ayrıca işlenir.
+- 26 yayının analiz sütunları dolu (L01–L04, L06, L16–L19, L22, L23, L25, L28, L29, L32–L37, L40, L43, L44, L46–L48). Tam metinleri veya ana bölümlerini AI okudu (2026-12-23); hangi bölümlerin okunduğu `read_date` sütunundadır. Öğrenci 26 yayının hepsini okuduğunu bildirdi (2026-12-23).
 - Kalan 22 adayın tam metni okunmadı; bunlarda `why_suggested` yalnız başlık, özet veya arama özetine dayanır.
 - L25, L32, L33, L37, L43 ve L44 üniversitenin IEEE Xplore erişimiyle okundu. L36'nın PDF'ini öğrenci indirdi, AI okudu.
 - `data`, `split`, `model`, `rag_source`, `agent_role`, `metrics`, `limitations`, `research_gap` sütunlarını öğrenci tam metinden doldurur. İlgisi yoksa `N/A` yazılır.

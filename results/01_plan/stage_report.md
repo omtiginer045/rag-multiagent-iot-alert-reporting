@@ -1,6 +1,6 @@
 # Aşama 01 — Araştırma soruları ve protokol kaydı: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. `…` alanlarını öğrenci doldurur. Aşama henüz tamamlanmadı.
+> **TASLAK.** AI yardımıyla yazıldı. Aşamanın işleri tamamlandı; danışmanın G1 onayı bekleniyor.
 
 ## Durum
 
@@ -8,8 +8,8 @@
 |---|---|---|
 | Araştırma soruları (RQ1–RQ4) ve hipotezler (H1–H3) | `docs/protocol.md`, Bölüm 01 | Protokolde tanımlı |
 | Sabitler (seed, oran, arama bütçesi, tekrar sayısı) | `configs/protocol.yaml` | Git'te kayıtlı |
-| Tarama sorguları ve ölçütler | `docs/literature_search.md` | Scopus'ta çalıştırıldı (2026-12-23); WoS açık |
-| Literatür matrisi | `docs/literature_matrix.csv` | 48 aday; 26 yayının analiz sütunları dolu (AI okudu), öğrenci okuması açık |
+| Tarama sorguları ve ölçütler | `docs/literature_search.md` | Scopus'ta çalıştırıldı (2026-12-23) |
+| Literatür matrisi | `docs/literature_matrix.csv` | 48 aday; 26 yayının analiz sütunları dolu; 26'sını öğrenci okudu (öğrenci beyanı, 2026-12-23) |
 | Test erişim yetkisi ve açılma koşulları | `docs/test_access_policy.md` | Temel kurallar onaylandı; ayrıntılı liste G1 özetinde |
 | Sapma kaydı | `docs/deviation_log.csv` | 7 kayıt; hepsinin onaylayanı yazılı |
 | Protokol tutarsızlıkları (a)–(c) | `docs/protocol.md` sonu | Öneriler onaylandı |
@@ -19,9 +19,9 @@
 | Alan | Değer |
 |---|---|
 | Tarama tarihi | 2026-12-23 |
-| Veri tabanları | Scopus (WoS açık) |
-| Bulunan / tam metne alınan / dahil edilen | 1862 / 27 / … |
-| Tam metni okunan yayın | Öğrenci: … (en az 15). AI: 26 yayının tam metni veya ana bölümleri (2026-12-23) |
+| Veri tabanları | Scopus (WoS'a erişilemedi; danışman yalnız Scopus'u yeterli buldu) |
+| Bulunan / tam metne alınan / dahil edilen | 1862 / 27 / 17. Tarama dışından gelen 9 yayınla birlikte matriste 26 yayın dahil |
+| Tam metni okunan yayın | Öğrenci: 26 (öğrenci beyanı, 2026-12-23). AI: 26 yayının tam metni veya ana bölümleri (2026-12-23) |
 
 ## Araştırma boşluğu ve özgünlük
 
@@ -80,7 +80,7 @@
 - Yeni bir IDS modeli veya daha yüksek tespit skoru hedeflenmez.
 
 ### Bu metni değiştirebilecek açık noktalar
-- Özgünlük için en yakın görünen adayların hepsi okundu; matristeki 22 adayın tam metni okunmadı. WoS taraması yapılmadı.
+- Özgünlük için en yakın görünen adayların hepsi okundu; matristeki 22 adayın tam metni okunmadı. WoS taranmadı.
 
 ## Danışman onayı
 
@@ -92,11 +92,12 @@
 | Tutarsızlık (c): "araştırma ekibi" ve "öğretim ekibi" aynı veri sağlayıcı | Onaylandı | 2026-12-22 |
 | Test yalnız yazılı G3 onayıyla açılır; test ön işlemesi açılıştan sonra | Onaylandı | 2026-12-22 |
 | Near-duplicate: split sabit kalır, Aşama 09'da ek analiz verilir | Onaylandı | 2026-12-22 |
+| Literatür taramasında yalnız Scopus yeterli | Onaylandı | 2026-12-23 |
 
 Kararları öğrenci aktardı.
 
 ## Kontrol listesi
 
-- ☐ Araştırma soruları ve literatür matrisi hazır.
+- ☑ Araştırma soruları ve literatür matrisi hazır. *(26 yayın okundu, 2026-12-23)*
 - ☑ Protokol danışman onayından geçti ve sürümlendi. *(v2.1, 2026-12-22)*
 - ☑ Test erişim yetkisi ve açılma koşulları belirlendi.

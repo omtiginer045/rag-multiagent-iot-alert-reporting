@@ -1,11 +1,10 @@
 # G1 onay özeti — protokol, veri denetimi ve split
 
-> **TASLAK.** Danışmana gönderilmeden önce `…` alanları doldurulur.
-> G1, Aşama 01–04'ü kapsar. Aşama 01 ve 02'nin açık maddeleri kapanmadan onay istenmez.
+> G1, Aşama 01–04'ü kapsar. Danışman onayına hazır (2026-12-23). Onay satırı danışman kararından sonra doldurulur.
 
 | Aşama | Durum | Rapor |
 |---|---|---|
-| 01 Plan | Devam ediyor: öğrencinin tam metin okuması ve WoS taraması açık | `results/01_plan/stage_report.md` |
+| 01 Plan | Tamamlandı; katkı metni bu özetle onaya sunuluyor | `results/01_plan/stage_report.md` |
 | 02 Ortam | Tamamlandı | `results/02_env/stage_report.md` |
 | 03 Veri denetimi | Tamamlandı | `results/03_audit/stage_report.md` |
 | 04 Split | Tamamlandı | `results/04_split/stage_report.md` |
@@ -22,7 +21,7 @@
 - Session, cihaz ve zaman sızıntısı dışlanamıyor.
 
 ## Literatür ve özgünlük
-- Scopus'ta 1862 benzersiz kayıt bulundu; matriste 48 aday var. 26'sını AI okudu (çoğunun ana bölümleri). Öğrencinin okuduğu: … (en az 15).
+- Scopus'ta 1862 benzersiz kayıt bulundu; matriste 48 aday var. 26'sını AI okudu (çoğunun ana bölümleri). Öğrenci 26 yayını okudu (gereken en az 15).
 - "İlk" olma iddiası yok: IoT + RAG + çok ajan birleşimi (L44, L47), IoT raporunda RAG etkisinin ölçülmesi (L36) ve IDS alert'lerinde tek ajan/çok ajan karşılaştırması (L32) daha önce yapılmış.
 - Katkı: RAG, görev ayrımı ve denetçi ajan etkisinin aynı uyarılar ve aynı LLM ile, tek tasarımda ayrı ayrı ölçülmesi; IDS raporlarındaki desteksiz iddiaların denetçi ajandan bağımsız, kör insan puanlamasıyla ölçülmesi.
 - Ayrıntı: `results/01_plan/stage_report.md`, "Araştırma boşluğu ve özgünlük".
@@ -37,11 +36,11 @@
 2. Testin açılma koşulları listesi (`docs/test_access_policy.md`, Bölüm 4).
 3. Araştırma boşluğu ve katkı metni.
 4. L7 ve L8'in sınırlılık olarak yazılması; protokolün, feature listesinin ve etiketlerin değişmemesi.
-5. WoS'a erişilemezse yalnız Scopus taramasının yeterli sayılması.
 
-## Daha önce onaylananlar (2026-12-22, öğrenci aktarımı)
+## Daha önce onaylananlar (öğrenci aktarımı; aksi yazılmadıkça 2026-12-22)
 - Protokol v2.1 ve tutarsızlık (a)–(c) için öneriler.
 - Test yalnız yazılı G3 onayıyla açılır; test ön işlemesi açılıştan sonra yapılır.
 - Near-duplicate denetiminin yöntemi; split sabit kalır, Aşama 09'da eşi olmayan test alt kümesinde ek analiz verilir.
+- Literatür taramasında yalnız Scopus yeterli (2026-12-23).
 
 Onay: … · Tarih: …
