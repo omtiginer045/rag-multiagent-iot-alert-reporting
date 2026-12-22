@@ -33,6 +33,7 @@ python -m venv .venv
 .venv\Scripts\python src/env_info.py   # donanım + sürüm kaydı -> results/env_info.json
 ```
 
+Bütün alt paketlerin kesin sürümleri `requirements-lock.txt` içindedir (kurulum komutu dosyanın başında).
 CUDA seçimi sürücüye bağlıdır: `nvidia-smi` çıktısındaki CUDA sürümü, kurulan paketinkinden (13.2) düşük olmamalıdır.
 Aşağıdaki `python` komutları bu ortamda `.venv\Scripts\python` ile çalıştırılır.
 

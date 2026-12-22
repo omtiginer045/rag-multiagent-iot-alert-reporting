@@ -1,6 +1,6 @@
 # Aşama 02 — Çalışma ortamı ve dosya yapısı: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. `…` alanlarını öğrenci kendi çıktısıyla doldurur. Aşama henüz tamamlanmadı.
+> AI yardımıyla yazıldı; ortam ve deneme sonuçları öğrencinin çalıştırdığı komutların çıktısından alındı. Aşama **tamamlandı**.
 
 ## Ortam
 
@@ -9,11 +9,13 @@
 | İşletim sistemi / Python | Windows 11 / 3.12.6 |
 | CPU / RAM | 20 thread / 16,78 GB |
 | GPU / sürücü | RTX 3050 Laptop, 4096 MiB / 610.91 |
-| PyTorch / CUDA | … / … (`results/env_info.json`) |
-| `torch.cuda.is_available()` | … |
-| Paket sürümleri | `requirements.txt` (sabit sürümler) |
+| PyTorch / CUDA | 2.16.0+cu132 / 13.2 |
+| `torch.cuda.is_available()` | true |
+| Sanal ortam | `.venv` (Git dışında) |
+| Paket sürümleri | `requirements.txt` (doğrudan), `requirements-lock.txt` (tam liste) |
 
-`results/env_info.json` şu an 16 Aralık tarihlidir; PyTorch kurulunca yenilenecek.
+Kayıt: `results/env_info.json` (2026-12-22, 00:43 UTC). Yalnız GPU'nun PyTorch tarafından görüldüğü doğrulandı; GPU'da
+hesaplama veya eğitim denemesi yapılmadı (Aşama 06 smoke test).
 
 ## Yapılan değişiklikler
 - `requirements.txt`: `>=` yerine Aşama 03–04'te kullanılan sürümler sabitlendi.
@@ -25,17 +27,18 @@
 
 | Kontrol | Beklenen | Sonuç |
 |---|---|---|
-| Kurulum hatasız | evet | … |
-| `data_audit.py` kesit: duplicate grup / fazla kopya / çelişkili grup | 6.853 / 9.023 / 1.513 | … |
-| `split_data.py` kesit: split hash | `bb8dcdf34628faf4…` | … |
+| Kurulum | hatasız | hatasız |
+| `data_audit.py` kesit | hatasız; 34 etiket, 39 feature, boş etiket 0 | aynı |
+| `split_data.py` kesit: split hash | `bb8dcdf34628faf4…` | `bb8dcdf34628faf4…` |
 
-Split hash'in aynı çıkması, aynı satırların aynı setlere atandığını gösterir.
+Split hash'in aynı çıkması, aynı satırların aynı setlere atandığını gösterir. Deneme 100k kesitle yapıldı; tam veri
+koşuları ve `near_duplicate.py` bu ortamda tekrarlanmadı (Aşama 03–04 aynı paket sürümleriyle, sanal ortam dışında çalıştı).
 
 ## Git dışında kalması gerekenler
 2026-12-22'de dosya adları üzerinden kontrol edildi: Git geçmişinde `.env`, `.key`, Parquet, ID listesi veya gold dosyası yok.
 
 ## Kontrol listesi
 
-- ☐ Ortam yeniden kurulabiliyor.
+- ☑ Ortam yeniden kurulabiliyor.
 - ☑ Gizli anahtarlar ve veri Git dışında.
-- ☐ Notebook veya script baştan sona yeniden çalışabiliyor.
+- ☑ Notebook veya script baştan sona yeniden çalışabiliyor. *(Audit ve split, 100k kesit.)*

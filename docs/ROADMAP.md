@@ -11,7 +11,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | Aşama | Başlık | Durum | Onay kapısı |
 |---|---|---|---|
 | 01 | Araştırma soruları ve protokol kaydı | **Devam ediyor** | G1 |
-| 02 | Çalışma ortamı ve dosya yapısı | **Devam ediyor** | — |
+| 02 | Çalışma ortamı ve dosya yapısı | **Tamamlandı** | — |
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (G1 onayı bekleniyor) | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | Bekliyor | — |
@@ -65,13 +65,13 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Taslaklar hazır (2026-12-22):** matris 24 aday yayın içerir, analiz sütunları boştur. Tarama, okuma ve danışman onayı öğrencide.
 
-## 02 — Çalışma ortamı ve dosya yapısı · **Devam ediyor**
+## 02 — Çalışma ortamı ve dosya yapısı · **Tamamlandı**
 
-- ☐ Ortam yeniden kurulabiliyor.
+- ☑ Ortam yeniden kurulabiliyor.
 - ☑ Gizli anahtarlar ve veri Git dışında.
-- ☐ Notebook veya script baştan sona yeniden çalışabiliyor.
+- ☑ Notebook veya script baştan sona yeniden çalışabiliyor. *(Audit ve split, 100k kesit; `results/02_env/stage_report.md`)*
 
-**Üretilecek dosyalar:** `requirements.txt`, `README.md`, `CLAUDE.md`, `.gitignore`, `configs/protocol.yaml`, `results/env_info.json` (`src/env_info.py`), `docs/AI_USAGE.md`, `docs/ethics.md`, `docs/limitations.md`, `results/02_env/stage_report.md`
+**Üretilecek dosyalar:** `requirements.txt`, `requirements-lock.txt`, `README.md`, `CLAUDE.md`, `.gitignore`, `configs/protocol.yaml`, `results/env_info.json` (`src/env_info.py`), `docs/AI_USAGE.md`, `docs/ethics.md`, `docs/limitations.md`, `results/02_env/stage_report.md`
 
 **data_audit.py güncellemesi (2026-12-21, kod yazıldı — öğrenci çalıştıracak):**
 - ☑ `src/data_audit.py`: chunk'lı okuma, büyük/küçük harf duyarsız eşleme, `binary_label` dışlama, ayarlar `protocol.yaml`'dan; satır-grup dosyası `data/interim/` altında Parquet.

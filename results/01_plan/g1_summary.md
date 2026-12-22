@@ -6,7 +6,7 @@
 | Aşama | Durum | Rapor |
 |---|---|---|
 | 01 Plan | … | `results/01_plan/stage_report.md` |
-| 02 Ortam | … | `results/02_env/stage_report.md` |
+| 02 Ortam | Tamamlandı | `results/02_env/stage_report.md` |
 | 03 Veri denetimi | Tamamlandı | `results/03_audit/stage_report.md` |
 | 04 Split | Tamamlandı | `results/04_split/stage_report.md` |
 

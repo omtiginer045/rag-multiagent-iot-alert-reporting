@@ -1,19 +1,32 @@
 {
-  "recorded_at_utc": "2026-12-16T20:46:02+00:00",
+  "recorded_at_utc": "2026-12-22T00:43:20+00:00",
   "os": "Windows-11-10.0.26300-SP0",
   "python": "3.12.6",
   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "cpu_count": 20,
   "ram_gb": 16.78,
   "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 610.91",
-  "cuda": null,
-  "git_commit": null,
+  "torch": {
+    "version": "2.16.0+cu132",
+    "cuda_build": "13.2",
+    "cuda_available": true,
+    "cudnn": 92801,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "virtual_env": true,
+  "git_commit": "b2fd8f0112a0a0f4c764ff91a8af128e7feb6256",
   "packages": {
     "numpy": "2.4.5",
     "pandas": "3.0.6",
+    "pyarrow": "27.0.0",
     "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "tabulate": "0.10.0",
+    "psutil": "7.2.2",
+    "PyYAML": "6.0.3",
     "matplotlib": "3.11.2",
     "seaborn": "0.13.2",
-    "jsonschema": "4.26.0"
+    "jsonschema": "4.26.0",
+    "torch": "2.16.0+cu132"
   }
 }
