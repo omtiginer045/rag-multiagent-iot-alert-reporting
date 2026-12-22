@@ -1,5 +1,8 @@
 date,section,change,reason,test_data_accessed,approved_by
-2026-12-22,03,Etiketi boş 9 satır dışlandı,Etiketsiz satır eğitim ve ölçümde kullanılamaz,hayır,
-2026-12-22,05,Negatif IAT (2 satır) eksik değer sayılır ve train medyanıyla doldurulur,Paketler arası süre negatif olamaz,hayır,
-2026-12-22,09,Ana test sonucuna ek olarak çelişkisiz test alt kümesinde duyarlılık analizi verilir,"Satırların %29,49'unda aynı feature vektörü birden fazla ana sınıf taşıyor",hayır,
-2026-12-22,04,"Near-duplicate denetiminin yöntemi ve seviyeleri sabitlendi (6, 4, 3, 2 anlamlı basamak; ana seviye 3)",Protokol denetimi istiyor ama yöntem ve hassasiyet vermiyor; değerler sonuç görülmeden seçildi. Denetim test feature'larını okur; etiketleri okumaz,hayır,
+2026-12-22,03,Etiketi boş 9 satır dışlandı,Etiketsiz satır eğitim ve ölçümde kullanılamaz,hayır,Prof. Dr. Ayhan İstanbullu
+2026-12-22,05,Negatif IAT (2 satır) eksik değer sayılır ve train medyanıyla doldurulur,Paketler arası süre negatif olamaz,hayır,Prof. Dr. Ayhan İstanbullu
+2026-12-22,09,Ana test sonucuna ek olarak çelişkisiz test alt kümesinde duyarlılık analizi verilir,"Satırların %29,49'unda aynı feature vektörü birden fazla ana sınıf taşıyor",hayır,Prof. Dr. Ayhan İstanbullu
+2026-12-22,04,"Near-duplicate denetiminin yöntemi ve seviyeleri sabitlendi (6, 4, 3, 2 anlamlı basamak; ana seviye 3)",Protokol denetimi istiyor ama yöntem ve hassasiyet vermiyor; değerler sonuç görülmeden seçildi. Denetim test feature'larını okur; etiketleri okumaz,hayır,Prof. Dr. Ayhan İstanbullu
+2026-12-22,Ek F/14/03,"Son kontrol F1–F12'yi kapsar; 0–5 puan çıpaları için Ek B, ağırlıklar için Ek A esas alınır; araştırma ekibi ve öğretim ekibi aynı veri sağlayıcıdır",Protokol metnindeki tutarsızlıklar (a)–(c),hayır,Prof. Dr. Ayhan İstanbullu
+2026-12-22,05,Test verisi Aşama 05'te dönüştürülmez; test açıldıktan sonra kilitli imputer ve scaler ile dönüştürülür,Test G3 onayına kadar kapalı kalmalı,hayır,Prof. Dr. Ayhan İstanbullu
+2026-12-22,09,Ana test sonucuna ek olarak 3 anlamlı basamakta train'de eşi olmayan test alt kümesinde duyarlılık analizi verilir,"Near-duplicate denetiminde test satırlarının %75,86'sının train'de eşi bulundu",yalnız feature (near-duplicate denetimi); etiket okunmadı,Prof. Dr. Ayhan İstanbullu

@@ -1,7 +1,8 @@
 # Test erişim yetkisi ve açılma koşulları
 
-> **TASLAK** — danışman onayı bekleniyor. Dayanak: protokol Bölüm 01, 04, 08, 10 ve 16.
-> Onaylayan: … · Tarih: …
+> Dayanak: protokol Bölüm 01, 04, 08, 10 ve 16.
+> Danışman iki temel kuralı onayladı (öğrenci aktarımı, 2026-12-22): test yalnız yazılı G3 onayıyla açılır; test verisinin
+> ön işlemesi açılıştan sonra kilitli nesnelerle yapılır. Bölüm 4'teki ayrıntılı koşul listesi G1 özetiyle sunulacak.
 
 ## 1. Kapalı dosyalar
 
@@ -24,7 +25,7 @@
 | Veri denetimi (Aşama 03) | Split'ten önce bütün veri | Yapıldı |
 | Split üretimi ve sınıf dağılımı (Aşama 04) | Etiketler yalnız katmanlama ve sayım için | Yapıldı |
 | Near-duplicate denetimi (Aşama 04) | Test feature'ları; etiket okunmadı | Yapıldı |
-| Ön işleme (Aşama 05) | **Öneri:** test dönüştürülmez; kilitli imputer/scaler ile test açıldıktan sonra dönüştürülür | Danışman kararı bekleniyor |
+| Ön işleme (Aşama 05) | Test dönüştürülmez; kilitli imputer/scaler ile test açıldıktan sonra dönüştürülür | Onaylandı (2026-12-22) |
 
 Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullanılmaz.
 
@@ -34,7 +35,7 @@ Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullan
 - ☐ Model ailesi ve ajan checkpoint'i yalnız validation ile seçildi.
 - ☐ Ön işleme nesneleri ve feature sırası kilitli.
 - ☐ Değerlendirme betiği commit edildi ve validation üzerinde denendi.
-- ☐ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (onaylanırsa).
+- ☐ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
 - ☐ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi.
 - ☐ `docs/deviation_log.csv` içinde onaysız kayıt yok.
 - ☐ Danışmanın G3 onayı kayıtlı.

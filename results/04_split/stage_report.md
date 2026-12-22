@@ -74,11 +74,11 @@ Karşı sette yuvarlanmış eşi bulunanların oranı (satır % / benzersiz vekt
 - **Val ve test oranları neredeyse aynı:** İki set train'e benzerlik açısından dengeli.
 - **Sonucun anlamı:** Test başarımı, train'e çok benzeyen akışlar üzerindeki başarımı ölçer ve iyimser olabilir (`docs/limitations.md`, L1).
 
-### Danışmana sunulacak karar
+### Danışman kararı
 
 Öneri: split sabit kalsın; Aşama 09'da ana test sonucuna ek olarak, 3 basamakta train'de eşi **olmayan** test alt
 kümesinde duyarlılık analizi verilsin. Karar test açılmadan önce alınmalı. Alt kümenin sınıf dağılımı bilinmiyor;
-küçük sınıflarda örnek sayısı yetersiz kalabilir. **Karar: bekleniyor.**
+küçük sınıflarda örnek sayısı yetersiz kalabilir. **Karar: onaylandı** (öğrenci aktarımı, 2026-12-22).
 
 ## Kısıtlar
 

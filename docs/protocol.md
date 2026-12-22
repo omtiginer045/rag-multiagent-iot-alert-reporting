@@ -699,6 +699,6 @@ Kaynak: review_scores.csv. Ortalama, tekrarlar ve değerlendiriciler için tanı
 
 | # | Yer | Tutarsızlık | Not |
 |---|---|---|---|
-| (a) | Ek F — Son teslim kontrolü | "F1–F11, 400 DPI ve vektör formatı" yazıyor; oysa Ek D tablosunda F12 (Radar) "zorunlu" ve Ek G'de ayrıca zorunlu radar grafiği (F12) tanımlı. | Son kontrolün F1–F12'yi kapsaması gerektiği varsayılıyor; danışmana teyit ettirilecek. |
-| (b) | Bölüm 14 — Ground truth ve istatistiksel analiz | "Ek A'daki 0–5 rubriği" deniyor; oysa 0–5 puan çıpaları Ek B tablosunda ("Ortak değerlendirme çıpası"). Ek A yalnız SRQS kriterleri ve ağırlıklarını içeriyor. | Rubrik çıpaları için Ek B, kriter/ağırlıklar için Ek A esas alınacak. |
-| (c) | "Değiştirilemez kapsam" ve Bölüm 16 imza satırı ↔ Bölüm 03 | Kapsamda "araştırma ekibinin sağlayacağı CSV", imza satırında "Danışman / araştırma ekibi"; Bölüm 03'te ise "Öğretim ekibinin verdiği CSV" ifadesi geçiyor. | Aynı veri sağlayıcı kastedildiği varsayılıyor; terim birliği danışmana sorulacak. |
+| (a) | Ek F — Son teslim kontrolü | "F1–F11, 400 DPI ve vektör formatı" yazıyor; oysa Ek D tablosunda F12 (Radar) "zorunlu" ve Ek G'de ayrıca zorunlu radar grafiği (F12) tanımlı. | Son kontrolün F1–F12'yi kapsaması gerektiği varsayılıyor; danışman onayladı (2026-12-22). |
+| (b) | Bölüm 14 — Ground truth ve istatistiksel analiz | "Ek A'daki 0–5 rubriği" deniyor; oysa 0–5 puan çıpaları Ek B tablosunda ("Ortak değerlendirme çıpası"). Ek A yalnız SRQS kriterleri ve ağırlıklarını içeriyor. | Rubrik çıpaları için Ek B, kriter/ağırlıklar için Ek A esas alınacak; danışman onayladı (2026-12-22). |
+| (c) | "Değiştirilemez kapsam" ve Bölüm 16 imza satırı ↔ Bölüm 03 | Kapsamda "araştırma ekibinin sağlayacağı CSV", imza satırında "Danışman / araştırma ekibi"; Bölüm 03'te ise "Öğretim ekibinin verdiği CSV" ifadesi geçiyor. | Aynı veri sağlayıcı kastedildiği varsayılıyor; danışman onayladı (2026-12-22). |
