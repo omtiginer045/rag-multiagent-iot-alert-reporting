@@ -9,7 +9,7 @@
 | Araştırma soruları (RQ1–RQ4) ve hipotezler (H1–H3) | `docs/protocol.md`, Bölüm 01 | Protokolde tanımlı |
 | Sabitler (seed, oran, arama bütçesi, tekrar sayısı) | `configs/protocol.yaml` | Git'te kayıtlı |
 | Tarama sorguları ve ölçütler | `docs/literature_search.md` | Scopus'ta çalıştırıldı (2026-12-23); WoS açık |
-| Literatür matrisi | `docs/literature_matrix.csv` | 46 aday; analiz sütunları boş |
+| Literatür matrisi | `docs/literature_matrix.csv` | 46 aday; 15 yayının analiz sütunları dolu (AI okudu), öğrenci okuması açık |
 | Test erişim yetkisi ve açılma koşulları | `docs/test_access_policy.md` | Temel kurallar onaylandı; ayrıntılı liste G1 özetinde |
 | Sapma kaydı | `docs/deviation_log.csv` | 7 kayıt; hepsinin onaylayanı yazılı |
 | Protokol tutarsızlıkları (a)–(c) | `docs/protocol.md` sonu | Öneriler onaylandı |
@@ -21,7 +21,7 @@
 | Tarama tarihi | 2026-12-23 |
 | Veri tabanları | Scopus (WoS açık) |
 | Bulunan / tam metne alınan / dahil edilen | 1862 / 27 / … |
-| Tam metni okunan yayın | … (en az 15) |
+| Tam metni okunan yayın | Öğrenci: … (en az 15). AI: 15 yayının tam metni veya ana bölümleri (2026-12-23) |
 
 ## Araştırma boşluğu ve özgünlük
 … (matris dolduktan sonra yazılır)

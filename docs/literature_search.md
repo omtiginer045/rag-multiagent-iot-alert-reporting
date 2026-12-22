@@ -62,7 +62,9 @@ Scopus'ta filtre sorgunun sonuna yazılır (Q2'de `PUBYEAR > 2009`):
 
 ## Matris (`docs/literature_matrix.csv`)
 - 46 **aday** yayın içerir: L01–L24 ön aramadan, L25–L46 Scopus taramasından. `id_check`, başlık/yazar/DOI bilgisinin nereden doğrulandığını gösterir.
-- Yayınların tam metni okunmadı. `why_suggested` yalnız başlık, özet veya arama özetine dayanır.
+- 15 yayının analiz sütunları dolu (L01–L04, L06, L16–L19, L23, L28, L29, L34, L35, L40). Tam metinleri veya ana bölümlerini AI okudu (2026-12-23); hangi bölümlerin okunduğu `read_date` sütunundadır. Öğrencinin kendi okuması ayrıca işlenir.
+- Kalan 31 adayın tam metni okunmadı; bunlarda `why_suggested` yalnız başlık, özet veya arama özetine dayanır.
+- Açık tam metni bulunamayanlar: L25, L32, L33, L36, L37. Üniversite erişimiyle denenecek.
 - `data`, `split`, `model`, `rag_source`, `agent_role`, `metrics`, `limitations`, `research_gap` sütunlarını öğrenci tam metinden doldurur. İlgisi yoksa `N/A` yazılır.
 - `decision`: `dahil` / `dışlandı`; gerekçe `decision_reason` sütununa yazılır.
 - Özgünlük iddiası bu tablo dolduktan sonra yazılır. En yakın çalışmalar önce okunmalı: L16, L17, L18; veri seti için L06.

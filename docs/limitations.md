@@ -51,6 +51,30 @@ kalır; ana test sonucuna ek olarak çelişkisiz test alt kümesinde duyarlılı
 Satırların %54,7'si (24.636.998) fazla kopyadır. Kopyalar silinmezse metrikler sık tekrar eden vektörlere daha çok
 ağırlık verir. İşleme kararı (danışman onaylı, 2026-12-22): kopyalar silinmez, aynı split grubuna atanır.
 
+### L7 — `Number` sütunu pencere uzunluğunu gösterir (Aşama 01, literatür)
+`Number`, feature'ların hesaplandığı penceredeki paket sayısıdır; tek bir akışın paket sayısı değildir. CICIoT2023'te pencere
+DDoS, DoS ve Mirai için 100, diğer sınıflar için 10 paket seçilmiştir (matris: L01, L06, L28). Bu değer trafiğin davranışından
+değil, verinin hazırlanışından gelir ve bu üç sınıfı diğerlerinden neredeyse tek başına ayırır.
+- **Sonuçların yorumu:** Bu iki grup arasındaki yüksek ayrım, saldırı davranışının öğrenildiğine tek başına kanıt sayılmaz.
+  Farklı pencere uzunluğu kullanan bir veri veya ağa genelleme iddiası yapılmaz.
+- **Sütunu çıkarmak sorunu çözmez:** L28'de `Number` tek başına çıkarılınca LightGBM macro-F1'i en çok 0,0004 değişmiştir;
+  aynı bilgi diğer pencere istatistiklerinde de vardır. CNN, LSTM ve GRU için bu etki bilinmemektedir.
+- **Karar:** Protokol değişmez, `Number` 39 feature içinde kalır.
+- Bu bilgi yayınlardan alınmıştır; kullanılan CSV'de sınıf bazında ayrıca denetlenmemiştir.
+
+### L8 — Etiketler kayıt dosyasından gelir, bir kısmı normal trafiktir (Aşama 01, literatür)
+CICIoT2023'te her saldırı ayrı kaydedilmiş ve kayıttaki **bütün trafik** o saldırının adıyla etiketlenmiştir (L01). Saldırı
+sürerken diğer cihazların normal trafiği de kayda girmiştir. L06 (ön baskı, hakemli değil) paketleri yeniden etiketlemiş ve
+saldırı kayıtlarındaki 10 paketlik pencerelerin şu kadarını normal trafik bulmuştur: **Web %94, Spoofing %93, Recon %79,
+Brute Force %77**. Flood kayıtlarında oran yaklaşık %1 veya daha azdır.
+- **Sonuçların yorumu:** Bu dört sınıfta düşük başarım ve Benign ile karışma yalnız modelden değil, etiketten de kaynaklanabilir.
+  Yüksek başarım da saldırının tanındığını tek başına kanıtlamaz; model kaydın genel trafiğini öğrenmiş olabilir.
+- **Alert raporları (Aşama 10–14):** Bu sınıflardan seçilen bir test kaydı gerçekte normal trafik olabilir. Raporlar veri setinin
+  etiketine göre değerlendirilir; etiketin o kayıt için doğru olduğu ayrıca iddia edilmez.
+- **Düzeltilemez:** Kullanılan CSV'de cihaz, adres veya kayıt dosyası bilgisi olmadığından satırlar yeniden etiketlenemez.
+- **Karar:** Protokol ve etiket eşlemesi değişmez.
+- Oranlar L06'nın kendi pencereleri için hesaplanmıştır; kullanılan CSV'de ölçülmemiştir.
+
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)
 - Aşama 05: aşırı sınıf dengesizliği (Web-Based %0,053; Brute Force %0,028), yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
