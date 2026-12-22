@@ -2,3 +2,4 @@ date,section,change,reason,test_data_accessed,approved_by
 2026-12-22,03,Etiketi boş 9 satır dışlandı,Etiketsiz satır eğitim ve ölçümde kullanılamaz,hayır,
 2026-12-22,05,Negatif IAT (2 satır) eksik değer sayılır ve train medyanıyla doldurulur,Paketler arası süre negatif olamaz,hayır,
 2026-12-22,09,Ana test sonucuna ek olarak çelişkisiz test alt kümesinde duyarlılık analizi verilir,"Satırların %29,49'unda aynı feature vektörü birden fazla ana sınıf taşıyor",hayır,
+2026-12-22,04,"Near-duplicate denetiminin yöntemi ve seviyeleri sabitlendi (6, 4, 3, 2 anlamlı basamak; ana seviye 3)",Protokol denetimi istiyor ama yöntem ve hassasiyet vermiyor; değerler sonuç görülmeden seçildi. Denetim test feature'larını okur; etiketleri okumaz,hayır,

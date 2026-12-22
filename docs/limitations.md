@@ -10,7 +10,16 @@ Kullanılan CSV'de zaman, session, cihaz veya pcap bilgisi yoktur. Bu nedenle sp
 **feature-hash gruplu stratified holdout** ile yapılmıştır (`results/04_split/stage_report.md`). Bu yöntem yalnızca **birebir aynı feature vektörlerinin**
 (exact duplicate) setler arasında paylaşılmasını önler. **Session, cihaz ve zamansal (temporal) leakage dışlanamaz**;
 aynı oturumdan gelen benzer akışlar farklı setlere düşebilir ve test performansı iyimser olabilir.
-Near-duplicate denetimi yapılmamıştır; neredeyse aynı vektörler farklı setlerde bulunabilir.
+
+**Near-duplicate denetimi** (run `neardup_20261221T235655Z`, `results/04_split/near_duplicate/`): feature'lar anlamlı
+basamağa yuvarlandığında test satırlarının %75,86'sının (benzersiz test vektörlerinin %47,54'ünün) train'de eşi vardır
+(3 basamak, önceden sabitlenen ana seviye). Oran 4 basamakta %45,48, 6 basamakta %1,19'dur; validation oranları hemen
+hemen aynıdır. Bu nedenle test başarımı büyük ölçüde **train'dekine çok benzeyen akışlar üzerindeki başarımdır**; yeni
+ağ, cihaz veya saldırı koşullarına genelleme kanıtı sayılmaz ve iyimser olabilir. Split bu sonuca göre değiştirilmemiştir.
+
+Denetimin sınırları: yuvarlama sınırının iki yanına düşen yakın değerler sayılmaz; göreli ölçü, sıfıra yakın değerlerde
+modelin gördüğü benzerlikten katıdır. Eşleşme session sızıntısını kanıtlamaz (tekdüze trafik de benzer vektör üretir),
+eşleşme olmaması da sızıntıyı dışlamaz. Etiket okunmadığı için sınıf bazında dağılım bilinmemektedir.
 
 ### L2 — 39-feature veri sürümü (Aşama 03)
 Kullanılan `CIC2023_FULL_MERGED.csv`, orijinal 46-feature CICIoT2023 yayınından farklıdır:

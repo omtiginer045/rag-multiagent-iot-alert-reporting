@@ -7,7 +7,7 @@ Protokol Bölüm 15 (Etik ve araştırma bütünlüğü): *"Yapay zekâ yardım�
 | Alan | Değer |
 |---|---|
 | Araç | Claude Code (Anthropic), Claude desktop uygulaması |
-| Model | Claude Opus 5.5 (`claude-opus-5-5`) |
+| Model | Claude Opus 5.5 (`claude-opus-5-5`); 2026-12-22 near-duplicate denetiminden itibaren Claude Opus 5.6 (`claude-opus-5-6`) |
 | Kullanım biçimi | Yerel depoda dosya oluşturma/düzenleme, kod yazma, açıklama |
 
 > Not: Bu bölüm, projenin **deney katmanında** kullanılacak LLM'den (Gemini, Bölüm 12) ayrıdır.
@@ -46,3 +46,5 @@ Protokol Bölüm 15 (Etik ve araştırma bütünlüğü): *"Yapay zekâ yardım�
 | 2026-12-22 | 03 | Öğrencinin paylaştığı tam veri denetim raporu yorumlandı; toplamlar ve yüzdeler paylaşılan sayılardan hesaplandı. Aşama 03 raporu taslağı, L5–L6 sınırlılıkları ve danışman soruları yazıldı. Betik çalıştırılmadı, veri açılmadı. | Tam veri denetimini çalıştırdı, raporu ve boş etiketli satır listesini paylaştı; kararları danışmana soracak. | results/03_audit/stage_report.md, docs/limitations.md, docs/ROADMAP.md, docs/AI_USAGE.md |
 | 2026-12-22 | 03→04 | Danışman kararları rapora, protocol.yaml'a, deviation_log.csv'ye ve onaylı label_mapping.csv'ye işlendi. `src/split_data.py` yazıldı. Betik çalıştırılmadı (yalnız sözdizimi kontrolü). | Danışman onayını aldı ve aktardı; split betiğini kesitte ve tam veride çalıştıracak. | configs/, src/split_data.py, results/03_audit/stage_report.md, docs/, README.md, .gitignore |
 | 2026-12-22 | 04 | Öğrencinin paylaştığı kesit ve tam split raporları yorumlandı, toplamlar Aşama 03 ile karşılaştırıldı; Aşama 04 raporu yazıldı. Betik çalıştırılmadı, veri açılmadı. | Split'i kesitte ve tam veride çalıştırdı, çıktıları paylaştı; G1 onayını danışmandan alacak. | results/04_split/stage_report.md, docs/ROADMAP.md, docs/limitations.md, docs/AI_USAGE.md, CLAUDE.md |
+| 2026-12-22 | 04 | Near-duplicate denetimi için yöntem ve sınırları önerildi; seviyeler protocol.yaml'da sabitlendi, `src/near_duplicate.py` yazıldı, sapma kaydı önerildi. Betik çalıştırılmadı (yalnız py_compile), veri açılmadı. | Yöntemi ve seviyeleri sonuç görülmeden onayladı; betiği kesitte ve tam veride çalıştıracak. | configs/protocol.yaml, src/near_duplicate.py, docs/deviation_log.csv, docs/ROADMAP.md, docs/AI_USAGE.md, README.md |
+| 2026-12-22 | 04 | Öğrencinin paylaştığı kesit ve tam veri near-duplicate raporları yorumlandı; yüzdeler paylaşılan sayımlardan doğrulandı. L1 ve Aşama 04 raporu güncellendi, danışmana sorulacak duyarlılık analizi önerildi. Betik çalıştırılmadı, veri açılmadı. | Denetimi kesitte ve tam veride çalıştırdı, raporları paylaştı; öneriyi danışmana soracak. | docs/limitations.md, results/04_split/stage_report.md, docs/ROADMAP.md, docs/AI_USAGE.md |
