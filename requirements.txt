@@ -1,18 +1,22 @@
-numpy>=1.26
-pandas>=2.1
-pyarrow>=15.0          # Parquet ara dosyaları (16 GB RAM; chunk'lı okuma + float32)
-scikit-learn>=1.4
-tabulate>=0.9
-psutil>=5.9
-matplotlib>=3.8
-seaborn>=0.13
-pyyaml>=6.0
+# Sürümler Aşama 03-04 koşularında kullanılan ortamdan sabitlendi (Python 3.12.6, 2026-12-22).
+numpy==2.4.5
+pandas==3.0.6
+pyarrow==27.0.0          # Parquet ara dosyaları (16 GB RAM; chunk'lı okuma + float32)
+scikit-learn==1.9.1
+scipy==1.18.1
+tabulate==0.10.0
+psutil==7.2.2
+matplotlib==3.11.2
+seaborn==0.13.2
+PyYAML==6.0.3
+jsonschema==4.26.0
 
 # --- Framework: PyTorch (protocol.yaml -> framework: pytorch) ---
-# torch CUDA sürümü PyPI'dan değil, PyTorch index'inden ayrı kurulur (RTX 3050, CUDA 12.4):
-#   pip install torch --index-url https://download.pytorch.org/whl/cu124
-# Kurulum sonrası kontrol: python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+# Windows'ta PyPI'daki torch yalnız CPU'dur; CUDA sürümü PyTorch index'inden ayrı kurulur.
+# Doğrulandı (2026-12-22, pytorch.org): kararlı sürüm 2.16.0; Windows CUDA seçenekleri 13.2, 13.4, 13.5.
+# Sürücü 610.91 en fazla CUDA 13.3 destekliyor -> cu132. (Eski cu124 index'i 2.6.0'da kaldı.)
+#   python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cu132
 # (TensorFlow kullanılmıyor: Windows'ta native GPU desteği yok.)
 
-# Aşama 11-12:
-# faiss-cpu  google-genai  jsonschema
+# Aşama 11-12 (o aşamada sabitlenecek):
+# faiss-cpu  google-genai

@@ -1,0 +1,59 @@
+# Test erişim yetkisi ve açılma koşulları
+
+> **TASLAK** — danışman onayı bekleniyor. Dayanak: protokol Bölüm 01, 04, 08, 10 ve 16.
+> Onaylayan: … · Tarih: …
+
+## 1. Kapalı dosyalar
+
+| Dosya | İçerik | Durum |
+|---|---|---|
+| `data/splits/private/test_labels.parquet` | Test etiketleri | G3 onayına kadar açılmaz |
+| `data/interim/audit/row_feature_hash.parquet` | Bütün satırların sınıfını içerir | Test satırlarının `main_class` değeri kullanılmaz |
+| Ham CSV | Bütün etiketleri içerir | Test satırlarının etiketi okunmaz |
+| `gold.csv` (Aşama 10) | Alert'lerin gerçek sınıfı | Yalnız offline değerlendirici okur; ajanlara verilmez |
+
+## 2. Yetki
+- Test yalnız **danışmanın yazılı G3 onayıyla** açılır.
+- Açma ve değerlendirme komutunu yalnız öğrenci çalıştırır.
+- AI asistanı test ve gold dosyalarını açmaz; yalnız öğrencinin paylaştığı çıktıyı yorumlar.
+
+## 3. Açılmadan önce izin verilen kullanım
+
+| İşlem | Kapsam | Durum |
+|---|---|---|
+| Veri denetimi (Aşama 03) | Split'ten önce bütün veri | Yapıldı |
+| Split üretimi ve sınıf dağılımı (Aşama 04) | Etiketler yalnız katmanlama ve sayım için | Yapıldı |
+| Near-duplicate denetimi (Aşama 04) | Test feature'ları; etiket okunmadı | Yapıldı |
+| Ön işleme (Aşama 05) | **Öneri:** test dönüştürülmez; kilitli imputer/scaler ile test açıldıktan sonra dönüştürülür | Danışman kararı bekleniyor |
+
+Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullanılmaz.
+
+## 4. Açılma koşulları (hepsi sağlanmalı)
+- ☐ `best_params.json` donduruldu; Random Search bitti.
+- ☐ 20 checkpoint'in (4 model × 5 seed) SHA-256 değerleri `artifacts/checkpoint_manifest.json` içinde.
+- ☐ Model ailesi ve ajan checkpoint'i yalnız validation ile seçildi.
+- ☐ Ön işleme nesneleri ve feature sırası kilitli.
+- ☐ Değerlendirme betiği commit edildi ve validation üzerinde denendi.
+- ☐ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (onaylanırsa).
+- ☐ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi.
+- ☐ `docs/deviation_log.csv` içinde onaysız kayıt yok.
+- ☐ Danışmanın G3 onayı kayıtlı.
+
+## 5. Açıldıktan sonra
+- Bütün modeller tek otomatik protokolle bir kez değerlendirilir.
+- Test sonucuna göre yeniden tuning, model/checkpoint değişikliği veya metrik değişikliği yapılmaz.
+- Yalnız teknik hata (çökme, bozuk dosya) nedeniyle tekrar çalıştırılır; neden ve iki koşunun run_id değeri kaydedilir.
+- Kural ihlali olursa silinmez; `docs/deviation_log.csv`'ye `test_data_accessed = evet` olarak yazılır ve danışmana bildirilir.
+
+## 6. Açılma kaydı şablonu (`results/08_final/test_opening_record.md`)
+
+| Alan | Değer |
+|---|---|
+| Tarih ve saat | … |
+| Açan | … |
+| G3 onayı (tarih, belge) | … |
+| Git commit | … |
+| Split hash | … |
+| Checkpoint manifesti SHA-256 | … |
+| Değerlendirme komutu | … |
+| run_id | … |

@@ -1,0 +1,41 @@
+# Aşama 02 — Çalışma ortamı ve dosya yapısı: aşama raporu
+
+> **TASLAK.** AI yardımıyla yazıldı. `…` alanlarını öğrenci kendi çıktısıyla doldurur. Aşama henüz tamamlanmadı.
+
+## Ortam
+
+| Alan | Değer |
+|---|---|
+| İşletim sistemi / Python | Windows 11 / 3.12.6 |
+| CPU / RAM | 20 thread / 16,78 GB |
+| GPU / sürücü | RTX 3050 Laptop, 4096 MiB / 610.91 |
+| PyTorch / CUDA | … / … (`results/env_info.json`) |
+| `torch.cuda.is_available()` | … |
+| Paket sürümleri | `requirements.txt` (sabit sürümler) |
+
+`results/env_info.json` şu an 16 Aralık tarihlidir; PyTorch kurulunca yenilenecek.
+
+## Yapılan değişiklikler
+- `requirements.txt`: `>=` yerine Aşama 03–04'te kullanılan sürümler sabitlendi.
+- PyTorch notu cu124'ten cu132'ye güncellendi: cu124 index'i 2.6.0'da kaldı; güncel kararlı sürüm 2.16.0.
+- `src/env_info.py`: pyarrow, PyYAML, psutil, tabulate ve scipy eklendi; TensorFlow/Keras çıkarıldı. CUDA bilgisi artık
+  `nvcc` yerine PyTorch'tan okunuyor (`nvcc` kurulu değildi, alan boş kalıyordu).
+
+## Temiz ortam denemesi (100k kesit)
+
+| Kontrol | Beklenen | Sonuç |
+|---|---|---|
+| Kurulum hatasız | evet | … |
+| `data_audit.py` kesit: duplicate grup / fazla kopya / çelişkili grup | 6.853 / 9.023 / 1.513 | … |
+| `split_data.py` kesit: split hash | `bb8dcdf34628faf4…` | … |
+
+Split hash'in aynı çıkması, aynı satırların aynı setlere atandığını gösterir.
+
+## Git dışında kalması gerekenler
+2026-12-22'de dosya adları üzerinden kontrol edildi: Git geçmişinde `.env`, `.key`, Parquet, ID listesi veya gold dosyası yok.
+
+## Kontrol listesi
+
+- ☐ Ortam yeniden kurulabiliyor.
+- ☑ Gizli anahtarlar ve veri Git dışında.
+- ☐ Notebook veya script baştan sona yeniden çalışabiliyor.

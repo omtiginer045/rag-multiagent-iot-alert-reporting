@@ -27,12 +27,14 @@ Ortam: Windows 11, Python 3.12.6, NVIDIA RTX 3050 Laptop (4 GB), 16 GB RAM. Fram
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-pip install torch --index-url https://download.pytorch.org/whl/cu124
-python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
-python src/env_info.py            # donanım + sürüm kaydı -> results/env_info.json
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cu132
+.venv\Scripts\python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+.venv\Scripts\python src/env_info.py   # donanım + sürüm kaydı -> results/env_info.json
 ```
+
+CUDA seçimi sürücüye bağlıdır: `nvidia-smi` çıktısındaki CUDA sürümü, kurulan paketinkinden (13.2) düşük olmamalıdır.
+Aşağıdaki `python` komutları bu ortamda `.venv\Scripts\python` ile çalıştırılır.
 
 ## Veri
 
@@ -55,7 +57,7 @@ python src/env_info.py            # donanım + sürüm kaydı -> results/env_inf
 | `results/` | audit, trial, metrik, tahmin, rapor, maliyet çıktıları; `results/<aşama>/stage_report.md` |
 | `knowledge/` | RAG kaynak manifesti ve dondurulmuş indeks |
 | `figures/` | 400 dpi PNG + PDF/SVG |
-| `docs/` | `protocol.md`, `ROADMAP.md`, `deviation_log.csv`, `AI_USAGE.md`, `ethics.md`, `limitations.md` |
+| `docs/` | `protocol.md`, `ROADMAP.md`, `deviation_log.csv`, `literature_matrix.csv`, `literature_search.md`, `test_access_policy.md`, `AI_USAGE.md`, `ethics.md`, `limitations.md` |
 
 ## Aşama 03 — Veri denetimi
 
