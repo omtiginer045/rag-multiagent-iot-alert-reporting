@@ -63,7 +63,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `docs/protocol.md`, `docs/literature_matrix.csv` (≥15 yayın), `docs/literature_search.md` (sorgu, tarih, dahil/dışlama ölçütleri), `docs/test_access_policy.md`, `docs/deviation_log.csv`, `results/01_plan/stage_report.md`, `results/01_plan/g1_summary.md`
 
-**Taslaklar hazır (2026-12-22):** matris 46 aday yayın içerir; 15 yayının analiz sütunları AI okumasıyla dolduruldu (2026-12-23). Scopus taraması yapıldı (2026-12-23), AI'ın eleme önerilerini öğrenci onayladı. Öğrencinin tam metin okuması ve WoS taraması açık.
+**Taslaklar hazır (2026-12-22):** matris 48 aday yayın içerir; 19 yayının analiz sütunları AI okumasıyla dolduruldu (2026-12-23). Scopus taraması yapıldı (2026-12-23), AI'ın eleme önerilerini öğrenci onayladı. Öğrencinin tam metin okuması ve WoS taraması açık.
 
 ## 02 — Çalışma ortamı ve dosya yapısı · **Tamamlandı**
 
