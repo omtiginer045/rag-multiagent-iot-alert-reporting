@@ -1,0 +1,254 @@
+{
+  "run_id": "neardup_20261221T235655Z",
+  "created_at_utc": "2026-12-21T23:56:55+00:00",
+  "git_commit": "ab678cb7b6209e7b310878bfd2318653ddc110b1",
+  "git_dirty_tracked": false,
+  "config": "configs/protocol.yaml",
+  "config_sha256": "7725319dc4889b513d3b74c12df892f0ee2139ad832516dd14fc78e94d662550",
+  "partial": false,
+  "audit_run_id": "audit_20261221T211852Z",
+  "split_run_id": "split_20261221T221344Z",
+  "split_hash": "d4e919bae7db4870c0b72c41febbc40538dc977af040fd32fc90b003596f37ab",
+  "split_seed": 42,
+  "source_csv_sha256_from_audit": "0306261f7a0626b6d22f2cc76b87f8c0f67930fd3deb361f9f492ff3d272ec10",
+  "method": "round_significant_digits",
+  "significant_digits": [
+    6,
+    4,
+    3,
+    2
+  ],
+  "primary_digits": 3,
+  "hash_method": "pandas.util.hash_pandas_object x2 (keys: 2 sabit), float64, Inf->NaN, -0.0->0.0",
+  "n_features": 39,
+  "n_rows_csv": 45019243,
+  "n_rows_split": 45019234,
+  "n_unique_vectors": 20382236,
+  "internal_checks": {
+    "raw_overlap_zero": true,
+    "row_hashes_equal_audit": true
+  },
+  "labels_read": false,
+  "levels": [
+    {
+      "level": "yuvarlamasız",
+      "n_unique_vectors": 20382236,
+      "pct_of_original": 100.0
+    },
+    {
+      "level": "6 basamak",
+      "n_unique_vectors": 20009407,
+      "pct_of_original": 98.1708
+    },
+    {
+      "level": "4 basamak",
+      "n_unique_vectors": 17435181,
+      "pct_of_original": 85.5411
+    },
+    {
+      "level": "3 basamak",
+      "n_unique_vectors": 11678721,
+      "pct_of_original": 57.2985
+    },
+    {
+      "level": "2 basamak",
+      "n_unique_vectors": 7713988,
+      "pct_of_original": 37.8466
+    }
+  ],
+  "overlap": [
+    {
+      "level": "yuvarlamasız",
+      "primary": false,
+      "query": "val",
+      "reference": "train",
+      "n_rows": 6752887,
+      "n_rows_matched": 0,
+      "pct_rows": 0.0,
+      "n_vectors": 3057320,
+      "n_vectors_matched": 0,
+      "pct_vectors": 0.0
+    },
+    {
+      "level": "yuvarlamasız",
+      "primary": false,
+      "query": "test",
+      "reference": "train",
+      "n_rows": 6752886,
+      "n_rows_matched": 0,
+      "pct_rows": 0.0,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 0,
+      "pct_vectors": 0.0
+    },
+    {
+      "level": "yuvarlamasız",
+      "primary": false,
+      "query": "test",
+      "reference": "val",
+      "n_rows": 6752886,
+      "n_rows_matched": 0,
+      "pct_rows": 0.0,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 0,
+      "pct_vectors": 0.0
+    },
+    {
+      "level": "6 basamak",
+      "primary": false,
+      "query": "val",
+      "reference": "train",
+      "n_rows": 6752887,
+      "n_rows_matched": 81353,
+      "pct_rows": 1.2047,
+      "n_vectors": 3057320,
+      "n_vectors_matched": 73594,
+      "pct_vectors": 2.4071
+    },
+    {
+      "level": "6 basamak",
+      "primary": false,
+      "query": "test",
+      "reference": "train",
+      "n_rows": 6752886,
+      "n_rows_matched": 80650,
+      "pct_rows": 1.1943,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 72880,
+      "pct_vectors": 2.3838
+    },
+    {
+      "level": "6 basamak",
+      "primary": false,
+      "query": "test",
+      "reference": "val",
+      "n_rows": 6752886,
+      "n_rows_matched": 31945,
+      "pct_rows": 0.4731,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 26953,
+      "pct_vectors": 0.8816
+    },
+    {
+      "level": "4 basamak",
+      "primary": false,
+      "query": "val",
+      "reference": "train",
+      "n_rows": 6752887,
+      "n_rows_matched": 3095086,
+      "pct_rows": 45.8335,
+      "n_vectors": 3057320,
+      "n_vectors_matched": 572275,
+      "pct_vectors": 18.7182
+    },
+    {
+      "level": "4 basamak",
+      "primary": false,
+      "query": "test",
+      "reference": "train",
+      "n_rows": 6752886,
+      "n_rows_matched": 3071546,
+      "pct_rows": 45.4849,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 572189,
+      "pct_vectors": 18.7154
+    },
+    {
+      "level": "4 basamak",
+      "primary": false,
+      "query": "test",
+      "reference": "val",
+      "n_rows": 6752886,
+      "n_rows_matched": 1151868,
+      "pct_rows": 17.0574,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 226015,
+      "pct_vectors": 7.3926
+    },
+    {
+      "level": "3 basamak",
+      "primary": true,
+      "query": "val",
+      "reference": "train",
+      "n_rows": 6752887,
+      "n_rows_matched": 5121359,
+      "pct_rows": 75.8395,
+      "n_vectors": 3057320,
+      "n_vectors_matched": 1453772,
+      "pct_vectors": 47.5505
+    },
+    {
+      "level": "3 basamak",
+      "primary": true,
+      "query": "test",
+      "reference": "train",
+      "n_rows": 6752886,
+      "n_rows_matched": 5122709,
+      "pct_rows": 75.8596,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 1453538,
+      "pct_vectors": 47.5428
+    },
+    {
+      "level": "3 basamak",
+      "primary": true,
+      "query": "test",
+      "reference": "val",
+      "n_rows": 6752886,
+      "n_rows_matched": 4638797,
+      "pct_rows": 68.6935,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 1105109,
+      "pct_vectors": 36.1463
+    },
+    {
+      "level": "2 basamak",
+      "primary": false,
+      "query": "val",
+      "reference": "train",
+      "n_rows": 6752887,
+      "n_rows_matched": 5699383,
+      "pct_rows": 84.3992,
+      "n_vectors": 3057320,
+      "n_vectors_matched": 2005273,
+      "pct_vectors": 65.5892
+    },
+    {
+      "level": "2 basamak",
+      "primary": false,
+      "query": "test",
+      "reference": "train",
+      "n_rows": 6752886,
+      "n_rows_matched": 5698949,
+      "pct_rows": 84.3928,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 2004712,
+      "pct_vectors": 65.5708
+    },
+    {
+      "level": "2 basamak",
+      "primary": false,
+      "query": "test",
+      "reference": "val",
+      "n_rows": 6752886,
+      "n_rows_matched": 5454819,
+      "pct_rows": 80.7776,
+      "n_vectors": 3057323,
+      "n_vectors_matched": 1766559,
+      "pct_vectors": 57.7812
+    }
+  ],
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "pandas": "3.0.6",
+    "pyarrow": "27.0.0"
+  },
+  "elapsed_s": 1028.5
+}
