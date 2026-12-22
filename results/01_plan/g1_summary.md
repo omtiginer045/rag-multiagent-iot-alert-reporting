@@ -22,9 +22,9 @@
 - Session, cihaz ve zaman sızıntısı dışlanamıyor.
 
 ## Literatür ve özgünlük
-- Scopus'ta 1862 benzersiz kayıt bulundu; matriste 48 aday var. 19'unu AI okudu (çoğunun ana bölümleri). Öğrencinin okuduğu: … (en az 15).
-- "İlk" olma iddiası yok: IoT + RAG + çok ajan birleşimi daha önce denenmiş.
-- Katkı: RAG, görev ayrımı ve denetçi ajan etkisinin aynı uyarılarla ayrı ölçülmesi; birincil sonucun desteklenmeyen iddia oranı olması.
+- Scopus'ta 1862 benzersiz kayıt bulundu; matriste 48 aday var. 26'sını AI okudu (çoğunun ana bölümleri). Öğrencinin okuduğu: … (en az 15).
+- "İlk" olma iddiası yok: IoT + RAG + çok ajan birleşimi (L44, L47), IoT raporunda RAG etkisinin ölçülmesi (L36) ve IDS alert'lerinde tek ajan/çok ajan karşılaştırması (L32) daha önce yapılmış.
+- Katkı: RAG, görev ayrımı ve denetçi ajan etkisinin aynı uyarılar ve aynı LLM ile, tek tasarımda ayrı ayrı ölçülmesi; IDS raporlarındaki desteksiz iddiaların denetçi ajandan bağımsız, kör insan puanlamasıyla ölçülmesi.
 - Ayrıntı: `results/01_plan/stage_report.md`, "Araştırma boşluğu ve özgünlük".
 
 ## Literatürden çıkan veri sorunları (kullanılan CSV'de ölçülmedi)
