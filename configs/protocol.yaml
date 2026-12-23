@@ -74,6 +74,18 @@ random_search:
   monitor: val_macro_f1
   trial_timeout_h: 4
   max_trainable_params: 5000000
+  search_space: configs/search_space.yaml
+  eval_batch_size: 4096
+  # Danışman onayı (2026-12-23): arama alt örnekte yapılır; en iyi 5 aday bütün validation'da değerlendirilir.
+  # Alt örnek bir kez, sınıf oranları korunarak seçilir; dört modelde aynıdır.
+  tuning_data: {train_fraction: 0.05, val_fraction: 0.10, seed: 123}
+  # Yalnız 100k kesit denemesi (--allow-partial): kodun çalıştığını göstermek için küçültülmüş bütçe
+  sample_run:
+    valid_trials_per_model: 3
+    max_draws_per_model: 6
+    rerun_top_k: 2
+    max_epochs: 3
+    tuning_data: {train_fraction: 0.5, val_fraction: 0.5, seed: 123}
 final_seeds: [11, 22, 33, 44, 55]
 
 alerts:

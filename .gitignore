@@ -20,6 +20,7 @@ data/processed*/
 results/05_preprocess_sample/
 artifacts/preprocess_sample/
 results/06_models_sample/
+results/07_search_sample/
 
 # Büyük çıktılar
 artifacts/checkpoints/

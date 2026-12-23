@@ -1,0 +1,30 @@
+# Aşama 07 Random Search arama uzayı (protokol Bölüm 07). Bütçe ve seed'ler: configs/protocol.yaml -> random_search.
+# Uzay koşulludur: her model yalnız kendi parametrelerini örnekler. Arama başladıktan sonra değiştirilmez.
+common:
+  learning_rate: {log_uniform: [1.0e-5, 5.0e-3]}
+  batch_size: [64, 128, 256, 512, 1024]
+  dropout: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
+  l2: [0.0, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3]
+  activation: [relu, gelu, elu]          # Dense/Conv; LSTM/GRU iç aktivasyonları tanh ve sigmoid sabit
+  batch_norm: [true, false]              # Dense/Conv katmanları
+  clipnorm: [0.5, 1.0, 2.0, 5.0]
+
+DNN:
+  n_layers: [1, 2, 3, 4]
+  units: [32, 64, 128, 256, 512]         # her katman için ayrı seçilir
+
+1D-CNN:
+  n_blocks: [1, 2, 3]
+  filters: [16, 32, 64, 128, 256]        # her blok için ayrı seçilir
+  kernel: [3, 5, 7]                      # bütün bloklarda aynı; padding=same
+  dense: [32, 64, 128, 256]
+
+LSTM:                                    # recurrent dropout = 0
+  layers: [1, 2, 3]
+  units: [32, 64, 128, 256]              # bütün katmanlarda aynı
+  dense: [32, 64, 128, 256]
+
+GRU:                                     # recurrent dropout = 0
+  layers: [1, 2, 3]
+  units: [32, 64, 128, 256]
+  dense: [32, 64, 128, 256]

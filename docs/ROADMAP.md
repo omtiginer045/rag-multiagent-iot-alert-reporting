@@ -16,7 +16,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** | — |
 | 06 | Dört deep learning modeli | **Tamamlandı** | G2 |
-| 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
+| 07 | Random Search ve hiperparametre seçimi | **Devam ediyor** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
@@ -42,8 +42,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Konu | Etkilediği aşama | Durum |
 |---|---|---|
-| Random Search bütçesi (tam veride tahmini 56–65 gün; alt örnekle tuning önerisi, `results/06_models/stage_report.md`) | 07 | Cevap bekleniyor |
-| GPU sunucusu erişimi | 07–08 | Cevap bekleniyor |
+| Random Search bütçesi (`results/06_models/stage_report.md`, seçenek C) | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): train %5, validation %10, mimari başına 100 konfigürasyon |
+| GPU sunucusu erişimi (20 final eğitim) | 08 | Cevap bekleniyor |
 | İkinci kör değerlendirici | 14 | Cevap bekleniyor |
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
 | Etik kurul gerekliliği | 12, 15 | Cevap bekleniyor |
@@ -121,15 +121,16 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `src/models.py` (PyTorch), `results/06_models/model_summaries/*.txt`, `smoke_test.json`, `majority_baseline.json`, `results/06_models/stage_report.md`
 
-## 07 — Random Search ve hiperparametre seçimi · Bekliyor
+## 07 — Random Search ve hiperparametre seçimi · **Devam ediyor**
 
-> Bütçe danışman kararına bağlı (bkz. "Danışman cevabı beklenen konular").
+> Bütçe onaylandı (2026-12-23): arama train'in %5'i ve validation'ın %10'u ile yapılır; en iyi 5 aday bütün validation'da
+> değerlendirilir. `src/random_search.py` yazıldı (yalnız sözdizimi kontrolü); öğrenci çalıştıracak.
 
 - ☐ Her mimari eşit arama bütçesi aldı; tüm değerler sonlu ve sınırlandırılmış.
 - ☐ Tuning sadece train/validation kullandı.
 - ☐ Best params, trial tablosu, search grafik ve seçim kuralı kayıtlı.
 
-**Üretilecek dosyalar:** `configs/search_space.yaml`, `results/07_search/search_trials.csv`, `configs/best_params.json`, `figures/F3_random_search.*`, `results/07_search/stage_report.md`
+**Üretilecek dosyalar:** `configs/search_space.yaml`, `results/07_search/` (`search_trials.csv`, `epoch_log.csv`, `candidates.json`, `search_state.json`, `search_report.md`), `configs/best_params.json`, `figures/F3_random_search.*`, `results/07_search/stage_report.md`
 
 ## 08 — Beş bağımsız eğitim ve model kilidi · Bekliyor
 
