@@ -1,17 +1,17 @@
 """
 Aşama 05 - Ön işleme: median imputation + StandardScaler (yalnız TRAIN üzerinde fit)
 
-Girdi : ham CSV, Aşama 03 manifesti, Aşama 04 split'i (data/splits/split_assignment.parquet).
+Girdi : ham CSV, Aşama 03 manifesti, Aşama 04 split'i (data/splits_v2/split_assignment.parquet).
 Ayar  : configs/protocol.yaml (preprocessing, data_decisions, sınıflar).
 
 Kullanım:
     # 1) 100k kesit denemesi (çıktılar otomatik olarak *_sample klasörlerine gider)
-    python src/preprocess.py --audit-dir results/audit_sample100k --split-dir results/04_split_sample --allow-partial
+    python src/preprocess.py --audit-dir results/audit_v2_sample --split-dir results/04_split_v2_sample --allow-partial
     # 2) Tam veri
     python src/preprocess.py
 
 Test seti: Test satırları her chunk okunur okunmaz atılır. Test etiketleri eşlenmez, sayılmaz ve yazılmaz;
-test feature'ları hiçbir hesaba girmez. data/splits/private/ OKUNMAZ. Test, G3 onayından sonra burada
+test feature'ları hiçbir hesaba girmez. data/splits_v2/private/ OKUNMAZ. Test, G3 onayından sonra burada
 kaydedilen kilitli nesnelerle dönüştürülür (danışman kararı, 2026-12-22).
 
 Yöntem:
@@ -31,9 +31,9 @@ Yöntem:
   - Kaydedilen .pkl dosyaları geri yüklendiğinde aynı parametreleri verir.
 
 Çıktılar:
-  artifacts/preprocess/    imputer.pkl, scaler.pkl, preprocess_params.json, label_encoder.json, feature_order.json
-  data/processed/          train.parquet, val.parquet (row_id, y, 39 feature; Git dışında)
-  results/05_preprocess/   feature_stats.csv, class_counts.csv, preprocess_report.md, preprocess_manifest.json
+  artifacts/preprocess_v2/    imputer.pkl, scaler.pkl, preprocess_params.json, label_encoder.json, feature_order.json
+  data/processed_v2/          train.parquet, val.parquet (row_id, y, 39 feature; Git dışında)
+  results/05_preprocess_v2/   feature_stats.csv, class_counts.csv, preprocess_report.md, preprocess_manifest.json
 Rastgelelik içermez.
 """
 import argparse
@@ -161,11 +161,11 @@ def expected_counts(split_dir, classes):
 def main():
     ap = argparse.ArgumentParser(description="Aşama 05: median imputer + StandardScaler, yalnız train'de fit.")
     ap.add_argument("--config", default="configs/protocol.yaml")
-    ap.add_argument("--audit-dir", default="results/audit")
-    ap.add_argument("--split-dir", default="results/04_split", help="split_manifest.json klasörü.")
-    ap.add_argument("--out", default=None, help="Varsayılan: results/05_preprocess (kesitte _sample).")
-    ap.add_argument("--artifacts", default=None, help="Varsayılan: artifacts/preprocess (kesitte _sample).")
-    ap.add_argument("--data-dir", default=None, help="Varsayılan: data/processed (kesitte _sample).")
+    ap.add_argument("--audit-dir", default="results/audit_v2")
+    ap.add_argument("--split-dir", default="results/04_split_v2", help="split_manifest.json klasörü.")
+    ap.add_argument("--out", default=None, help="Varsayılan: results/05_preprocess_v2 (kesitte _sample).")
+    ap.add_argument("--artifacts", default=None, help="Varsayılan: artifacts/preprocess_v2 (kesitte _sample).")
+    ap.add_argument("--data-dir", default=None, help="Varsayılan: data/processed_v2 (kesitte _sample).")
     ap.add_argument("--chunksize", type=int, default=1_000_000)
     ap.add_argument("--allow-partial", action="store_true", help="Kesit audit/split üzerinde denemeye izin ver.")
     args = ap.parse_args()
@@ -196,7 +196,7 @@ def main():
     if audit["partial_audit"] != args.allow_partial:
         sys.exit("[DUR] --allow-partial yalnız ve mutlaka kesit denemesinde kullanılır "
                  f"(audit kesit mi: {audit['partial_audit']}).")
-    defaults = {"out": "results/05_preprocess", "artifacts": "artifacts/preprocess", "data_dir": "data/processed"}
+    defaults = {"out": "results/05_preprocess_v2", "artifacts": "artifacts/preprocess_v2", "data_dir": "data/processed_v2"}
     for name, base in defaults.items():
         if getattr(args, name) is None:
             setattr(args, name, base + ("_sample" if args.allow_partial else ""))

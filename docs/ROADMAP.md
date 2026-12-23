@@ -6,17 +6,20 @@ Deneyleri öğrenci çalıştırır (bkz. `CLAUDE.md`). Her aşama sonunda `resu
 
 Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
+> **Veri sürümü v2 (2026-12-23):** DDoS, DoS ve Mirai 500.000'er satıra indirilir; Aşama 03–05 yeni veriyle yeniden yapılır.
+> v1 sonuçları saklanır (`docs/dataset_versions.md`). Aşağıdaki v1 işaretleri v2 için geçerli değildir.
+
 ## Özet tablo
 
 | Aşama | Başlık | Durum | Onay kapısı |
 |---|---|---|---|
 | 01 | Araştırma soruları ve protokol kaydı | **Tamamlandı** | G1 |
 | 02 | Çalışma ortamı ve dosya yapısı | **Tamamlandı** | — |
-| 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
-| 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** | **G1** |
-| 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** | — |
-| 06 | Dört deep learning modeli | **Tamamlandı** | G2 |
-| 07 | Random Search ve hiperparametre seçimi | **Devam ediyor** | **G2** |
+| 03 | Veri denetimi ve sınıflar | **Tamamlandı** (v1 ve v2) | G1 |
+| 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (v1 ve v2) | **G1** |
+| 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
+| 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
+| 07 | Random Search ve hiperparametre seçimi | **Sırada** · kod, bütçe ve v2 verisi hazır | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
@@ -30,7 +33,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Kapı | Onaylanacak çıktı | Kapsadığı aşamalar | Durum |
 |---|---|---|---|
-| G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (2026-12-23, öğrenci aktarımı) |
+| G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (v1 ve v2: 2026-12-23, öğrenci aktarımı) |
 | G2 | Model araması ve final konfigürasyon | 05–07 | Bekliyor |
 | G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | Bekliyor |
 | G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
@@ -42,7 +45,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Konu | Etkilediği aşama | Durum |
 |---|---|---|
-| Random Search bütçesi (`results/06_models/stage_report.md`, seçenek C) | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): train %5, validation %10, mimari başına 100 konfigürasyon |
+| Random Search bütçesi, v1 verisi için (`results/06_models/stage_report.md`, seçenek C) | 07 | Onaylanmıştı (2026-12-23); v2 bütçesi yerine geçti, hiç uygulanmadı |
+| Veri azaltma: DDoS, DoS ve Mirai 500.000'er satır (veri sürümü v2) | 03–05 | Onaylandı (2026-12-23, öğrenci aktarımı) |
+| v2 arama bütçesi: train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok 30 epoch, patience 5 | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): Furkan Hoca onayladı; Prof. Dr. İstanbullu, Furkan Hoca'nın kararlarını onayladığını belirtti |
 | GPU sunucusu erişimi (20 final eğitim) | 08 | Cevap bekleniyor |
 | İkinci kör değerlendirici | 14 | Cevap bekleniyor |
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
@@ -87,6 +92,19 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `results/audit/dataset_manifest.json` (SHA-256, satır/sütun, boyut), `raw_label_inventory.csv`, `feature_dictionary.csv`, `class_table.csv` (Ham N / Geçerli N / Duplicate N / Çelişki N), `conflict_groups.csv`, `row_feature_hash` (Parquet), `audit_report.md`; `configs/label_mapping.csv` (danışman onaylı), `results/03_audit/stage_report.md`
 
+### Veri sürümü v2 — Aşama 03–05'in tekrarı
+
+- ☑ `src/reduce_data.py` 100k kesitte ve tam veride çalıştı; diğer sınıflar değişmedi (run `reduce_20261223T143548Z`).
+- ☑ v2 audit'i yapıldı; CSV SHA-256 değeri azaltma raporuyla aynı (run `audit_20261223T145217Z`).
+- ☑ v2 split'i yapıldı: üç set arasında ID ve feature hash kesişimi sıfır, her sınıf her sette var (run `split_20261223T150055Z`).
+- ☑ v2 near-duplicate denetimi yapıldı (run `neardup_20261223T150340Z`; Aşama 09'daki ek analiz buna dayanır).
+- ☑ v2 ön işlemesi yalnız train'de fit edildi; test dönüştürülmedi (run `preprocess_20261223T150846Z`).
+- ☑ v2 majority baseline'ı hesaplandı: accuracy 0,2830, Macro-F1 0,0551 (run `smoke_20261223T152718Z`).
+- ☑ v2 audit'i ve split'i danışmana sunuldu; G1 onaylandı (2026-12-23, öğrenci aktarımı).
+- ☑ L1, L9 ve L11 v2 sayılarıyla güncellendi.
+
+**Üretilecek dosyalar:** `docs/dataset_versions.md` tablosundaki v2 klasörleri, `results/03_reduction_v2/stage_report.md`
+
 ## 04 — %70 / %15 / %15 bölme ve leakage · **Tamamlandı**
 
 Öğrenci `src/split_data.py`'yi tam veride çalıştırdı (2026-12-22, run `split_20261221T221344Z`). Split sabittir.
@@ -123,8 +141,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 ## 07 — Random Search ve hiperparametre seçimi · **Devam ediyor**
 
-> Bütçe onaylandı (2026-12-23): arama train'in %5'i ve validation'ın %10'u ile yapılır; en iyi 5 aday bütün validation'da
-> değerlendirilir. `src/random_search.py` yazıldı (yalnız sözdizimi kontrolü); öğrenci çalıştıracak.
+> v2 bütçesi onaylandı (2026-12-23): train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok
+> 30 epoch, patience 5; en iyi 5 aday iki ek seed ile tekrarlanır. `src/random_search.py` buna göre güncellendi.
+> v2 audit, split ve ön işleme bitti; arama başlayabilir (tahmini 11–22 saat, `results/03_reduction_v2/stage_report.md`).
 
 - ☐ Her mimari eşit arama bütçesi aldı; tüm değerler sonlu ve sınırlandırılmış.
 - ☐ Tuning sadece train/validation kullandı.

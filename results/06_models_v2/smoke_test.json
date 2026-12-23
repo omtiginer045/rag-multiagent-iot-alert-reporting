@@ -1,0 +1,690 @@
+{
+  "run_id": "smoke_20261223T152718Z",
+  "created_at_utc": "2026-12-23T15:27:18+00:00",
+  "git_commit": "fbf39e39608a1741a5d4943355c02df972f79c89",
+  "git_dirty_tracked": false,
+  "config": "configs/protocol.yaml",
+  "config_sha256": "8deacef3e0257062aa8449ca24a20af015a34931c91a149a0a5d1d156412e73f",
+  "partial": false,
+  "preprocess_run_id": "preprocess_20261223T150846Z",
+  "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+  "preprocess_params_sha256": "78ed27ca4c726b28061105cb35a485b362089e9e86d579cd6367978774260486",
+  "seed": 123,
+  "test_read": false,
+  "settings": {
+    "seed": 123,
+    "pilot_rows": {
+      "train": 100000,
+      "val": 20000
+    },
+    "extreme_rows": 256,
+    "learning_rate": 0.001,
+    "l2": 0.0,
+    "clipnorm": 1.0,
+    "batch_size": 256,
+    "eval_batch_size": 4096,
+    "benchmark": {
+      "batch_sizes": [
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "warmup_steps": 10,
+      "steps": 100
+    },
+    "configs": {
+      "template": {
+        "DNN": {
+          "units": [
+            128,
+            64
+          ],
+          "activation": "relu",
+          "batch_norm": false,
+          "dropout": 0.2
+        },
+        "1D-CNN": {
+          "filters": [
+            64,
+            64
+          ],
+          "kernel": 3,
+          "dense": 64,
+          "activation": "relu",
+          "batch_norm": false,
+          "dropout": 0.2
+        },
+        "LSTM": {
+          "layers": 1,
+          "units": 64,
+          "dense": 64,
+          "activation": "relu",
+          "batch_norm": false,
+          "dropout": 0.2
+        },
+        "GRU": {
+          "layers": 1,
+          "units": 64,
+          "dense": 64,
+          "activation": "relu",
+          "batch_norm": false,
+          "dropout": 0.2
+        }
+      },
+      "largest": {
+        "DNN": {
+          "units": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "activation": "gelu",
+          "batch_norm": true,
+          "dropout": 0.2
+        },
+        "1D-CNN": {
+          "filters": [
+            256,
+            256,
+            256
+          ],
+          "kernel": 7,
+          "dense": 256,
+          "activation": "gelu",
+          "batch_norm": true,
+          "dropout": 0.2
+        },
+        "LSTM": {
+          "layers": 3,
+          "units": 256,
+          "dense": 256,
+          "activation": "gelu",
+          "batch_norm": true,
+          "dropout": 0.2
+        },
+        "GRU": {
+          "layers": 3,
+          "units": 256,
+          "dense": 256,
+          "activation": "gelu",
+          "batch_norm": true,
+          "dropout": 0.2
+        }
+      }
+    }
+  },
+  "pilot_class_counts": {
+    "train": {
+      "Benign": 28302,
+      "DDoS": 13460,
+      "DoS": 13460,
+      "Mirai": 13460,
+      "Recon": 17797,
+      "Spoofing": 12543,
+      "Web-Based": 641,
+      "Brute Force": 337
+    },
+    "val": {
+      "Benign": 5661,
+      "DDoS": 2692,
+      "DoS": 2692,
+      "Mirai": 2692,
+      "Recon": 3559,
+      "Spoofing": 2509,
+      "Web-Based": 128,
+      "Brute Force": 67
+    }
+  },
+  "pilot_max_abs_input": 207.61,
+  "extreme_max_abs_input": 918.99,
+  "models": [
+    {
+      "model": "DNN",
+      "n_parameters": 13896,
+      "input_shape": [
+        "N",
+        39
+      ],
+      "output_shape": [
+        "N",
+        8
+      ],
+      "val_loss_before": 2.0692,
+      "train_loss_epoch1": 0.7416,
+      "val_loss_after": 0.5634,
+      "pilot_val_macro_f1": 0.616,
+      "max_grad_norm": 0.87,
+      "extreme_loss": 2.6664,
+      "extreme_grad_norm": 15.19,
+      "checkpoint_max_prob_diff": 0.0,
+      "elapsed_s": 5.7
+    },
+    {
+      "model": "1D-CNN",
+      "n_parameters": 17288,
+      "input_shape": [
+        "N",
+        39,
+        1
+      ],
+      "output_shape": [
+        "N",
+        8
+      ],
+      "val_loss_before": 2.1192,
+      "train_loss_epoch1": 1.4169,
+      "val_loss_after": 1.0025,
+      "pilot_val_macro_f1": 0.3963,
+      "max_grad_norm": 1.39,
+      "extreme_loss": 7.6804,
+      "extreme_grad_norm": 103.68,
+      "checkpoint_max_prob_diff": 0.0,
+      "elapsed_s": 3.5
+    },
+    {
+      "model": "LSTM",
+      "n_parameters": 21832,
+      "input_shape": [
+        "N",
+        39,
+        1
+      ],
+      "output_shape": [
+        "N",
+        8
+      ],
+      "val_loss_before": 2.0588,
+      "train_loss_epoch1": 1.1465,
+      "val_loss_after": 0.7281,
+      "pilot_val_macro_f1": 0.5103,
+      "max_grad_norm": 36.61,
+      "extreme_loss": 1.078,
+      "extreme_grad_norm": 5.55,
+      "checkpoint_max_prob_diff": 0.0,
+      "elapsed_s": 3.2
+    },
+    {
+      "model": "GRU",
+      "n_parameters": 17544,
+      "input_shape": [
+        "N",
+        39,
+        1
+      ],
+      "output_shape": [
+        "N",
+        8
+      ],
+      "val_loss_before": 2.1061,
+      "train_loss_epoch1": 1.0883,
+      "val_loss_after": 0.7661,
+      "pilot_val_macro_f1": 0.4728,
+      "max_grad_norm": 1.38,
+      "extreme_loss": 1.2569,
+      "extreme_grad_norm": 5.55,
+      "checkpoint_max_prob_diff": 0.0,
+      "elapsed_s": 3.0
+    }
+  ],
+  "benchmark": [
+    {
+      "model": "DNN",
+      "config": "template",
+      "batch_size": 64,
+      "n_parameters": 13896,
+      "peak_gpu_mb": 36,
+      "train_rows_per_s": 12804,
+      "est_epoch_min": 3.39,
+      "est_epochs_in_timeout": 70.9,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "template",
+      "batch_size": 128,
+      "n_parameters": 13896,
+      "peak_gpu_mb": 36,
+      "train_rows_per_s": 21824,
+      "est_epoch_min": 1.99,
+      "est_epochs_in_timeout": 120.7,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "template",
+      "batch_size": 256,
+      "n_parameters": 13896,
+      "peak_gpu_mb": 36,
+      "train_rows_per_s": 47406,
+      "est_epoch_min": 0.92,
+      "est_epochs_in_timeout": 261.9,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "template",
+      "batch_size": 512,
+      "n_parameters": 13896,
+      "peak_gpu_mb": 36,
+      "train_rows_per_s": 96236,
+      "est_epoch_min": 0.45,
+      "est_epochs_in_timeout": 530.2,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "template",
+      "batch_size": 1024,
+      "n_parameters": 13896,
+      "peak_gpu_mb": 36,
+      "train_rows_per_s": 191278,
+      "est_epoch_min": 0.23,
+      "est_epochs_in_timeout": 1048.7,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "largest",
+      "batch_size": 64,
+      "n_parameters": 816648,
+      "peak_gpu_mb": 50,
+      "train_rows_per_s": 5173,
+      "est_epoch_min": 8.39,
+      "est_epochs_in_timeout": 28.6,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "largest",
+      "batch_size": 128,
+      "n_parameters": 816648,
+      "peak_gpu_mb": 50,
+      "train_rows_per_s": 13031,
+      "est_epoch_min": 3.34,
+      "est_epochs_in_timeout": 71.9,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "largest",
+      "batch_size": 256,
+      "n_parameters": 816648,
+      "peak_gpu_mb": 50,
+      "train_rows_per_s": 25723,
+      "est_epoch_min": 1.69,
+      "est_epochs_in_timeout": 141.6,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "largest",
+      "batch_size": 512,
+      "n_parameters": 816648,
+      "peak_gpu_mb": 56,
+      "train_rows_per_s": 51328,
+      "est_epoch_min": 0.85,
+      "est_epochs_in_timeout": 280.9,
+      "status": "ok"
+    },
+    {
+      "model": "DNN",
+      "config": "largest",
+      "batch_size": 1024,
+      "n_parameters": 816648,
+      "peak_gpu_mb": 90,
+      "train_rows_per_s": 108163,
+      "est_epoch_min": 0.41,
+      "est_epochs_in_timeout": 584.3,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "template",
+      "batch_size": 64,
+      "n_parameters": 17288,
+      "peak_gpu_mb": 38,
+      "train_rows_per_s": 7877,
+      "est_epoch_min": 5.52,
+      "est_epochs_in_timeout": 43.5,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "template",
+      "batch_size": 128,
+      "n_parameters": 17288,
+      "peak_gpu_mb": 56,
+      "train_rows_per_s": 17535,
+      "est_epoch_min": 2.49,
+      "est_epochs_in_timeout": 96.5,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "template",
+      "batch_size": 256,
+      "n_parameters": 17288,
+      "peak_gpu_mb": 56,
+      "train_rows_per_s": 42159,
+      "est_epoch_min": 1.04,
+      "est_epochs_in_timeout": 229.8,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "template",
+      "batch_size": 512,
+      "n_parameters": 17288,
+      "peak_gpu_mb": 56,
+      "train_rows_per_s": 73029,
+      "est_epoch_min": 0.61,
+      "est_epochs_in_timeout": 393.4,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "template",
+      "batch_size": 1024,
+      "n_parameters": 17288,
+      "peak_gpu_mb": 76,
+      "train_rows_per_s": 154296,
+      "est_epoch_min": 0.3,
+      "est_epochs_in_timeout": 806.9,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "largest",
+      "batch_size": 64,
+      "n_parameters": 989960,
+      "peak_gpu_mb": 76,
+      "train_rows_per_s": 7608,
+      "est_epoch_min": 5.85,
+      "est_epochs_in_timeout": 41.0,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "largest",
+      "batch_size": 128,
+      "n_parameters": 989960,
+      "peak_gpu_mb": 96,
+      "train_rows_per_s": 11110,
+      "est_epoch_min": 4.05,
+      "est_epochs_in_timeout": 59.2,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "largest",
+      "batch_size": 256,
+      "n_parameters": 989960,
+      "peak_gpu_mb": 140,
+      "train_rows_per_s": 16073,
+      "est_epoch_min": 2.85,
+      "est_epochs_in_timeout": 84.3,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "largest",
+      "batch_size": 512,
+      "n_parameters": 989960,
+      "peak_gpu_mb": 284,
+      "train_rows_per_s": 17588,
+      "est_epoch_min": 2.62,
+      "est_epochs_in_timeout": 91.7,
+      "status": "ok"
+    },
+    {
+      "model": "1D-CNN",
+      "config": "largest",
+      "batch_size": 1024,
+      "n_parameters": 989960,
+      "peak_gpu_mb": 472,
+      "train_rows_per_s": 18738,
+      "est_epoch_min": 2.47,
+      "est_epochs_in_timeout": 97.4,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "template",
+      "batch_size": 64,
+      "n_parameters": 21832,
+      "peak_gpu_mb": 68,
+      "train_rows_per_s": 14585,
+      "est_epoch_min": 2.99,
+      "est_epochs_in_timeout": 80.3,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "template",
+      "batch_size": 128,
+      "n_parameters": 21832,
+      "peak_gpu_mb": 76,
+      "train_rows_per_s": 31884,
+      "est_epoch_min": 1.38,
+      "est_epochs_in_timeout": 174.3,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "template",
+      "batch_size": 256,
+      "n_parameters": 21832,
+      "peak_gpu_mb": 78,
+      "train_rows_per_s": 71001,
+      "est_epoch_min": 0.63,
+      "est_epochs_in_timeout": 382.1,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "template",
+      "batch_size": 512,
+      "n_parameters": 21832,
+      "peak_gpu_mb": 84,
+      "train_rows_per_s": 127050,
+      "est_epoch_min": 0.36,
+      "est_epochs_in_timeout": 668.7,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "template",
+      "batch_size": 1024,
+      "n_parameters": 21832,
+      "peak_gpu_mb": 194,
+      "train_rows_per_s": 164670,
+      "est_epoch_min": 0.28,
+      "est_epochs_in_timeout": 854.2,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "largest",
+      "batch_size": 64,
+      "n_parameters": 1386248,
+      "peak_gpu_mb": 132,
+      "train_rows_per_s": 6960,
+      "est_epoch_min": 6.47,
+      "est_epochs_in_timeout": 37.1,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "largest",
+      "batch_size": 128,
+      "n_parameters": 1386248,
+      "peak_gpu_mb": 156,
+      "train_rows_per_s": 8782,
+      "est_epoch_min": 5.18,
+      "est_epochs_in_timeout": 46.3,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "largest",
+      "batch_size": 256,
+      "n_parameters": 1386248,
+      "peak_gpu_mb": 330,
+      "train_rows_per_s": 11860,
+      "est_epoch_min": 3.9,
+      "est_epochs_in_timeout": 61.5,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "largest",
+      "batch_size": 512,
+      "n_parameters": 1386248,
+      "peak_gpu_mb": 626,
+      "train_rows_per_s": 12055,
+      "est_epoch_min": 3.84,
+      "est_epochs_in_timeout": 62.5,
+      "status": "ok"
+    },
+    {
+      "model": "LSTM",
+      "config": "largest",
+      "batch_size": 1024,
+      "n_parameters": 1386248,
+      "peak_gpu_mb": 1206,
+      "train_rows_per_s": 12353,
+      "est_epoch_min": 3.75,
+      "est_epochs_in_timeout": 63.9,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "template",
+      "batch_size": 64,
+      "n_parameters": 17544,
+      "peak_gpu_mb": 68,
+      "train_rows_per_s": 6979,
+      "est_epoch_min": 6.23,
+      "est_epochs_in_timeout": 38.5,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "template",
+      "batch_size": 128,
+      "n_parameters": 17544,
+      "peak_gpu_mb": 76,
+      "train_rows_per_s": 18133,
+      "est_epoch_min": 2.41,
+      "est_epochs_in_timeout": 99.6,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "template",
+      "batch_size": 256,
+      "n_parameters": 17544,
+      "peak_gpu_mb": 76,
+      "train_rows_per_s": 35837,
+      "est_epoch_min": 1.23,
+      "est_epochs_in_timeout": 195.4,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "template",
+      "batch_size": 512,
+      "n_parameters": 17544,
+      "peak_gpu_mb": 116,
+      "train_rows_per_s": 71556,
+      "est_epoch_min": 0.62,
+      "est_epochs_in_timeout": 384.3,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "template",
+      "batch_size": 1024,
+      "n_parameters": 17544,
+      "peak_gpu_mb": 184,
+      "train_rows_per_s": 134769,
+      "est_epoch_min": 0.34,
+      "est_epochs_in_timeout": 704.9,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "largest",
+      "batch_size": 64,
+      "n_parameters": 1056776,
+      "peak_gpu_mb": 136,
+      "train_rows_per_s": 2400,
+      "est_epoch_min": 18.25,
+      "est_epochs_in_timeout": 13.2,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "largest",
+      "batch_size": 128,
+      "n_parameters": 1056776,
+      "peak_gpu_mb": 194,
+      "train_rows_per_s": 5133,
+      "est_epoch_min": 8.63,
+      "est_epochs_in_timeout": 27.8,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "largest",
+      "batch_size": 256,
+      "n_parameters": 1056776,
+      "peak_gpu_mb": 328,
+      "train_rows_per_s": 9773,
+      "est_epoch_min": 4.62,
+      "est_epochs_in_timeout": 51.9,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "largest",
+      "batch_size": 512,
+      "n_parameters": 1056776,
+      "peak_gpu_mb": 630,
+      "train_rows_per_s": 14424,
+      "est_epoch_min": 3.19,
+      "est_epochs_in_timeout": 75.2,
+      "status": "ok"
+    },
+    {
+      "model": "GRU",
+      "config": "largest",
+      "batch_size": 1024,
+      "n_parameters": 1056776,
+      "peak_gpu_mb": 1212,
+      "train_rows_per_s": 14610,
+      "est_epoch_min": 3.15,
+      "est_epochs_in_timeout": 76.1,
+      "status": "ok"
+    }
+  ],
+  "device": "cuda",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_total_mb": 4096,
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "torch": "2.16.0+cu132",
+    "cuda": "13.2"
+  },
+  "elapsed_s": 99.9
+}

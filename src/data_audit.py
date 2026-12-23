@@ -3,11 +3,11 @@ Aşama 03 - Veri denetimi (data audit) — chunk'lı sürüm (≈45M satır, 16 
 
 Kullanım (ayarlar configs/protocol.yaml'dan okunur):
     # 1) 100 bin satırlık kesit (hızlı deneme; SHA-256 yine tam dosya için hesaplanır)
-    python src/data_audit.py --nrows 100000 --mapping configs/label_mapping_DRAFT.csv --out results/audit_sample100k
+    python src/data_audit.py --nrows 100000 --out results/audit_v2_sample
     # 2) Yalnız ham etiket envanteri (mapping gerekmez)
     python src/data_audit.py --inventory-only
     # 3) Tam denetim
-    python src/data_audit.py --mapping configs/label_mapping_DRAFT.csv
+    python src/data_audit.py
 
 Ne yapar (protokol Bölüm 03):
   1. Dosya manifesti: SHA-256, boyut, satır/sütun sayısı, sütunlar, config hash, git commit.
@@ -202,7 +202,7 @@ def main():
     ap.add_argument("--config", default="configs/protocol.yaml")
     ap.add_argument("--csv", help="Varsayılan: protocol.yaml dataset.csv")
     ap.add_argument("--mapping", help="Varsayılan: protocol.yaml dataset.label_mapping")
-    ap.add_argument("--out", default="results/audit")
+    ap.add_argument("--out", default="results/audit_v2")
     ap.add_argument("--nrows", type=int, default=None,
                     help="Yalnız ilk N satırı denetle (kesit denemesi; ör. 100000).")
     ap.add_argument("--chunksize", type=int, default=1_000_000)

@@ -1,0 +1,90 @@
+{
+  "run_id": "split_20261223T150055Z",
+  "created_at_utc": "2026-12-23T15:00:55+00:00",
+  "git_commit": "8567c51a84ab792b6e86c4a826cc07fb16358971",
+  "git_dirty_tracked": false,
+  "config": "configs/protocol.yaml",
+  "config_sha256": "8deacef3e0257062aa8449ca24a20af015a34931c91a149a0a5d1d156412e73f",
+  "mapping_sha256": "6034ddf9824595cf9e9c71a6a10ea8dc42d85d40eae091b51dc58d7b9d2083b5",
+  "source_csv_sha256": "ba479b6b15d5072785310839edf5ecab0a5645b52fdd66595a68557e4288717d",
+  "audit_run_id": "audit_20261223T145217Z",
+  "partial": false,
+  "seed": 42,
+  "method": "stratified_group_holdout",
+  "group": "feature_hash",
+  "target_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "actual_ratios": {
+    "train": 0.6999998923212102,
+    "val": 0.14999978464242028,
+    "test": 0.1500003230363696
+  },
+  "n_rows_split": 3714752,
+  "n_rows_excluded": 9,
+  "n_groups": 3333581,
+  "cells_over_tolerance": 0,
+  "ratio_tolerance_pp": 0.1,
+  "overlap_checks": {
+    "train-val": {
+      "row_id_overlap": 0,
+      "feature_hash_overlap": 0,
+      "group_overlap": 0
+    },
+    "train-test": {
+      "row_id_overlap": 0,
+      "feature_hash_overlap": 0,
+      "group_overlap": 0
+    },
+    "val-test": {
+      "row_id_overlap": 0,
+      "feature_hash_overlap": 0,
+      "group_overlap": 0
+    }
+  },
+  "row_id_definition": "CSV'deki 0 tabanlı veri satırı sırası (başlık hariç)",
+  "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+  "files": {
+    "train_ids": {
+      "path": "data/splits_v2/train_ids.csv",
+      "sha256": "d8648b8be0d9db7b1621c4ff93244a84a5ef9ba8e9b41655f5fbd2188b48e888"
+    },
+    "val_ids": {
+      "path": "data/splits_v2/val_ids.csv",
+      "sha256": "3da4a08ca7ff351c547072cd9dba948760631c006fd6d34680180d7fabd159f8"
+    },
+    "test_ids": {
+      "path": "data/splits_v2/test_ids.csv",
+      "sha256": "2f6964a7897ec82791009e1f387fdbf3774f49a9d98abbc823660636948682ab"
+    },
+    "split_assignment": {
+      "path": "data/splits_v2/split_assignment.parquet",
+      "sha256": "1d8817b5174ee7a0d108c96f6e2130f6d64967492eb7d35390a3b87947f2ec36"
+    },
+    "test_labels_private": {
+      "path": "data/splits_v2/private/test_labels.parquet",
+      "sha256": "c029839ccd504d02a2b7612dc30b7c27a347414ff7ed8b396ce03534545f424a"
+    }
+  },
+  "not_excluded_leakage": [
+    "session",
+    "device",
+    "temporal",
+    "near-duplicate"
+  ],
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "pandas": "3.0.6",
+    "pyarrow": "27.0.0"
+  },
+  "elapsed_s": 15.0
+}

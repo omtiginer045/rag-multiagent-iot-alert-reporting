@@ -1,12 +1,12 @@
 """
 Aşama 06 - Dört modelin denemesi (smoke test), majority baseline ve donanım ölçümü
 
-Girdi : Aşama 05 çıktıları (results/05_preprocess, data/processed/train.parquet ve val.parquet).
+Girdi : Aşama 05 çıktıları (results/05_preprocess_v2, data/processed_v2/train.parquet ve val.parquet).
 Ayar  : configs/protocol.yaml -> smoke_test, random_search.
 
 Kullanım:
     # 1) 100k kesit denemesi
-    python src/smoke_test.py --preprocess-dir results/05_preprocess_sample --artifacts artifacts/preprocess_sample --allow-partial
+    python src/smoke_test.py --preprocess-dir results/05_preprocess_v2_sample --artifacts artifacts/preprocess_v2_sample --allow-partial
     # 2) Tam veri
     python src/smoke_test.py
 
@@ -23,7 +23,7 @@ Donanım ölçümü: model ve batch boyutu başına eğitim hızı, GPU belleği
 
 Pilot Macro-F1 değerleri yalnız kodun çalıştığını gösterir; model karşılaştırması ya da sonuç DEĞİLDİR.
 
-Çıktılar (results/06_models/): model_summaries/*.txt, majority_baseline.json, benchmark.csv, smoke_report.md,
+Çıktılar (results/06_models_v2/): model_summaries/*.txt, majority_baseline.json, benchmark.csv, smoke_report.md,
 smoke_test.json (en son yazılır). Deneme checkpoint'leri Git dışında: data/interim/<out klasörü>/.
 """
 import argparse
@@ -113,9 +113,9 @@ def majority_baseline(y_train, y_val, classes):
 def main():
     ap = argparse.ArgumentParser(description="Aşama 06: dört modelin denemesi, majority baseline, donanım ölçümü.")
     ap.add_argument("--config", default="configs/protocol.yaml")
-    ap.add_argument("--preprocess-dir", default="results/05_preprocess")
-    ap.add_argument("--artifacts", default="artifacts/preprocess", help="Aşama 05 nesnelerinin klasörü.")
-    ap.add_argument("--out", default=None, help="Varsayılan: results/06_models (kesitte _sample).")
+    ap.add_argument("--preprocess-dir", default="results/05_preprocess_v2")
+    ap.add_argument("--artifacts", default="artifacts/preprocess_v2", help="Aşama 05 nesnelerinin klasörü.")
+    ap.add_argument("--out", default=None, help="Varsayılan: results/06_models_v2 (kesitte _sample).")
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     ap.add_argument("--allow-partial", action="store_true", help="Kesit verisi üzerinde denemeye izin ver.")
     ap.add_argument("--force", action="store_true", help="Var olan tam veri çıktısının üzerine yaz.")
@@ -143,7 +143,7 @@ def main():
     st, rs, names = cfg["smoke_test"], cfg["random_search"], cfg["models"]
     classes, k = list(cfg["dataset"]["classes"]), len(cfg["dataset"]["classes"])
 
-    base = "results/06_models"
+    base = "results/06_models_v2"
     args.out = args.out or base + ("_sample" if args.allow_partial else "")
     if args.allow_partial and os.path.normpath(args.out) == os.path.normpath(base):
         sys.exit(f"[DUR] Kesit denemesi gerçek çıktı klasörüne yazamaz: {base}")

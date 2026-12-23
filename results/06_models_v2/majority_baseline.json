@@ -1,0 +1,30 @@
+{
+  "run_id": "smoke_20261223T152718Z",
+  "created_at_utc": "2026-12-23T15:27:18+00:00",
+  "git_commit": "fbf39e39608a1741a5d4943355c02df972f79c89",
+  "git_dirty_tracked": false,
+  "config": "configs/protocol.yaml",
+  "config_sha256": "8deacef3e0257062aa8449ca24a20af015a34931c91a149a0a5d1d156412e73f",
+  "partial": false,
+  "preprocess_run_id": "preprocess_20261223T150846Z",
+  "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+  "preprocess_params_sha256": "78ed27ca4c726b28061105cb35a485b362089e9e86d579cd6367978774260486",
+  "seed": 123,
+  "test_read": false,
+  "majority_class": "Benign",
+  "chosen_on": "train",
+  "evaluated_on": "val",
+  "n_rows": 557212,
+  "accuracy": 0.283027,
+  "macro_f1": 0.055148,
+  "f1_per_class": {
+    "Benign": 0.441186,
+    "DDoS": 0.0,
+    "DoS": 0.0,
+    "Mirai": 0.0,
+    "Recon": 0.0,
+    "Spoofing": 0.0,
+    "Web-Based": 0.0,
+    "Brute Force": 0.0
+  }
+}

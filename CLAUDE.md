@@ -37,6 +37,9 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 - Preprocessing (imputer, scaler, feature selection, label encoder) **yalnız train üzerinde fit edilir**; val/test yalnız transform.
 - `binary_label` hedefi ifşa eder → **asla model girdisi değildir** (`excluded_cols`).
 - Class weight, SMOTE, oversampling/undersampling, dengeli batch **YASAK** (protokol Bölüm 05). Ana metrik **Macro-F1**.
+  **Tek istisna (danışman onaylı, 2026-12-23):** veri sürümü v2'de DDoS, DoS ve Mirai **split'ten önce** 500.000'er satıra
+  indirilir (`src/reduce_data.py`, `docs/limitations.md` L11). Split'ten sonra hiçbir yeniden örnekleme yapılmaz.
+- **Geçerli veri sürümü v2'dir** (`docs/dataset_versions.md`). v1 dosyaları silinmez, taşınmaz, değiştirilmez; v1 testi hiç açılmaz.
 - Seed'ler ve sabitler **`configs/protocol.yaml`'dan okunur**, koda elle yazılmaz.
 - Protokolden her sapma **`docs/deviation_log.csv`'ye önerilir** (tarih, bölüm, değişiklik, gerekçe, test verisine erişim, onaylayan). Onaylayan sütununu Claude doldurmaz.
 - Sonuç görüldükten sonra başarı kriteri değiştirilmez; başarısız koşular gizlenmez.
@@ -55,15 +58,15 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 
 | Konu | Etkilediği aşama |
 |---|---|
-| Random Search bütçesi (full veride ~460 eğitim bu donanımda çok uzun; alt örnekle tuning önerildi) | 07 |
-| GPU sunucusu erişimi | 07–08 |
+| GPU sunucusu erişimi | 08 |
 | İkinci kör değerlendirici | 14 |
 | Gemini ücretsiz API kullanımı (veri gönderimi/anonimleştirme) | 12–13 |
 | Etik kurul gerekliliği | 15 (ve 12'de dış API) |
 
 ## 5. Veri bağlamı
 
-- Dosya: `C:/Users/ocosk/Downloads/CIC2023_FULL_MERGED.csv` — 9,48 GB, ≈45 milyon satır, 41 sütun.
+- Ham dosya (v1 kaynağı, salt okunur): `C:/Users/ocosk/Downloads/CIC2023_FULL_MERGED.csv` — 9,48 GB, ≈45 milyon satır, 41 sütun.
+- Geçerli dosya (v2): `data/reduced/CIC2023_REDUCED_V2.csv` — 3.714.761 satır, aynı sütunlar, Git dışında.
 - Sütunlar: 39 feature + `multiclass_label` (34 alt tür, **BÜYÜK HARF**: `DDOS-UDP_FLOOD`, `BENIGN`, `MITM-ARPSPOOFING` …) + `binary_label`.
 - Orijinal 46-feature CICIoT2023'ten farklı sürüm: `flow_duration`, `Duration`, `Srate`, `Drate`, `urg_count`,
   `Magnitue`, `Radius`, `Covariance`, `Weight` **YOK**; `Time_To_Live` ve `IGMP` **VAR**.
@@ -79,7 +82,7 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 - Windows 11, Python 3.12.6, Intel i7 12. nesil (20 thread), **16 GB RAM**, RTX 3050 Laptop **4 GB VRAM**.
 - Framework: **PyTorch** (TensorFlow Windows'ta native GPU desteklemiyor). Dört modelde aynı çatı.
 - 16 GB RAM → büyük veri **chunk'lı okunur**, **float32** kullanılır, ara veri **Parquet** (pyarrow) olarak saklanır.
-- Sınıf dengesizliği çok yüksek (Brute Force ve Web-Based ≈ %0,03–0,05) → stratified işlemler ve
+- Sınıf dengesizliği yüksek (v1'de Brute Force ve Web-Based ≈ %0,03–0,05; v2'de ≈ %0,34–0,64) → stratified işlemler ve
   "her sınıf her sette" kontrolleri kritik.
 - CNN/LSTM/GRU girdisi (N,F,1) → **feature-axis baselines**; zaman serisi iddiası yapılmaz.
 

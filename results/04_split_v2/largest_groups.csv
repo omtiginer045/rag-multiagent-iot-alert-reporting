@@ -1,0 +1,21 @@
+group_id,n_rows,split,classes
+3260763,1156,val,Benign + Recon + Spoofing + Web-Based
+115670,1110,train,Benign + Recon + Spoofing + Web-Based
+2645248,810,test,Benign + Recon + Spoofing + Web-Based + Brute Force
+99449,795,train,Benign + Recon + Spoofing + Web-Based + Brute Force
+1013977,508,train,Benign + Recon + Spoofing + Web-Based + Brute Force
+2237199,504,train,Benign + Recon + Spoofing + Web-Based + Brute Force
+1466635,454,train,Benign + Recon + Spoofing + Web-Based
+3025310,450,train,Benign + Recon + Spoofing + Web-Based
+292953,336,test,Benign + Recon + Spoofing
+292640,300,train,Benign + Recon + Spoofing
+719088,298,train,Benign + Recon + Spoofing
+773118,297,train,Benign + Recon + Spoofing + Web-Based + Brute Force
+1073635,289,train,Benign + Recon + Spoofing + Web-Based
+1690600,286,train,Benign + Spoofing
+485374,277,test,Benign + Spoofing
+386434,275,train,Benign + Recon + Spoofing
+1527321,273,train,Benign + Spoofing
+1674672,269,val,Benign + Recon + Spoofing
+2905528,262,train,Benign + Recon + Spoofing + Web-Based
+2164315,253,train,Benign + Recon + Spoofing

@@ -2,11 +2,21 @@
 dataset:
   name: CICIoT2023
   # 39-feature sürüm (orijinal 46-feature değil); ham CSV repoya kopyalanmaz, Git'e girmez
-  csv: C:/Users/ocosk/Downloads/CIC2023_FULL_MERGED.csv
+  version: v2                         # v1: azaltılmamış veri; bkz. docs/dataset_versions.md
+  csv: data/reduced/CIC2023_REDUCED_V2.csv   # src/reduce_data.py üretir; ham CSV: data_reduction.source_csv
   label_col: multiclass_label         # 34 alt tür, BÜYÜK HARF; eşleme büyük/küçük harf duyarsız
   excluded_cols: [binary_label]       # hedefi ifşa eder -> asla model girdisi değil
   label_mapping: configs/label_mapping.csv   # danışman onayından sonra (taslak: label_mapping_DRAFT.csv)
   classes: [Benign, DDoS, DoS, Mirai, Recon, Spoofing, Web-Based, Brute Force]
+
+# Veri sürümü v2 (danışman onayı 2026-12-23, docs/deviation_log.csv): çoğunluk sınıfları split'ten ÖNCE azaltılır.
+# Rastgele seçim, alt tür oranları korunur. Diğer sınıflar ve satırlar aynen kalır.
+data_reduction:
+  source_csv: C:/Users/ocosk/Downloads/CIC2023_FULL_MERGED.csv   # salt okunur
+  source_audit_dir: results/audit      # v1 denetimi
+  seed: 42
+  max_rows: {DDoS: 500000, DoS: 500000, Mirai: 500000}
+  sample_max_rows: 5000                # yalnız 100k kesit denemesi (--allow-partial)
 
 # Danışman kararları (2026-12-22, bkz. results/03_audit/stage_report.md)
 data_decisions:
@@ -34,7 +44,7 @@ preprocessing:
   imputer: median
   scaler: standard
   class_weights: false
-  resampling: false
+  resampling: false                    # split'ten sonra yeniden örnekleme yok; v2 azaltması split'ten öncedir
 
 framework: pytorch   # dört modelde aynı çatı (TF Windows'ta native GPU desteklemiyor)
 models: [DNN, 1D-CNN, LSTM, GRU]
@@ -65,27 +75,28 @@ smoke_test:
 
 random_search:
   seed: 123
-  valid_trials_per_model: 100
+  # v2 bütçesi (onay 2026-12-23, docs/deviation_log.csv); protokoldeki değerler: 100 deneme, 100 epoch, patience 12
+  valid_trials_per_model: 20
   max_draws_per_model: 150
   rerun_top_k: 5
   rerun_seeds: [124, 125]
-  max_epochs: 100
-  patience: 12
+  max_epochs: 30
+  patience: 5
   monitor: val_macro_f1
   trial_timeout_h: 4
   max_trainable_params: 5000000
   search_space: configs/search_space.yaml
   eval_batch_size: 4096
-  # Danışman onayı (2026-12-23): arama alt örnekte yapılır; en iyi 5 aday bütün validation'da değerlendirilir.
-  # Alt örnek bir kez, sınıf oranları korunarak seçilir; dört modelde aynıdır.
-  tuning_data: {train_fraction: 0.05, val_fraction: 0.10, seed: 123}
+  # Arama v2 train'in %20'si (bir kez seçilen, sınıf oranları korunan, dört modelde aynı alt örnek) ve validation'ın
+  # tamamıyla yapılır. Final eğitimler train'in tamamını kullanır (final_seeds).
+  tuning_data: {train_fraction: 0.20, val_fraction: 1.0, seed: 123}
   # Yalnız 100k kesit denemesi (--allow-partial): kodun çalıştığını göstermek için küçültülmüş bütçe
   sample_run:
     valid_trials_per_model: 3
     max_draws_per_model: 6
     rerun_top_k: 2
     max_epochs: 3
-    tuning_data: {train_fraction: 0.5, val_fraction: 0.5, seed: 123}
+    tuning_data: {train_fraction: 0.5, val_fraction: 1.0, seed: 123}
 final_seeds: [11, 22, 33, 44, 55]
 
 alerts:

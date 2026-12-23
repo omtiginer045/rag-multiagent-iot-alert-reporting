@@ -1,5 +1,7 @@
 # Aşama 05 — Ön işleme ve sınıf dengesizliği: aşama raporu
 
+> **ESKİ SÜRÜM (v1):** Azaltılmamış veriyle yapıldı. Geçerli sürüm v2'dir (`docs/dataset_versions.md`).
+
 > AI yardımıyla yazıldı; sayılar öğrencinin çalıştırdığı tam veri koşusunun raporundan alındı. Aşama **tamamlandı**.
 
 ## Koşu bilgisi

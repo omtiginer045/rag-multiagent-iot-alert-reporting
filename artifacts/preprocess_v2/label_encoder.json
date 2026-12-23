@@ -1,0 +1,23 @@
+{
+  "classes": [
+    "Benign",
+    "DDoS",
+    "DoS",
+    "Mirai",
+    "Recon",
+    "Spoofing",
+    "Web-Based",
+    "Brute Force"
+  ],
+  "class_to_code": {
+    "Benign": 0,
+    "DDoS": 1,
+    "DoS": 2,
+    "Mirai": 3,
+    "Recon": 4,
+    "Spoofing": 5,
+    "Web-Based": 6,
+    "Brute Force": 7
+  },
+  "source": "configs/protocol.yaml -> dataset.classes"
+}

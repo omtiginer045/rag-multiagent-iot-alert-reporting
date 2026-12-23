@@ -1,5 +1,7 @@
 # Aşama 04 — Split ve leakage: aşama raporu
 
+> **ESKİ SÜRÜM (v1):** Azaltılmamış veriyle yapıldı. Geçerli sürüm v2'dir (`docs/dataset_versions.md`).
+
 > AI yardımıyla yazıldı; tüm sayılar öğrencinin çalıştırdığı split koşusundan alındı.
 > Aşama **tamamlandı**; danışman G1'i onayladı (öğrenci aktarımı, 2026-12-23).
 
