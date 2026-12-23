@@ -115,8 +115,10 @@ Danışman onaylı protokol sapmasıdır (öğrenci aktarımı, 2026-12-23).
   ağdaki başarım olarak sunulmaz ve azaltılmamış CICIoT2023 kullanan yayınlarla doğrudan karşılaştırılmaz.
 - **Bilgi kaybı:** DDoS satırlarının %98,5'i, DoS'un %93,5'i, Mirai'nin %80,2'si kullanılmaz. Alt tür oranları korunduğu için küçük
   alt türler iyice azalır: DDOS-SLOWLORIS 22.400'den 344'e, DDOS-HTTP_FLOOD 27.597'den 424 satıra indi.
-- **Duplicate ve çelişki oranları değişir:** Seçim satır bazında ve rastgeledir. v1'de ölçülen duplicate, çelişki ve
-  near-duplicate oranları v2 için geçerli değildir.
+- **Duplicate ve çelişki oranları değişir:** Fazla kopya satır oranı %54,7'den %10,26'ya, çelişkili gruplardaki satır oranı
+  %29,49'dan %7,06'ya indi (run `audit_20261223T145217Z`). Neden seyreltmedir: seçim satır bazında ve rastgele olduğu için bir
+  grubun kopyalarının çoğu seçilmedi. Aynı vektörün hem DDoS hem DoS etiketi taşıyabildiği belirsizlik sürer, ancak v2'de daha az
+  görünür. v1'in near-duplicate oranları v2 için geçerli değildir.
 - **Dengesizlik sürer:** Web-Based (23.799) ve Brute Force (12.522) hâlâ küçüktür. Split'ten sonra yeniden örnekleme ve sınıf
   ağırlığı kullanılmaz.
 - Kaynak: run `reduce_20261223T143548Z`, `results/03_reduction_v2/reduction_report.md`.

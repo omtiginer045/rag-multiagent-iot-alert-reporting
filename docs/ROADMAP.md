@@ -15,8 +15,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 |---|---|---|---|
 | 01 | Araştırma soruları ve protokol kaydı | **Tamamlandı** | G1 |
 | 02 | Çalışma ortamı ve dosya yapısı | **Tamamlandı** | — |
-| 03 | Veri denetimi ve sınıflar | v1 tamamlandı · **v2 devam ediyor** | G1 |
-| 04 | %70 / %15 / %15 bölme ve leakage | v1 tamamlandı · v2 bekliyor | **G1** |
+| 03 | Veri denetimi ve sınıflar | v1 tamamlandı · v2 audit'i yapıldı, danışmana sunulacak | G1 |
+| 04 | %70 / %15 / %15 bölme ve leakage | v1 tamamlandı · **v2 devam ediyor** | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | v1 tamamlandı · v2 bekliyor | — |
 | 06 | Dört deep learning modeli | Tamamlandı · v2 majority baseline bekliyor | G2 |
 | 07 | Random Search ve hiperparametre seçimi | Kod ve bütçe hazır · v2 ön işlemesi bekleniyor | **G2** |
@@ -95,7 +95,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 ### Veri sürümü v2 — Aşama 03–05'in tekrarı
 
 - ☑ `src/reduce_data.py` 100k kesitte ve tam veride çalıştı; diğer sınıflar değişmedi (run `reduce_20261223T143548Z`).
-- ☐ v2 audit'i yapıldı; CSV SHA-256 değeri azaltma manifestiyle aynı.
+- ☑ v2 audit'i yapıldı; CSV SHA-256 değeri azaltma raporuyla aynı (run `audit_20261223T145217Z`).
 - ☐ v2 split'i yapıldı: üç set arasında ID ve feature hash kesişimi sıfır, her sınıf her sette var.
 - ☐ v2 near-duplicate denetimi yapıldı (Aşama 09'daki ek analiz buna dayanır).
 - ☐ v2 ön işlemesi yalnız train'de fit edildi; test dönüştürülmedi.

@@ -16,7 +16,7 @@ Prof. Dr. Ayhan İstanbullu'nun onayıyla (öğrenci aktarımı, 2026-12-23). Pr
 | Adım | Run ID | Git commit | Süre |
 |---|---|---|---:|
 | Azaltma | `reduce_20261223T143548Z` | `eed759b` (commit edilmemiş değişiklik yok) | 135,9 s |
-| Audit | — | — | — |
+| Audit | `audit_20261223T145217Z` | `10a6533` | 49,9 s |
 | Split | — | — | — |
 | Near-duplicate | — | — | — |
 | Ön işleme | — | — | — |
@@ -47,10 +47,19 @@ Yeni CSV SHA-256: `ba479b6b15d5072785310839edf5ecab0a5645b52fdd66595a68557e42887
 
 | Ölçüm | v1 | v2 |
 |---|---:|---:|
-| Fazla kopya satır | %54,7 | — |
-| Çelişkili gruplardaki satır | %29,49 | — |
+| Fazla kopya satır | %54,7 | %10,26 (381.171) |
+| Çelişkili gruplardaki satır | %29,49 | %7,06 (262.220) |
+| Çelişkili satır, DDoS içinde | %29,47 | %18,61 |
+| Çelişkili satır, DoS içinde | %47,25 | %28,38 |
+| Sonlu olmayan değer içeren satır (etiketli) | 991 | 157 |
 | Test satırlarının train'de near-duplicate'i (3 basamak) | %75,86 | — |
 | Majority baseline Macro-F1 (validation) | 0,1049 | — |
+
+Audit'in okuduğu CSV'nin SHA-256 değeri azaltma raporundakiyle aynıdır. Çelişkili grupların %96,91'i (36.836) DDoS + DoS'tur.
+Duplicate ve çelişki oranları, satırlar seyreltildiği için düştü: bir grubun kopyalarının çoğu seçilmedi. Bu, DDoS ile DoS'un
+kaynak veride daha iyi ayrıldığını göstermez.
+
+v1'de onaylanan kurallar (çelişkili ve aynı etiketli duplicate'leri silmeden aynı gruba atama, median imputation) aynen uygulanır.
 
 ## Kontrol listesi
 

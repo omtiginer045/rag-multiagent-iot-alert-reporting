@@ -23,7 +23,7 @@
 
 | İşlem | Kapsam | Durum |
 |---|---|---|
-| Veri denetimi (Aşama 03) | Split'ten önce bütün veri | Yapıldı (v2'de yenilenecek) |
+| Veri denetimi (Aşama 03) | Split'ten önce bütün veri | Yapıldı (v1: 2026-12-22, v2: 2026-12-23) |
 | Veri azaltma (v2) | Etiketler split'ten önce, yalnız satır seçimi için ham CSV'den okundu | Yapıldı (2026-12-23) |
 | Split üretimi ve sınıf dağılımı (Aşama 04) | Etiketler yalnız katmanlama ve sayım için | Yapıldı |
 | Near-duplicate denetimi (Aşama 04) | Test feature'ları; etiket okunmadı | Yapıldı |

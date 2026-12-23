@@ -1,0 +1,35 @@
+raw_label,main_class,source,verification,approved_by,seen_in_data,n_rows
+DDOS-ICMP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,105932
+DDOS-UDP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,79620
+DDOS-TCP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,66174
+DDOS-SYN_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,59720
+DDOS-PSHACK_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,60246
+DDOS-RSTFINFLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,59515
+DDOS-SYNONYMOUSIP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,52951
+DDOS-ICMP_FRAGMENTATION,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,6657
+DDOS-UDP_FRAGMENTATION,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,4225
+DDOS-ACK_FRAGMENTATION,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,4192
+DDOS-HTTP_FLOOD,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,424
+DDOS-SLOWLORIS,DDoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,344
+DOS-UDP_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,205080
+DOS-TCP_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,165122
+DOS-SYN_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,125357
+DOS-HTTP_FLOOD,DoS,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,4441
+MIRAI-GREETH_FLOOD,Mirai,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,188240
+MIRAI-UDPPLAIN,Mirai,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,169069
+MIRAI-GREIP_FLOOD,Mirai,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,142691
+VULNERABILITYSCAN,Recon,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,357583
+RECON-HOSTDISCOVERY,Recon,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,128677
+RECON-OSSCAN,Recon,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,93970
+RECON-PORTSCAN,Recon,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,78730
+RECON-PINGSWEEP,Recon,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,2161
+MITM-ARPSPOOFING,Spoofing,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,294469
+DNS_SPOOFING,Spoofing,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,171468
+SQLINJECTION,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,5022
+UPLOADING_ATTACK,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,1196
+COMMANDINJECTION,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,5168
+BACKDOOR_MALWARE,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,3078
+XSS,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,3705
+BROWSERHIJACKING,Web-Based,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,5630
+DICTIONARYBRUTEFORCE,Brute Force,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,12522
+BENIGN,Benign,Neto et al. 2023 (Sensors 23(13):5941),verified_full_audit (audit_20261221T211852Z),"Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı, 2026-12-22)",True,1051373
