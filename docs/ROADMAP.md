@@ -19,7 +19,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (v1 ve v2) | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
-| 07 | Random Search ve hiperparametre seçimi | **Sırada** · kod, bütçe ve v2 verisi hazır | **G2** |
+| 07 | Random Search ve hiperparametre seçimi | **Devam ediyor** · kesit denemesi geçti, tam arama sırada | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
