@@ -58,7 +58,6 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 
 | Konu | Etkilediği aşama |
 |---|---|
-| v2 audit ve split'inin yeniden sunulması (G1 onayı v1 içindi) | 04–05 |
 | GPU sunucusu erişimi | 08 |
 | İkinci kör değerlendirici | 14 |
 | Gemini ücretsiz API kullanımı (veri gönderimi/anonimleştirme) | 12–13 |

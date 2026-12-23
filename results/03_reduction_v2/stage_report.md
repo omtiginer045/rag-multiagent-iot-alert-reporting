@@ -5,7 +5,8 @@
 ## Karar
 
 DDoS, DoS ve Mirai split'ten önce bütün veriden 500.000'er satıra indirilir; diğer sınıflar aynen kalır. Furkan Hoca'nın önerisi,
-Prof. Dr. Ayhan İstanbullu'nun onayıyla (öğrenci aktarımı, 2026-12-23). Protokol Bölüm 05'ten sapmadır (`docs/deviation_log.csv`).
+Prof. Dr. Ayhan İstanbullu'nun onayıyla (öğrenci aktarımı, 2026-12-23). v2 audit'i ve split'i için G1 de onaylandı (öğrenci
+aktarımı, 2026-12-23). Protokol Bölüm 05'ten sapmadır (`docs/deviation_log.csv`).
 
 - Seçim rastgele, tekrarsız ve seed 42 iledir; sınıf içindeki alt tür oranları korunur.
 - Satırlar ham CSV'den bayt bayt kopyalanır. Ham CSV değişmez.
@@ -19,7 +20,7 @@ Prof. Dr. Ayhan İstanbullu'nun onayıyla (öğrenci aktarımı, 2026-12-23). Pr
 | Audit | `audit_20261223T145217Z` | `10a6533` | 49,9 s |
 | Split | `split_20261223T150055Z` | `8567c51` (commit edilmemiş değişiklik yok) | 15,0 s |
 | Near-duplicate | `neardup_20261223T150340Z` | `8567c51` (commit edilmemiş değişiklik yok) | 105,5 s |
-| Ön işleme | — | — | — |
+| Ön işleme | `preprocess_20261223T150846Z` | `4ab82a8` (commit edilmemiş değişiklik yok) | 42,8 s |
 | Majority baseline | — | — | — |
 
 ## Satır sayıları
@@ -46,6 +47,9 @@ Yeni CSV SHA-256: `ba479b6b15d5072785310839edf5ecab0a5645b52fdd66595a68557e42887
 Split hash: `b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67`. Hedef orandan en büyük sapma 0,0048 yüzde puandır
 (Brute Force, train). Çelişkili satır payı üç sette de yaklaşık %7,06'dır.
 
+Ön işleme: median ve StandardScaler 2.600.326 train satırında fit edildi. `Rate` 111 train ve 27 validation satırında, `Std` ve
+`Variance` 103 ve 24 satırda train medyanıyla dolduruldu. Train'de sabit feature yok. Uç değerler: `docs/limitations.md` L9.
+
 ## v1 ile karşılaştırma
 
 | Ölçüm | v1 | v2 |
@@ -70,4 +74,4 @@ v1'de onaylanan kurallar (çelişkili ve aynı etiketli duplicate'leri silmeden 
 
 - ☑ Diğer sınıflar değişmedi; yeni CSV'nin SHA-256 değeri kayıtlı.
 - ☑ Setler arasında ID, grup ve feature hash kesişimi sıfır; her sınıf her sette var.
-- ☐ Ön işleme yalnız train'de fit edildi; test dönüştürülmedi ve etiketleri açılmadı.
+- ☑ Ön işleme yalnız train'de fit edildi; test dönüştürülmedi ve etiketleri açılmadı.

@@ -1,0 +1,17 @@
+split,class,code,n_rows,pct_within_split,n_non_finite_rows
+train,Benign,0,735960,28.3026,42
+train,DDoS,1,350000,13.4599,5
+train,DoS,2,350001,13.4599,12
+train,Mirai,3,350000,13.4599,28
+train,Recon,4,462785,17.7972,6
+train,Spoofing,5,326155,12.5429,18
+train,Web-Based,6,16659,0.6407,0
+train,Brute Force,7,8766,0.3371,0
+val,Benign,0,157706,28.3027,10
+val,DDoS,1,75000,13.4599,1
+val,DoS,2,75000,13.4599,1
+val,Mirai,3,75000,13.4599,6
+val,Recon,4,99168,17.7972,5
+val,Spoofing,5,69890,12.5428,4
+val,Web-Based,6,3570,0.6407,0
+val,Brute Force,7,1878,0.337,0

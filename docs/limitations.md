@@ -3,8 +3,7 @@
 > İskelet. Bilinen sınırlılıklar şimdiden yazılmıştır; yeni sınırlılıklar ilgili aşamada eklenir.
 > Sayısal etkiler yalnız öğrencinin çalıştırdığı çıktılardan doldurulur.
 
-> **Veri sürümü:** L9'daki sayılar v1'e (azaltılmamış veri) aittir. v2 koşuları tamamlanınca yeniden ölçülecek
-> (`docs/dataset_versions.md`, L11).
+> **Veri sürümü:** Aksi yazılmadıkça sayılar v2'ye aittir (`docs/dataset_versions.md`, L11).
 
 ## Bilinen sınırlılıklar
 
@@ -29,7 +28,7 @@ modelin gördüğü benzerlikten katıdır. Eşleşme session sızıntısını k
 eşleşme olmaması da sızıntıyı dışlamaz. Etiket okunmadığı için sınıf bazında dağılım bilinmemektedir.
 
 ### L2 — 39-feature veri sürümü (Aşama 03)
-Kullanılan `CIC2023_FULL_MERGED.csv`, orijinal 46-feature CICIoT2023 yayınından farklıdır:
+Kaynak dosya `CIC2023_FULL_MERGED.csv` ve ondan seçilen v2, orijinal 46-feature CICIoT2023 yayınından farklıdır:
 `flow_duration`, `Duration`, `Srate`, `Drate`, `urg_count`, `Magnitue`, `Radius`, `Covariance`, `Weight` sütunları **yoktur**;
 `Time_To_Live` ve `IGMP` sütunları **vardır**. Bu nedenle sonuçlar orijinal 46-feature sürümle yapılan çalışmalarla
 **doğrudan karşılaştırılamaz**. Sürümün hazırlanma geçmişi: `[TODO: kaynağı ve hazırlama adımları]`
@@ -46,14 +45,15 @@ niteliğindedir. Ayrıca bu 7 kayıt Benign kaynaklı false positive performans�
 kampanyasına ait değildir.
 
 ### L5 — Aynı feature vektörünün farklı etiket taşıması (Aşama 03)
-Tam veri denetiminde 450.942 grupta (13.275.481 satır, %29,49) birebir aynı feature vektörü birden fazla ana sınıf
-taşımaktadır; grupların %99,74'ü DDoS + DoS'tur. Çelişkili satır payı DDoS'ta %29,47, DoS'ta %47,25'tir. Bu satırlar
+v2'de 38.011 grupta (262.220 satır, %7,06) birebir aynı feature vektörü birden fazla ana sınıf taşımaktadır; grupların
+%96,91'i DDoS + DoS'tur. Çelişkili satır payı DDoS'ta %18,61, DoS'ta %28,38'dir. Azaltılmamış veride (v1) bu paylar %29,47 ve
+%47,25 idi: v2'de karşı etiketli kopyası seçilmeyen satırlar çelişkili sayılmaz, yani belirsizlik ölçülenden fazladır. Bu satırlar
 yalnız 39 feature ile kesin olarak ayrılamaz; **DDoS ve DoS başarımı ile Macro-F1 için veri kaynaklı bir üst sınır** oluşur.
 Bu sınırın değeri henüz hesaplanmamıştır. İşleme kararı (danışman onaylı, 2026-12-22): satırlar silinmez, aynı grup aynı sette
 kalır; ana test sonucuna ek olarak çelişkisiz test alt kümesinde duyarlılık analizi verilir.
 
 ### L6 — Yüksek duplicate oranı (Aşama 03)
-Satırların %54,7'si (24.636.998) fazla kopyadır. Kopyalar silinmezse metrikler sık tekrar eden vektörlere daha çok
+v2'de satırların %10,26'sı (381.171) fazla kopyadır (v1'de %54,7). Kopyaların %86'sı DDoS ve DoS'tadır. Kopyalar silinmezse metrikler sık tekrar eden vektörlere daha çok
 ağırlık verir. İşleme kararı (danışman onaylı, 2026-12-22): kopyalar silinmez, aynı split grubuna atanır.
 
 ### L7 — `Number` sütunu pencere uzunluğunu gösterir (Aşama 01, literatür)
@@ -81,12 +81,12 @@ Brute Force %77**. Flood kayıtlarında oran yaklaşık %1 veya daha azdır.
 - Oranlar L06'nın kendi pencereleri için hesaplanmıştır; kullanılan CSV'de ölçülmemiştir.
 
 ### L9 — Uç değerler ve tekrarlı feature'lar (Aşama 05)
-StandardScaler uç değerlere duyarlıdır (run `preprocess_20261223T001444Z`, `results/05_preprocess/feature_stats.csv`).
-- **`IAT`:** Train medyanı 0,00004 iken ölçek 21,6'dır, çünkü en büyük değer yaklaşık 78.600'dür. Olağan değerler
+StandardScaler uç değerlere duyarlıdır (v2, run `preprocess_20261223T150846Z`, `results/05_preprocess_v2/feature_stats.csv`).
+- **`IAT`:** Train medyanı 0,00085 iken ölçek 10,3'tür, çünkü en büyük değer yaklaşık 9.478'dir (ölçekli değeri 919). Olağan değerler
   ölçeklemeden sonra 0'a çok yakın, dar bir aralığa sıkışır. Modeller bu feature'dan çok az yararlanabilir; `IAT`'ın önemsiz
   olduğu sonucu çıkarılmaz.
-- **Seyrek feature'lar:** `SMTP`, `IRC`, `Telnet` gibi sütunlarda ölçekli değerler 1.000 dolayına çıkar; eğitimi etkileyebilir.
-- **Modellere etkisi (Aşama 06, run `smoke_20261223T123108Z`):** Bir epoch'luk pilot eğitimden sonra train'in en uç değerli
+- **Seyrek feature'lar:** `SMTP`, `IRC`, `Telnet` gibi sütunlarda ölçekli değerler 230–355'e çıkar; eğitimi etkileyebilir.
+- **Modellere etkisi (Aşama 06, v1 verisi, run `smoke_20261223T123108Z`):** Bir epoch'luk pilot eğitimden sonra train'in en uç değerli
   256 satırında loss DNN'de 13,38, 1D-CNN'de 17,61; LSTM'de 1,51, GRU'da 1,34 çıktı. Hepsi sonludur. Uç değerler dört modeli
   eşit etkilemeyebilir. Bu satırlar uç değerleri için seçildi, veriyi temsil etmez; tek pilot koşudur.
 - **Tekrarlı feature'lar:** `AVG`–`Tot size` ve `IPv`–`LLC` aynı istatistikleri verir, `ARP` `IPv`'nin tümleyeni görünür. Satır
@@ -127,7 +127,7 @@ Danışman onaylı protokol sapmasıdır (öğrenci aktarımı, 2026-12-23).
 
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)
-- Aşama 05: aşırı sınıf dengesizliği (Web-Based %0,053; Brute Force %0,028), yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
+- Aşama 05: sınıf dengesizliği (v2'de Web-Based %0,64; Brute Force %0,34), split sonrası yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
 - Aşama 08: GPU kaynaklı nondeterminism — `[TODO]`
 - Aşama 11: 2023 trafiği ile güncel CVE bilgisi arasındaki zaman farkı — `[TODO]`
 - Aşama 12: ücretsiz API kota/model erişim değişkenliği; API seed desteği yoksa determinism iddiası yok — `[TODO]`
