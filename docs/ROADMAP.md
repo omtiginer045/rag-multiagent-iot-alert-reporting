@@ -10,11 +10,11 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Aşama | Başlık | Durum | Onay kapısı |
 |---|---|---|---|
-| 01 | Araştırma soruları ve protokol kaydı | **Tamamlandı** (G1 onayı bekleniyor) | G1 |
+| 01 | Araştırma soruları ve protokol kaydı | **Tamamlandı** | G1 |
 | 02 | Çalışma ortamı ve dosya yapısı | **Tamamlandı** | — |
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
-| 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (G1 onayı bekleniyor) | **G1** |
-| 05 | Ön işleme ve sınıf dengesizliği | Bekliyor | — |
+| 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** | **G1** |
+| 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** | — |
 | 06 | Dört deep learning modeli | Bekliyor | G2 |
 | 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
@@ -30,7 +30,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Kapı | Onaylanacak çıktı | Kapsadığı aşamalar | Durum |
 |---|---|---|---|
-| G1 | Protokol, veri audit ve split | 01–04 | Bekliyor |
+| G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (2026-12-23, öğrenci aktarımı) |
 | G2 | Model araması ve final konfigürasyon | 05–07 | Bekliyor |
 | G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | Bekliyor |
 | G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
@@ -55,7 +55,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 ---
 
-## 01 — Araştırma soruları ve protokol kaydı · **Tamamlandı, G1 onayı bekleniyor**
+## 01 — Araştırma soruları ve protokol kaydı · **Tamamlandı**
 
 - ☑ Araştırma soruları ve literatür matrisi hazır. *(26 yayın okundu)*
 - ☑ Protokol danışman onayından geçti ve sürümlendi. *(v2.1, 2026-12-22)*
@@ -86,7 +86,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `results/audit/dataset_manifest.json` (SHA-256, satır/sütun, boyut), `raw_label_inventory.csv`, `feature_dictionary.csv`, `class_table.csv` (Ham N / Geçerli N / Duplicate N / Çelişki N), `conflict_groups.csv`, `row_feature_hash` (Parquet), `audit_report.md`; `configs/label_mapping.csv` (danışman onaylı), `results/03_audit/stage_report.md`
 
-## 04 — %70 / %15 / %15 bölme ve leakage · **Tamamlandı** (G1 onayı bekleniyor)
+## 04 — %70 / %15 / %15 bölme ve leakage · **Tamamlandı**
 
 Öğrenci `src/split_data.py`'yi tam veride çalıştırdı (2026-12-22, run `split_20261221T221344Z`). Split sabittir.
 
@@ -103,12 +103,12 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `data/splits/train_ids.csv`, `val_ids.csv`, `test_ids.csv` (test etiketleri ayrı dosyada), `results/04_split/split_manifest.json`, `split_class_distribution.csv`, `overlap_checks.json`, `near_duplicate/` (tablolar, manifest, rapor), `docs/limitations.md` güncellemesi, `results/04_split/stage_report.md`
 
-## 05 — Ön işleme ve sınıf dengesizliği · Bekliyor
+## 05 — Ön işleme ve sınıf dengesizliği · **Tamamlandı**
 
-- ☐ Scaler/imputer yalnız train üzerinde fit edildi.
-- ☐ Ön işleme nesneleri ve feature sırası saklandı.
-- ☐ Validation/test dağılımı değiştirilmedi.
-- ☐ Tensor şekilleri ve etiket kodları doğrulandı.
+- ☑ Scaler/imputer yalnız train üzerinde fit edildi (run `preprocess_20261223T001444Z`).
+- ☑ Ön işleme nesneleri ve feature sırası saklandı.
+- ☑ Validation/test dağılımı değiştirilmedi (test dönüştürülmedi).
+- ☑ Tensor şekilleri ve etiket kodları doğrulandı.
 
 **Üretilecek dosyalar:** `artifacts/preprocess/imputer.pkl`, `scaler.pkl`, `label_encoder.json`, `feature_order.json`, işlenmiş Parquet dosyaları (Git dışında), `results/05_preprocess/stage_report.md`
 

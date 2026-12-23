@@ -1,0 +1,118 @@
+{
+  "run_id": "preprocess_20261223T001444Z",
+  "created_at_utc": "2026-12-23T00:14:44+00:00",
+  "git_commit": "7d617ec3eb58e7fd8601786f1e00b20e53dd6684",
+  "git_dirty_tracked": false,
+  "config": "configs/protocol.yaml",
+  "config_sha256": "6cdb1965edf4bf3f7eb34703bf96c009e003144d868379518435534c13a3510b",
+  "mapping_sha256": "6034ddf9824595cf9e9c71a6a10ea8dc42d85d40eae091b51dc58d7b9d2083b5",
+  "partial": false,
+  "audit_run_id": "audit_20261221T211852Z",
+  "split_run_id": "split_20261221T221344Z",
+  "split_hash": "d4e919bae7db4870c0b72c41febbc40538dc977af040fd32fc90b003596f37ab",
+  "split_seed": 42,
+  "source_csv_sha256": "0306261f7a0626b6d22f2cc76b87f8c0f67930fd3deb361f9f492ff3d272ec10",
+  "imputer": "median",
+  "scaler": "standard",
+  "feature_selection": null,
+  "class_weights": false,
+  "resampling": false,
+  "fit_on": "train",
+  "n_rows_fit": 31513461,
+  "n_rows": {
+    "train": 31513461,
+    "val": 6752887
+  },
+  "n_features": 39,
+  "constant_features_train": [],
+  "n_negative_iat": {
+    "train": 1,
+    "val": 1
+  },
+  "n_non_finite_rows": {
+    "train": 730,
+    "val": 177
+  },
+  "test_transformed": false,
+  "test_labels_used": false,
+  "tensor_shapes_batch256": {
+    "train": {
+      "DNN": [
+        256,
+        39
+      ],
+      "CNN/LSTM/GRU": [
+        256,
+        39,
+        1
+      ],
+      "y": [
+        256
+      ],
+      "X_dtype": "torch.float32",
+      "y_dtype": "torch.int64"
+    },
+    "val": {
+      "DNN": [
+        256,
+        39
+      ],
+      "CNN/LSTM/GRU": [
+        256,
+        39,
+        1
+      ],
+      "y": [
+        256
+      ],
+      "X_dtype": "torch.float32",
+      "y_dtype": "torch.int64"
+    }
+  },
+  "params_sha256": "c5cbc41183ce834781042f0cb2bff88ef765f000b41d8104550cafb307c556c0",
+  "files": {
+    "imputer.pkl": {
+      "path": "artifacts/preprocess/imputer.pkl",
+      "sha256": "3cfc7427d673f2713ce4b21aac3de3966c14eaff984d810a66b0aab30da4e5f9"
+    },
+    "scaler.pkl": {
+      "path": "artifacts/preprocess/scaler.pkl",
+      "sha256": "949fc8c3b2b73c6f18c6f1310a8dc8679a55708c2e053aba592c6bcf76eab39f"
+    },
+    "preprocess_params.json": {
+      "path": "artifacts/preprocess/preprocess_params.json",
+      "sha256": "c10bd821e0d6b75d6105ebb7bc01a000c12fe114147dc4a9193266996962942c"
+    },
+    "label_encoder.json": {
+      "path": "artifacts/preprocess/label_encoder.json",
+      "sha256": "7153cf73acfe96ff06205db7417d0513c1ae5b9493c219f5428b7296f5277675"
+    },
+    "feature_order.json": {
+      "path": "artifacts/preprocess/feature_order.json",
+      "sha256": "11d47a33d662703171bf8596e5af7f5b088c031374557764305c7cfeea6c5c88"
+    },
+    "train.parquet": {
+      "path": "data/processed/train.parquet",
+      "sha256": "c494089bb0cf9103fa323ba11c47d1c28dd62dde8707d42c28226c66260087d0"
+    },
+    "val.parquet": {
+      "path": "data/processed/val.parquet",
+      "sha256": "b91a5921bae221060eba19bcdc02c80b831df62f65cbca79bcd54756466acbbd"
+    }
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "pandas": "3.0.6",
+    "pyarrow": "27.0.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.16.0+cu132"
+  },
+  "elapsed_s": 712.7
+}
