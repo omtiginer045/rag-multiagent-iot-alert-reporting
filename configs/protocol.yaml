@@ -38,6 +38,31 @@ preprocessing:
 
 framework: pytorch   # dört modelde aynı çatı (TF Windows'ta native GPU desteklemiyor)
 models: [DNN, 1D-CNN, LSTM, GRU]
+
+# Aşama 06 denemesi: yalnız kodun ve donanımın çalıştığını gösterir. Buradaki model ayarları arama
+# uzayından elle seçilmiş örneklerdir; Random Search'ü etkilemez ve sonuç olarak raporlanmaz.
+smoke_test:
+  seed: 123
+  pilot_rows: {train: 100000, val: 20000}   # doğal sınıf dağılımı korunur, her sınıf bulunur
+  extreme_rows: 256                         # train'in en uç değerli satırlarıyla kararlılık kontrolü
+  learning_rate: 0.001
+  l2: 0.0
+  clipnorm: 1.0
+  batch_size: 256
+  eval_batch_size: 4096
+  benchmark: {batch_sizes: [64, 128, 256, 512, 1024], warmup_steps: 10, steps: 100}
+  configs:
+    template:                               # protokol Bölüm 06'daki başlangıç yapıları
+      DNN:    {units: [128, 64], activation: relu, batch_norm: false, dropout: 0.2}
+      1D-CNN: {filters: [64, 64], kernel: 3, dense: 64, activation: relu, batch_norm: false, dropout: 0.2}
+      LSTM:   {layers: 1, units: 64, dense: 64, activation: relu, batch_norm: false, dropout: 0.2}
+      GRU:    {layers: 1, units: 64, dense: 64, activation: relu, batch_norm: false, dropout: 0.2}
+    largest:                                # arama uzayının en büyük yapıları (süre ve bellek üst sınırı)
+      DNN:    {units: [512, 512, 512, 512], activation: gelu, batch_norm: true, dropout: 0.2}
+      1D-CNN: {filters: [256, 256, 256], kernel: 7, dense: 256, activation: gelu, batch_norm: true, dropout: 0.2}
+      LSTM:   {layers: 3, units: 256, dense: 256, activation: gelu, batch_norm: true, dropout: 0.2}
+      GRU:    {layers: 3, units: 256, dense: 256, activation: gelu, batch_norm: true, dropout: 0.2}
+
 random_search:
   seed: 123
   valid_trials_per_model: 100
@@ -47,6 +72,8 @@ random_search:
   max_epochs: 100
   patience: 12
   monitor: val_macro_f1
+  trial_timeout_h: 4
+  max_trainable_params: 5000000
 final_seeds: [11, 22, 33, 44, 55]
 
 alerts:

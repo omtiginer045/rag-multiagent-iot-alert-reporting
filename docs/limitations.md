@@ -84,7 +84,8 @@ StandardScaler uç değerlere duyarlıdır (run `preprocess_20261223T001444Z`, `
 - **Tekrarlı feature'lar:** `AVG`–`Tot size` ve `IPv`–`LLC` aynı istatistikleri verir, `ARP` `IPv`'nin tümleyeni görünür. Satır
   bazında denetlenmedi. 39 feature'ın bilgi içeriği 39 bağımsız ölçümden az olabilir.
 - **Durum:** Değerler kırpılmadı, dönüştürülmedi ve feature çıkarılmadı (protokol Bölüm 05). Dört model aynı girdiyi kullandığı
-  için karşılaştırma ortak koşullarda yapılır. `IAT` için danışman görüşü: `[TODO]`
+  için karşılaştırma ortak koşullarda yapılır. Danışman, `IAT` için protokole uyulmasını ve durumun
+  sınırlılık olarak yazılmasını onayladı (öğrenci aktarımı, 2026-12-23).
 
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)

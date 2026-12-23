@@ -50,7 +50,8 @@
   train'de 495–1.200 ölçekli değere ulaşır. Eğitim kararlılığı Aşama 06'daki denemede izlenecek.
 - **Tekrarlı görünen feature'lar:** `AVG` ile `Tot size` ve `IPv` ile `LLC` raporda aynı istatistikleri verir; `ARP` ile `IPv`
   ortalamalarının toplamı 1, ölçekleri aynıdır. Satır bazında eşitlik ayrıca denetlenmedi. Feature selection yapılmaz.
-- Bu bulgulara göre hiçbir işlem değiştirilmedi. `IAT` konusu danışmana sorulacak (`docs/limitations.md` L9).
+- Bu bulgulara göre hiçbir işlem değiştirilmedi. Danışman, `IAT` için protokole uyulmasını ve
+  durumun sınırlılık olarak yazılmasını onayladı (öğrenci aktarımı, 2026-12-23; `docs/limitations.md` L9).
 
 ## Kısıtlar
 

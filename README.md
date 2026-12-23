@@ -122,6 +122,20 @@ feature selection yoktur.
 Çıktılar: `artifacts/preprocess/` (imputer, scaler, etiket kodları, feature sırası), `results/05_preprocess/` (rapor, manifest)
 ve Git dışında `data/processed/` (train/val, float32 Parquet).
 
+## Aşama 06 — Model denemesi
+
+`src/models.py` dört modeli, `src/training.py` ortak eğitim yardımcılarını içerir. `src/smoke_test.py` modelleri küçük bir
+pilot veride dener, majority baseline'ı hesaplar, eğitim hızını ve GPU belleğini ölçer. Test seti okunmaz.
+
+```powershell
+# 1) 100k kesit üzerinde deneme
+.venv\Scripts\python src/smoke_test.py --preprocess-dir results/05_preprocess_sample --artifacts artifacts/preprocess_sample --allow-partial
+# 2) Tam veri
+.venv\Scripts\python src/smoke_test.py
+```
+
+Çıktılar: `results/06_models/` (model özetleri, baseline, hız tablosu, rapor). Pilot Macro-F1 değerleri sonuç değildir.
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.
