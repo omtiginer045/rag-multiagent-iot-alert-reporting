@@ -1,0 +1,18 @@
+Model: 1D-CNN
+Ayarlar: {'filters': [64, 64], 'kernel': 3, 'dense': 64, 'activation': 'relu', 'batch_norm': False, 'dropout': 0.2}
+Girdi: ['N', 39, 1] | Çıktı: ['N', 8]
+F ekseni feature sırasıdır, zaman adımı değildir (feature-axis baseline).
+
+katman        tür           çıktı şekli            parametre
+------------------------------------------------------------
+body.0        Conv1d        ['N', 64, 39]                256
+body.1        ReLU          ['N', 64, 39]                  0
+body.2        Conv1d        ['N', 64, 39]             12,352
+body.3        ReLU          ['N', 64, 39]                  0
+head.0        Linear        ['N', 64]                  4,160
+head.1        ReLU          ['N', 64]                      0
+dropout       Dropout       ['N', 64]                      0
+output        Linear        ['N', 8]                     520
+------------------------------------------------------------
+Eğitilebilir parametre: 17,288
+Çıktı 8 logit'tir; softmax CrossEntropyLoss içinde ve tahmin sırasında uygulanır.

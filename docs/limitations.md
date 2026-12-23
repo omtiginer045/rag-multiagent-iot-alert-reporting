@@ -81,6 +81,9 @@ StandardScaler uç değerlere duyarlıdır (run `preprocess_20261223T001444Z`, `
   ölçeklemeden sonra 0'a çok yakın, dar bir aralığa sıkışır. Modeller bu feature'dan çok az yararlanabilir; `IAT`'ın önemsiz
   olduğu sonucu çıkarılmaz.
 - **Seyrek feature'lar:** `SMTP`, `IRC`, `Telnet` gibi sütunlarda ölçekli değerler 1.000 dolayına çıkar; eğitimi etkileyebilir.
+- **Modellere etkisi (Aşama 06, run `smoke_20261223T123108Z`):** Bir epoch'luk pilot eğitimden sonra train'in en uç değerli
+  256 satırında loss DNN'de 13,38, 1D-CNN'de 17,61; LSTM'de 1,51, GRU'da 1,34 çıktı. Hepsi sonludur. Uç değerler dört modeli
+  eşit etkilemeyebilir. Bu satırlar uç değerleri için seçildi, veriyi temsil etmez; tek pilot koşudur.
 - **Tekrarlı feature'lar:** `AVG`–`Tot size` ve `IPv`–`LLC` aynı istatistikleri verir, `ARP` `IPv`'nin tümleyeni görünür. Satır
   bazında denetlenmedi. 39 feature'ın bilgi içeriği 39 bağımsız ölçümden az olabilir.
 - **Durum:** Değerler kırpılmadı, dönüştürülmedi ve feature çıkarılmadı (protokol Bölüm 05). Dört model aynı girdiyi kullandığı

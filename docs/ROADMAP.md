@@ -15,7 +15,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** | — |
-| 06 | Dört deep learning modeli | **Devam ediyor** | G2 |
+| 06 | Dört deep learning modeli | **Tamamlandı** | G2 |
 | 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
@@ -42,7 +42,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Konu | Etkilediği aşama | Durum |
 |---|---|---|
-| Random Search bütçesi (full veride ~460 eğitim çok uzun; alt örnekle tuning önerisi) | 07 | Cevap bekleniyor |
+| Random Search bütçesi (tam veride tahmini 56–65 gün; alt örnekle tuning önerisi, `results/06_models/stage_report.md`) | 07 | Cevap bekleniyor |
 | GPU sunucusu erişimi | 07–08 | Cevap bekleniyor |
 | İkinci kör değerlendirici | 14 | Cevap bekleniyor |
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
@@ -113,11 +113,11 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `artifacts/preprocess/imputer.pkl`, `scaler.pkl`, `label_encoder.json`, `feature_order.json`, işlenmiş Parquet dosyaları (Git dışında), `results/05_preprocess/stage_report.md`
 
-## 06 — Dört deep learning modeli · **Devam ediyor**
+## 06 — Dört deep learning modeli · **Tamamlandı**
 
-- ☐ Dört model çalışıyor; model summary dosyaları hazır.
-- ☐ Softmax ve loss uyumlu.
-- ☐ Gerçek zaman serisi bulunmuyorsa sınırlama açık.
+- ☑ Dört model çalışıyor; model summary dosyaları hazır (run `smoke_20261223T123108Z`).
+- ☑ Softmax ve loss uyumlu.
+- ☑ Gerçek zaman serisi bulunmuyorsa sınırlama açık (`docs/limitations.md` L3).
 
 **Üretilecek dosyalar:** `src/models.py` (PyTorch), `results/06_models/model_summaries/*.txt`, `smoke_test.json`, `majority_baseline.json`, `results/06_models/stage_report.md`
 
