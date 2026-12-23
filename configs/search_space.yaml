@@ -1,8 +1,9 @@
 # Aşama 07 Random Search arama uzayı (protokol Bölüm 07). Bütçe ve seed'ler: configs/protocol.yaml -> random_search.
+# Batch size listesi v2 bütçesiyle 512 ve 1024'e daraltıldı (onay 2026-12-23, docs/deviation_log.csv); diğer listeler aynıdır.
 # Uzay koşulludur: her model yalnız kendi parametrelerini örnekler. Arama başladıktan sonra değiştirilmez.
 common:
   learning_rate: {log_uniform: [1.0e-5, 5.0e-3]}
-  batch_size: [64, 128, 256, 512, 1024]
+  batch_size: [512, 1024]                # protokol: 64, 128, 256, 512, 1024
   dropout: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
   l2: [0.0, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3]
   activation: [relu, gelu, elu]          # Dense/Conv; LSTM/GRU iç aktivasyonları tanh ve sigmoid sabit

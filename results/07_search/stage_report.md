@@ -8,21 +8,21 @@
 |---|---|
 | Run ID | — |
 | Git commit | — |
-| Ön işleme | `preprocess_20261223T001444Z` |
+| Ön işleme (v2) | — |
 | Cihaz | — |
 | Toplam deneme süresi | — |
 | Ayrıntılı çıktı | `results/07_search/` |
 
 ## Yöntem
 
-- **Arama verisi:** train'in %5'i ve validation'ın %10'u; sınıf oranları korunur, seed 123, dört modelde aynı. Danışman onaylı
-  sapma (`docs/deviation_log.csv`, `docs/limitations.md` L10). Test okunmaz.
-- **Arama uzayı:** `configs/search_space.yaml` (protokol Bölüm 07 tablosu). Aday listesi sonuç görülmeden üretilir
+- **Arama verisi:** v2 train'in %20'si (sınıf oranları korunan alt örnek, seed 123, dört modelde aynı) ve validation'ın tamamı.
+  Onaylı sapma (`docs/deviation_log.csv`, `docs/limitations.md` L10). Test okunmaz.
+- **Arama uzayı:** `configs/search_space.yaml` (protokol Bölüm 07 tablosu; batch size yalnız 512 ve 1024). Aday listesi sonuç görülmeden üretilir
   (`candidates.json`).
-- **Bütçe:** mimari başına 100 geçerli konfigürasyon, en çok 150 çekim, arama seed'i 123.
-- **Eğitim:** en çok 100 epoch, patience 12, deneme başına 4 saat; ölçüt tuning validation'ın tamamından Macro-F1.
+- **Bütçe:** mimari başına 20 geçerli konfigürasyon (protokol: 100), en çok 150 çekim, arama seed'i 123.
+- **Eğitim:** en çok 30 epoch, patience 5 (protokol: 100 ve 12), deneme başına 4 saat; ölçüt validation'ın tamamından Macro-F1.
 - **Başarısız denemeler:** NaN/Inf, bellek hatası ve süre aşımı skorsuz kaydedilir, gizlenmez.
-- **Seçim:** en iyi 5 aday 124 ve 125 seed'leriyle yeniden eğitilir. Üç eğitimin bütün validation'daki ortalama Macro-F1'i
+- **Seçim:** en iyi 5 aday 124 ve 125 seed'leriyle yeniden eğitilir. Üç eğitimin ortalama validation Macro-F1'i
   esas alınır; eşitlikte az parametre, sonra küçük trial_id. Üç eğitiminden biri başarısız olan aday seçilemez.
 
 Protokolde yazmayan ve sonuç görülmeden belirlenen kurallar: katman/blok boyutları ayrı ayrı seçilir; 1D-CNN'de kernel bütün

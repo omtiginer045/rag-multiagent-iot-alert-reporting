@@ -18,17 +18,17 @@ devam eder; yalnız yarım kalan deneme baştan eğitilir.
 Akış (her model için):
   1. Aday listesi baştan, sonuç görülmeden üretilir (en çok 150 çekim). Tekrar eden ya da parametre sınırını aşan
      aday eğitilmez, "invalid" olarak kaydedilir.
-  2. Adaylar sırayla, sıfırdan, eğitim seed'i 123 ile eğitilir; 100 geçerli denemeye ulaşınca durulur.
-     Her epoch sonunda Macro-F1 bütün tuning validation satırlarından hesaplanır; early stopping buna göredir.
+  2. Adaylar sırayla, sıfırdan, eğitim seed'i 123 ile eğitilir; model başına 20 geçerli denemeye ulaşınca durulur.
+     Her epoch sonunda Macro-F1 bütün validation satırlarından hesaplanır; early stopping buna göredir.
      NaN/Inf, bellek hatası ve süre aşımı başarısız sayılır, skoru boş bırakılır ve kaydedilir.
      Süre sınırına epoch sonunda bakılır.
   3. En iyi 5 aday iki ek seed (124, 125) ile yeniden eğitilir.
-  4. Bu 15 eğitimin en iyi epoch ağırlıkları BÜTÜN validation'da değerlendirilir.
-  5. Seçim: üç eğitimin ortalama validation Macro-F1'i; eşitlikte az parametre, sonra küçük trial_id.
+  4. Seçim: üç eğitimin ortalama validation Macro-F1'i; eşitlikte az parametre, sonra küçük trial_id.
      Üç eğitiminden biri başarısız olan aday seçilemez.
 Dört model de bitince configs/best_params.json yazılır. Bu dosya varken betik yeni arama YAPMAZ.
 
-Arama verisi: train'in ve validation'ın sınıf oranları korunan sabit alt örneği (danışman onayı, 2026-12-23).
+Arama verisi: v2 train'in %20'si (sınıf oranları korunan sabit alt örnek, dört modelde aynı) ve validation'ın tamamı.
+Bütçe ve veri oranı onaylı sapmadır (2026-12-23, docs/deviation_log.csv).
 
 Çıktılar (results/07_search/): search_state.json (devam kaydı), search_trials.csv, epoch_log.csv, candidates.json,
 search_report.md; figures/F3_random_search.png ve .pdf. Checkpoint'ler Git dışında: data/interim/07_search/.
@@ -54,8 +54,7 @@ from split_data import git, hardware, sha256_file
 
 FAILED = ("non_finite", "oom", "timeout")          # eğitildi ama geçerli skor üretmedi
 CSV_COLUMNS = ["model", "trial_id", "phase", "seed", "hyperparameters", "n_params", "status", "error", "best_epoch",
-               "epochs_run", "stopped_by", "val_macro_f1", "val_loss", "val_macro_f1_full", "val_loss_full",
-               "duration_s", "git_commit", "finished_at_utc"]
+               "epochs_run", "stopped_by", "val_macro_f1", "val_loss", "duration_s", "git_commit", "finished_at_utc"]
 
 
 class TrialTimeout(Exception):
@@ -124,36 +123,33 @@ def first_runs(name, runs, rs, status="ok"):
 
 
 def top_trials(name, runs, rs):
-    """İlk taramanın en iyi adayları: tuning validation Macro-F1; eşitlikte az parametre, sonra trial_id."""
+    """İlk taramanın en iyi adayları: validation Macro-F1; eşitlikte az parametre, sonra trial_id."""
     ranked = sorted(first_runs(name, runs, rs), key=lambda r: (-r["val_macro_f1"], r["n_params"], r["trial_id"]))
     return ranked[:rs["rerun_top_k"]]
 
 
 def next_task(name, candidates, runs, rs):
-    """Kayıtlara bakarak bu modelin sıradaki işini döner; iş kalmadıysa None. Devam etme mantığı yalnız buradadır."""
+    """Kayıtlara bakarak bu modelin sıradaki eğitimini (aday, seed) döner; iş kalmadıysa None. Devam etme mantığı yalnız buradadır."""
     seen = {(r["trial_id"], r["seed"]) for r in runs if r["model"] == name}
     by_id = {c["trial_id"]: c for c in candidates[name]}
     if len(first_runs(name, runs, rs)) < rs["valid_trials_per_model"]:
         for c in candidates[name]:
             if (c["trial_id"], rs["seed"]) not in seen:
-                return "train", c, rs["seed"]
+                return c, rs["seed"]
     top_ids = [r["trial_id"] for r in top_trials(name, runs, rs)]
     for trial_id in top_ids:
         for seed in rs["rerun_seeds"]:
             if (trial_id, seed) not in seen:
-                return "train", by_id[trial_id], seed
-    for r in runs:
-        if r["model"] == name and r["trial_id"] in top_ids and r["status"] == "ok" and r["val_macro_f1_full"] is None:
-            return "full", r, None
+                return by_id[trial_id], seed
     return None
 
 
 def rank_finalists(name, runs, rs):
-    """En iyi adayların üç eğitiminin bütün validation'daki ortalaması; sıralama seçim kuralına göredir."""
+    """En iyi adayların üç eğitiminin validation Macro-F1 ortalaması; sıralama seçim kuralına göredir."""
     need, rows = 1 + len(rs["rerun_seeds"]), []
     for t in top_trials(name, runs, rs):
         group = [r for r in runs if r["model"] == name and r["trial_id"] == t["trial_id"] and r["status"] == "ok"]
-        scores = [r["val_macro_f1_full"] for r in group]
+        scores = [r["val_macro_f1"] for r in group]
         rows.append({"model": name, "trial_id": t["trial_id"], "n_params": t["n_params"], "ok_runs": len(group),
                      "eligible": len(group) == need, "mean_val_macro_f1": float(np.mean(scores)),
                      "sd_val_macro_f1": float(np.std(scores, ddof=1)) if len(scores) > 1 else None,
@@ -237,7 +233,7 @@ def keep_awake():
 
 # ----------------------------------------------------------------------------- figür
 def draw_figure(runs, names, best, rs, stem):
-    """F3: deneme sırası -> tuning validation Macro-F1. Başarısız denemeler skorsuz olarak altta işaretlenir."""
+    """F3: deneme sırası -> validation Macro-F1. Başarısız denemeler skorsuz olarak altta işaretlenir."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -270,7 +266,7 @@ def draw_figure(runs, names, best, rs, stem):
                         mark("x", muted, 5, "Failed trial (no score)")],
                loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.supxlabel("Trial", fontsize=9, color=muted)
-    fig.supylabel("Validation Macro-F1 (tuning subset)", fontsize=9, color=muted)
+    fig.supylabel("Validation Macro-F1", fontsize=9, color=muted)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     os.makedirs(os.path.dirname(stem), exist_ok=True)
     fig.savefig(stem + ".png", dpi=400, bbox_inches="tight")
@@ -290,7 +286,7 @@ def main():
     ap.add_argument("--allow-partial", action="store_true", help="Kesit verisinde küçültülmüş bütçeyle dene.")
     ap.add_argument("--restart", action="store_true", help="Yalnız kesit denemesinde: eski deneme kaydını silip baştan başla.")
     ap.add_argument("--accept-shortfall", action="store_true",
-                    help="100 geçerli denemeye ulaşılamadıysa yine de seçim yap (yalnız danışman kararından sonra).")
+                    help="Hedeflenen geçerli deneme sayısına ulaşılamadıysa yine de seçim yap (yalnız danışman kararından sonra).")
     args = ap.parse_args()
     t0 = time.time()
     lap = lambda: f"({(time.time() - t0) / 60:,.0f} dk)"
@@ -301,9 +297,8 @@ def main():
     if missing:
         sys.exit(f"[HATA] Eksik paket: {missing}. Komutu .venv\\Scripts\\python ile çalıştır.")
     import pyarrow.parquet as pq
-    from training import evaluate, predict_logits
+    import training                                # torch'tan önce: deterministik CUDA ayarını yapar
     import torch
-    from models import build_model
 
     if args.device == "cuda" and not torch.cuda.is_available():
         sys.exit("[HATA] GPU görünmüyor. Sürücüyü kontrol et.")
@@ -318,6 +313,8 @@ def main():
         rs.update(sample_budget)
     if rs["monitor"] != "val_macro_f1":
         sys.exit("[HATA] Bu betik yalnız val_macro_f1 ile seçim yapar.")
+    if rs["tuning_data"]["val_fraction"] != 1.0:
+        sys.exit("[HATA] Onaylı karar: arama validation'ın tamamını kullanır (val_fraction: 1.0).")
     chosen_models = args.models or names
     if set(chosen_models) - set(names):
         sys.exit(f"[HATA] Bilinmeyen model: {set(chosen_models) - set(names)}. Seçenekler: {names}")
@@ -399,15 +396,13 @@ def main():
     print("[3/4] Denemeler (durdurmak için Ctrl+C; biten denemeler kayıtlıdır)...")
     keep_awake()
     ckpt = lambda name, trial_id, seed: os.path.join(ckpt_dir, f"{name}_t{trial_id:03d}_s{seed}.pt")
-    full_val = None
 
     def train_task(name, cand, seed):
         hp = cand["hyperparameters"]
         record = {"model": name, "trial_id": cand["trial_id"], "phase": "search" if seed == rs["seed"] else "rerun",
                   "seed": seed, "hyperparameters": hp, "n_params": cand["n_params"], "status": "ok", "error": "",
                   "best_epoch": None, "epochs_run": 0, "stopped_by": "", "val_macro_f1": None, "val_loss": None,
-                  "val_macro_f1_full": None, "val_loss_full": None, "duration_s": 0.0, "git_commit": commit,
-                  "finished_at_utc": "", "epochs": []}
+                  "duration_s": 0.0, "git_commit": commit, "finished_at_utc": "", "epochs": []}
         label, t1 = f"      {name} deneme {cand['trial_id']:>3} (seed {seed})", time.perf_counter()
         if cand["reject"]:
             record.update(status="invalid", error=cand["reject"])
@@ -444,25 +439,6 @@ def main():
         print(f"\r{label}: {result}, {record['duration_s'] / 60:.1f} dk | "
               f"geçerli {n_ok}/{rs['valid_trials_per_model']}{eta}".ljust(110))
 
-    def full_validation_task(run):
-        nonlocal full_val
-        if full_val is None:
-            (X, y), _ = load_rows(pq, path["val"], features, np.arange(man["n_rows"]["val"]))
-            full_val = torch.from_numpy(X), torch.from_numpy(y)
-        name = run["model"]
-        saved = torch.load(ckpt(name, run["trial_id"], run["seed"]), map_location=device, weights_only=True)
-        if saved["config"] != run["hyperparameters"]["model"] or saved["best_epoch"] != run["best_epoch"]:
-            sys.exit(f"[DUR] {name} deneme {run['trial_id']}: checkpoint kayıtla uyuşmuyor.")
-        model = build_model(name, saved["config"], n_feat, k).to(device)
-        model.load_state_dict(saved["state_dict"])
-        score = evaluate(predict_logits(model, name, full_val[0], rs["eval_batch_size"], device), full_val[1], k)
-        if not np.isfinite([score["loss"], score["macro_f1"]]).all():
-            sys.exit(f"[DUR] {name} deneme {run['trial_id']}: bütün validation'da skor sonlu değil.")
-        run.update(val_macro_f1_full=round(score["macro_f1"], 6), val_loss_full=round(score["loss"], 6))
-        save_state(state, out("search_state.json"))
-        print(f"      {name} deneme {run['trial_id']:>3} (seed {run['seed']}): "
-              f"bütün validation Macro-F1 {score['macro_f1']:.4f} {lap()}")
-
     try:
         for name in chosen_models:
             while (task := next_task(name, candidates, runs, rs)) is not None:
@@ -470,8 +446,7 @@ def main():
                     export_tables(state, names, out)
                     print(f"[ARA] {args.hours} saat doldu; {len(runs)} deneme kayıtlı. Aynı komutla devam eder.")
                     return
-                kind, item, seed = task
-                train_task(name, item, seed) if kind == "train" else full_validation_task(item)
+                train_task(name, *task)
             print(f"      {name}: tamamlandı {lap()}")
     except KeyboardInterrupt:
         print(f"\n[ARA] Durduruldu; {len(runs)} deneme kayıtlı. Aynı komutla devam eder "
@@ -525,7 +500,7 @@ def main():
         "## Bütçe ve başarısız denemeler", "", md(overview), "",
         "drawn: çekilen aday; valid: geçerli deneme; invalid: eğitilmeyen aday. non_finite, oom, timeout: başarısız "
         "ilk tarama denemeleri. hit_max_epochs: early stopping olmadan epoch sınırına ulaşan eğitimler.", "",
-        "## En iyi adaylar (bütün validation, üç eğitim seed'i)", "", md(tops), "",
+        "## En iyi adaylar (üç eğitim seed'i)", "", md(tops), "",
         "Seçim kuralı: üç eğitimin ortalama validation Macro-F1'i; eşitlikte az parametre, sonra küçük trial_id.", "",
         "## Seçilen ayarlar", "", md(chosen), "",
         "## Arama verisinin sınıf sayıları", "", md(pd.DataFrame(counts).rename_axis("class").reset_index()), "",
@@ -539,7 +514,7 @@ def main():
         "git_commit": commit, "partial": man["partial"], "test_read": False, "preprocess_run_id": man["run_id"],
         "split_hash": man["split_hash"], "tuning_data_sha256": settings["tuning_data_sha256"],
         "search_trials_sha256": sha256_file(out("search_trials.csv")),
-        "selection_rule": "mean val_macro_f1 of 3 tuning runs on full validation; ties: fewer params, then trial_id",
+        "selection_rule": "mean val_macro_f1 of 3 tuning runs (seeds 123, 124, 125) on full validation; ties: fewer params, then trial_id",
         "accepted_shortfall": short,
         "models": {n: {"trial_id": best[n]["trial_id"], "config": hp_of[n]["model"], "training": hp_of[n]["train"],
                        "n_params": best[n]["n_params"], "mean_val_macro_f1": round(best[n]["mean_val_macro_f1"], 6),

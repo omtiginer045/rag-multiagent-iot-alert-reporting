@@ -154,13 +154,13 @@ pilot veride dener, majority baseline'ı hesaplar, eğitim hızını ve GPU bell
 
 ## Aşama 07 — Random Search
 
-`src/random_search.py` her model için 100 geçerli konfigürasyon dener, en iyi 5 adayı iki ek seed ile yeniden eğitir ve seçimi
-bütün validation'da yapar. Arama uzayı `configs/search_space.yaml`, bütçe `configs/protocol.yaml` içindedir. Test seti okunmaz.
+`src/random_search.py` v2 train'in %20'si ve validation'ın tamamıyla her model için 20 geçerli konfigürasyon dener. En iyi 5 adayı
+iki ek seed ile yeniden eğitir ve ortalama validation Macro-F1'e göre seçer. v2 ön işlemesi bitmeden çalıştırılmaz. Arama uzayı `configs/search_space.yaml`, bütçe `configs/protocol.yaml` içindedir. Test seti okunmaz.
 
 ```powershell
 # 1) 100k kesit üzerinde deneme (küçültülmüş bütçe)
 .venv\Scripts\python src/random_search.py --preprocess-dir results/05_preprocess_v2_sample --artifacts artifacts/preprocess_v2_sample --allow-partial
-# 2) Tam arama (günler sürer)
+# 2) Tam arama
 .venv\Scripts\python src/random_search.py
 ```
 

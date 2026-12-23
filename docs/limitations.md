@@ -93,14 +93,19 @@ StandardScaler uç değerlere duyarlıdır (run `preprocess_20261223T001444Z`, `
   için karşılaştırma ortak koşullarda yapılır. Danışman, `IAT` için protokole uyulmasını ve durumun
   sınırlılık olarak yazılmasını onayladı (öğrenci aktarımı, 2026-12-23).
 
-### L10 — Hiperparametre araması alt örnekte yapılır (Aşama 07)
-Donanım nedeniyle arama train'in %5'i ve validation'ın %10'u ile yapılır (danışman onayı, öğrenci aktarımı, 2026-12-23).
-Alt örnek sınıf oranlarını korur, bir kez seçilir ve dört modelde aynıdır.
-- Alt örnekte en iyi çıkan ayar tam veride en iyi olmayabilir; learning rate, batch size ve düzenlileştirme veri miktarına
-  duyarlı olabilir. Daha büyük modeller az veride olduğundan zayıf görünebilir.
-- Seyrek sınıflarda satır azdır: validation alt örneğinde yaklaşık 188 Brute Force ve 357 Web-Based satırı kalır. İlk tarama
-  Macro-F1'i bu sınıflarda oynaktır. En iyi 5 aday bu yüzden bütün validation'da ve üç eğitim seed'iyle değerlendirilir.
-- 4 saatlik deneme sınırı yavaş ayarları (küçük batch, büyük LSTM/GRU) eleyebilir. Süresi dolan denemeler raporlanır.
+### L10 — Hiperparametre araması daraltılmış bütçeyle yapılır (Aşama 07)
+Donanım nedeniyle arama v2 train'in %20'si ve validation'ın tamamıyla yapılır; model başına 20 geçerli deneme, batch 512/1024,
+en çok 30 epoch, patience 5 (onaylı sapma, öğrenci aktarımı, 2026-12-23). Alt örnek sınıf oranlarını korur, bir kez seçilir ve dört
+modelde aynıdır. Bütçe dört modelde eşittir ve arama başlamadan belirlenmiştir.
+- **Az deneme:** Protokoldeki 100 yerine 20 konfigürasyon denenir. Bulunan ayar arama uzayının en iyisi sayılmaz; modeller
+  arasındaki küçük farklar aramanın şansından kaynaklanabilir. "En iyi ayar" yerine "bu bütçede seçilen ayar" denir.
+- **Batch size:** 64, 128 ve 256 denenmez; bu değerlerin daha iyi sonuç verip vermeyeceği bilinmez.
+- **Kısa eğitim:** Düşük learning rate'li denemeler 30 epoch'ta tamamlanmayabilir ve olduğundan zayıf görünebilir. Epoch sınırına
+  ulaşan deneme sayısı raporlanır.
+- **Alt örnek:** %20 veride seçilen ayar, train'in tamamında en iyi olmayabilir. Alt örnekte beklenen Brute Force satırı yaklaşık
+  1.750, Web-Based yaklaşık 3.330'dur (kesin sayılar arama raporunda).
+- **Validation'ın yeniden kullanımı:** Early stopping ve seçim aynı validation'da yapılır; seçilen ayarların validation skoru iyimserdir.
+  Başarım yalnız G3'ten sonra açılacak test ile raporlanır.
 
 ### L11 — Çoğunluk sınıfları azaltıldı, dağılım doğal değildir (veri sürümü v2)
 DDoS (32.536.197), DoS (7.746.554) ve Mirai (2.521.731) split'ten önce 500.000'er satıra indirilir. Diğer sınıflar aynen kalır.

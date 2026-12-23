@@ -19,7 +19,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 04 | %70 / %15 / %15 bölme ve leakage | v1 tamamlandı · v2 bekliyor | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | v1 tamamlandı · v2 bekliyor | — |
 | 06 | Dört deep learning modeli | Tamamlandı · v2 majority baseline bekliyor | G2 |
-| 07 | Random Search ve hiperparametre seçimi | Kod hazır · bütçe ve v2 verisi bekleniyor | **G2** |
+| 07 | Random Search ve hiperparametre seçimi | Kod ve bütçe hazır · v2 ön işlemesi bekleniyor | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
@@ -45,9 +45,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Konu | Etkilediği aşama | Durum |
 |---|---|---|
-| Random Search bütçesi (`results/06_models/stage_report.md`, seçenek C) | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): train %5, validation %10, mimari başına 100 konfigürasyon |
+| Random Search bütçesi, v1 verisi için (`results/06_models/stage_report.md`, seçenek C) | 07 | Onaylanmıştı (2026-12-23); v2 bütçesi yerine geçti, hiç uygulanmadı |
 | Veri azaltma: DDoS, DoS ve Mirai 500.000'er satır (veri sürümü v2) | 03–05 | Onaylandı (2026-12-23, öğrenci aktarımı) |
-| Yeni arama bütçesi: 20 ayar, batch 512/1024, 30 epoch, patience 5 (cevaba kadar `protocol.yaml` değişmez, arama çalıştırılmaz) | 07 | Cevap bekleniyor |
+| v2 arama bütçesi: train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok 30 epoch, patience 5 | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): Furkan Hoca onayladı; Prof. Dr. İstanbullu, Furkan Hoca'nın kararlarını onayladığını belirtti |
 | GPU sunucusu erişimi (20 final eğitim) | 08 | Cevap bekleniyor |
 | İkinci kör değerlendirici | 14 | Cevap bekleniyor |
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
@@ -140,8 +140,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 ## 07 — Random Search ve hiperparametre seçimi · **Devam ediyor**
 
-> Bütçe onaylandı (2026-12-23): arama train'in %5'i ve validation'ın %10'u ile yapılır; en iyi 5 aday bütün validation'da
-> değerlendirilir. `src/random_search.py` yazıldı (yalnız sözdizimi kontrolü); öğrenci çalıştıracak.
+> v2 bütçesi onaylandı (2026-12-23): train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok
+> 30 epoch, patience 5; en iyi 5 aday iki ek seed ile tekrarlanır. `src/random_search.py` buna göre güncellendi.
+> **Arama, v2 audit, split ve ön işleme bitmeden çalıştırılmaz.**
 
 - ☐ Her mimari eşit arama bütçesi aldı; tüm değerler sonlu ve sınırlandırılmış.
 - ☐ Tuning sadece train/validation kullandı.

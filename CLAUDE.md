@@ -58,7 +58,6 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 
 | Konu | Etkilediği aşama |
 |---|---|
-| Yeni Random Search bütçesi (20 ayar, batch 512/1024, 30 epoch, patience 5) ve v2'de arama verisi oranı (train %5, validation %10 v1 için onaylanmıştı); cevaba kadar `protocol.yaml`'daki bütçe değişmez, arama çalıştırılmaz | 07 |
 | v2 audit ve split'inin yeniden sunulması (G1 onayı v1 içindi) | 04–05 |
 | GPU sunucusu erişimi | 08 |
 | İkinci kör değerlendirici | 14 |
