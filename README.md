@@ -136,6 +136,21 @@ pilot veride dener, majority baseline'ı hesaplar, eğitim hızını ve GPU bell
 
 Çıktılar: `results/06_models/` (model özetleri, baseline, hız tablosu, rapor). Pilot Macro-F1 değerleri sonuç değildir.
 
+## Aşama 07 — Random Search
+
+`src/random_search.py` her model için 100 geçerli konfigürasyon dener, en iyi 5 adayı iki ek seed ile yeniden eğitir ve seçimi
+bütün validation'da yapar. Arama uzayı `configs/search_space.yaml`, bütçe `configs/protocol.yaml` içindedir. Test seti okunmaz.
+
+```powershell
+# 1) 100k kesit üzerinde deneme (küçültülmüş bütçe)
+.venv\Scripts\python src/random_search.py --preprocess-dir results/05_preprocess_sample --artifacts artifacts/preprocess_sample --allow-partial
+# 2) Tam arama (günler sürer)
+.venv\Scripts\python src/random_search.py
+```
+
+Arama Ctrl+C ile durdurulabilir; aynı komut kaldığı yerden devam eder. `--hours 10` süre sınırı koyar, `--models DNN` tek modeli
+arar. `results/07_search/search_state.json` silinmez: devam kaydı odur. Seçim `configs/best_params.json` ile dondurulur.
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

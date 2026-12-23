@@ -75,7 +75,9 @@ Tam veri için tahmin (31.513.461 train, 6.752.887 validation satırı). Tablonu
   sığmaz**. Protokole göre süresi dolan deneme başarısız sayılır; tam veriyle arama büyük modelleri ve küçük batch'leri
   baştan eler.
 
-## Random Search bütçesi (danışman kararı bekleniyor)
+## Random Search bütçesi
+
+**Karar:** Danışman C seçeneğini onayladı (öğrenci aktarımı, 2026-12-23).
 
 Tahmin, mimari başına 110 eğitim (100 konfigürasyon + en iyi 5'in iki ek seed'i) içindir. Ölçülen 10 ayarın ortalama süresi
 kullanıldı, her eğitim 4 saatle sınırlandı. Kaç epoch gerekeceği bilinmediği için 13 ve 30 epoch varsayıldı.
@@ -89,7 +91,9 @@ kullanıldı, her eğitim 4 saatle sınırlandı. Kaç epoch gerekeceği bilinme
 
 - Önerilen C'de alt örnek bir kez, sınıf oranları korunarak seçilir ve dört modelde aynıdır. %5 train'de yaklaşık 440 Brute
   Force ve 830 Web-Based satırı kalır. En iyi 5 aday bütün validation'da değerlendirilir; 20 final eğitim tam train ile yapılır.
-- A dışındaki seçenekler protokolden sapmadır; danışman onaylarsa `docs/deviation_log.csv`'ye yazılır.
+- Epoch sayısı 30'u aşarsa C de uzar: ortalama 60 epoch'ta yaklaşık 29 gün, 100 epoch'ta 42 gün. Gerçek süre aramanın ilk
+  denemelerinden izlenir.
+- A dışındaki seçenekler protokolden sapmadır; seçilen C `docs/deviation_log.csv`'ye yazıldı.
 - 20 final eğitim (Aşama 08) bu sürelere dahil değildir. Seçilecek ayara göre 30 epoch'ta yaklaşık 170–520 saat sürebilir.
 
 ## Kısıtlar

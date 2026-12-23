@@ -90,10 +90,18 @@ StandardScaler uç değerlere duyarlıdır (run `preprocess_20261223T001444Z`, `
   için karşılaştırma ortak koşullarda yapılır. Danışman, `IAT` için protokole uyulmasını ve durumun
   sınırlılık olarak yazılmasını onayladı (öğrenci aktarımı, 2026-12-23).
 
+### L10 — Hiperparametre araması alt örnekte yapılır (Aşama 07)
+Donanım nedeniyle arama train'in %5'i ve validation'ın %10'u ile yapılır (danışman onayı, öğrenci aktarımı, 2026-12-23).
+Alt örnek sınıf oranlarını korur, bir kez seçilir ve dört modelde aynıdır.
+- Alt örnekte en iyi çıkan ayar tam veride en iyi olmayabilir; learning rate, batch size ve düzenlileştirme veri miktarına
+  duyarlı olabilir. Daha büyük modeller az veride olduğundan zayıf görünebilir.
+- Seyrek sınıflarda satır azdır: validation alt örneğinde yaklaşık 188 Brute Force ve 357 Web-Based satırı kalır. İlk tarama
+  Macro-F1'i bu sınıflarda oynaktır. En iyi 5 aday bu yüzden bütün validation'da ve üç eğitim seed'iyle değerlendirilir.
+- 4 saatlik deneme sınırı yavaş ayarları (küçük batch, büyük LSTM/GRU) eleyebilir. Süresi dolan denemeler raporlanır.
+
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)
 - Aşama 05: aşırı sınıf dengesizliği (Web-Based %0,053; Brute Force %0,028), yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
-- Aşama 07: Random Search bütçesi / alt örnekle tuning (danışman kararına göre) — `[TODO]`
 - Aşama 08: GPU kaynaklı nondeterminism — `[TODO]`
 - Aşama 11: 2023 trafiği ile güncel CVE bilgisi arasındaki zaman farkı — `[TODO]`
 - Aşama 12: ücretsiz API kota/model erişim değişkenliği; API seed desteği yoksa determinism iddiası yok — `[TODO]`
