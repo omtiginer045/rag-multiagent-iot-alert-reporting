@@ -8,7 +8,7 @@
 |---|---|
 | Run ID | — |
 | Git commit | — |
-| Ön işleme (v2) | — |
+| Ön işleme (v2) | `preprocess_20261223T150846Z` |
 | Cihaz | — |
 | Toplam deneme süresi | — |
 | Ayrıntılı çıktı | `results/07_search/` |

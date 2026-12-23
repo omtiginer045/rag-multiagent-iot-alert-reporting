@@ -1,6 +1,6 @@
 # Veri sürümü v2 — Aşama 03–05 tekrarı: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. `—` alanları öğrencinin koşularından sonra doldurulur.
+> AI yardımıyla yazıldı; ölçülen sayılar öğrencinin çalıştırdığı koşulardan alındı.
 
 ## Karar
 
@@ -21,7 +21,7 @@ aktarımı, 2026-12-23). Protokol Bölüm 05'ten sapmadır (`docs/deviation_log.
 | Split | `split_20261223T150055Z` | `8567c51` (commit edilmemiş değişiklik yok) | 15,0 s |
 | Near-duplicate | `neardup_20261223T150340Z` | `8567c51` (commit edilmemiş değişiklik yok) | 105,5 s |
 | Ön işleme | `preprocess_20261223T150846Z` | `4ab82a8` (commit edilmemiş değişiklik yok) | 42,8 s |
-| Majority baseline | — | — | — |
+| Model denemesi ve majority baseline | `smoke_20261223T152718Z` | `fbf39e3` (commit edilmemiş değişiklik yok) | 99,9 s |
 
 ## Satır sayıları
 
@@ -62,13 +62,23 @@ Split hash: `b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67`. 
 | Test satırlarının train'de near-duplicate'i (3 basamak) | %75,86 | %24,78 (138.074) |
 | Aynı ölçüm, 4 basamak | %45,48 | %9,72 |
 | Train'de eşi olmayan test satırı (3 basamak) | %24,14 | %75,22 (419.140) |
-| Majority baseline Macro-F1 (validation) | 0,1049 | — |
+| Majority baseline Macro-F1 (validation) | 0,1049 | 0,0551 |
+| Majority baseline accuracy (validation) | 0,7227 (hep DDoS) | 0,2830 (hep Benign) |
 
 Audit'in okuduğu CSV'nin SHA-256 değeri azaltma raporundakiyle aynıdır. Çelişkili grupların %96,91'i (36.836) DDoS + DoS'tur.
 Duplicate ve çelişki oranları, satırlar seyreltildiği için düştü: bir grubun kopyalarının çoğu seçilmedi. Bu, DDoS ile DoS'un
 kaynak veride daha iyi ayrıldığını göstermez.
 
 v1'de onaylanan kurallar (çelişkili ve aynı etiketli duplicate'leri silmeden aynı gruba atama, median imputation) aynen uygulanır.
+
+## Model denemesi ve arama süresi
+
+Dört model v2 verisinde bütün teknik kontrollerden geçti; bellek kullanımı en çok 1.212 MB. Pilot Macro-F1 değerleri sonuç
+değildir. Baseline v1'den farklıdır, çünkü en kalabalık sınıf artık Benign'dir.
+
+Random Search için tahmini toplam süre (dört model, model başına 20 deneme + 10 tekrar eğitim, batch 512/1024 hızlarının
+ortalaması): eğitimler ortalama 15 epoch sürerse yaklaşık 11 saat, hepsi 30 epoch sürerse yaklaşık 22 saat. Bütün adaylar en büyük
+model olursa üst sınır yaklaşık 38 saattir. Kısa hız ölçümünden hesaplandı.
 
 ## Kontrol listesi
 

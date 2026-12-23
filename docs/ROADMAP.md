@@ -18,8 +18,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** (v1 ve v2) | G1 |
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (v1 ve v2) | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
-| 06 | Dört deep learning modeli | Tamamlandı · v2 majority baseline bekliyor | G2 |
-| 07 | Random Search ve hiperparametre seçimi | Kod ve bütçe hazır · v2 ön işlemesi bekleniyor | **G2** |
+| 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
+| 07 | Random Search ve hiperparametre seçimi | **Sırada** · kod, bütçe ve v2 verisi hazır | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
@@ -99,9 +99,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 - ☑ v2 split'i yapıldı: üç set arasında ID ve feature hash kesişimi sıfır, her sınıf her sette var (run `split_20261223T150055Z`).
 - ☑ v2 near-duplicate denetimi yapıldı (run `neardup_20261223T150340Z`; Aşama 09'daki ek analiz buna dayanır).
 - ☑ v2 ön işlemesi yalnız train'de fit edildi; test dönüştürülmedi (run `preprocess_20261223T150846Z`).
-- ☐ v2 majority baseline'ı hesaplandı (`src/smoke_test.py`).
+- ☑ v2 majority baseline'ı hesaplandı: accuracy 0,2830, Macro-F1 0,0551 (run `smoke_20261223T152718Z`).
 - ☑ v2 audit'i ve split'i danışmana sunuldu; G1 onaylandı (2026-12-23, öğrenci aktarımı).
-- ☑ L1, L9 ve L11 v2 sayılarıyla güncellendi (L9'daki model loss değerleri v1'den).
+- ☑ L1, L9 ve L11 v2 sayılarıyla güncellendi.
 
 **Üretilecek dosyalar:** `docs/dataset_versions.md` tablosundaki v2 klasörleri, `results/03_reduction_v2/stage_report.md`
 
@@ -143,7 +143,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 > v2 bütçesi onaylandı (2026-12-23): train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok
 > 30 epoch, patience 5; en iyi 5 aday iki ek seed ile tekrarlanır. `src/random_search.py` buna göre güncellendi.
-> **Arama, v2 audit, split ve ön işleme bitmeden çalıştırılmaz.**
+> v2 audit, split ve ön işleme bitti; arama başlayabilir (tahmini 11–22 saat, `results/03_reduction_v2/stage_report.md`).
 
 - ☐ Her mimari eşit arama bütçesi aldı; tüm değerler sonlu ve sınırlandırılmış.
 - ☐ Tuning sadece train/validation kullandı.
