@@ -15,7 +15,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** | — |
-| 06 | Dört deep learning modeli | Bekliyor | G2 |
+| 06 | Dört deep learning modeli | **Tamamlandı** | G2 |
 | 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
@@ -42,13 +42,14 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 | Konu | Etkilediği aşama | Durum |
 |---|---|---|
-| Random Search bütçesi (full veride ~460 eğitim çok uzun; alt örnekle tuning önerisi) | 07 | Cevap bekleniyor |
+| Random Search bütçesi (tam veride tahmini 56–65 gün; alt örnekle tuning önerisi, `results/06_models/stage_report.md`) | 07 | Cevap bekleniyor |
 | GPU sunucusu erişimi | 07–08 | Cevap bekleniyor |
 | İkinci kör değerlendirici | 14 | Cevap bekleniyor |
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
 | Etik kurul gerekliliği | 12, 15 | Cevap bekleniyor |
 | Etiket eşlemesi onayı (`configs/label_mapping.csv`) | 03 | Onaylandı (2026-12-22) |
 | Çelişkili gruplar, duplicate, boş etiket, Inf/NaN, negatif IAT (`results/03_audit/stage_report.md`) | 03–05 | Öneriler onaylandı (2026-12-22) |
+| `IAT` uç değerleri (`docs/limitations.md` L9) | 05 | Protokole uyulur, sınırlılık olarak yazılır; onaylandı (2026-12-23) |
 | Protokol tutarsızlıkları (a)–(c) (`docs/protocol.md` sonu) | 01 | Öneriler onaylandı (2026-12-22) |
 | Test erişim koşulları (`docs/test_access_policy.md`) | 01, 05, 08 | Temel kurallar onaylandı (2026-12-22) |
 | Near-duplicate oranı yüksek: eşi olmayan test alt kümesinde ek duyarlılık analizi (`results/04_split/stage_report.md`) | 09 | Onaylandı (2026-12-22) |
@@ -112,11 +113,11 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `artifacts/preprocess/imputer.pkl`, `scaler.pkl`, `label_encoder.json`, `feature_order.json`, işlenmiş Parquet dosyaları (Git dışında), `results/05_preprocess/stage_report.md`
 
-## 06 — Dört deep learning modeli · Bekliyor
+## 06 — Dört deep learning modeli · **Tamamlandı**
 
-- ☐ Dört model çalışıyor; model summary dosyaları hazır.
-- ☐ Softmax ve loss uyumlu.
-- ☐ Gerçek zaman serisi bulunmuyorsa sınırlama açık.
+- ☑ Dört model çalışıyor; model summary dosyaları hazır (run `smoke_20261223T123108Z`).
+- ☑ Softmax ve loss uyumlu.
+- ☑ Gerçek zaman serisi bulunmuyorsa sınırlama açık (`docs/limitations.md` L3).
 
 **Üretilecek dosyalar:** `src/models.py` (PyTorch), `results/06_models/model_summaries/*.txt`, `smoke_test.json`, `majority_baseline.json`, `results/06_models/stage_report.md`
 

@@ -1,0 +1,15 @@
+Model: DNN
+Ayarlar: {'units': [128, 64], 'activation': 'relu', 'batch_norm': False, 'dropout': 0.2}
+Girdi: ['N', 39] | Çıktı: ['N', 8]
+
+katman        tür           çıktı şekli            parametre
+------------------------------------------------------------
+body.0.0      Linear        ['N', 128]                 5,120
+body.0.1      ReLU          ['N', 128]                     0
+body.1.0      Linear        ['N', 64]                  8,256
+body.1.1      ReLU          ['N', 64]                      0
+dropout       Dropout       ['N', 64]                      0
+output        Linear        ['N', 8]                     520
+------------------------------------------------------------
+Eğitilebilir parametre: 13,896
+Çıktı 8 logit'tir; softmax CrossEntropyLoss içinde ve tahmin sırasında uygulanır.
