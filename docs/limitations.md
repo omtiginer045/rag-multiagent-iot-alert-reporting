@@ -3,6 +3,9 @@
 > İskelet. Bilinen sınırlılıklar şimdiden yazılmıştır; yeni sınırlılıklar ilgili aşamada eklenir.
 > Sayısal etkiler yalnız öğrencinin çalıştırdığı çıktılardan doldurulur.
 
+> **Veri sürümü:** L1 ve L9'daki sayılar v1'e (azaltılmamış veri) aittir. v2 koşuları tamamlanınca yeniden ölçülecek
+> (`docs/dataset_versions.md`, L11).
+
 ## Bilinen sınırlılıklar
 
 ### L1 — Hash tabanlı split (Aşama 04)
@@ -98,6 +101,20 @@ Alt örnek sınıf oranlarını korur, bir kez seçilir ve dört modelde aynıd�
 - Seyrek sınıflarda satır azdır: validation alt örneğinde yaklaşık 188 Brute Force ve 357 Web-Based satırı kalır. İlk tarama
   Macro-F1'i bu sınıflarda oynaktır. En iyi 5 aday bu yüzden bütün validation'da ve üç eğitim seed'iyle değerlendirilir.
 - 4 saatlik deneme sınırı yavaş ayarları (küçük batch, büyük LSTM/GRU) eleyebilir. Süresi dolan denemeler raporlanır.
+
+### L11 — Çoğunluk sınıfları azaltıldı, dağılım doğal değildir (veri sürümü v2)
+DDoS (32.536.197), DoS (7.746.554) ve Mirai (2.521.731) split'ten önce 500.000'er satıra indirilir. Diğer sınıflar aynen kalır.
+Danışman onaylı protokol sapmasıdır (öğrenci aktarımı, 2026-12-23).
+- **Test dağılımı da değişir:** Bu üç sınıfın toplam payı yaklaşık %95'ten %40'a iner, Benign'in payı %2,3'ten %28,3'e çıkar.
+  Accuracy, precision ve Macro-F1 sınıf oranlarına bağlıdır. Sonuçlar v2 dağılımı için geçerlidir; ham veri setindeki veya gerçek
+  ağdaki başarım olarak sunulmaz ve azaltılmamış CICIoT2023 kullanan yayınlarla doğrudan karşılaştırılmaz.
+- **Bilgi kaybı:** DDoS satırlarının %98,5'i, DoS'un %93,5'i, Mirai'nin %80,2'si kullanılmaz. Alt tür oranları korunduğu için küçük
+  alt türler iyice azalır: DDOS-SLOWLORIS 22.400'den yaklaşık 344'e, DDOS-HTTP_FLOOD 27.597'den yaklaşık 424 satıra iner.
+- **Duplicate ve çelişki oranları değişir:** Seçim satır bazında ve rastgeledir. v1'de ölçülen duplicate, çelişki ve
+  near-duplicate oranları v2 için geçerli değildir.
+- **Dengesizlik sürer:** Web-Based (23.799) ve Brute Force (12.522) hâlâ küçüktür. Split'ten sonra yeniden örnekleme ve sınıf
+  ağırlığı kullanılmaz.
+- Sayılar v1 denetiminden hesaplandı; kesin değerler `results/03_reduction_v2/reduction_report.md` ile doğrulanacak.
 
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)

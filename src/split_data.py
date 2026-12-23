@@ -7,8 +7,8 @@ Ayar  : configs/protocol.yaml (split.seed, split.ratios, data_decisions, sınıf
 
 Kullanım:
     # 1) 100k kesit denetimi üzerinde deneme (gerçek split DEĞİL)
-    python src/split_data.py --audit-dir results/audit_sample100k --allow-partial \
-        --out results/04_split_sample --splits-dir data/splits_sample
+    python src/split_data.py --audit-dir results/audit_v2_sample --allow-partial \
+        --out results/04_split_v2_sample --splits-dir data/splits_v2_sample
     # 2) Gerçek split
     python src/split_data.py
 
@@ -25,11 +25,11 @@ Yöntem (protokol Bölüm 04):
      her sette bulunmalı. Sağlanmazsa betik DURUR ve split dosyası yazmaz.
 
 Çıktılar:
-  data/splits/ (Git dışında, büyük)
+  data/splits_v2/ (Git dışında, büyük)
     train_ids.csv, val_ids.csv, test_ids.csv   row_id = CSV'deki 0 tabanlı veri satırı sırası
     split_assignment.parquet                   row_id, split, group_id, in_conflict_group (etiketsiz)
     private/test_labels.parquet                test etiketleri; G3 onayına kadar AÇILMAZ
-  results/04_split/
+  results/04_split_v2/
     split_manifest.json, split_class_distribution.csv, split_summary.csv,
     largest_groups.csv, overlap_checks.json, excluded_rows.csv, split_report.md
 
@@ -173,9 +173,9 @@ def hash_overlap(h1, h2, row_split, a, b):
 def main():
     ap = argparse.ArgumentParser(description="Aşama 04: feature-hash gruplu stratified split.")
     ap.add_argument("--config", default="configs/protocol.yaml")
-    ap.add_argument("--audit-dir", default="results/audit")
-    ap.add_argument("--out", default="results/04_split")
-    ap.add_argument("--splits-dir", default="data/splits")
+    ap.add_argument("--audit-dir", default="results/audit_v2")
+    ap.add_argument("--out", default="results/04_split_v2")
+    ap.add_argument("--splits-dir", default="data/splits_v2")
     ap.add_argument("--allow-partial", action="store_true",
                     help="Kesit denetimi üzerinde deneme yapmaya izin ver (gerçek split için kullanma).")
     ap.add_argument("--force", action="store_true",

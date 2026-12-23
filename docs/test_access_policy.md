@@ -8,7 +8,8 @@
 
 | Dosya | İçerik | Durum |
 |---|---|---|
-| `data/splits/private/test_labels.parquet` | Test etiketleri | G3 onayına kadar açılmaz |
+| `data/splits_v2/private/test_labels.parquet` | Geçerli split'in (v2) test etiketleri | G3 onayına kadar açılmaz |
+| `data/splits/private/test_labels.parquet` | Eski split'in (v1) test etiketleri | Hiç açılmadı, açılmayacak |
 | `data/interim/audit/row_feature_hash.parquet` | Bütün satırların sınıfını içerir | Test satırlarının `main_class` değeri kullanılmaz |
 | Ham CSV | Bütün etiketleri içerir | Test satırlarının etiketi okunmaz |
 | `gold.csv` (Aşama 10) | Alert'lerin gerçek sınıfı | Yalnız offline değerlendirici okur; ajanlara verilmez |
@@ -22,7 +23,8 @@
 
 | İşlem | Kapsam | Durum |
 |---|---|---|
-| Veri denetimi (Aşama 03) | Split'ten önce bütün veri | Yapıldı |
+| Veri denetimi (Aşama 03) | Split'ten önce bütün veri | Yapıldı (v2'de yenilenecek) |
+| Veri azaltma (v2) | Etiketler split'ten önce, yalnız satır seçimi için ham CSV'den okunur | Yapılacak |
 | Split üretimi ve sınıf dağılımı (Aşama 04) | Etiketler yalnız katmanlama ve sayım için | Yapıldı |
 | Near-duplicate denetimi (Aşama 04) | Test feature'ları; etiket okunmadı | Yapıldı |
 | Ön işleme (Aşama 05) | Test dönüştürülmez; kilitli imputer/scaler ile test açıldıktan sonra dönüştürülür | Onaylandı (2026-12-22) |

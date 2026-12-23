@@ -12,7 +12,8 @@ Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi deney deposu.
 
 1. **IDS karşılaştırması:** CICIoT2023 üzerinde dört derin öğrenme modeli (DNN, 1D-CNN, LSTM, GRU) 8 ana sınıfta
    (Benign + 7 saldırı ailesi) Random Search ve beş bağımsız eğitim seed'i ile kontrollü olarak karşılaştırılır.
-   Birincil metrik **Macro-F1**; sınıf ağırlığı ve yeniden örnekleme kullanılmaz.
+   Birincil metrik **Macro-F1**; sınıf ağırlığı ve split sonrası yeniden örnekleme kullanılmaz. DDoS, DoS ve Mirai
+   split'ten önce 500.000'er satıra indirilir ([veri sürümü v2](docs/dataset_versions.md)).
 2. **Raporlama:** Seçilen sabit IDS checkpoint'inin 7 saldırı ailesinden birer test kaydı için ürettiği JSON alert'ler
    tek batch halinde altı mimariye verilir: M0 kural tabanlı, M1 tek LLM, M2 tek LLM + RAG, M3 çok ajan,
    M4 çok ajan + RAG, M5 çok ajan + RAG + Supervisor. 16 konsolide rapor, kör insan değerlendirmesi ve
@@ -52,7 +53,8 @@ Aşağıdaki `python` komutları bu ortamda `.venv\Scripts\python` ile çalışt
 | `CLAUDE.md` | AI asistanı için bağlayıcı proje kuralları |
 | `configs/` | `protocol.yaml` (seed ve sabitler), `label_mapping*.csv`, search space, best params |
 | `data/raw/` | Orijinal veri (salt okunur, **Git dışında**) |
-| `data/splits/` | train/val/test ID listeleri |
+| `data/reduced/` | v2 CSV'si (**Git dışında**) |
+| `data/splits_v2/` | train/val/test ID listeleri |
 | `src/` | Betikler (audit, split, preprocess, modeller, ajanlar) |
 | `artifacts/` | scaler, label encoder, checkpoint, manifest |
 | `results/` | audit, trial, metrik, tahmin, rapor, maliyet çıktıları; `results/<aşama>/stage_report.md` |
@@ -60,19 +62,33 @@ Aşağıdaki `python` komutları bu ortamda `.venv\Scripts\python` ile çalışt
 | `figures/` | 400 dpi PNG + PDF/SVG |
 | `docs/` | `protocol.md`, `ROADMAP.md`, `deviation_log.csv`, `literature_matrix.csv`, `literature_search.md`, `test_access_policy.md`, `AI_USAGE.md`, `ethics.md`, `limitations.md` |
 
+## Veri sürümü v2 — Çoğunluk sınıflarını azaltma
+
+`src/reduce_data.py` DDoS, DoS ve Mirai'yi 500.000'er satıra indirir; ham CSV'yi değiştirmez. Aşağıdaki bütün betikler v2 ile
+çalışır. Eski sonuçlar v1 klasörlerindedir ([`docs/dataset_versions.md`](docs/dataset_versions.md)).
+
+```powershell
+# 1) 100k kesit üzerinde deneme
+.venv\Scripts\python src/reduce_data.py --allow-partial
+# 2) Tam veri
+.venv\Scripts\python src/reduce_data.py
+```
+
+Çıktılar: `data/reduced/` (yeni CSV, Git dışında) ve `results/03_reduction_v2/` (rapor, tablo, manifest).
+
 ## Aşama 03 — Veri denetimi
 
 `src/data_audit.py` CSV yolunu, etiket sütununu ve dışlanan sütunları `configs/protocol.yaml`'dan okur;
-45M satırı chunk'larla işler, etiketleri büyük/küçük harf duyarsız eşler.
+satırları chunk'larla işler, etiketleri büyük/küçük harf duyarsız eşler.
 
 ```powershell
 # 1) 100 bin satırlık kesit
-python src/data_audit.py --nrows 100000 --no-sha --mapping configs/label_mapping_DRAFT.csv --out results/audit_sample100k
+python src/data_audit.py --nrows 100000 --no-sha --out results/audit_v2_sample
 # 2) Tam veri
-python src/data_audit.py --mapping configs/label_mapping_DRAFT.csv --out results/audit
+python src/data_audit.py --out results/audit_v2
 ```
 
-Çıktılar (`results/audit/`): `dataset_manifest.json`, `raw_label_inventory.csv`, `mapping_verification.csv`,
+Çıktılar (`results/audit_v2/`): `dataset_manifest.json`, `raw_label_inventory.csv`, `mapping_verification.csv`,
 `feature_dictionary.csv`, `class_table.csv`, `subtype_table.csv`, `conflict_groups.csv`, `conflict_class_pairs.csv`,
 `audit_report.md`. Satır-grup hash dosyası (split aşamasında kullanılır) Git dışında:
 `data/interim/<out klasörü>/row_feature_hash.parquet`.
@@ -84,13 +100,13 @@ Betik veriyi değiştirmez ve silmez; eşlenemeyen etiket varsa durur.
 
 ```powershell
 # 1) 100k kesit üzerinde deneme (gerçek split değil)
-python src/split_data.py --audit-dir results/audit_sample100k --allow-partial --out results/04_split_sample --splits-dir data/splits_sample
+python src/split_data.py --audit-dir results/audit_v2_sample --allow-partial --out results/04_split_v2_sample --splits-dir data/splits_v2_sample
 # 2) Gerçek split
 python src/split_data.py
 ```
 
-Çıktılar: `results/04_split/` (manifest, dağılım, kesişim kontrolleri, rapor) ve Git dışında `data/splits/`
-(ID listeleri). `data/splits/private/test_labels.parquet` G3 onayına kadar açılmaz.
+Çıktılar: `results/04_split_v2/` (manifest, dağılım, kesişim kontrolleri, rapor) ve Git dışında `data/splits_v2/`
+(ID listeleri). `data/splits_v2/private/test_labels.parquet` G3 onayına kadar açılmaz.
 
 ### Near-duplicate denetimi
 
@@ -99,12 +115,12 @@ etiket sütunlarını okumaz. Seviyeler `configs/protocol.yaml` içindeki `near_
 
 ```powershell
 # 1) 100k kesit üzerinde deneme (oranlar tam veriyi temsil etmez)
-python src/near_duplicate.py --audit-dir results/audit_sample100k --split-dir results/04_split_sample --out results/04_split_sample/near_duplicate --allow-partial
+python src/near_duplicate.py --audit-dir results/audit_v2_sample --split-dir results/04_split_v2_sample --out results/04_split_v2_sample/near_duplicate --allow-partial
 # 2) Tam veri
 python src/near_duplicate.py
 ```
 
-Çıktılar: `results/04_split/near_duplicate/`.
+Çıktılar: `results/04_split_v2/near_duplicate/`.
 
 ## Aşama 05 — Ön işleme
 
@@ -114,13 +130,13 @@ feature selection yoktur.
 
 ```powershell
 # 1) 100k kesit üzerinde deneme (çıktılar *_sample klasörlerine gider)
-.venv\Scripts\python src/preprocess.py --audit-dir results/audit_sample100k --split-dir results/04_split_sample --allow-partial
+.venv\Scripts\python src/preprocess.py --audit-dir results/audit_v2_sample --split-dir results/04_split_v2_sample --allow-partial
 # 2) Tam veri
 .venv\Scripts\python src/preprocess.py
 ```
 
-Çıktılar: `artifacts/preprocess/` (imputer, scaler, etiket kodları, feature sırası), `results/05_preprocess/` (rapor, manifest)
-ve Git dışında `data/processed/` (train/val, float32 Parquet).
+Çıktılar: `artifacts/preprocess_v2/` (imputer, scaler, etiket kodları, feature sırası), `results/05_preprocess_v2/` (rapor, manifest)
+ve Git dışında `data/processed_v2/` (train/val, float32 Parquet).
 
 ## Aşama 06 — Model denemesi
 
@@ -129,12 +145,12 @@ pilot veride dener, majority baseline'ı hesaplar, eğitim hızını ve GPU bell
 
 ```powershell
 # 1) 100k kesit üzerinde deneme
-.venv\Scripts\python src/smoke_test.py --preprocess-dir results/05_preprocess_sample --artifacts artifacts/preprocess_sample --allow-partial
+.venv\Scripts\python src/smoke_test.py --preprocess-dir results/05_preprocess_v2_sample --artifacts artifacts/preprocess_v2_sample --allow-partial
 # 2) Tam veri
 .venv\Scripts\python src/smoke_test.py
 ```
 
-Çıktılar: `results/06_models/` (model özetleri, baseline, hız tablosu, rapor). Pilot Macro-F1 değerleri sonuç değildir.
+Çıktılar: `results/06_models_v2/` (model özetleri, baseline, hız tablosu, rapor). Pilot Macro-F1 değerleri sonuç değildir.
 
 ## Aşama 07 — Random Search
 
@@ -143,7 +159,7 @@ bütün validation'da yapar. Arama uzayı `configs/search_space.yaml`, bütçe `
 
 ```powershell
 # 1) 100k kesit üzerinde deneme (küçültülmüş bütçe)
-.venv\Scripts\python src/random_search.py --preprocess-dir results/05_preprocess_sample --artifacts artifacts/preprocess_sample --allow-partial
+.venv\Scripts\python src/random_search.py --preprocess-dir results/05_preprocess_v2_sample --artifacts artifacts/preprocess_v2_sample --allow-partial
 # 2) Tam arama (günler sürer)
 .venv\Scripts\python src/random_search.py
 ```

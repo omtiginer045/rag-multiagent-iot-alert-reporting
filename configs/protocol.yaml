@@ -2,11 +2,21 @@
 dataset:
   name: CICIoT2023
   # 39-feature sürüm (orijinal 46-feature değil); ham CSV repoya kopyalanmaz, Git'e girmez
-  csv: C:/Users/ocosk/Downloads/CIC2023_FULL_MERGED.csv
+  version: v2                         # v1: azaltılmamış veri; bkz. docs/dataset_versions.md
+  csv: data/reduced/CIC2023_REDUCED_V2.csv   # src/reduce_data.py üretir; ham CSV: data_reduction.source_csv
   label_col: multiclass_label         # 34 alt tür, BÜYÜK HARF; eşleme büyük/küçük harf duyarsız
   excluded_cols: [binary_label]       # hedefi ifşa eder -> asla model girdisi değil
   label_mapping: configs/label_mapping.csv   # danışman onayından sonra (taslak: label_mapping_DRAFT.csv)
   classes: [Benign, DDoS, DoS, Mirai, Recon, Spoofing, Web-Based, Brute Force]
+
+# Veri sürümü v2 (danışman onayı 2026-12-23, docs/deviation_log.csv): çoğunluk sınıfları split'ten ÖNCE azaltılır.
+# Rastgele seçim, alt tür oranları korunur. Diğer sınıflar ve satırlar aynen kalır.
+data_reduction:
+  source_csv: C:/Users/ocosk/Downloads/CIC2023_FULL_MERGED.csv   # salt okunur
+  source_audit_dir: results/audit      # v1 denetimi
+  seed: 42
+  max_rows: {DDoS: 500000, DoS: 500000, Mirai: 500000}
+  sample_max_rows: 5000                # yalnız 100k kesit denemesi (--allow-partial)
 
 # Danışman kararları (2026-12-22, bkz. results/03_audit/stage_report.md)
 data_decisions:
@@ -34,7 +44,7 @@ preprocessing:
   imputer: median
   scaler: standard
   class_weights: false
-  resampling: false
+  resampling: false                    # split'ten sonra yeniden örnekleme yok; v2 azaltması split'ten öncedir
 
 framework: pytorch   # dört modelde aynı çatı (TF Windows'ta native GPU desteklemiyor)
 models: [DNN, 1D-CNN, LSTM, GRU]

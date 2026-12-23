@@ -1,5 +1,7 @@
 # Aşama 03 — Veri denetimi: aşama raporu
 
+> **ESKİ SÜRÜM (v1):** Azaltılmamış veriyle yapıldı. Geçerli sürüm v2'dir (`docs/dataset_versions.md`).
+
 > AI yardımıyla yazıldı; tüm sayılar öğrencinin çalıştırdığı tam veri denetiminden alındı.
 > Danışman altı önerinin tamamıyla devam edilmesini onayladı (öğrenci aktarımı, 2026-12-22). Aşama **tamamlandı**.
 

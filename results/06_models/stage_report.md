@@ -1,5 +1,7 @@
 # Aşama 06 — Dört deep learning modeli: aşama raporu
 
+> **ESKİ SÜRÜM (v1):** Azaltılmamış veriyle yapıldı. Geçerli sürüm v2'dir (`docs/dataset_versions.md`).
+
 > AI yardımıyla yazıldı. Betiği öğrenci çalıştırdı; sayılar `results/06_models/` altındaki koşu çıktılarından alındı.
 
 ## Koşu bilgisi

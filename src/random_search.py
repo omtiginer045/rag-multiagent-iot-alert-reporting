@@ -1,12 +1,12 @@
 """
 Aşama 07 - Random Search ve hiperparametre seçimi (protokol Bölüm 07)
 
-Girdi : Aşama 05 çıktıları (data/processed/train.parquet ve val.parquet). Test seti OKUNMAZ.
+Girdi : Aşama 05 çıktıları (data/processed_v2/train.parquet ve val.parquet). Test seti OKUNMAZ.
 Ayar  : configs/protocol.yaml -> random_search; arama uzayı configs/search_space.yaml.
 
 Kullanım:
     # 1) 100k kesit denemesi (küçültülmüş bütçe)
-    python src/random_search.py --preprocess-dir results/05_preprocess_sample --artifacts artifacts/preprocess_sample --allow-partial
+    python src/random_search.py --preprocess-dir results/05_preprocess_v2_sample --artifacts artifacts/preprocess_v2_sample --allow-partial
     # 2) Tam arama; istenirse tek model ya da süre sınırıyla parça parça
     python src/random_search.py
     python src/random_search.py --models DNN
@@ -282,8 +282,8 @@ def draw_figure(runs, names, best, rs, stem):
 def main():
     ap = argparse.ArgumentParser(description="Aşama 07: Random Search ve hiperparametre seçimi (kaldığı yerden devam eder).")
     ap.add_argument("--config", default="configs/protocol.yaml")
-    ap.add_argument("--preprocess-dir", default="results/05_preprocess")
-    ap.add_argument("--artifacts", default="artifacts/preprocess", help="Aşama 05 nesnelerinin klasörü.")
+    ap.add_argument("--preprocess-dir", default="results/05_preprocess_v2")
+    ap.add_argument("--artifacts", default="artifacts/preprocess_v2", help="Aşama 05 nesnelerinin klasörü.")
     ap.add_argument("--models", nargs="+", default=None, help="Yalnız bu modeller (örn. DNN GRU). Varsayılan: dördü.")
     ap.add_argument("--hours", type=float, default=None, help="Bu süreden sonra yeni eğitim başlatma, kaydedip çık.")
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])

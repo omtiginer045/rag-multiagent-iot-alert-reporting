@@ -3,14 +3,14 @@ Aşama 04 - Near-duplicate denetimi (yalnız ölçüm; split'i DEĞİŞTİRMEZ)
 
 Soru  : val/test'teki feature vektörlerinin ne kadarının train'de neredeyse aynısı var?
 Girdi : ham CSV (yalnız feature sütunları), Aşama 03 hash dosyası (yalnız satır no ve hash'ler),
-        data/splits/split_assignment.parquet (etiketsiz).
-        Etiket sütunları ve data/splits/private/ OKUNMAZ.
+        data/splits_v2/split_assignment.parquet (etiketsiz).
+        Etiket sütunları ve data/splits_v2/private/ OKUNMAZ.
 Ayar  : configs/protocol.yaml -> near_duplicate (seviyeler sonuç görülmeden sabitlendi).
 
 Kullanım:
     # 1) 100k kesit denemesi (oranlar tam veriyi temsil etmez)
-    python src/near_duplicate.py --audit-dir results/audit_sample100k --split-dir results/04_split_sample \
-        --out results/04_split_sample/near_duplicate --allow-partial
+    python src/near_duplicate.py --audit-dir results/audit_v2_sample --split-dir results/04_split_v2_sample \
+        --out results/04_split_v2_sample/near_duplicate --allow-partial
     # 2) Tam veri
     python src/near_duplicate.py
 
@@ -33,7 +33,7 @@ Sınırlar: birbirine çok yakın iki değer yuvarlama sınırının iki yanına
 anlamlı basamak göreli bir ölçüdür, sıfıra yakın değerlerde modelin gördüğü benzerlikten katıdır.
 Yüksek oran session sızıntısını kanıtlamaz, düşük oran da dışlamaz.
 
-Çıktılar (results/04_split/near_duplicate/): near_duplicate_overlap.csv, near_duplicate_levels.csv,
+Çıktılar (results/04_split_v2/near_duplicate/): near_duplicate_overlap.csv, near_duplicate_levels.csv,
 near_duplicate_report.md, near_duplicate_manifest.json. Rastgelelik içermez.
 """
 import argparse
@@ -186,9 +186,9 @@ def load_groups(assign_path, split_man, n_rows, h1, h2):
 def main():
     ap = argparse.ArgumentParser(description="Aşama 04: near-duplicate denetimi (split'i değiştirmez).")
     ap.add_argument("--config", default="configs/protocol.yaml")
-    ap.add_argument("--audit-dir", default="results/audit")
-    ap.add_argument("--split-dir", default="results/04_split", help="split_manifest.json klasörü.")
-    ap.add_argument("--out", default="results/04_split/near_duplicate")
+    ap.add_argument("--audit-dir", default="results/audit_v2")
+    ap.add_argument("--split-dir", default="results/04_split_v2", help="split_manifest.json klasörü.")
+    ap.add_argument("--out", default="results/04_split_v2/near_duplicate")
     ap.add_argument("--chunksize", type=int, default=1_000_000)
     ap.add_argument("--allow-partial", action="store_true", help="Kesit audit/split üzerinde denemeye izin ver.")
     args = ap.parse_args()
