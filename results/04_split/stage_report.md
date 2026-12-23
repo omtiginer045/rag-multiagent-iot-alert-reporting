@@ -1,7 +1,7 @@
 # Aşama 04 — Split ve leakage: aşama raporu
 
 > AI yardımıyla yazıldı; tüm sayılar öğrencinin çalıştırdığı split koşusundan alındı.
-> Aşama kontrol listesi tamam; **G1 danışman onayı bekleniyor**.
+> Aşama **tamamlandı**; danışman G1'i onayladı (öğrenci aktarımı, 2026-12-23).
 
 ## Koşu bilgisi
 

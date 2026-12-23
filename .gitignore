@@ -15,6 +15,10 @@ results/audit*/conflict_groups.csv
 data/splits*/*
 !data/splits/.gitkeep
 results/04_split_sample/
+# Ön işleme: işlenmiş veri ve kesit denemesi
+data/processed*/
+results/05_preprocess_sample/
+artifacts/preprocess_sample/
 
 # Büyük çıktılar
 artifacts/checkpoints/

@@ -106,6 +106,22 @@ python src/near_duplicate.py
 
 Çıktılar: `results/04_split/near_duplicate/`.
 
+## Aşama 05 — Ön işleme
+
+`src/preprocess.py` median imputer ve StandardScaler'ı yalnız train üzerinde fit eder; validation'a yalnız transform uygular.
+Test dönüştürülmez: G3 onayından sonra burada kaydedilen nesnelerle dönüştürülür. Sınıf ağırlığı, yeniden örnekleme ve
+feature selection yoktur.
+
+```powershell
+# 1) 100k kesit üzerinde deneme (çıktılar *_sample klasörlerine gider)
+.venv\Scripts\python src/preprocess.py --audit-dir results/audit_sample100k --split-dir results/04_split_sample --allow-partial
+# 2) Tam veri
+.venv\Scripts\python src/preprocess.py
+```
+
+Çıktılar: `artifacts/preprocess/` (imputer, scaler, etiket kodları, feature sırası), `results/05_preprocess/` (rapor, manifest)
+ve Git dışında `data/processed/` (train/val, float32 Parquet).
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

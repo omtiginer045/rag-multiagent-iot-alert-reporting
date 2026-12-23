@@ -2,7 +2,7 @@
 
 > Dayanak: protokol Bölüm 01, 04, 08, 10 ve 16.
 > Danışman iki temel kuralı onayladı (öğrenci aktarımı, 2026-12-22): test yalnız yazılı G3 onayıyla açılır; test verisinin
-> ön işlemesi açılıştan sonra kilitli nesnelerle yapılır. Bölüm 4'teki ayrıntılı koşul listesi G1 özetiyle sunulacak.
+> ön işlemesi açılıştan sonra kilitli nesnelerle yapılır. Bölüm 4'teki ayrıntılı koşul listesi G1 özetiyle onaylandı (öğrenci aktarımı, 2026-12-23).
 
 ## 1. Kapalı dosyalar
 

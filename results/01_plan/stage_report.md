@@ -1,6 +1,6 @@
 # Aşama 01 — Araştırma soruları ve protokol kaydı: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. Aşamanın işleri tamamlandı; danışmanın G1 onayı bekleniyor.
+> AI yardımıyla yazıldı. Aşama **tamamlandı**; danışman G1'i onayladı (öğrenci aktarımı, 2026-12-23).
 
 ## Durum
 
@@ -10,7 +10,7 @@
 | Sabitler (seed, oran, arama bütçesi, tekrar sayısı) | `configs/protocol.yaml` | Git'te kayıtlı |
 | Tarama sorguları ve ölçütler | `docs/literature_search.md` | Scopus'ta çalıştırıldı (2026-12-23) |
 | Literatür matrisi | `docs/literature_matrix.csv` | 48 aday; 26 yayının analiz sütunları dolu; 26'sını öğrenci okudu (öğrenci beyanı, 2026-12-23) |
-| Test erişim yetkisi ve açılma koşulları | `docs/test_access_policy.md` | Temel kurallar onaylandı; ayrıntılı liste G1 özetinde |
+| Test erişim yetkisi ve açılma koşulları | `docs/test_access_policy.md` | Onaylandı (G1, 2026-12-23) |
 | Sapma kaydı | `docs/deviation_log.csv` | 7 kayıt; hepsinin onaylayanı yazılı |
 | Protokol tutarsızlıkları (a)–(c) | `docs/protocol.md` sonu | Öneriler onaylandı |
 
@@ -25,7 +25,7 @@
 
 ## Araştırma boşluğu ve özgünlük
 
-> AI yardımıyla yazıldı (2026-12-23); öğrenci ve danışman onayı bekliyor. Dayanak: `docs/literature_matrix.csv`.
+> AI yardımıyla yazıldı (2026-12-23); danışman G1 ile onayladı (2026-12-23). Dayanak: `docs/literature_matrix.csv`.
 > "Yok", okunan bölümlerde görülmedi demektir. Bazı yayınların yalnız ana bölümleri okundu.
 
 ### Yakın çalışmalar
@@ -93,6 +93,7 @@
 | Test yalnız yazılı G3 onayıyla açılır; test ön işlemesi açılıştan sonra | Onaylandı | 2026-12-22 |
 | Near-duplicate: split sabit kalır, Aşama 09'da ek analiz verilir | Onaylandı | 2026-12-22 |
 | Literatür taramasında yalnız Scopus yeterli | Onaylandı | 2026-12-23 |
+| G1: veri denetimi ve split, test açılma koşulları, katkı metni, L7–L8 | Onaylandı | 2026-12-23 |
 
 Kararları öğrenci aktardı.
 

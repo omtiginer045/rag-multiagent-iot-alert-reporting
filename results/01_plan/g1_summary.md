@@ -1,10 +1,10 @@
 # G1 onay özeti — protokol, veri denetimi ve split
 
-> G1, Aşama 01–04'ü kapsar. Danışman onayına hazır (2026-12-23). Onay satırı danışman kararından sonra doldurulur.
+> G1, Aşama 01–04'ü kapsar. Danışman onayladı (öğrenci aktarımı, 2026-12-23).
 
 | Aşama | Durum | Rapor |
 |---|---|---|
-| 01 Plan | Tamamlandı; katkı metni bu özetle onaya sunuluyor | `results/01_plan/stage_report.md` |
+| 01 Plan | Tamamlandı | `results/01_plan/stage_report.md` |
 | 02 Ortam | Tamamlandı | `results/02_env/stage_report.md` |
 | 03 Veri denetimi | Tamamlandı | `results/03_audit/stage_report.md` |
 | 04 Split | Tamamlandı | `results/04_split/stage_report.md` |
@@ -31,7 +31,7 @@
 - **Etiketler:** Bir ön baskıya göre Web kayıtlarının %94'ü, Spoofing'in %93'ü, Recon'un %79'u ve Brute Force'un %77'si gerçekte normal trafik
   olabilir (L8). CSV'de bunu düzeltecek bilgi yok. 7 alert'in 4'ü bu sınıflardan gelecek.
 
-## Onay istenen konular
+## Onaylanan konular
 1. Veri denetimi ve split'in sabitlenmesi.
 2. Testin açılma koşulları listesi (`docs/test_access_policy.md`, Bölüm 4).
 3. Araştırma boşluğu ve katkı metni.
@@ -43,4 +43,4 @@
 - Near-duplicate denetiminin yöntemi; split sabit kalır, Aşama 09'da eşi olmayan test alt kümesinde ek analiz verilir.
 - Literatür taramasında yalnız Scopus yeterli (2026-12-23).
 
-Onay: … · Tarih: …
+Onay: Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı) · Tarih: 2026-12-23
