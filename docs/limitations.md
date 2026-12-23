@@ -3,24 +3,26 @@
 > İskelet. Bilinen sınırlılıklar şimdiden yazılmıştır; yeni sınırlılıklar ilgili aşamada eklenir.
 > Sayısal etkiler yalnız öğrencinin çalıştırdığı çıktılardan doldurulur.
 
-> **Veri sürümü:** L1 ve L9'daki sayılar v1'e (azaltılmamış veri) aittir. v2 koşuları tamamlanınca yeniden ölçülecek
+> **Veri sürümü:** L9'daki sayılar v1'e (azaltılmamış veri) aittir. v2 koşuları tamamlanınca yeniden ölçülecek
 > (`docs/dataset_versions.md`, L11).
 
 ## Bilinen sınırlılıklar
 
 ### L1 — Hash tabanlı split (Aşama 04)
 Kullanılan CSV'de zaman, session, cihaz veya pcap bilgisi yoktur. Bu nedenle split, protokol Bölüm 04 gereği
-**feature-hash gruplu stratified holdout** ile yapılmıştır (`results/04_split/stage_report.md`). Bu yöntem yalnızca **birebir aynı feature vektörlerinin**
+**feature-hash gruplu stratified holdout** ile yapılmıştır (`results/04_split_v2/split_report.md`). Bu yöntem yalnızca **birebir aynı feature vektörlerinin**
 (exact duplicate) setler arasında paylaşılmasını önler. **Session, cihaz ve zamansal (temporal) leakage dışlanamaz**;
 aynı oturumdan gelen benzer akışlar farklı setlere düşebilir ve test performansı iyimser olabilir.
 
-**Near-duplicate denetimi** (run `neardup_20261221T235655Z`, `results/04_split/near_duplicate/`): feature'lar anlamlı
-basamağa yuvarlandığında test satırlarının %75,86'sının (benzersiz test vektörlerinin %47,54'ünün) train'de eşi vardır
-(3 basamak, önceden sabitlenen ana seviye). Oran 4 basamakta %45,48, 6 basamakta %1,19'dur; validation oranları hemen
-hemen aynıdır. Bu nedenle test başarımı büyük ölçüde **train'dekine çok benzeyen akışlar üzerindeki başarımdır**; yeni
-ağ, cihaz veya saldırı koşullarına genelleme kanıtı sayılmaz ve iyimser olabilir. Split bu sonuca göre değiştirilmemiştir.
-Aşama 09'da ana sonuca ek olarak, 3 basamakta train'de eşi olmayan test alt kümesinde duyarlılık analizi verilecektir
-(danışman onaylı, 2026-12-22).
+**Near-duplicate denetimi** (v2, run `neardup_20261223T150340Z`, `results/04_split_v2/near_duplicate/`): feature'lar anlamlı
+basamağa yuvarlandığında test satırlarının %24,78'inin (benzersiz test vektörlerinin %17,56'sının) train'de eşi vardır
+(3 basamak, önceden sabitlenen ana seviye). Oran 4 basamakta %9,72, 6 basamakta %0,12'dir; validation oranları hemen hemen
+aynıdır. Test başarımının bir bölümü **train'dekine çok benzeyen akışlar üzerindeki başarımdır**; yeni ağ, cihaz veya saldırı
+koşullarına genelleme kanıtı sayılmaz ve iyimser olabilir. Split bu sonuca göre değiştirilmemiştir.
+Azaltılmamış veride (v1) aynı oran %75,86 idi. Düşüş, session sızıntısının giderildiğini göstermez: v2'de sınıf dağılımı farklıdır
+ve train'de eş olabilecek satır daha azdır.
+Aşama 09'da ana sonuca ek olarak, 3 basamakta train'de eşi olmayan test alt kümesinde (419.140 satır, testin %75,22'si)
+duyarlılık analizi verilecektir (danışman onaylı, 2026-12-22).
 
 Denetimin sınırları: yuvarlama sınırının iki yanına düşen yakın değerler sayılmaz; göreli ölçü, sıfıra yakın değerlerde
 modelin gördüğü benzerlikten katıdır. Eşleşme session sızıntısını kanıtlamaz (tekdüze trafik de benzer vektör üretir),
@@ -118,7 +120,7 @@ Danışman onaylı protokol sapmasıdır (öğrenci aktarımı, 2026-12-23).
 - **Duplicate ve çelişki oranları değişir:** Fazla kopya satır oranı %54,7'den %10,26'ya, çelişkili gruplardaki satır oranı
   %29,49'dan %7,06'ya indi (run `audit_20261223T145217Z`). Neden seyreltmedir: seçim satır bazında ve rastgele olduğu için bir
   grubun kopyalarının çoğu seçilmedi. Aynı vektörün hem DDoS hem DoS etiketi taşıyabildiği belirsizlik sürer, ancak v2'de daha az
-  görünür. v1'in near-duplicate oranları v2 için geçerli değildir.
+  görünür. Near-duplicate oranı için bkz. L1.
 - **Dengesizlik sürer:** Web-Based (23.799) ve Brute Force (12.522) hâlâ küçüktür. Split'ten sonra yeniden örnekleme ve sınıf
   ağırlığı kullanılmaz.
 - Kaynak: run `reduce_20261223T143548Z`, `results/03_reduction_v2/reduction_report.md`.
