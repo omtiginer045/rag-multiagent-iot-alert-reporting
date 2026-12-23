@@ -1,16 +1,16 @@
 # Aşama 05 — Ön işleme ve sınıf dengesizliği: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. `—` alanları öğrencinin tam veri koşusundan sonra doldurulur. Aşama henüz tamamlanmadı.
+> AI yardımıyla yazıldı; sayılar öğrencinin çalıştırdığı tam veri koşusunun raporundan alındı. Aşama **tamamlandı**.
 
 ## Koşu bilgisi
 
 | Alan | Değer |
 |---|---|
-| Run ID | — |
-| Git commit | — |
+| Run ID | `preprocess_20261223T001444Z` |
+| Git commit | `7d617ec` (commit edilmemiş değişiklik yok) |
 | Split | `split_20261221T221344Z` (seed 42) |
-| Parametre SHA-256 | — |
-| Süre | — |
+| Parametre SHA-256 | `c5cbc41183ce834781042f0cb2bff88ef765f000b41d8104550cafb307c556c0` |
+| Süre | 712,7 s |
 | Ayrıntılı çıktı | `results/05_preprocess/` |
 
 ## Yöntem
@@ -32,12 +32,25 @@
 
 | Alan | Train | Validation |
 |---|---:|---:|
-| Satır | — | — |
-| Inf/NaN'lı satır | — | — |
-| Negatif IAT | — | — |
-| En büyük mutlak ölçekli değer (feature) | — | — |
+| Satır | 31.513.461 | 6.752.887 |
+| Inf/NaN'lı satır | 730 | 177 |
+| Doldurulan `Rate` / `Std` / `Variance` / `IAT` hücresi | 730 / 479 / 479 / 1 | 177 / 131 / 131 / 1 |
+| Negatif IAT | 1 | 1 |
+| En büyük mutlak ölçekli değer (feature) | 3.639,62 (`IAT`) | 799,87 (`SMTP`) |
 
-Tensor şekilleri: DNN — · CNN/LSTM/GRU —
+- Satır ve sınıf sayıları Aşama 04 ile aynı. Train'de sabit feature yok.
+- Tensor şekilleri (256 satırlık örnek): DNN (256, 39) · CNN/LSTM/GRU (256, 39, 1); X float32, y int64.
+
+## Bulgular
+
+- **`IAT` ölçeği tek tük uç değerlerle belirleniyor.** Train medyanı 0,00004, ölçek (standart sapma) 21,6, en büyük değer
+  yaklaşık 78.600'dür. Bu tek değer varyansın yaklaşık %42'sini oluşturur. Ölçekleme sonrası olağan `IAT` değerleri 0'a çok
+  yakın, dar bir aralığa sıkışır; validation sapması 1 yerine 0,05'tir. Modeller `IAT`'tan çok az yararlanabilir.
+- **Seyrek feature'larda büyük değerler var.** `SMTP`, `IRC`, `Telnet`, `IGMP`, `cwr_flag_number`, `Rate` ve `ece_flag_number`
+  train'de 495–1.200 ölçekli değere ulaşır. Eğitim kararlılığı Aşama 06'daki denemede izlenecek.
+- **Tekrarlı görünen feature'lar:** `AVG` ile `Tot size` ve `IPv` ile `LLC` raporda aynı istatistikleri verir; `ARP` ile `IPv`
+  ortalamalarının toplamı 1, ölçekleri aynıdır. Satır bazında eşitlik ayrıca denetlenmedi. Feature selection yapılmaz.
+- Bu bulgulara göre hiçbir işlem değiştirilmedi. `IAT` konusu danışmana sorulacak (`docs/limitations.md` L9).
 
 ## Kısıtlar
 
@@ -46,7 +59,7 @@ Tensor şekilleri: DNN — · CNN/LSTM/GRU —
 
 ## Kontrol listesi
 
-- ☐ Scaler/imputer yalnız train üzerinde fit edildi.
-- ☐ Ön işleme nesneleri ve feature sırası saklandı.
-- ☐ Validation/test dağılımı değiştirilmedi.
-- ☐ Tensor şekilleri ve etiket kodları doğrulandı.
+- ☑ Scaler/imputer yalnız train üzerinde fit edildi.
+- ☑ Ön işleme nesneleri ve feature sırası saklandı (`artifacts/preprocess/`).
+- ☑ Validation/test dağılımı değiştirilmedi. *(Test dönüştürülmedi; G3'ten sonra aynı nesnelerle dönüştürülür.)*
+- ☑ Tensor şekilleri ve etiket kodları doğrulandı.

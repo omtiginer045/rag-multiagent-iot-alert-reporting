@@ -14,7 +14,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 02 | Çalışma ortamı ve dosya yapısı | **Tamamlandı** | — |
 | 03 | Veri denetimi ve sınıflar | **Tamamlandı** | G1 |
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** | **G1** |
-| 05 | Ön işleme ve sınıf dengesizliği | **Devam ediyor** | — |
+| 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** | — |
 | 06 | Dört deep learning modeli | Bekliyor | G2 |
 | 07 | Random Search ve hiperparametre seçimi | Bekliyor | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
@@ -103,12 +103,12 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `data/splits/train_ids.csv`, `val_ids.csv`, `test_ids.csv` (test etiketleri ayrı dosyada), `results/04_split/split_manifest.json`, `split_class_distribution.csv`, `overlap_checks.json`, `near_duplicate/` (tablolar, manifest, rapor), `docs/limitations.md` güncellemesi, `results/04_split/stage_report.md`
 
-## 05 — Ön işleme ve sınıf dengesizliği · **Devam ediyor**
+## 05 — Ön işleme ve sınıf dengesizliği · **Tamamlandı**
 
-- ☐ Scaler/imputer yalnız train üzerinde fit edildi.
-- ☐ Ön işleme nesneleri ve feature sırası saklandı.
-- ☐ Validation/test dağılımı değiştirilmedi.
-- ☐ Tensor şekilleri ve etiket kodları doğrulandı.
+- ☑ Scaler/imputer yalnız train üzerinde fit edildi (run `preprocess_20261223T001444Z`).
+- ☑ Ön işleme nesneleri ve feature sırası saklandı.
+- ☑ Validation/test dağılımı değiştirilmedi (test dönüştürülmedi).
+- ☑ Tensor şekilleri ve etiket kodları doğrulandı.
 
 **Üretilecek dosyalar:** `artifacts/preprocess/imputer.pkl`, `scaler.pkl`, `label_encoder.json`, `feature_order.json`, işlenmiş Parquet dosyaları (Git dışında), `results/05_preprocess/stage_report.md`
 

@@ -75,6 +75,17 @@ Brute Force %77**. Flood kayıtlarında oran yaklaşık %1 veya daha azdır.
 - **Karar:** Protokol ve etiket eşlemesi değişmez.
 - Oranlar L06'nın kendi pencereleri için hesaplanmıştır; kullanılan CSV'de ölçülmemiştir.
 
+### L9 — Uç değerler ve tekrarlı feature'lar (Aşama 05)
+StandardScaler uç değerlere duyarlıdır (run `preprocess_20261223T001444Z`, `results/05_preprocess/feature_stats.csv`).
+- **`IAT`:** Train medyanı 0,00004 iken ölçek 21,6'dır, çünkü en büyük değer yaklaşık 78.600'dür. Olağan değerler
+  ölçeklemeden sonra 0'a çok yakın, dar bir aralığa sıkışır. Modeller bu feature'dan çok az yararlanabilir; `IAT`'ın önemsiz
+  olduğu sonucu çıkarılmaz.
+- **Seyrek feature'lar:** `SMTP`, `IRC`, `Telnet` gibi sütunlarda ölçekli değerler 1.000 dolayına çıkar; eğitimi etkileyebilir.
+- **Tekrarlı feature'lar:** `AVG`–`Tot size` ve `IPv`–`LLC` aynı istatistikleri verir, `ARP` `IPv`'nin tümleyeni görünür. Satır
+  bazında denetlenmedi. 39 feature'ın bilgi içeriği 39 bağımsız ölçümden az olabilir.
+- **Durum:** Değerler kırpılmadı, dönüştürülmedi ve feature çıkarılmadı (protokol Bölüm 05). Dört model aynı girdiyi kullandığı
+  için karşılaştırma ortak koşullarda yapılır. `IAT` için danışman görüşü: `[TODO]`
+
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)
 - Aşama 05: aşırı sınıf dengesizliği (Web-Based %0,053; Brute Force %0,028), yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
