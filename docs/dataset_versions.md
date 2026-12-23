@@ -2,7 +2,7 @@
 
 | | v1 (eski sürüm) | v2 (geçerli sürüm) |
 |---|---|---|
-| Veri | Azaltılmamış ham CSV, 45.019.243 satır | DDoS, DoS ve Mirai 500.000'er satır; beklenen 3.714.761 satır |
+| Veri | Azaltılmamış ham CSV, 45.019.243 satır | DDoS, DoS ve Mirai 500.000'er satır; 3.714.761 satır |
 | CSV | `CIC2023_FULL_MERGED.csv` (Git dışında) | `data/reduced/CIC2023_REDUCED_V2.csv` (Git dışında) |
 | Azaltma | — | `results/03_reduction_v2/` |
 | Audit | `results/audit/` | `results/audit_v2/` |

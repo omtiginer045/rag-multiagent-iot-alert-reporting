@@ -94,7 +94,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 ### Veri sürümü v2 — Aşama 03–05'in tekrarı
 
-- ☐ `src/reduce_data.py` 100k kesitte ve tam veride çalıştı; diğer sınıflar değişmedi.
+- ☑ `src/reduce_data.py` 100k kesitte ve tam veride çalıştı; diğer sınıflar değişmedi (run `reduce_20261223T143548Z`).
 - ☐ v2 audit'i yapıldı; CSV SHA-256 değeri azaltma manifestiyle aynı.
 - ☐ v2 split'i yapıldı: üç set arasında ID ve feature hash kesişimi sıfır, her sınıf her sette var.
 - ☐ v2 near-duplicate denetimi yapıldı (Aşama 09'daki ek analiz buna dayanır).

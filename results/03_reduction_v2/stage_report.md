@@ -15,7 +15,7 @@ Prof. Dr. Ayhan İstanbullu'nun onayıyla (öğrenci aktarımı, 2026-12-23). Pr
 
 | Adım | Run ID | Git commit | Süre |
 |---|---|---|---:|
-| Azaltma | — | — | — |
+| Azaltma | `reduce_20261223T143548Z` | `eed759b` (commit edilmemiş değişiklik yok) | 135,9 s |
 | Audit | — | — | — |
 | Split | — | — | — |
 | Near-duplicate | — | — | — |
@@ -28,17 +28,20 @@ Prof. Dr. Ayhan İstanbullu'nun onayıyla (öğrenci aktarımı, 2026-12-23). Pr
 
 | Sınıf | v1 | v2 beklenen | v2 ölçülen | Train | Validation | Test |
 |---|---:|---:|---:|---:|---:|---:|
-| Benign | 1.051.373 | 1.051.373 | — | — | — | — |
-| DDoS | 32.536.197 | 500.000 | — | — | — | — |
-| DoS | 7.746.554 | 500.000 | — | — | — | — |
-| Mirai | 2.521.731 | 500.000 | — | — | — | — |
-| Recon | 661.121 | 661.121 | — | — | — | — |
-| Spoofing | 465.937 | 465.937 | — | — | — | — |
-| Web-Based | 23.799 | 23.799 | — | — | — | — |
-| Brute Force | 12.522 | 12.522 | — | — | — | — |
-| Toplam (etiketli) | 45.019.234 | 3.714.752 | — | — | — | — |
+| Benign | 1.051.373 | 1.051.373 | 1.051.373 | — | — | — |
+| DDoS | 32.536.197 | 500.000 | 500.000 | — | — | — |
+| DoS | 7.746.554 | 500.000 | 500.000 | — | — | — |
+| Mirai | 2.521.731 | 500.000 | 500.000 | — | — | — |
+| Recon | 661.121 | 661.121 | 661.121 | — | — | — |
+| Spoofing | 465.937 | 465.937 | 465.937 | — | — | — |
+| Web-Based | 23.799 | 23.799 | 23.799 | — | — | — |
+| Brute Force | 12.522 | 12.522 | 12.522 | — | — | — |
+| Toplam (etiketli) | 45.019.234 | 3.714.752 | 3.714.752 | — | — | — |
 
-Etiketi boş 9 satır yeni CSV'de kalır ve v1'deki gibi split'te dışlanır.
+Etiketi boş 9 satır yeni CSV'de kalır (toplam 3.714.761 satır) ve v1'deki gibi split'te dışlanır. Ölçülen sayılar beklenenle
+aynıdır. Azaltılan sınıflarda alt tür payları en çok 0,0001 yüzde puan değişti (`reduction_table.csv`).
+
+Yeni CSV SHA-256: `ba479b6b15d5072785310839edf5ecab0a5645b52fdd66595a68557e4288717d`
 
 ## v1 ile karşılaştırma
 
@@ -51,6 +54,6 @@ Etiketi boş 9 satır yeni CSV'de kalır ve v1'deki gibi split'te dışlanır.
 
 ## Kontrol listesi
 
-- ☐ Diğer sınıflar değişmedi; yeni CSV'nin SHA-256 değeri kayıtlı.
+- ☑ Diğer sınıflar değişmedi; yeni CSV'nin SHA-256 değeri kayıtlı.
 - ☐ Setler arasında ID, grup ve feature hash kesişimi sıfır; her sınıf her sette var.
 - ☐ Ön işleme yalnız train'de fit edildi; test dönüştürülmedi ve etiketleri açılmadı.

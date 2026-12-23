@@ -109,12 +109,12 @@ Danışman onaylı protokol sapmasıdır (öğrenci aktarımı, 2026-12-23).
   Accuracy, precision ve Macro-F1 sınıf oranlarına bağlıdır. Sonuçlar v2 dağılımı için geçerlidir; ham veri setindeki veya gerçek
   ağdaki başarım olarak sunulmaz ve azaltılmamış CICIoT2023 kullanan yayınlarla doğrudan karşılaştırılmaz.
 - **Bilgi kaybı:** DDoS satırlarının %98,5'i, DoS'un %93,5'i, Mirai'nin %80,2'si kullanılmaz. Alt tür oranları korunduğu için küçük
-  alt türler iyice azalır: DDOS-SLOWLORIS 22.400'den yaklaşık 344'e, DDOS-HTTP_FLOOD 27.597'den yaklaşık 424 satıra iner.
+  alt türler iyice azalır: DDOS-SLOWLORIS 22.400'den 344'e, DDOS-HTTP_FLOOD 27.597'den 424 satıra indi.
 - **Duplicate ve çelişki oranları değişir:** Seçim satır bazında ve rastgeledir. v1'de ölçülen duplicate, çelişki ve
   near-duplicate oranları v2 için geçerli değildir.
 - **Dengesizlik sürer:** Web-Based (23.799) ve Brute Force (12.522) hâlâ küçüktür. Split'ten sonra yeniden örnekleme ve sınıf
   ağırlığı kullanılmaz.
-- Sayılar v1 denetiminden hesaplandı; kesin değerler `results/03_reduction_v2/reduction_report.md` ile doğrulanacak.
+- Kaynak: run `reduce_20261223T143548Z`, `results/03_reduction_v2/reduction_report.md`.
 
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)

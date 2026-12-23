@@ -1,0 +1,48 @@
+{
+  "run_id": "reduce_20261223T143548Z",
+  "created_at_utc": "2026-12-23T14:35:48+00:00",
+  "dataset_version": "v2",
+  "git_commit": "eed759b75e4cd4bc0bdd5ef994ec3db43740b22f",
+  "git_dirty_tracked": false,
+  "config": "configs/protocol.yaml",
+  "config_sha256": "dce921ddf4f9a80ff569c6a79ff971a0af6a52fe4de56ecd40502ccff6aa797e",
+  "mapping_sha256": "6034ddf9824595cf9e9c71a6a10ea8dc42d85d40eae091b51dc58d7b9d2083b5",
+  "partial": false,
+  "source_csv": "CIC2023_FULL_MERGED.csv",
+  "source_csv_sha256": "0306261f7a0626b6d22f2cc76b87f8c0f67930fd3deb361f9f492ff3d272ec10",
+  "source_audit_run_id": "audit_20261221T211852Z",
+  "method": "sınıf içinde alt tür oranları korunan, tekrarsız rastgele satır seçimi; split'ten önce",
+  "seed": 42,
+  "max_rows": {
+    "DDoS": 500000,
+    "DoS": 500000,
+    "Mirai": 500000
+  },
+  "n_rows_source": 45019243,
+  "n_rows_kept": 3714761,
+  "empty_label_rows_kept": 9,
+  "source_rows_sha256": "870d4f13bac4aebaf49595ebd5019e049756caf42d039ca4438349e19faf77ed",
+  "old_test_labels_read": false,
+  "files": {
+    "csv": {
+      "path": "data/reduced/CIC2023_REDUCED_V2.csv",
+      "sha256": "ba479b6b15d5072785310839edf5ecab0a5645b52fdd66595a68557e4288717d"
+    },
+    "source_rows": {
+      "path": "data/reduced/source_rows.parquet",
+      "sha256": "e139c6a9d1d67c46e6ef7bd8c02afefadd62bbc50b2091d0a1c82f4edca1728e"
+    }
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "pandas": "3.0.6"
+  },
+  "elapsed_s": 135.9
+}
