@@ -1,6 +1,7 @@
 # Aşama 07 — Random Search ve hiperparametre seçimi: aşama raporu
 
-> AI yardımıyla yazıldı; sayılar öğrencinin çalıştırdığı arama koşusundan alındı. Arama bitti; G2 onayı bekleniyor.
+> AI yardımıyla yazıldı; sayılar öğrencinin çalıştırdığı arama koşusundan alındı. Aşama **tamamlandı**;
+> G2 onaylandı (öğrenci aktarımı, 2026-12-25).
 
 ## Koşu bilgisi
 
@@ -60,9 +61,9 @@ Figür: `figures/F3_random_search.png`. Karşılaştırma için majority baselin
 - **Yavaş aday:** 1D-CNN 4. aday her eğitimde 2,5–2,7 saat sürdü (GPU belleği dolmuştu; nedeni doğrulanmadı). Süre sınırına
   takılmadı ve seçilmedi.
 
-## Final eğitimler için açık karar
+## Final eğitimler için karar
 
-Epoch sınırı ve patience henüz kararlaştırılmadı. Protokol değeri 100 epoch ve patience 12'dir. Aramadaki hızlara göre 20 final
+Final eğitimler protokoldeki gibi en çok 100 epoch ve patience 12 ile yapılacak (danışman onayı, öğrenci aktarımı, 2026-12-25). Aramadaki hızlara göre 20 final
 eğitim, eğitimler 30 epoch sürerse yaklaşık 16 saat, hepsi 100 epoch sürerse en çok yaklaşık 53 saat alır (kaba tahmin).
 
 ## Kontrol listesi
