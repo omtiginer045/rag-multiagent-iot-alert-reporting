@@ -100,12 +100,13 @@ Donanım nedeniyle arama v2 train'in %20'si ve validation'ın tamamıyla yapıl�
 en çok 30 epoch, patience 5 (onaylı sapma, öğrenci aktarımı, 2026-12-23). Alt örnek sınıf oranlarını korur, bir kez seçilir ve dört
 modelde aynıdır. Bütçe dört modelde eşittir ve arama başlamadan belirlenmiştir.
 - **Az deneme:** Protokoldeki 100 yerine 20 konfigürasyon denenir. Bulunan ayar arama uzayının en iyisi sayılmaz; modeller
-  arasındaki küçük farklar aramanın şansından kaynaklanabilir. "En iyi ayar" yerine "bu bütçede seçilen ayar" denir.
+  arasındaki küçük farklar (örneğin LSTM 0,7000 ve GRU 0,6998) aramanın veya seed'in şansından kaynaklanabilir. "En iyi ayar" yerine "bu bütçede seçilen ayar" denir.
 - **Batch size:** 64, 128 ve 256 denenmez; bu değerlerin daha iyi sonuç verip vermeyeceği bilinmez.
-- **Kısa eğitim:** Düşük learning rate'li denemeler 30 epoch'ta tamamlanmayabilir ve olduğundan zayıf görünebilir. Epoch sınırına
-  ulaşan deneme sayısı raporlanır.
-- **Alt örnek:** %20 veride seçilen ayar, train'in tamamında en iyi olmayabilir. Alt örnekte beklenen Brute Force satırı yaklaşık
-  1.750, Web-Based yaklaşık 3.330'dur (kesin sayılar arama raporunda).
+- **Kısa eğitim:** Düşük learning rate'li denemeler 30 epoch'ta tamamlanmayabilir ve olduğundan zayıf görünebilir. 120 eğitimin
+  60'ı early stopping olmadan 30 epoch sınırına ulaştı (run `search_20261223T161434Z`).
+- **Uzayın sınırı:** Seçilen LSTM ve GRU listedeki en büyük birim sayısını (256) kullanır; daha büyükleri denenmedi.
+- **Alt örnek:** %20 veride seçilen ayar, train'in tamamında en iyi olmayabilir. Alt örnekte 1.753 Brute Force ve 3.332
+  Web-Based satırı vardır.
 - **Validation'ın yeniden kullanımı:** Early stopping ve seçim aynı validation'da yapılır; seçilen ayarların validation skoru iyimserdir.
   Başarım yalnız G3'ten sonra açılacak test ile raporlanır.
 
