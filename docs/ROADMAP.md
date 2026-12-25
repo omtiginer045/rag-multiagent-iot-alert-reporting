@@ -20,7 +20,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
-| 08 | Beş bağımsız eğitim ve model kilidi | **Devam ediyor** · betik hazır, kesit denemesi sırada | G3 |
+| 08 | Beş bağımsız eğitim ve model kilidi | **Devam ediyor** · kesit denemesi geçti, final eğitimler sırada | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |

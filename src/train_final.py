@@ -102,6 +102,7 @@ def train_one(name, params, seed, data, n_feat, k, ft, device, resume_path, tag,
             torch.cuda.set_rng_state(r["cuda_rng"], device)
         epochs, best, resumes = r["epochs"], r["best"], r["resumes"] + 1
         progress(f"epoch {len(epochs)} sonrasından devam ediliyor")
+    start = len(epochs)
     before, t0 = epochs[-1]["elapsed_s"] if epochs else 0.0, time.perf_counter()
 
     def score(split):
@@ -115,7 +116,7 @@ def train_one(name, params, seed, data, n_feat, k, ft, device, resume_path, tag,
         if len(epochs) >= ft["max_epochs"]:
             stopped_by = "max_epochs"
             break
-        if out_of_time():
+        if len(epochs) > start and out_of_time():      # her oturumda en az bir epoch ilerler
             return None
         epoch = len(epochs) + 1
         running_loss, max_norm = train_epoch(model, name, *data["train"], optimizer, hp["batch_size"], hp["clipnorm"],
@@ -248,7 +249,7 @@ def main():
     ap.add_argument("--preprocess-dir", default="results/05_preprocess_v2")
     ap.add_argument("--artifacts", default="artifacts/preprocess_v2", help="Aşama 05 nesnelerinin klasörü.")
     ap.add_argument("--models", nargs="+", default=None, help="Yalnız bu modeller (örn. DNN GRU). Varsayılan: dördü.")
-    ap.add_argument("--hours", type=float, default=None, help="Bu süreden sonra, içindeki epoch bitince kaydedip çık.")
+    ap.add_argument("--hours", type=float, default=None, help="Bu süre dolunca epoch sonunda kaydedip çık (0: tek epoch).")
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     ap.add_argument("--allow-partial", action="store_true", help="Kesit verisinde küçültülmüş ayarla dene.")
     ap.add_argument("--restart", action="store_true", help="Yalnız kesit denemesinde: eski kaydı silip baştan başla.")
