@@ -1,0 +1,122 @@
+{
+  "search_run_id": "search_20261223T161434Z",
+  "frozen_at_utc": "2026-12-24T13:43:09+00:00",
+  "git_commit": "253c536e16f71d614c301bd2f475b1e6e7a2957f",
+  "partial": false,
+  "test_read": false,
+  "preprocess_run_id": "preprocess_20261223T150846Z",
+  "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+  "tuning_data_sha256": "6bdc08a75d7bc34e20fe00703c6cfb0283326af1e5658b44523ad847c6507f5a",
+  "search_trials_sha256": "479c50f69b5a2a4990b2c49dedf528226831abd54605b03e8fda45280968d28e",
+  "selection_rule": "mean val_macro_f1 of 3 tuning runs (seeds 123, 124, 125) on full validation; ties: fewer params, then trial_id",
+  "accepted_shortfall": {},
+  "models": {
+    "DNN": {
+      "trial_id": 7,
+      "config": {
+        "activation": "gelu",
+        "batch_norm": false,
+        "dropout": 0.2,
+        "units": [
+          512,
+          64,
+          128,
+          128
+        ]
+      },
+      "training": {
+        "learning_rate": 0.000938161,
+        "batch_size": 1024,
+        "l2": 1e-05,
+        "clipnorm": 1.0
+      },
+      "n_params": 79176,
+      "mean_val_macro_f1": 0.694343,
+      "sd_val_macro_f1": 0.003018,
+      "best_epochs": [
+        30,
+        18,
+        29
+      ]
+    },
+    "1D-CNN": {
+      "trial_id": 15,
+      "config": {
+        "activation": "gelu",
+        "batch_norm": true,
+        "dropout": 0.5,
+        "filters": [
+          64,
+          256,
+          64
+        ],
+        "kernel": 5,
+        "dense": 256
+      },
+      "training": {
+        "learning_rate": 0.000162549,
+        "batch_size": 512,
+        "l2": 1e-06,
+        "clipnorm": 5.0
+      },
+      "n_params": 184520,
+      "mean_val_macro_f1": 0.666153,
+      "sd_val_macro_f1": 0.008252,
+      "best_epochs": [
+        30,
+        13,
+        23
+      ]
+    },
+    "LSTM": {
+      "trial_id": 13,
+      "config": {
+        "activation": "relu",
+        "batch_norm": false,
+        "dropout": 0.1,
+        "layers": 2,
+        "units": 256,
+        "dense": 64
+      },
+      "training": {
+        "learning_rate": 0.00207002,
+        "batch_size": 512,
+        "l2": 1e-06,
+        "clipnorm": 2.0
+      },
+      "n_params": 808520,
+      "mean_val_macro_f1": 0.699961,
+      "sd_val_macro_f1": 0.005846,
+      "best_epochs": [
+        23,
+        18,
+        23
+      ]
+    },
+    "GRU": {
+      "trial_id": 2,
+      "config": {
+        "activation": "elu",
+        "batch_norm": true,
+        "dropout": 0.1,
+        "layers": 1,
+        "units": 256,
+        "dense": 64
+      },
+      "training": {
+        "learning_rate": 0.00313014,
+        "batch_size": 512,
+        "l2": 1e-06,
+        "clipnorm": 5.0
+      },
+      "n_params": 216008,
+      "mean_val_macro_f1": 0.69982,
+      "sd_val_macro_f1": 0.001948,
+      "best_epochs": [
+        23,
+        22,
+        21
+      ]
+    }
+  }
+}

@@ -19,7 +19,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 04 | %70 / %15 / %15 bölme ve leakage | **Tamamlandı** (v1 ve v2) | **G1** |
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
-| 07 | Random Search ve hiperparametre seçimi | **Devam ediyor** · kesit denemesi geçti, tam arama sırada | **G2** |
+| 07 | Random Search ve hiperparametre seçimi | Arama tamamlandı · **G2 onayı bekleniyor** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
@@ -48,6 +48,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | Random Search bütçesi, v1 verisi için (`results/06_models/stage_report.md`, seçenek C) | 07 | Onaylanmıştı (2026-12-23); v2 bütçesi yerine geçti, hiç uygulanmadı |
 | Veri azaltma: DDoS, DoS ve Mirai 500.000'er satır (veri sürümü v2) | 03–05 | Onaylandı (2026-12-23, öğrenci aktarımı) |
 | v2 arama bütçesi: train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok 30 epoch, patience 5 | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): Furkan Hoca onayladı; Prof. Dr. İstanbullu, Furkan Hoca'nın kararlarını onayladığını belirtti |
+| Final eğitimlerin epoch sınırı ve patience değeri (protokol: 100 ve 12) | 08 | Cevap bekleniyor |
 | GPU sunucusu erişimi (20 final eğitim) | 08 | Cevap bekleniyor |
 | İkinci kör değerlendirici | 14 | Cevap bekleniyor |
 | Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
@@ -139,15 +140,15 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `src/models.py` (PyTorch), `results/06_models/model_summaries/*.txt`, `smoke_test.json`, `majority_baseline.json`, `results/06_models/stage_report.md`
 
-## 07 — Random Search ve hiperparametre seçimi · **Devam ediyor**
+## 07 — Random Search ve hiperparametre seçimi · **G2 onayı bekleniyor**
 
 > v2 bütçesi onaylandı (2026-12-23): train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok
 > 30 epoch, patience 5; en iyi 5 aday iki ek seed ile tekrarlanır. `src/random_search.py` buna göre güncellendi.
-> v2 audit, split ve ön işleme bitti; arama başlayabilir (tahmini 11–22 saat, `results/03_reduction_v2/stage_report.md`).
+> Tam arama bitti (run `search_20261223T161434Z`, 21,47 saat); seçim `configs/best_params.json` ile donduruldu, yeni tuning yapılmaz.
 
-- ☐ Her mimari eşit arama bütçesi aldı; tüm değerler sonlu ve sınırlandırılmış.
-- ☐ Tuning sadece train/validation kullandı.
-- ☐ Best params, trial tablosu, search grafik ve seçim kuralı kayıtlı.
+- ☑ Her mimari eşit arama bütçesi aldı; tüm değerler sonlu ve sınırlandırılmış.
+- ☑ Tuning sadece train/validation kullandı.
+- ☑ Best params, trial tablosu, search grafik ve seçim kuralı kayıtlı.
 
 **Üretilecek dosyalar:** `configs/search_space.yaml`, `results/07_search/` (`search_trials.csv`, `epoch_log.csv`, `candidates.json`, `search_state.json`, `search_report.md`), `configs/best_params.json`, `figures/F3_random_search.*`, `results/07_search/stage_report.md`
 
