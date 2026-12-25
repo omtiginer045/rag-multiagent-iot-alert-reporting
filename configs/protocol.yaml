@@ -99,6 +99,17 @@ random_search:
     tuning_data: {train_fraction: 0.5, val_fraction: 1.0, seed: 123}
 final_seeds: [11, 22, 33, 44, 55]
 
+# Aşama 08: 4 model x 5 seed = 20 final eğitim; train ve validation'ın tamamı. Ayarlar configs/best_params.json'dan.
+final_training:
+  max_epochs: 100                      # protokol değeri; danışman onayı 2026-12-25
+  patience: 12                         # protokol değeri; danışman onayı 2026-12-25
+  monitor: val_macro_f1
+  eval_batch_size: 4096
+  # Öğrenme eğrisi (F4) için her epoch ölçülen sabit train alt örneği; seçimi etkilemez.
+  # Eğitim bitince train metrikleri train'in tamamında hesaplanır.
+  train_curve: {fraction: 0.10, seed: 42}
+  sample_run: {seeds: [11, 22], max_epochs: 3}   # yalnız 100k kesit denemesi (--allow-partial)
+
 alerts:
   seed: 2026
   per_attack_family: 1

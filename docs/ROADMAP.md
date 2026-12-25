@@ -20,7 +20,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
-| 08 | Beş bağımsız eğitim ve model kilidi | Bekliyor | G3 |
+| 08 | Beş bağımsız eğitim ve model kilidi | **Devam ediyor** · betik hazır, kesit denemesi sırada | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
@@ -152,7 +152,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `configs/search_space.yaml`, `results/07_search/` (`search_trials.csv`, `epoch_log.csv`, `candidates.json`, `search_state.json`, `search_report.md`), `configs/best_params.json`, `figures/F3_random_search.*`, `results/07_search/stage_report.md`
 
-## 08 — Beş bağımsız eğitim ve model kilidi · Bekliyor
+## 08 — Beş bağımsız eğitim ve model kilidi · **Devam ediyor**
+
+> Betik: `src/train_final.py`. Test açılma kaydının şablonu hazır; kayıt G3 onayından sonra test açılırken doldurulur.
 
 - ☐ 20 model checkpoint'i ve eğitim logları hazır.
 - ☐ Seçim yalnız validation ile yapıldı.
