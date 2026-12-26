@@ -21,6 +21,7 @@ results/05_preprocess_sample/
 artifacts/preprocess_sample/
 results/06_models_sample/
 results/07_search_sample/
+results/08_final_sample/
 # Veri sürümü v2: azaltılmış CSV ve kesit denemeleri
 data/reduced*/
 results/*_v2_sample/

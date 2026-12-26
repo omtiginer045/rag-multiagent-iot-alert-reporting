@@ -15,7 +15,7 @@
 
 ## 3. Etik kurul
 - Etik kurul gerekliliğini danışman/kurum belirler; otomatik muafiyet varsayılmaz.
-- Durum: **Danışman cevabı bekleniyor.** Karar ve tarih: `[TODO]`
+- Durum: Danışman etik kurul onayının **gerekmediğini** belirtti (2026-12-26, öğrenci aktarımı).
 - İnsan değerlendiriciler (Bölüm 14) için onam/bilgilendirme: `[TODO]`
 
 ## 4. Yapay zekâ kullanımı

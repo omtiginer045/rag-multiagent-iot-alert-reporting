@@ -1,0 +1,246 @@
+{
+  "run_id": "final_20261225T004729Z",
+  "locked_at_utc": "2026-12-26T10:32:47+00:00",
+  "git_commit": "88c63d0207a1b8b5d03cc17072c1e471df855bc2",
+  "partial": false,
+  "test_read": false,
+  "search_run_id": "search_20261223T161434Z",
+  "preprocess_run_id": "preprocess_20261223T150846Z",
+  "preprocess_params_sha256": "78ed27ca4c726b28061105cb35a485b362089e9e86d579cd6367978774260486",
+  "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "selection_rule": "family: mean val_macro_f1 over seeds, then fewer params, then name; agent checkpoint: median val_macro_f1 seed of that family, then smaller seed",
+  "families": [
+    {
+      "model": "GRU",
+      "n_params": 216008,
+      "n_seeds": 5,
+      "mean_val_macro_f1": 0.730463,
+      "sd_val_macro_f1": 0.003954,
+      "min": 0.723566,
+      "max": 0.733048
+    },
+    {
+      "model": "LSTM",
+      "n_params": 808520,
+      "n_seeds": 5,
+      "mean_val_macro_f1": 0.729141,
+      "sd_val_macro_f1": 0.002227,
+      "min": 0.726437,
+      "max": 0.731711
+    },
+    {
+      "model": "DNN",
+      "n_params": 79176,
+      "n_seeds": 5,
+      "mean_val_macro_f1": 0.721394,
+      "sd_val_macro_f1": 0.001655,
+      "min": 0.718992,
+      "max": 0.723534
+    },
+    {
+      "model": "1D-CNN",
+      "n_params": 184520,
+      "n_seeds": 5,
+      "mean_val_macro_f1": 0.704875,
+      "sd_val_macro_f1": 0.002133,
+      "min": 0.701265,
+      "max": 0.706617
+    }
+  ],
+  "agent_checkpoint": {
+    "model": "GRU",
+    "seed": 11,
+    "val_macro_f1": 0.732456,
+    "checkpoint": "artifacts/checkpoints/GRU_seed11.pt",
+    "sha256": "7de65e08a02bcd31da05f593603e869f6df2d3206fac92e60ec83501ba009369"
+  },
+  "checkpoints": [
+    {
+      "model": "DNN",
+      "seed": 11,
+      "trial_id": 7,
+      "best_epoch": 46,
+      "val_macro_f1": 0.721511,
+      "checkpoint": "artifacts/checkpoints/DNN_seed11.pt",
+      "sha256": "52e3d99155b1f627d6008a36db988a8993ce5987e5b6902a2a279661b21da0e4"
+    },
+    {
+      "model": "DNN",
+      "seed": 22,
+      "trial_id": 7,
+      "best_epoch": 42,
+      "val_macro_f1": 0.720926,
+      "checkpoint": "artifacts/checkpoints/DNN_seed22.pt",
+      "sha256": "4223fe4863be8a677fa11807c45786e48511418f62c0bb8caf73de7c0b51cc6c"
+    },
+    {
+      "model": "DNN",
+      "seed": 33,
+      "trial_id": 7,
+      "best_epoch": 45,
+      "val_macro_f1": 0.722006,
+      "checkpoint": "artifacts/checkpoints/DNN_seed33.pt",
+      "sha256": "795800a6629680aaf71ea39da603c84f44cace5bd24bb8be6a3d70daf4dee435"
+    },
+    {
+      "model": "DNN",
+      "seed": 44,
+      "trial_id": 7,
+      "best_epoch": 33,
+      "val_macro_f1": 0.718992,
+      "checkpoint": "artifacts/checkpoints/DNN_seed44.pt",
+      "sha256": "f262567183c509194974d649f331f81764a1bdaba06ae0269dfcb40c3f9463e3"
+    },
+    {
+      "model": "DNN",
+      "seed": 55,
+      "trial_id": 7,
+      "best_epoch": 58,
+      "val_macro_f1": 0.723534,
+      "checkpoint": "artifacts/checkpoints/DNN_seed55.pt",
+      "sha256": "7e00b6091acfa9effc9b16bf31ff51dac6f1c5e262fb78ea43e2fec2da87e224"
+    },
+    {
+      "model": "1D-CNN",
+      "seed": 11,
+      "trial_id": 15,
+      "best_epoch": 84,
+      "val_macro_f1": 0.704754,
+      "checkpoint": "artifacts/checkpoints/1D-CNN_seed11.pt",
+      "sha256": "52d4be74942dcd50ca3af766447f762a2b4b263ead3dbfbbd398fe649803198b"
+    },
+    {
+      "model": "1D-CNN",
+      "seed": 22,
+      "trial_id": 15,
+      "best_epoch": 94,
+      "val_macro_f1": 0.706137,
+      "checkpoint": "artifacts/checkpoints/1D-CNN_seed22.pt",
+      "sha256": "93e4bd2a799c0b9df98ee7f2630452807892183e74fb0423b8e36f678d67f240"
+    },
+    {
+      "model": "1D-CNN",
+      "seed": 33,
+      "trial_id": 15,
+      "best_epoch": 90,
+      "val_macro_f1": 0.7056,
+      "checkpoint": "artifacts/checkpoints/1D-CNN_seed33.pt",
+      "sha256": "036909472b8f2087f63784ad7b251bc8f4dba236e60a8d09eb0efefa44974284"
+    },
+    {
+      "model": "1D-CNN",
+      "seed": 44,
+      "trial_id": 15,
+      "best_epoch": 88,
+      "val_macro_f1": 0.706617,
+      "checkpoint": "artifacts/checkpoints/1D-CNN_seed44.pt",
+      "sha256": "09077213a4fc02c4009f1894c59c460b57bf95f5d0ce98ad19bee6d1cb0cff06"
+    },
+    {
+      "model": "1D-CNN",
+      "seed": 55,
+      "trial_id": 15,
+      "best_epoch": 75,
+      "val_macro_f1": 0.701265,
+      "checkpoint": "artifacts/checkpoints/1D-CNN_seed55.pt",
+      "sha256": "9d0a668cefa716130eb95d431a62e0222232a53a2144c0670cddbe283d781b2f"
+    },
+    {
+      "model": "LSTM",
+      "seed": 11,
+      "trial_id": 13,
+      "best_epoch": 55,
+      "val_macro_f1": 0.731711,
+      "checkpoint": "artifacts/checkpoints/LSTM_seed11.pt",
+      "sha256": "308631ddd5bf0221f5a11d373e837390a1c381f21cdccebd9f413fdaa986cddb"
+    },
+    {
+      "model": "LSTM",
+      "seed": 22,
+      "trial_id": 13,
+      "best_epoch": 45,
+      "val_macro_f1": 0.729388,
+      "checkpoint": "artifacts/checkpoints/LSTM_seed22.pt",
+      "sha256": "f65eb58a147f1346e7243cf843f0865b7bd0792254bcb66691132b928a5894f3"
+    },
+    {
+      "model": "LSTM",
+      "seed": 33,
+      "trial_id": 13,
+      "best_epoch": 51,
+      "val_macro_f1": 0.730795,
+      "checkpoint": "artifacts/checkpoints/LSTM_seed33.pt",
+      "sha256": "654f3f948d62731ab813ef296150a1392d04b173515e5019ba12ccbbd6bacc6d"
+    },
+    {
+      "model": "LSTM",
+      "seed": 44,
+      "trial_id": 13,
+      "best_epoch": 62,
+      "val_macro_f1": 0.727374,
+      "checkpoint": "artifacts/checkpoints/LSTM_seed44.pt",
+      "sha256": "f62d55d186c9ca521b63935b889797e98d8b015f2fb97a801091d457fca68c20"
+    },
+    {
+      "model": "LSTM",
+      "seed": 55,
+      "trial_id": 13,
+      "best_epoch": 23,
+      "val_macro_f1": 0.726437,
+      "checkpoint": "artifacts/checkpoints/LSTM_seed55.pt",
+      "sha256": "9a6a3c8f09d04afc30d793d8539e4841c65b9c29ae4a3fbc7fc26e8acba5b5bb"
+    },
+    {
+      "model": "GRU",
+      "seed": 11,
+      "trial_id": 2,
+      "best_epoch": 50,
+      "val_macro_f1": 0.732456,
+      "checkpoint": "artifacts/checkpoints/GRU_seed11.pt",
+      "sha256": "7de65e08a02bcd31da05f593603e869f6df2d3206fac92e60ec83501ba009369"
+    },
+    {
+      "model": "GRU",
+      "seed": 22,
+      "trial_id": 2,
+      "best_epoch": 54,
+      "val_macro_f1": 0.733048,
+      "checkpoint": "artifacts/checkpoints/GRU_seed22.pt",
+      "sha256": "233a649dc625a504ad88c0ddcc6d4aa128315d6867d4c3cc9c7b978c7e0698b8"
+    },
+    {
+      "model": "GRU",
+      "seed": 33,
+      "trial_id": 2,
+      "best_epoch": 21,
+      "val_macro_f1": 0.723566,
+      "checkpoint": "artifacts/checkpoints/GRU_seed33.pt",
+      "sha256": "155a84bd4e0f6d3ca1ad8d72bb73fa8deb92a2ab0919aaa6ccfe31af26634454"
+    },
+    {
+      "model": "GRU",
+      "seed": 44,
+      "trial_id": 2,
+      "best_epoch": 46,
+      "val_macro_f1": 0.732523,
+      "checkpoint": "artifacts/checkpoints/GRU_seed44.pt",
+      "sha256": "00c0ba91652d8fb1df3ef95269a74517cf2d0369faa3e11418738064b021888b"
+    },
+    {
+      "model": "GRU",
+      "seed": 55,
+      "trial_id": 2,
+      "best_epoch": 42,
+      "val_macro_f1": 0.730722,
+      "checkpoint": "artifacts/checkpoints/GRU_seed55.pt",
+      "sha256": "d9dd8c2f5988120770a5d390ea7109e92deb1c65870ca6b2ccc0c67e866654df"
+    }
+  ]
+}

@@ -126,10 +126,25 @@ Danışman onaylı protokol sapmasıdır (öğrenci aktarımı, 2026-12-23).
   ağırlığı kullanılmaz.
 - Kaynak: run `reduce_20261223T143548Z`, `results/03_reduction_v2/reduction_report.md`.
 
+### L12 — Final eğitimler ve model seçimi (Aşama 08)
+Dört modelin beş seed ile eğitimi v2 train'in tamamında yapıldı (run `final_20261225T004729Z`, `results/08_final/final_report.md`).
+- **GRU ve LSTM birbirine çok yakın:** Validation Macro-F1 ortalamaları 0,7305 ± 0,0040 ve 0,7291 ± 0,0022'dir. GRU önceden yazılan
+  kurala göre seçildi; LSTM'den üstün olduğu iddia edilmez. Sapma yalnız aynı split'teki seed farkını gösterir.
+- **Validation skorları iyimserdir:** Early stopping, checkpoint ve model seçimi aynı validation'da yapıldı. Başarım test ile raporlanır.
+- **Epoch sınırı:** 1D-CNN seed 22 ve 33, early stopping olmadan 100 epoch sınırında durdu; daha uzun eğitimde skorları biraz
+  yükselebilirdi. Sınır sonuç görülmeden belirlendi, değiştirilmedi.
+- **1D-CNN'de kararsızlık:** Beş seed'de de validation Macro-F1 tek epoch'luk ani düşüşler gösterdi (en düşük 0,468). Nedeni
+  araştırılmadı. Checkpoint en iyi epoch'tan alınır; bu seçim kararsız bir eğitimde skoru daha iyimser gösterebilir.
+- **Zayıf sınıflar:** Validation'da ortalama F1 Web-Based için 0,19–0,28, Brute Force için 0,39–0,44'tür. Az veri ve etiket
+  gürültüsü (L8) olası nedenlerdir; ayrı ayrı etkileri ölçülmedi.
+- **Kesinti:** Eğitim bir kez durdu; yalnız 1D-CNN seed 33 kayıttan (epoch 71) sürdürüldü. Kesit denemesinde duraklatılan eğitim
+  kesintisiz eğitimle aynı sonucu verdi; bu, tam veride ayrıca denenmedi.
+- **Tekrarlanabilirlik:** Kesitte iki ayrı koşu aynı sonucu verdi. Başka GPU, sürücü veya PyTorch sürümünde aynı sayılar garanti edilmez.
+
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)
 - Aşama 05: sınıf dengesizliği (v2'de Web-Based %0,64; Brute Force %0,34), split sonrası yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
-- Aşama 08: GPU kaynaklı nondeterminism — `[TODO]`
 - Aşama 11: 2023 trafiği ile güncel CVE bilgisi arasındaki zaman farkı — `[TODO]`
 - Aşama 12: ücretsiz API kota/model erişim değişkenliği; API seed desteği yoksa determinism iddiası yok — `[TODO]`
-- Aşama 14: değerlendirici sayısı ve kör puanlama koşulları — `[TODO]`
+- Aşama 14: değerlendiriciler danışman ve öğrencidir; ikisi de projenin içindedir ve öğrenci ajan koşularını kendisi çalıştırır.
+  Mimari adı gizlense de körlük tam olmayabilir — `[TODO: kör puanlama koşulları]`

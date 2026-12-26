@@ -167,6 +167,22 @@ iki ek seed ile yeniden eğitir ve ortalama validation Macro-F1'e göre seçer. 
 Arama Ctrl+C ile durdurulabilir; aynı komut kaldığı yerden devam eder. `--hours 10` süre sınırı koyar, `--models DNN` tek modeli
 arar. `results/07_search/search_state.json` silinmez: devam kaydı odur. Seçim `configs/best_params.json` ile dondurulur.
 
+## Aşama 08 — Final eğitimler
+
+`src/train_final.py` dört modeli dondurulan ayarlarla, v2 train'in tamamında ve beş seed ile eğitir (20 eğitim; en çok 100
+epoch, patience 12). Test seti okunmaz.
+
+```powershell
+# 1) 100k kesit üzerinde deneme (2 seed, 3 epoch)
+.venv\Scripts\python src/train_final.py --preprocess-dir results/05_preprocess_v2_sample --artifacts artifacts/preprocess_v2_sample --allow-partial
+# 2) 20 final eğitim
+.venv\Scripts\python src/train_final.py
+```
+
+Ctrl+C ile durdurulabilir; aynı komut son biten epoch'tan devam eder. `--hours 10` süre sınırı koyar, `--models DNN` tek modeli
+eğitir. `results/08_final/final_state.json`, `data/interim/08_final/` ve `artifacts/checkpoints/` silinmez. Yirmi eğitim bitince
+model ailesi ve ajan checkpoint'i validation ile seçilir, `artifacts/checkpoint_manifest.json` ile kilitlenir.
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

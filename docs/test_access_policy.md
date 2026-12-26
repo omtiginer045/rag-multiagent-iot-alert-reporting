@@ -32,10 +32,10 @@
 Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullanılmaz.
 
 ## 4. Açılma koşulları (hepsi sağlanmalı)
-- ☐ `best_params.json` donduruldu; Random Search bitti.
-- ☐ 20 checkpoint'in (4 model × 5 seed) SHA-256 değerleri `artifacts/checkpoint_manifest.json` içinde.
-- ☐ Model ailesi ve ajan checkpoint'i yalnız validation ile seçildi.
-- ☐ Ön işleme nesneleri ve feature sırası kilitli.
+- ☑ `best_params.json` donduruldu; Random Search bitti.
+- ☑ 20 checkpoint'in (4 model × 5 seed) SHA-256 değerleri `artifacts/checkpoint_manifest.json` içinde.
+- ☑ Model ailesi ve ajan checkpoint'i yalnız validation ile seçildi.
+- ☑ Ön işleme nesneleri ve feature sırası kilitli.
 - ☐ Değerlendirme betiği commit edildi ve validation üzerinde denendi.
 - ☐ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
 - ☐ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi.
