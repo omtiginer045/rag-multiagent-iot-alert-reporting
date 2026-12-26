@@ -205,6 +205,20 @@ Test yalnız danışmanın yazılı G3 onayından sonra, bir kez `--open-test` i
 (`docs/test_access_policy.md` Bölüm 4). Çıktılar `results/09_ids/` altındadır; satır bazındaki tahmin ve olasılıklar
 `data/predictions_v2/` altında Parquet olarak saklanır (Git dışında).
 
+## Aşama 10 — Alert üretimi
+
+`src/make_alerts.py`, test açılmadan önce yazılan kurala göre (`results/10_alerts/selection_rule.md`) yedi kayıtlık batch üretir.
+
+```powershell
+# 1) Pilot: validation'dan P0001-P0007
+.venv\Scripts\python src/make_alerts.py --pilot
+# 2) Final: testten A0001-A0007 (betik ve şema commit edildikten sonra)
+.venv\Scripts\python src/make_alerts.py
+```
+
+Ajanlara yalnız `alerts_batch.json` verilir. Gerçek sınıflar `data/gold/` altındadır (Git dışında). Batch bir kez üretilir; betik yeniden
+çalıştırılırsa dosyaları değiştirmez, yalnız aynı sonucu verip vermediğini denetler.
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

@@ -1,0 +1,48 @@
+{
+  "run_id": "alerts_pilot_20261226T225618Z",
+  "created_at_utc": "2026-12-26T22:56:18+00:00",
+  "git_commit": "256eea50d12e93d94e570485c62487f30c78d934",
+  "git_dirty_tracked": false,
+  "config_sha256": "77a105d4ce536ab61298ee231c2f221b05938998a889c1f55f51e8ec0e6dceed",
+  "kind": "pilot",
+  "source_split": "val",
+  "seed": 2026,
+  "batch_id": "BATCH-P",
+  "alert_ids": [
+    "P0001",
+    "P0002",
+    "P0003",
+    "P0004",
+    "P0005",
+    "P0006",
+    "P0007"
+  ],
+  "selection_rule": "results/10_alerts/selection_rule.md",
+  "selection_rule_git_blob": "3cb536243098bf915c54c4b0edc5c7dcda9c36e2",
+  "schema_git_blob": "5e1bd1042762ae9e3ca0674eb09e48c62648c2f7",
+  "evaluation_run_id": "ids_trainval_20261226T163402Z",
+  "prediction_file": "data/predictions_v2/val/GRU_seed11.parquet",
+  "prediction_sha256": "a882dcf0ea042267a880d79f1ef90aeda9b3e6790a48e40568431c0ac0a594b0",
+  "model_id": "GRU_seed11",
+  "checkpoint_sha256": "7de65e08a02bcd31da05f593603e869f6df2d3206fac92e60ec83501ba009369",
+  "checkpoint_lock_run_id": "final_20261225T004729Z",
+  "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+  "csv_sha256": "ba479b6b15d5072785310839edf5ecab0a5645b52fdd66595a68557e4288717d",
+  "files": {
+    "results/10_alerts/pilot_alerts_batch.json": "672a4a417be9daaf8cfa55b95702e60930cc096f146af5c666885f244bdfb2ff",
+    "data/gold/gold_pilot.csv": "50e61b6c20c25288600c9a54f5727a3a48607e352dfe291ebed0a1a30657aff0"
+  },
+  "gold_note": "private; yalnız offline değerlendirici okur, Git dışında",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "pandas": "3.0.6"
+  },
+  "elapsed_s": 54.0
+}

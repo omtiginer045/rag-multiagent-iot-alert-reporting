@@ -158,4 +158,5 @@ Test bir kez ölçüldü (run `ids_test_20261226T190721Z`, `results/09_ids/evalu
 - Aşama 11: 2023 trafiği ile güncel CVE bilgisi arasındaki zaman farkı — `[TODO]`
 - Aşama 12: ücretsiz API kota/model erişim değişkenliği; API seed desteği yoksa determinism iddiası yok — `[TODO]`
 - Aşama 14: değerlendiriciler danışman ve öğrencidir; ikisi de projenin içindedir ve öğrenci ajan koşularını kendisi çalıştırır.
-  Mimari adı gizlense de körlük tam olmayabilir — `[TODO: kör puanlama koşulları]`
+  Mimari adı gizlense de körlük tam olmayabilir — `[TODO: kör puanlama koşulları]`. İkisi de alert seçim kuralını bilir; Benign
+  tahminlerinin etiketle uyuşmadığını gold dosyasını açmadan çıkarabilirler (`results/10_alerts/stage_report.md`).
