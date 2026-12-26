@@ -22,7 +22,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
-| 10 | Test örnekleri ve JSON alert üretimi | **Devam ediyor** · betik ve şema hazır; pilot ve final üretimi bekleniyor | **G3** |
+| 10 | Test örnekleri ve JSON alert üretimi | **Devam ediyor** · pilot ve final batch üretildi; alert manifesti danışman onayı bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
 | 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
@@ -35,7 +35,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 |---|---|---|---|
 | G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (v1 ve v2: 2026-12-23, öğrenci aktarımı) |
 | G2 | Model araması ve final konfigürasyon | 05–07 | **Onaylandı** (2026-12-25, öğrenci aktarımı) |
-| G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | **Kısmen onaylandı** (2026-12-26, öğrenci aktarımı): checkpoint kilidi, testin açılması, alert seçim kuralı · alert manifesti Aşama 10'da sunulacak |
+| G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | **Kısmen onaylandı** (2026-12-26, öğrenci aktarımı): checkpoint kilidi, testin açılması, alert seçim kuralı · alert manifesti üretildi (2026-12-27), onay bekliyor |
 | G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
 | G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Bekliyor |
 
@@ -177,11 +177,12 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 ## 10 — Test örnekleri ve JSON alert üretimi · **Devam ediyor**
 
 > Seçim kuralı test açılmadan yazıldı: `results/10_alerts/selection_rule.md` (2026-12-26). Danışman onayladı (G3, 2026-12-26).
-> Betik: `src/make_alerts.py`. Önce pilot (validation), sonra final (test). Alert manifesti danışmana sunulacak (G3'ün kalan kısmı).
+> Betik: `src/make_alerts.py`. Pilot (run `alerts_pilot_20261226T225618Z`) ve final (run `alerts_final_20261226T225742Z`) üretildi.
+> Alert manifesti danışman onayı bekliyor (G3'ün kalan kısmı).
 
-- ☐ Yedi saldırı ailesinden birer benzersiz test kaydı; toplam 7, Benign yok.
-- ☐ Gold label, label kodu ve cevap anahtarı alert'te yok.
-- ☐ Aynı yedi kayıt içeren tek JSON batch tüm mimarilere gönderilecek.
+- ☑ Yedi saldırı ailesinden birer benzersiz test kaydı; toplam 7, Benign yok.
+- ☑ Gold label, label kodu ve cevap anahtarı alert'te yok.
+- ☑ Aynı yedi kayıt içeren tek JSON batch tüm mimarilere gönderilecek (batch hazır; gönderim Aşama 13'te denetlenir).
 
 **Üretilecek dosyalar:** `results/10_alerts/selection_rule.md` (test açılmadan önce), `alerts_batch.json`, `alert_schema.json`, `alert_manifest.json` (hash), `data/gold/gold.csv` (private, Git dışında), pilot karşılıkları (`pilot_*.json`, `gold_pilot.csv`), `results/10_alerts/stage_report.md`
 
@@ -204,6 +205,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 ## 13 — Agent deney yürütümü ve değerlendirme · Bekliyor
 
 - ☐ Pilot ve final alert setleri ayrıldı.
+- ☐ Bütün mimarilere aynı batch gönderildi (SHA-256 `alert_manifest.json` ile aynı; Aşama 10'dan devir).
 - ☐ Hata ve maliyet kayıtları tutuldu.
 - ☐ Tüm mimariler için aynı rubrik uygulandı.
 

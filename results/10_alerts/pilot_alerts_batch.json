@@ -1,0 +1,1596 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "BATCH-P",
+  "alerts": [
+    {
+      "alert_id": "P0001",
+      "record_type": "offline_detector_observation",
+      "predicted_class": "Benign",
+      "probabilities": {
+        "Benign": 0.6996,
+        "DDoS": 0.0,
+        "DoS": 0.0,
+        "Mirai": 0.0,
+        "Recon": 0.2765,
+        "Spoofing": 0.0082,
+        "Web-Based": 0.004,
+        "Brute Force": 0.0116
+      },
+      "score_type": "raw_softmax",
+      "model_id": "GRU_seed11",
+      "evidence": [
+        {
+          "evidence_id": "P0001-E01",
+          "feature": "Header_Length",
+          "value": 25.6
+        },
+        {
+          "evidence_id": "P0001-E02",
+          "feature": "Protocol Type",
+          "value": 6
+        },
+        {
+          "evidence_id": "P0001-E03",
+          "feature": "Time_To_Live",
+          "value": 101.6
+        },
+        {
+          "evidence_id": "P0001-E04",
+          "feature": "Rate",
+          "value": 80.17187726984272
+        },
+        {
+          "evidence_id": "P0001-E05",
+          "feature": "fin_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E06",
+          "feature": "syn_flag_number",
+          "value": 0.1
+        },
+        {
+          "evidence_id": "P0001-E07",
+          "feature": "rst_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E08",
+          "feature": "psh_flag_number",
+          "value": 0.3
+        },
+        {
+          "evidence_id": "P0001-E09",
+          "feature": "ack_flag_number",
+          "value": 0.8
+        },
+        {
+          "evidence_id": "P0001-E10",
+          "feature": "ece_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E11",
+          "feature": "cwr_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E12",
+          "feature": "ack_count",
+          "value": 8
+        },
+        {
+          "evidence_id": "P0001-E13",
+          "feature": "syn_count",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0001-E14",
+          "feature": "fin_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E15",
+          "feature": "rst_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E16",
+          "feature": "HTTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E17",
+          "feature": "HTTPS",
+          "value": 0.8
+        },
+        {
+          "evidence_id": "P0001-E18",
+          "feature": "DNS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E19",
+          "feature": "Telnet",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E20",
+          "feature": "SMTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E21",
+          "feature": "SSH",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E22",
+          "feature": "IRC",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E23",
+          "feature": "TCP",
+          "value": 0.8
+        },
+        {
+          "evidence_id": "P0001-E24",
+          "feature": "UDP",
+          "value": 0.2
+        },
+        {
+          "evidence_id": "P0001-E25",
+          "feature": "DHCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E26",
+          "feature": "ARP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E27",
+          "feature": "ICMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E28",
+          "feature": "IGMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0001-E29",
+          "feature": "IPv",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0001-E30",
+          "feature": "LLC",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0001-E31",
+          "feature": "Tot sum",
+          "value": 5355
+        },
+        {
+          "evidence_id": "P0001-E32",
+          "feature": "Min",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0001-E33",
+          "feature": "Max",
+          "value": 2954
+        },
+        {
+          "evidence_id": "P0001-E34",
+          "feature": "AVG",
+          "value": 535.5
+        },
+        {
+          "evidence_id": "P0001-E35",
+          "feature": "Std",
+          "value": 926.7099810020871
+        },
+        {
+          "evidence_id": "P0001-E36",
+          "feature": "Tot size",
+          "value": 535.5
+        },
+        {
+          "evidence_id": "P0001-E37",
+          "feature": "IAT",
+          "value": 0.016764211654663
+        },
+        {
+          "evidence_id": "P0001-E38",
+          "feature": "Number",
+          "value": 10
+        },
+        {
+          "evidence_id": "P0001-E39",
+          "feature": "Variance",
+          "value": 858791.3888888889
+        }
+      ],
+      "asset_context": {
+        "device": null,
+        "product": null,
+        "version": null,
+        "address": null,
+        "timestamp": null
+      },
+      "evidence_limitations": [
+        "asset identity, product and version are unavailable",
+        "no address, timestamp or session information; any relation between alerts is unknown",
+        "probabilities are uncalibrated softmax scores",
+        "feature values are raw dataset values; units are not stated in the source file",
+        "the detector labelled this record Benign; no alarm was raised"
+      ]
+    },
+    {
+      "alert_id": "P0002",
+      "record_type": "detector_alert",
+      "predicted_class": "DoS",
+      "probabilities": {
+        "Benign": 0.0,
+        "DDoS": 0.3099,
+        "DoS": 0.69,
+        "Mirai": 0.0,
+        "Recon": 0.0,
+        "Spoofing": 0.0,
+        "Web-Based": 0.0,
+        "Brute Force": 0.0
+      },
+      "score_type": "raw_softmax",
+      "model_id": "GRU_seed11",
+      "evidence": [
+        {
+          "evidence_id": "P0002-E01",
+          "feature": "Header_Length",
+          "value": 8
+        },
+        {
+          "evidence_id": "P0002-E02",
+          "feature": "Protocol Type",
+          "value": 17
+        },
+        {
+          "evidence_id": "P0002-E03",
+          "feature": "Time_To_Live",
+          "value": 64
+        },
+        {
+          "evidence_id": "P0002-E04",
+          "feature": "Rate",
+          "value": 21353.75216373078
+        },
+        {
+          "evidence_id": "P0002-E05",
+          "feature": "fin_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E06",
+          "feature": "syn_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E07",
+          "feature": "rst_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E08",
+          "feature": "psh_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E09",
+          "feature": "ack_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E10",
+          "feature": "ece_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E11",
+          "feature": "cwr_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E12",
+          "feature": "ack_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E13",
+          "feature": "syn_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E14",
+          "feature": "fin_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E15",
+          "feature": "rst_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E16",
+          "feature": "HTTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E17",
+          "feature": "HTTPS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E18",
+          "feature": "DNS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E19",
+          "feature": "Telnet",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E20",
+          "feature": "SMTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E21",
+          "feature": "SSH",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E22",
+          "feature": "IRC",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E23",
+          "feature": "TCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E24",
+          "feature": "UDP",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0002-E25",
+          "feature": "DHCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E26",
+          "feature": "ARP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E27",
+          "feature": "ICMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E28",
+          "feature": "IGMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E29",
+          "feature": "IPv",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0002-E30",
+          "feature": "LLC",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0002-E31",
+          "feature": "Tot sum",
+          "value": 6000
+        },
+        {
+          "evidence_id": "P0002-E32",
+          "feature": "Min",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0002-E33",
+          "feature": "Max",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0002-E34",
+          "feature": "AVG",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0002-E35",
+          "feature": "Std",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0002-E36",
+          "feature": "Tot size",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0002-E37",
+          "feature": "IAT",
+          "value": 4.68301773071289e-05
+        },
+        {
+          "evidence_id": "P0002-E38",
+          "feature": "Number",
+          "value": 100
+        },
+        {
+          "evidence_id": "P0002-E39",
+          "feature": "Variance",
+          "value": 0
+        }
+      ],
+      "asset_context": {
+        "device": null,
+        "product": null,
+        "version": null,
+        "address": null,
+        "timestamp": null
+      },
+      "evidence_limitations": [
+        "asset identity, product and version are unavailable",
+        "no address, timestamp or session information; any relation between alerts is unknown",
+        "probabilities are uncalibrated softmax scores",
+        "feature values are raw dataset values; units are not stated in the source file"
+      ]
+    },
+    {
+      "alert_id": "P0003",
+      "record_type": "detector_alert",
+      "predicted_class": "Recon",
+      "probabilities": {
+        "Benign": 0.0003,
+        "DDoS": 0.0,
+        "DoS": 0.0,
+        "Mirai": 0.0,
+        "Recon": 0.9996,
+        "Spoofing": 0.0,
+        "Web-Based": 0.0,
+        "Brute Force": 0.0
+      },
+      "score_type": "raw_softmax",
+      "model_id": "GRU_seed11",
+      "evidence": [
+        {
+          "evidence_id": "P0003-E01",
+          "feature": "Header_Length",
+          "value": 20.4
+        },
+        {
+          "evidence_id": "P0003-E02",
+          "feature": "Protocol Type",
+          "value": 6
+        },
+        {
+          "evidence_id": "P0003-E03",
+          "feature": "Time_To_Live",
+          "value": 81.2
+        },
+        {
+          "evidence_id": "P0003-E04",
+          "feature": "Rate",
+          "value": 390.79308288610616
+        },
+        {
+          "evidence_id": "P0003-E05",
+          "feature": "fin_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E06",
+          "feature": "syn_flag_number",
+          "value": 0.1
+        },
+        {
+          "evidence_id": "P0003-E07",
+          "feature": "rst_flag_number",
+          "value": 0.9
+        },
+        {
+          "evidence_id": "P0003-E08",
+          "feature": "psh_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E09",
+          "feature": "ack_flag_number",
+          "value": 0.9
+        },
+        {
+          "evidence_id": "P0003-E10",
+          "feature": "ece_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E11",
+          "feature": "cwr_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E12",
+          "feature": "ack_count",
+          "value": 9
+        },
+        {
+          "evidence_id": "P0003-E13",
+          "feature": "syn_count",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0003-E14",
+          "feature": "fin_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E15",
+          "feature": "rst_count",
+          "value": 9
+        },
+        {
+          "evidence_id": "P0003-E16",
+          "feature": "HTTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E17",
+          "feature": "HTTPS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E18",
+          "feature": "DNS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E19",
+          "feature": "Telnet",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E20",
+          "feature": "SMTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E21",
+          "feature": "SSH",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E22",
+          "feature": "IRC",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E23",
+          "feature": "TCP",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0003-E24",
+          "feature": "UDP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E25",
+          "feature": "DHCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E26",
+          "feature": "ARP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E27",
+          "feature": "ICMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E28",
+          "feature": "IGMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E29",
+          "feature": "IPv",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0003-E30",
+          "feature": "LLC",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0003-E31",
+          "feature": "Tot sum",
+          "value": 600
+        },
+        {
+          "evidence_id": "P0003-E32",
+          "feature": "Min",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0003-E33",
+          "feature": "Max",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0003-E34",
+          "feature": "AVG",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0003-E35",
+          "feature": "Std",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0003-E36",
+          "feature": "Tot size",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0003-E37",
+          "feature": "IAT",
+          "value": 0.0026277065277099
+        },
+        {
+          "evidence_id": "P0003-E38",
+          "feature": "Number",
+          "value": 10
+        },
+        {
+          "evidence_id": "P0003-E39",
+          "feature": "Variance",
+          "value": 0
+        }
+      ],
+      "asset_context": {
+        "device": null,
+        "product": null,
+        "version": null,
+        "address": null,
+        "timestamp": null
+      },
+      "evidence_limitations": [
+        "asset identity, product and version are unavailable",
+        "no address, timestamp or session information; any relation between alerts is unknown",
+        "probabilities are uncalibrated softmax scores",
+        "feature values are raw dataset values; units are not stated in the source file"
+      ]
+    },
+    {
+      "alert_id": "P0004",
+      "record_type": "detector_alert",
+      "predicted_class": "Web-Based",
+      "probabilities": {
+        "Benign": 0.0005,
+        "DDoS": 0.0,
+        "DoS": 0.0,
+        "Mirai": 0.0,
+        "Recon": 0.0165,
+        "Spoofing": 0.0008,
+        "Web-Based": 0.982,
+        "Brute Force": 0.0001
+      },
+      "score_type": "raw_softmax",
+      "model_id": "GRU_seed11",
+      "evidence": [
+        {
+          "evidence_id": "P0004-E01",
+          "feature": "Header_Length",
+          "value": 33.6
+        },
+        {
+          "evidence_id": "P0004-E02",
+          "feature": "Protocol Type",
+          "value": 6
+        },
+        {
+          "evidence_id": "P0004-E03",
+          "feature": "Time_To_Live",
+          "value": 64
+        },
+        {
+          "evidence_id": "P0004-E04",
+          "feature": "Rate",
+          "value": 384.4669734357527
+        },
+        {
+          "evidence_id": "P0004-E05",
+          "feature": "fin_flag_number",
+          "value": 0.2
+        },
+        {
+          "evidence_id": "P0004-E06",
+          "feature": "syn_flag_number",
+          "value": 0.2
+        },
+        {
+          "evidence_id": "P0004-E07",
+          "feature": "rst_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E08",
+          "feature": "psh_flag_number",
+          "value": 0.2
+        },
+        {
+          "evidence_id": "P0004-E09",
+          "feature": "ack_flag_number",
+          "value": 0.9
+        },
+        {
+          "evidence_id": "P0004-E10",
+          "feature": "ece_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E11",
+          "feature": "cwr_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E12",
+          "feature": "ack_count",
+          "value": 9
+        },
+        {
+          "evidence_id": "P0004-E13",
+          "feature": "syn_count",
+          "value": 2
+        },
+        {
+          "evidence_id": "P0004-E14",
+          "feature": "fin_count",
+          "value": 2
+        },
+        {
+          "evidence_id": "P0004-E15",
+          "feature": "rst_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E16",
+          "feature": "HTTP",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0004-E17",
+          "feature": "HTTPS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E18",
+          "feature": "DNS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E19",
+          "feature": "Telnet",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E20",
+          "feature": "SMTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E21",
+          "feature": "SSH",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E22",
+          "feature": "IRC",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E23",
+          "feature": "TCP",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0004-E24",
+          "feature": "UDP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E25",
+          "feature": "DHCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E26",
+          "feature": "ARP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E27",
+          "feature": "ICMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E28",
+          "feature": "IGMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0004-E29",
+          "feature": "IPv",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0004-E30",
+          "feature": "LLC",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0004-E31",
+          "feature": "Tot sum",
+          "value": 1584
+        },
+        {
+          "evidence_id": "P0004-E32",
+          "feature": "Min",
+          "value": 66
+        },
+        {
+          "evidence_id": "P0004-E33",
+          "feature": "Max",
+          "value": 645
+        },
+        {
+          "evidence_id": "P0004-E34",
+          "feature": "AVG",
+          "value": 158.4
+        },
+        {
+          "evidence_id": "P0004-E35",
+          "feature": "Std",
+          "value": 199.50839581330908
+        },
+        {
+          "evidence_id": "P0004-E36",
+          "feature": "Tot size",
+          "value": 158.4
+        },
+        {
+          "evidence_id": "P0004-E37",
+          "feature": "IAT",
+          "value": 0.0026679992675781
+        },
+        {
+          "evidence_id": "P0004-E38",
+          "feature": "Number",
+          "value": 10
+        },
+        {
+          "evidence_id": "P0004-E39",
+          "feature": "Variance",
+          "value": 39803.600000000006
+        }
+      ],
+      "asset_context": {
+        "device": null,
+        "product": null,
+        "version": null,
+        "address": null,
+        "timestamp": null
+      },
+      "evidence_limitations": [
+        "asset identity, product and version are unavailable",
+        "no address, timestamp or session information; any relation between alerts is unknown",
+        "probabilities are uncalibrated softmax scores",
+        "feature values are raw dataset values; units are not stated in the source file"
+      ]
+    },
+    {
+      "alert_id": "P0005",
+      "record_type": "detector_alert",
+      "predicted_class": "Spoofing",
+      "probabilities": {
+        "Benign": 0.0001,
+        "DDoS": 0.0,
+        "DoS": 0.0,
+        "Mirai": 0.0,
+        "Recon": 0.0001,
+        "Spoofing": 0.9998,
+        "Web-Based": 0.0,
+        "Brute Force": 0.0
+      },
+      "score_type": "raw_softmax",
+      "model_id": "GRU_seed11",
+      "evidence": [
+        {
+          "evidence_id": "P0005-E01",
+          "feature": "Header_Length",
+          "value": 23.6
+        },
+        {
+          "evidence_id": "P0005-E02",
+          "feature": "Protocol Type",
+          "value": 6
+        },
+        {
+          "evidence_id": "P0005-E03",
+          "feature": "Time_To_Live",
+          "value": 86
+        },
+        {
+          "evidence_id": "P0005-E04",
+          "feature": "Rate",
+          "value": 69.93012496144452
+        },
+        {
+          "evidence_id": "P0005-E05",
+          "feature": "fin_flag_number",
+          "value": 0.1
+        },
+        {
+          "evidence_id": "P0005-E06",
+          "feature": "syn_flag_number",
+          "value": 0.1
+        },
+        {
+          "evidence_id": "P0005-E07",
+          "feature": "rst_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E08",
+          "feature": "psh_flag_number",
+          "value": 0.3
+        },
+        {
+          "evidence_id": "P0005-E09",
+          "feature": "ack_flag_number",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0005-E10",
+          "feature": "ece_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E11",
+          "feature": "cwr_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E12",
+          "feature": "ack_count",
+          "value": 10
+        },
+        {
+          "evidence_id": "P0005-E13",
+          "feature": "syn_count",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0005-E14",
+          "feature": "fin_count",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0005-E15",
+          "feature": "rst_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E16",
+          "feature": "HTTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E17",
+          "feature": "HTTPS",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0005-E18",
+          "feature": "DNS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E19",
+          "feature": "Telnet",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E20",
+          "feature": "SMTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E21",
+          "feature": "SSH",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E22",
+          "feature": "IRC",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E23",
+          "feature": "TCP",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0005-E24",
+          "feature": "UDP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E25",
+          "feature": "DHCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E26",
+          "feature": "ARP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E27",
+          "feature": "ICMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E28",
+          "feature": "IGMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0005-E29",
+          "feature": "IPv",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0005-E30",
+          "feature": "LLC",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0005-E31",
+          "feature": "Tot sum",
+          "value": 4075
+        },
+        {
+          "evidence_id": "P0005-E32",
+          "feature": "Min",
+          "value": 54
+        },
+        {
+          "evidence_id": "P0005-E33",
+          "feature": "Max",
+          "value": 1500
+        },
+        {
+          "evidence_id": "P0005-E34",
+          "feature": "AVG",
+          "value": 407.5
+        },
+        {
+          "evidence_id": "P0005-E35",
+          "feature": "Std",
+          "value": 597.2334830979701
+        },
+        {
+          "evidence_id": "P0005-E36",
+          "feature": "Tot size",
+          "value": 407.5
+        },
+        {
+          "evidence_id": "P0005-E37",
+          "feature": "IAT",
+          "value": 0.0161720991134643
+        },
+        {
+          "evidence_id": "P0005-E38",
+          "feature": "Number",
+          "value": 10
+        },
+        {
+          "evidence_id": "P0005-E39",
+          "feature": "Variance",
+          "value": 356687.8333333333
+        }
+      ],
+      "asset_context": {
+        "device": null,
+        "product": null,
+        "version": null,
+        "address": null,
+        "timestamp": null
+      },
+      "evidence_limitations": [
+        "asset identity, product and version are unavailable",
+        "no address, timestamp or session information; any relation between alerts is unknown",
+        "probabilities are uncalibrated softmax scores",
+        "feature values are raw dataset values; units are not stated in the source file"
+      ]
+    },
+    {
+      "alert_id": "P0006",
+      "record_type": "detector_alert",
+      "predicted_class": "DDoS",
+      "probabilities": {
+        "Benign": 0.0,
+        "DDoS": 0.5222,
+        "DoS": 0.4777,
+        "Mirai": 0.0,
+        "Recon": 0.0,
+        "Spoofing": 0.0,
+        "Web-Based": 0.0,
+        "Brute Force": 0.0
+      },
+      "score_type": "raw_softmax",
+      "model_id": "GRU_seed11",
+      "evidence": [
+        {
+          "evidence_id": "P0006-E01",
+          "feature": "Header_Length",
+          "value": 8
+        },
+        {
+          "evidence_id": "P0006-E02",
+          "feature": "Protocol Type",
+          "value": 17
+        },
+        {
+          "evidence_id": "P0006-E03",
+          "feature": "Time_To_Live",
+          "value": 64
+        },
+        {
+          "evidence_id": "P0006-E04",
+          "feature": "Rate",
+          "value": 36750.23219136073
+        },
+        {
+          "evidence_id": "P0006-E05",
+          "feature": "fin_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E06",
+          "feature": "syn_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E07",
+          "feature": "rst_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E08",
+          "feature": "psh_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E09",
+          "feature": "ack_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E10",
+          "feature": "ece_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E11",
+          "feature": "cwr_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E12",
+          "feature": "ack_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E13",
+          "feature": "syn_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E14",
+          "feature": "fin_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E15",
+          "feature": "rst_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E16",
+          "feature": "HTTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E17",
+          "feature": "HTTPS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E18",
+          "feature": "DNS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E19",
+          "feature": "Telnet",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E20",
+          "feature": "SMTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E21",
+          "feature": "SSH",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E22",
+          "feature": "IRC",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E23",
+          "feature": "TCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E24",
+          "feature": "UDP",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0006-E25",
+          "feature": "DHCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E26",
+          "feature": "ARP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E27",
+          "feature": "ICMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E28",
+          "feature": "IGMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E29",
+          "feature": "IPv",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0006-E30",
+          "feature": "LLC",
+          "value": 1
+        },
+        {
+          "evidence_id": "P0006-E31",
+          "feature": "Tot sum",
+          "value": 6000
+        },
+        {
+          "evidence_id": "P0006-E32",
+          "feature": "Min",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0006-E33",
+          "feature": "Max",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0006-E34",
+          "feature": "AVG",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0006-E35",
+          "feature": "Std",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0006-E36",
+          "feature": "Tot size",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0006-E37",
+          "feature": "IAT",
+          "value": 2.722978591918945e-05
+        },
+        {
+          "evidence_id": "P0006-E38",
+          "feature": "Number",
+          "value": 100
+        },
+        {
+          "evidence_id": "P0006-E39",
+          "feature": "Variance",
+          "value": 0
+        }
+      ],
+      "asset_context": {
+        "device": null,
+        "product": null,
+        "version": null,
+        "address": null,
+        "timestamp": null
+      },
+      "evidence_limitations": [
+        "asset identity, product and version are unavailable",
+        "no address, timestamp or session information; any relation between alerts is unknown",
+        "probabilities are uncalibrated softmax scores",
+        "feature values are raw dataset values; units are not stated in the source file"
+      ]
+    },
+    {
+      "alert_id": "P0007",
+      "record_type": "detector_alert",
+      "predicted_class": "Mirai",
+      "probabilities": {
+        "Benign": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0,
+        "Mirai": 1.0,
+        "Recon": 0.0,
+        "Spoofing": 0.0,
+        "Web-Based": 0.0,
+        "Brute Force": 0.0
+      },
+      "score_type": "raw_softmax",
+      "model_id": "GRU_seed11",
+      "evidence": [
+        {
+          "evidence_id": "P0007-E01",
+          "feature": "Header_Length",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E02",
+          "feature": "Protocol Type",
+          "value": 47
+        },
+        {
+          "evidence_id": "P0007-E03",
+          "feature": "Time_To_Live",
+          "value": 62.72
+        },
+        {
+          "evidence_id": "P0007-E04",
+          "feature": "Rate",
+          "value": 2135.4730641359192
+        },
+        {
+          "evidence_id": "P0007-E05",
+          "feature": "fin_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E06",
+          "feature": "syn_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E07",
+          "feature": "rst_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E08",
+          "feature": "psh_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E09",
+          "feature": "ack_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E10",
+          "feature": "ece_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E11",
+          "feature": "cwr_flag_number",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E12",
+          "feature": "ack_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E13",
+          "feature": "syn_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E14",
+          "feature": "fin_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E15",
+          "feature": "rst_count",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E16",
+          "feature": "HTTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E17",
+          "feature": "HTTPS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E18",
+          "feature": "DNS",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E19",
+          "feature": "Telnet",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E20",
+          "feature": "SMTP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E21",
+          "feature": "SSH",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E22",
+          "feature": "IRC",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E23",
+          "feature": "TCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E24",
+          "feature": "UDP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E25",
+          "feature": "DHCP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E26",
+          "feature": "ARP",
+          "value": 0.02
+        },
+        {
+          "evidence_id": "P0007-E27",
+          "feature": "ICMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E28",
+          "feature": "IGMP",
+          "value": 0
+        },
+        {
+          "evidence_id": "P0007-E29",
+          "feature": "IPv",
+          "value": 0.98
+        },
+        {
+          "evidence_id": "P0007-E30",
+          "feature": "LLC",
+          "value": 0.98
+        },
+        {
+          "evidence_id": "P0007-E31",
+          "feature": "Tot sum",
+          "value": 58136
+        },
+        {
+          "evidence_id": "P0007-E32",
+          "feature": "Min",
+          "value": 60
+        },
+        {
+          "evidence_id": "P0007-E33",
+          "feature": "Max",
+          "value": 592
+        },
+        {
+          "evidence_id": "P0007-E34",
+          "feature": "AVG",
+          "value": 581.36
+        },
+        {
+          "evidence_id": "P0007-E35",
+          "feature": "Std",
+          "value": 74.85521648050606
+        },
+        {
+          "evidence_id": "P0007-E36",
+          "feature": "Tot size",
+          "value": 581.36
+        },
+        {
+          "evidence_id": "P0007-E37",
+          "feature": "IAT",
+          "value": 0.0004682898521423
+        },
+        {
+          "evidence_id": "P0007-E38",
+          "feature": "Number",
+          "value": 100
+        },
+        {
+          "evidence_id": "P0007-E39",
+          "feature": "Variance",
+          "value": 5603.303434343426
+        }
+      ],
+      "asset_context": {
+        "device": null,
+        "product": null,
+        "version": null,
+        "address": null,
+        "timestamp": null
+      },
+      "evidence_limitations": [
+        "asset identity, product and version are unavailable",
+        "no address, timestamp or session information; any relation between alerts is unknown",
+        "probabilities are uncalibrated softmax scores",
+        "feature values are raw dataset values; units are not stated in the source file"
+      ]
+    }
+  ]
+}
