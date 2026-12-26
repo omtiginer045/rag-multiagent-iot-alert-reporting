@@ -8,7 +8,7 @@
 
 | Dosya | İçerik | Durum |
 |---|---|---|
-| `data/splits_v2/private/test_labels.parquet` | Geçerli split'in (v2) test etiketleri | G3 onayına kadar açılmaz |
+| `data/splits_v2/private/test_labels.parquet` | Geçerli split'in (v2) test etiketleri | G3 onayından sonra bir kez açıldı (2026-12-26) |
 | `data/splits/private/test_labels.parquet` | Eski split'in (v1) test etiketleri | Hiç açılmadı, açılmayacak |
 | `data/interim/audit/row_feature_hash.parquet` | Bütün satırların sınıfını içerir | Test satırlarının `main_class` değeri kullanılmaz |
 | Ham CSV | Bütün etiketleri içerir | Test satırlarının etiketi okunmaz |
@@ -52,6 +52,8 @@ bölümüne yazılır; onay gelmeden bu bölüm değiştirilmez. Açılma kaydı
 - Kural ihlali olursa silinmez; `docs/deviation_log.csv`'ye `test_data_accessed = evet` olarak yazılır ve danışmana bildirilir.
 
 ## 6. Açılma kaydı şablonu (`results/08_final/test_opening_record.md`)
+
+Test 2026-12-26'da açıldı ve tek denemede ölçüldü (run `ids_test_20261226T190721Z`). Doldurulmuş kayıt yukarıdaki dosyadadır.
 
 | Alan | Değer |
 |---|---|

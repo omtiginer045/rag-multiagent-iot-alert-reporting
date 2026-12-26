@@ -1,16 +1,16 @@
 # Aşama 09 — IDS metrikleri ve sonuç tabloları: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. Sayılar öğrencinin çalıştırdığı koşulardandır; test alanları (`—`) G3 onayından sonra doldurulur.
-> Test seti açılmadı.
+> AI yardımıyla yazıldı. Sayılar öğrencinin çalıştırdığı koşulardandır.
+> Test, danışmanın G3 onayından sonra bir kez ölçüldü (`results/08_final/test_opening_record.md`).
 
 ## Koşu bilgisi
 
 | Alan | Train ve validation | Test |
 |---|---|---|
-| Run ID | `ids_trainval_20261226T163402Z` | — |
-| Git commit | `e79bd01` | — |
-| Cihaz | RTX 3050 Laptop GPU | — |
-| Süre | 18,9 dk | — |
+| Run ID | `ids_trainval_20261226T163402Z` | `ids_test_20261226T190721Z` |
+| Git commit | `e79bd01` | `a39f84b` |
+| Cihaz | RTX 3050 Laptop GPU | RTX 3050 Laptop GPU |
+| Süre | 18,9 dk | 6,1 dk |
 | Rapor | `evaluation_report_trainval.md` | `evaluation_report_test.md` |
 
 ## Yöntem
@@ -78,14 +78,31 @@ Değerler 5 seed ve 3 turun ortalamasıdır (`latency_isolated_report.md`).
 
 | Model | Accuracy | Macro-F1 | Macro AP | FAR | MCC |
 |---|---|---|---|---|---|
-| DNN | — | — | — | — | — |
-| 1D-CNN | — | — | — | — | — |
-| LSTM | — | — | — | — | — |
-| GRU | — | — | — | — | — |
+| DNN | 0,8419 ± 0,0010 | 0,7225 ± 0,0024 | 0,7698 ± 0,0011 | 0,1220 ± 0,0086 | 0,8068 ± 0,0013 |
+| 1D-CNN | 0,8375 ± 0,0011 | 0,7048 ± 0,0022 | 0,7606 ± 0,0012 | 0,1250 ± 0,0060 | 0,8014 ± 0,0014 |
+| LSTM | 0,8469 ± 0,0006 | 0,7307 ± 0,0019 | 0,7746 ± 0,0018 | 0,1160 ± 0,0080 | 0,8133 ± 0,0009 |
+| GRU | 0,8479 ± 0,0011 | 0,7314 ± 0,0039 | 0,7775 ± 0,0034 | 0,1217 ± 0,0155 | 0,8144 ± 0,0012 |
 
-T1 (test, ortalama ± SS). Train tablosu `evaluation_report_trainval.md` içindedir.
+T1 (test, 557.214 satır, 5 seed, ortalama ± SS). Train tablosu `evaluation_report_trainval.md`, bütün test tabloları
+`evaluation_report_test.md` içindedir. Figürler: `figures/F5`, `F6`, `F7` ve `reliability_diagram`.
+
+Test tek denemede tamamlandı (`test_runs.json`). Kod, ayar ve checkpoint kilidi validation koşusuyla aynıdır.
+
+- **Validation ile uyumlu:** Ortalama Macro-F1 farkı en çok 0,0015, FAR farkı en çok 0,0016. Test aynı veri setinden rastgele ayrıldığı için
+  bu, başka bir ağda aynı başarımın alınacağını göstermez.
+- **GRU ve LSTM ayırt edilemiyor:** Macro-F1 farkı 0,0008; seed sapmasından küçük ve yönü seed'e göre değişiyor. GRU'nun üstün olduğu
+  iddia edilmez. 1D-CNN en düşük değerdedir.
+- **Saldırı ve normal ayrımı:** GRU saldırıların ortalama %93,0'ını saldırı olarak işaretledi (attack TPR); normal kayıtların %12,2'si yanlış
+  alarm oldu. Yanlış alarmların çoğu Recon olarak tahmin edildi.
+- **DDoS ve DoS karışıyor:** DDoS satırlarının %30–31'i DoS olarak tahmin edildi. İki sınıf diğerleriyle neredeyse hiç karışmıyor.
+- **Zor sınıflar:** GRU, Web-Based satırlarının %17,7'sini (F1 0,284), Brute Force satırlarının %30,2'sini (F1 0,442) buldu. Kaçanların
+  çoğu Recon ya da Benign olarak tahmin edildi.
+- **Ajan modeli (GRU seed 11):** Test Macro-F1 0,7335; FAR 0,1461 ile yine 20 koşunun en yükseği. Test sonucuna göre değiştirilmez.
+- **Olasılıklar:** Ortalama ECE 0,0044–0,0056. Skor 0,27'nin altındayken çok az satır olduğu için diyagramın sol ucu yorumlanmaz.
+- **Duyarlılık:** Near-duplicate eşi olan satırlar çıkarılınca Macro-F1 düşmedi (GRU 0,7344); çelişkili satırlar çıkarılınca yaklaşık 0,012
+  arttı (GRU 0,7433). Model sıralaması iki alt kümede de aynı. Ana sonuç bütün test setidir.
 
 ## Kontrol listesi (protokol Bölüm 09)
 
-- ☐ Üç split için metrikler ve 20 koşunun ham skorları var.
-- ☐ Her sınıfın skorları, confusion matrix ve PR/ROC grafikleri hazır.
+- ☑ Üç split için metrikler ve 20 koşunun ham skorları var.
+- ☑ Her sınıfın skorları, confusion matrix ve PR/ROC grafikleri hazır.

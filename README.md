@@ -106,7 +106,7 @@ python src/split_data.py
 ```
 
 Çıktılar: `results/04_split_v2/` (manifest, dağılım, kesişim kontrolleri, rapor) ve Git dışında `data/splits_v2/`
-(ID listeleri). `data/splits_v2/private/test_labels.parquet` G3 onayına kadar açılmaz.
+(ID listeleri). `data/splits_v2/private/test_labels.parquet` G3 onayından sonra bir kez açıldı.
 
 ### Near-duplicate denetimi
 
@@ -208,7 +208,8 @@ Test yalnız danışmanın yazılı G3 onayından sonra, bir kez `--open-test` i
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.
-- Test seti ve gold dosyaları G3 onayına kadar açılmaz.
+- Test G3 onayından sonra bir kez ölçüldü (2026-12-26); yeniden ölçülmez, sonucuna göre model değiştirilmez.
+- Gold dosyasını yalnız offline değerlendirici okur; ajanlara verilmez.
 - Preprocessing yalnız train üzerinde fit edilir; seed'ler `configs/protocol.yaml`'dan okunur.
 - Protokoldeki her değişiklik `docs/deviation_log.csv`'ye yazılır.
 - Commit mesajı formatı: `Aşama NN: <açıklama>`.

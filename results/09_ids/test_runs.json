@@ -1,0 +1,10 @@
+[
+  {
+    "run_id": "ids_test_20261226T190721Z",
+    "started_at_utc": "2026-12-26T19:07:21+00:00",
+    "git_commit": "a39f84b21bbbb11de1a505f490ec81b79a4d5044",
+    "command": "python src/evaluate_ids.py --open-test",
+    "rerun_reason": null,
+    "finished": true
+  }
+]

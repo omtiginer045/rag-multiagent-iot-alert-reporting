@@ -141,9 +141,20 @@ Dört modelin beş seed ile eğitimi v2 train'in tamamında yapıldı (run `fina
   kesintisiz eğitimle aynı sonucu verdi; bu, tam veride ayrıca denenmedi.
 - **Tekrarlanabilirlik:** Kesitte iki ayrı koşu aynı sonucu verdi. Başka GPU, sürücü veya PyTorch sürümünde aynı sayılar garanti edilmez.
 
+### L13 — Test sonuçları (Aşama 09)
+Test bir kez ölçüldü (run `ids_test_20261226T190721Z`, `results/09_ids/evaluation_report_test.md`).
+- **Aynı veri setinden test:** Test, train ile aynı veri setinden ayrıldı. Validation'a yakın sonuç, modelin başka ağ, cihaz veya zamanda aynı
+  başarımı göstereceği anlamına gelmez; dış veri setiyle deneme yapılmadı. Session ve zaman sızıntısı dışlanamaz (L1).
+- **Yanlış alarm yüksek:** Benign kayıtların %11,6–12,5'i saldırı sayıldı; ajan modelinde %14,6. Sınıf oranları v2'de değiştirildiği için (L11)
+  bu sayılardan gerçek ağdaki günlük alarm yükü hesaplanamaz.
+- **Zayıf sınıflar:** Ortalama F1 Web-Based için 0,19–0,29, Brute Force için 0,38–0,44'tür. Accuracy bu zayıflığı göstermez; ana metrik
+  Macro-F1'dir. Az veri, etiket gürültüsü (L8) ve yeniden örnekleme yasağının etkileri ayrı ayrı ölçülmedi.
+- **DDoS ve DoS:** DDoS kayıtlarının %30–31'i DoS olarak tahmin edildi. Bir bölümü aynı feature vektörünün iki etiketi de taşımasından
+  gelebilir (test satırlarının %7,06'sı çelişkili grupta).
+
 ## Eklenecek sınırlılıklar (aşamalara göre)
 - Aşama 03: etiketi boş 9 satır dışlandı (danışman onaylı, 2026-12-22)
-- Aşama 05: sınıf dengesizliği (v2'de Web-Based %0,64; Brute Force %0,34), split sonrası yeniden örnekleme yasağı — `[TODO: metriklere etkisi]`
+- Aşama 05: sınıf dengesizliği (v2'de Web-Based %0,64; Brute Force %0,34), split sonrası yeniden örnekleme yasağı — bkz. L13
 - Aşama 11: 2023 trafiği ile güncel CVE bilgisi arasındaki zaman farkı — `[TODO]`
 - Aşama 12: ücretsiz API kota/model erişim değişkenliği; API seed desteği yoksa determinism iddiası yok — `[TODO]`
 - Aşama 14: değerlendiriciler danışman ve öğrencidir; ikisi de projenin içindedir ve öğrenci ajan koşularını kendisi çalıştırır.
