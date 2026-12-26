@@ -126,9 +126,9 @@ latency_isolated:
 
 # Test yalnız danışmanın YAZILI G3 onayından sonra açılır (docs/test_access_policy.md). Onay gelmeden değiştirilmez.
 test_access:
-  g3_approved: false
-  approval: null                       # onay tarihi ve belgesi, örn. "YYYY-MM-DD, e-posta"
-  opened_by: null
+  g3_approved: true
+  approval: "2026-12-26, danışmanın yazılı mesajı (öğrenci aktarımı)"                       # onay tarihi ve belgesi, örn. "YYYY-MM-DD, e-posta"
+  opened_by: "Ömer Coşkun"
 
 alerts:
   seed: 2026

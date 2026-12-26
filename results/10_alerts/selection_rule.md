@@ -1,6 +1,7 @@
 # Alert seçim kuralı (Aşama 10)
 
-> Test açılmadan önce yazıldı (2026-12-26). Dayanak: protokol Bölüm 10 ve 13. Danışman onayı G3 ile istenir.
+> Test açılmadan önce yazıldı (2026-12-26). Dayanak: protokol Bölüm 10 ve 13. Danışman onayladı
+> (G3, 2026-12-26, öğrenci aktarımı).
 > Test açıldıktan sonra değiştirilmez.
 
 ## 1. Final alert'ler (test)

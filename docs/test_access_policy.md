@@ -38,9 +38,9 @@ Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullan
 - ☑ Ön işleme nesneleri ve feature sırası kilitli.
 - ☑ Değerlendirme betiği commit edildi ve validation üzerinde denendi (run `ids_trainval_20261226T163402Z`).
 - ☑ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
-- ☐ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi.
-- ☐ `docs/deviation_log.csv` içinde onaysız kayıt yok.
-- ☐ Danışmanın G3 onayı kayıtlı.
+- ☑ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi (`555d387`).
+- ☑ `docs/deviation_log.csv` içinde onaysız kayıt yok (10 kayıt, 2026-12-26).
+- ☑ Danışmanın G3 onayı kayıtlı (2026-12-26, yazılı mesaj, öğrenci aktarımı; `results/09_ids/g3_summary.md`).
 
 `src/evaluate_ids.py --open-test` bu koşulları denetler ve eksik varsa durur. Onay `configs/protocol.yaml` → `test_access`
 bölümüne yazılır; onay gelmeden bu bölüm değiştirilmez. Açılma kaydını (Bölüm 6) betik, test okunmadan hemen önce doldurur.

@@ -41,7 +41,7 @@ Ortalama ± SS, 5 seed. Early stopping ve model seçimi validation ile yapıldı
 
 - **Kontroller geçti:** 20 checkpoint'in train ve validation Macro-F1 değerleri Aşama 08 ile aynı. Validation CSV'den yeniden
   üretildi ve Aşama 05 dosyasıyla birebir aynı çıktı.
-- **GRU ve LSTM çok yakın:** Macro-F1 farkı 0,0014; iki modelin seed sapmasından küçük.
+- **GRU ve LSTM çok yakın:** Macro-F1 farkı 0,0013; iki modelin seed sapmasından küçük.
 - **Zor sınıflar:** Web-Based (F1 en çok 0,28) ve Brute Force (en çok 0,44) bütün modellerde düşük. GRU'da Web-Based satırlarının
   ortalama %48,5'i Recon, %25,8'i Benign olarak tahmin edildi. Etiket kaynaklı sınır için: `docs/limitations.md` L8.
 - **DDoS ve DoS karışıyor:** DDoS satırlarının yaklaşık %30'u bütün modellerde DoS olarak tahmin edildi.
@@ -55,9 +55,24 @@ Ortalama ± SS, 5 seed. Early stopping ve model seçimi validation ile yapıldı
 
 Değerlendirme koşusundaki ölçüm (`latency.csv`) kararsız çıktı: aynı modelin 256'lık grubu 5 ile 25 ms arasında değişti, LSTM'de tek kayıt
 256 kayıttan uzun sürdü. Ölçüm uzun CPU hesaplarının arasında yapılmıştı; kesin neden doğrulanmadı. Aynı tanımla, GPU'da başka iş yokken
-`src/measure_latency.py` ile yinelenir. İki ölçüm de saklanır, tezde yalıtılmış ölçüm kullanılır.
+`src/measure_latency.py` ile yinelendi (run `latency_20261226T174841Z`, commit `555d387`). İki ölçüm de saklanır, tezde yalıtılmış ölçüm
+kullanılır.
 
-Sonuç: — (`latency_isolated_report.md`)
+| Model | Parametre | Tek kayıt, p50 (ms) | 256 kayıt, p50 (ms) | Örnek/s (batch 256) |
+|---|---|---|---|---|
+| DNN | 79.176 | 0,75 | 0,79 | 312.580 |
+| 1D-CNN | 184.520 | 1,77 | 2,43 | 107.081 |
+| GRU | 216.008 | 2,90 | 3,13 | 85.213 |
+| LSTM | 808.520 | 4,66 | 5,89 | 43.985 |
+
+Değerler 5 seed ve 3 turun ortalamasıdır (`latency_isolated_report.md`).
+
+- **Sıralama tutarlı:** Üç turda da, iki batch boyutunda da en hızlıdan yavaşa sıra DNN, 1D-CNN, GRU, LSTM.
+- **GRU, LSTM'den hızlı:** Tek kayıtta yaklaşık 1,6 kat, 256 kayıtta yaklaşık 1,9 kat. Macro-F1 değerleri ise çok yakın.
+- **Kesin değerler yaklaşıktır:** Tek tek ölçümler hâlâ oynuyor (GRU, tek kayıt: 1,8–6,2 ms). Tezde p50 aralıkla birlikte verilir.
+- **DNN'de GPU saat hızı düşüktü:** Ölçümden hemen sonra okunan hız DNN'de medyan 502 MHz, diğer modellerde yaklaşık 1.900 MHz'di.
+  DNN tam hızda daha da hızlı çıkabilir; en hızlı model olması bundan etkilenmez.
+- Süreler bu laptopa özeldir ve ön işlemeyi içermez; gerçek zamanlı çalışma iddiası için kullanılmaz.
 
 ## Test sonuçları
 

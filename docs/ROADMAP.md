@@ -21,7 +21,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** · test açılma kaydı G3'ten sonra doldurulur | G3 |
-| 09 | IDS metrikleri ve sonuç tabloları | **Devam ediyor** · train ve validation ölçüldü; süre ölçümünün tekrarı ve G3 onayı bekleniyor; test kapalı | G3 |
+| 09 | IDS metrikleri ve sonuç tabloları | **Devam ediyor** · train, validation ve süre ölçüldü; G3 onaylandı (`results/09_ids/g3_summary.md`); test bir kez ölçülecek | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
@@ -35,7 +35,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 |---|---|---|---|
 | G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (v1 ve v2: 2026-12-23, öğrenci aktarımı) |
 | G2 | Model araması ve final konfigürasyon | 05–07 | **Onaylandı** (2026-12-25, öğrenci aktarımı) |
-| G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | Bekliyor |
+| G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | **Kısmen onaylandı** (2026-12-26, öğrenci aktarımı): checkpoint kilidi, testin açılması, alert seçim kuralı · alert manifesti Aşama 10'da sunulacak |
 | G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
 | G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Bekliyor |
 
@@ -171,11 +171,11 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 - ☐ Üç split için metrikler ve 20 koşunun ham skorları var.
 - ☐ Her sınıfın skorları, confusion matrix ve PR/ROC grafikleri hazır.
 
-**Üretilecek dosyalar:** `results/09_ids/<split>/` (`metrics.csv`, `metrics_summary.csv`, `per_class_metrics.csv`, `confusion_matrices.csv`, `reliability.csv`; val ve test için `sensitivity.csv`, `curves.csv`), `latency.csv`, `evaluation_report_*.md` (T1 dahil), `data/predictions_v2/` (tahmin ve olasılıklar, Parquet, Git dışında), `figures/F5–F7.*`, `results/09_ids/stage_report.md`
+**Üretilecek dosyalar:** `results/09_ids/<split>/` (`metrics.csv`, `metrics_summary.csv`, `per_class_metrics.csv`, `confusion_matrices.csv`, `reliability.csv`; val ve test için `sensitivity.csv`, `curves.csv`), `latency.csv`, `latency_isolated.csv`, `evaluation_report_*.md` (T1 dahil), `data/predictions_v2/` (tahmin ve olasılıklar, Parquet, Git dışında), `figures/F5–F7.*`, `results/09_ids/stage_report.md`
 
 ## 10 — Test örnekleri ve JSON alert üretimi · Bekliyor
 
-> Seçim kuralı test açılmadan yazıldı: `results/10_alerts/selection_rule.md` (2026-12-26). Danışman onayı G3 ile istenir.
+> Seçim kuralı test açılmadan yazıldı: `results/10_alerts/selection_rule.md` (2026-12-26). Danışman onayladı (G3, 2026-12-26).
 
 - ☐ Yedi saldırı ailesinden birer benzersiz test kaydı; toplam 7, Benign yok.
 - ☐ Gold label, label kodu ve cevap anahtarı alert'te yok.
