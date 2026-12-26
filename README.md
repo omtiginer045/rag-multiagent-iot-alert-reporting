@@ -219,6 +219,23 @@ Test yalnız danışmanın yazılı G3 onayından sonra, bir kez `--open-test` i
 Ajanlara yalnız `alerts_batch.json` verilir. Gerçek sınıflar `data/gold/` altındadır (Git dışında). Batch bir kez üretilir; betik yeniden
 çalıştırılırsa dosyaları değiştirmez, yalnız aynı sonucu verip vermediğini denetler.
 
+## Aşama 11 — RAG bilgi tabanı
+
+Kaynak listesi ve ayarlar `configs/rag.yaml` içindedir. İnternet yalnız ilk iki adımda gerekir (kaynaklar ve embedding modeli).
+
+```powershell
+# 1) Kaynakları bir kez indir ve dondur
+.venv\Scripts\python src/fetch_sources.py
+# 2) İndeksleri kur (350 ve 450 token)
+.venv\Scripts\python src/build_index.py
+# 3) Yeniden üretilebilirliği denetle (dosya değiştirmez)
+.venv\Scripts\python src/build_index.py --check
+```
+
+Ham belgeler (`knowledge/raw/`) ve indeksler (`knowledge/index_*/`) Git dışındadır; SHA-256 değerleri `knowledge/source_manifest.csv` ve
+`results/11_rag/` içindedir. This product uses the NVD API but is not endorsed or certified by the NVD. © 2026 The MITRE Corporation.
+This work is reproduced and distributed with the permission of The MITRE Corporation.
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

@@ -23,7 +23,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | **Tamamlandı** · final batch kilitli | **G3** |
-| 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
+| 11 | RAG bilgi tabanı ve güncellik | **Devam ediyor** · indirme ve indeks betikleri hazır | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
 | 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
 | 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
@@ -186,13 +186,16 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `results/10_alerts/selection_rule.md` (test açılmadan önce), `alerts_batch.json`, `alert_schema.json`, `alert_manifest.json` (hash), `data/gold/gold.csv` (private, Git dışında), pilot karşılıkları (`pilot_*.json`, `gold_pilot.csv`), `results/10_alerts/stage_report.md`
 
-## 11 — RAG bilgi tabanı ve güncellik · Bekliyor
+## 11 — RAG bilgi tabanı ve güncellik · **Devam ediyor**
+
+> Kaynak listesi: `configs/rag.yaml`. Betikler: `src/fetch_sources.py`, `src/build_index.py`. Sıradaki: snapshot ve indeks koşuları,
+> sonra retrieval pilotu (validation alert'leri) ve seçim kuralı.
 
 - ☐ Kaynak snapshot ve indeks tekrar oluşturulabiliyor.
 - ☐ RAG ayarları validation pilotunda sabitlendi.
 - ☐ CVE eşleştirme ve kaynak atfı kuralları tanımlandı.
 
-**Üretilecek dosyalar:** `knowledge/source_manifest.csv` (URL, ID, tarih, SHA-256, lisans), `knowledge/chunks.parquet`, `knowledge/index.faiss`, `configs/rag.yaml`, `results/11_rag/stage_report.md`
+**Üretilecek dosyalar:** `knowledge/source_manifest.csv` (URL, ID, tarih, SHA-256, lisans), `knowledge/index_<boyut>/` (`chunks.jsonl`, `index.faiss`; Git dışında), `configs/rag.yaml`, `results/11_rag/` (`snapshot_manifest.json`, `index_manifest.json`, `index_report.md`, `excluded_chunks.csv`, `stage_report.md`)
 
 ## 12 — Karşılaştırılacak ajan mimarileri · Bekliyor
 
