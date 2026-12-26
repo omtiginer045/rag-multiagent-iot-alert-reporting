@@ -183,6 +183,21 @@ Ctrl+C ile durdurulabilir; aynı komut son biten epoch'tan devam eder. `--hours 
 eğitir. `results/08_final/final_state.json`, `data/interim/08_final/` ve `artifacts/checkpoints/` silinmez. Yirmi eğitim bitince
 model ailesi ve ajan checkpoint'i validation ile seçilir, `artifacts/checkpoint_manifest.json` ile kilitlenir.
 
+## Aşama 09 — IDS metrikleri
+
+`src/evaluate_ids.py` kilitli 20 checkpoint'i aynı yöntemle ölçer; eğitim ya da seçim yapmaz.
+
+```powershell
+# 1) 100k kesit üzerinde deneme
+.venv\Scripts\python src/evaluate_ids.py --allow-partial
+# 2) Train ve validation (test okunmaz)
+.venv\Scripts\python src/evaluate_ids.py
+```
+
+Test yalnız danışmanın yazılı G3 onayından sonra, bir kez `--open-test` ile açılır. Koşullar eksikse betik durur
+(`docs/test_access_policy.md` Bölüm 4). Çıktılar `results/09_ids/` altındadır; satır bazındaki tahmin ve olasılıklar
+`data/predictions_v2/` altında Parquet olarak saklanır (Git dışında).
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

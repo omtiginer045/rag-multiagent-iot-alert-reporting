@@ -21,7 +21,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** · test açılma kaydı G3'ten sonra doldurulur | G3 |
-| 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
+| 09 | IDS metrikleri ve sonuç tabloları | **Devam ediyor** · betik yazıldı, kesit denemesi sırada; test kapalı | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
@@ -164,12 +164,14 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `artifacts/checkpoints/<model>_seed<NN>.pt` (Git dışında), `results/08_final/training_logs/`, `artifacts/checkpoint_manifest.json`, `results/08_final/test_opening_record.md`, `figures/F4_learning_curves.*`, `results/08_final/stage_report.md`
 
-## 09 — IDS metrikleri ve sonuç tabloları · Bekliyor
+## 09 — IDS metrikleri ve sonuç tabloları · **Devam ediyor**
+
+> Betik: `src/evaluate_ids.py`. Önce train ve validation ölçülür; test, G3 onayından sonra aynı kodla bir kez ölçülür.
 
 - ☐ Üç split için metrikler ve 20 koşunun ham skorları var.
 - ☐ Her sınıfın skorları, confusion matrix ve PR/ROC grafikleri hazır.
 
-**Üretilecek dosyalar:** `results/09_ids/metrics.csv`, `per_class_metrics.csv`, `predictions.csv`, `probabilities.csv`, `confusion_matrices/`, `latency.csv`, T1 tablosu, `figures/F5–F7.*`, `results/09_ids/stage_report.md`
+**Üretilecek dosyalar:** `results/09_ids/<split>/` (`metrics.csv`, `metrics_summary.csv`, `per_class_metrics.csv`, `confusion_matrices.csv`, `reliability.csv`; val ve test için `sensitivity.csv`, `curves.csv`), `latency.csv`, `evaluation_report_*.md` (T1 dahil), `data/predictions_v2/` (tahmin ve olasılıklar, Parquet, Git dışında), `figures/F5–F7.*`, `results/09_ids/stage_report.md`
 
 ## 10 — Test örnekleri ve JSON alert üretimi · Bekliyor
 

@@ -37,10 +37,13 @@ Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullan
 - ☑ Model ailesi ve ajan checkpoint'i yalnız validation ile seçildi.
 - ☑ Ön işleme nesneleri ve feature sırası kilitli.
 - ☐ Değerlendirme betiği commit edildi ve validation üzerinde denendi.
-- ☐ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
+- ☑ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
 - ☐ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi.
 - ☐ `docs/deviation_log.csv` içinde onaysız kayıt yok.
 - ☐ Danışmanın G3 onayı kayıtlı.
+
+`src/evaluate_ids.py --open-test` bu koşulları denetler ve eksik varsa durur. Onay `configs/protocol.yaml` → `test_access`
+bölümüne yazılır; onay gelmeden bu bölüm değiştirilmez. Açılma kaydını (Bölüm 6) betik, test okunmadan hemen önce doldurur.
 
 ## 5. Açıldıktan sonra
 - Bütün modeller tek otomatik protokolle bir kez değerlendirilir.
