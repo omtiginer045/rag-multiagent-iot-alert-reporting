@@ -22,7 +22,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
-| 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
+| 10 | Test örnekleri ve JSON alert üretimi | **Devam ediyor** · betik ve şema hazır; pilot ve final üretimi bekleniyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
 | 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
@@ -174,15 +174,16 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `results/09_ids/<split>/` (`metrics.csv`, `metrics_summary.csv`, `per_class_metrics.csv`, `confusion_matrices.csv`, `reliability.csv`; val ve test için `sensitivity.csv`, `curves.csv`), `latency.csv`, `latency_isolated.csv`, `evaluation_report_*.md` (T1 dahil), `data/predictions_v2/` (tahmin ve olasılıklar, Parquet, Git dışında), `figures/F5–F7.*`, `results/09_ids/stage_report.md`
 
-## 10 — Test örnekleri ve JSON alert üretimi · Bekliyor
+## 10 — Test örnekleri ve JSON alert üretimi · **Devam ediyor**
 
 > Seçim kuralı test açılmadan yazıldı: `results/10_alerts/selection_rule.md` (2026-12-26). Danışman onayladı (G3, 2026-12-26).
+> Betik: `src/make_alerts.py`. Önce pilot (validation), sonra final (test). Alert manifesti danışmana sunulacak (G3'ün kalan kısmı).
 
 - ☐ Yedi saldırı ailesinden birer benzersiz test kaydı; toplam 7, Benign yok.
 - ☐ Gold label, label kodu ve cevap anahtarı alert'te yok.
 - ☐ Aynı yedi kayıt içeren tek JSON batch tüm mimarilere gönderilecek.
 
-**Üretilecek dosyalar:** `results/10_alerts/selection_rule.md` (test açılmadan önce), `alerts_batch.json`, `alert_schema.json`, `alert_manifest.json` (hash), `gold.csv` (private, Git dışında), `results/10_alerts/stage_report.md`
+**Üretilecek dosyalar:** `results/10_alerts/selection_rule.md` (test açılmadan önce), `alerts_batch.json`, `alert_schema.json`, `alert_manifest.json` (hash), `data/gold/gold.csv` (private, Git dışında), pilot karşılıkları (`pilot_*.json`, `gold_pilot.csv`), `results/10_alerts/stage_report.md`
 
 ## 11 — RAG bilgi tabanı ve güncellik · Bekliyor
 

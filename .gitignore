@@ -6,6 +6,7 @@ data/raw/*
 *.key
 secrets/
 gold*.csv
+data/gold/
 # Ara veri (satır-grup hash dosyası, işlenmiş Parquet) - büyük, Git dışında
 data/interim/
 # Tam veride 100 MB'ı aşabilir; özeti conflict_class_pairs.csv

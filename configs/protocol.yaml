@@ -130,10 +130,13 @@ test_access:
   approval: "2026-12-26, danışmanın yazılı mesajı (öğrenci aktarımı)"                       # onay tarihi ve belgesi, örn. "YYYY-MM-DD, e-posta"
   opened_by: "Ömer Coşkun"
 
+# Aşama 10: seçim kuralı results/10_alerts/selection_rule.md (src/make_alerts.py)
 alerts:
   seed: 2026
   per_attack_family: 1
   n_alerts: 7
+  id_prefix: {final: A, pilot: P}
+  batch_id: {final: BATCH-A, pilot: BATCH-P}   # ajanlara kaynağı ya da amacı söylemez
 
 agents:
   architectures: [M0, M1, M2, M3, M4, M5]
