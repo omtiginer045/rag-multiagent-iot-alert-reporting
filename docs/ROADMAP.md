@@ -20,7 +20,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
-| 08 | Beş bağımsız eğitim ve model kilidi | **Devam ediyor** · kesit denemesi geçti, final eğitimler sırada | G3 |
+| 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** · test açılma kaydı G3'ten sonra doldurulur | G3 |
 | 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
@@ -49,10 +49,10 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | Veri azaltma: DDoS, DoS ve Mirai 500.000'er satır (veri sürümü v2) | 03–05 | Onaylandı (2026-12-23, öğrenci aktarımı) |
 | v2 arama bütçesi: train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok 30 epoch, patience 5 | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): Furkan Hoca onayladı; Prof. Dr. İstanbullu, Furkan Hoca'nın kararlarını onayladığını belirtti |
 | Final eğitimlerin epoch sınırı ve patience değeri | 08 | Onaylandı (2026-12-25, öğrenci aktarımı): protokoldeki gibi en çok 100 epoch, patience 12 |
-| GPU sunucusu erişimi (20 final eğitim) | 08 | Cevap bekleniyor |
-| İkinci kör değerlendirici | 14 | Cevap bekleniyor |
-| Gemini ücretsiz API kullanımı | 12–13 | Cevap bekleniyor |
-| Etik kurul gerekliliği | 12, 15 | Cevap bekleniyor |
+| GPU sunucusu erişimi (20 final eğitim) | 08 | Gerek kalmadı: danışman eğitimlerin laptop'ta yapılmasını onayladı (2026-12-25, öğrenci aktarımı) |
+| İkinci kör değerlendirici | 14 | Cevaplandı (2026-12-26, öğrenci aktarımı): raporları danışman da puanlayacak; iki değerlendirici danışman ve öğrenci |
+| Gemini ücretsiz API kullanımı | 12–13 | Onaylandı (2026-12-26, öğrenci aktarımı); yalnız anonimleştirilmiş alert gönderilir |
+| Etik kurul gerekliliği | 12, 15 | Gerekmiyor (2026-12-26, öğrenci aktarımı) |
 | Etiket eşlemesi onayı (`configs/label_mapping.csv`) | 03 | Onaylandı (2026-12-22) |
 | Çelişkili gruplar, duplicate, boş etiket, Inf/NaN, negatif IAT (`results/03_audit/stage_report.md`) | 03–05 | Öneriler onaylandı (2026-12-22) |
 | `IAT` uç değerleri (`docs/limitations.md` L9) | 05 | Protokole uyulur, sınırlılık olarak yazılır; onaylandı (2026-12-23) |
@@ -152,13 +152,14 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `configs/search_space.yaml`, `results/07_search/` (`search_trials.csv`, `epoch_log.csv`, `candidates.json`, `search_state.json`, `search_report.md`), `configs/best_params.json`, `figures/F3_random_search.*`, `results/07_search/stage_report.md`
 
-## 08 — Beş bağımsız eğitim ve model kilidi · **Devam ediyor**
+## 08 — Beş bağımsız eğitim ve model kilidi · **Tamamlandı**
 
-> Betik: `src/train_final.py`. Test açılma kaydının şablonu hazır; kayıt G3 onayından sonra test açılırken doldurulur.
+> 20 eğitim bitti (run `final_20261225T004729Z`, 29,61 saat). Seçilen aile GRU, ajan checkpoint'i GRU seed 11; kilit
+> `artifacts/checkpoint_manifest.json`. Test açılma kaydının şablonu hazır; kayıt G3 onayından sonra test açılırken doldurulur.
 
-- ☐ 20 model checkpoint'i ve eğitim logları hazır.
-- ☐ Seçim yalnız validation ile yapıldı.
-- ☐ Agent checkpoint ID ve SHA-256 donduruldu.
+- ☑ 20 model checkpoint'i ve eğitim logları hazır.
+- ☑ Seçim yalnız validation ile yapıldı.
+- ☑ Agent checkpoint ID ve SHA-256 donduruldu.
 - ☐ Test açılma kaydı oluşturuldu.
 
 **Üretilecek dosyalar:** `artifacts/checkpoints/<model>_seed<NN>.pt` (Git dışında), `results/08_final/training_logs/`, `artifacts/checkpoint_manifest.json`, `results/08_final/test_opening_record.md`, `figures/F4_learning_curves.*`, `results/08_final/stage_report.md`
