@@ -43,4 +43,4 @@ Model seçimi validation ile yapıldığı için bu değerler iyimserdir.
 | Onaylayan | Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı) |
 | Tarih | 2026-12-26 |
 | Belge | Yazılı mesaj |
-| Kapsam | Üç madde de değişiklik istenmeden onaylandı. Alert manifesti üretilince ayrıca sunulacak. |
+| Kapsam | Üç madde de değişiklik istenmeden onaylandı. Alert manifesti ayrıca sunuldu ve 2026-12-27'de onaylandı (`results/10_alerts/stage_report.md`). |

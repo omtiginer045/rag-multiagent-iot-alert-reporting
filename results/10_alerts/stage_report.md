@@ -1,6 +1,6 @@
 # Aşama 10 — Test örnekleri ve JSON alert üretimi: aşama raporu
 
-> AI yardımıyla yazıldı. Sayılar öğrencinin koşularından alındı. **Alert manifesti danışman onayı bekliyor** (G3'ün kalan kısmı).
+> AI yardımıyla yazıldı. Sayılar öğrencinin koşularından alındı. **Alert manifesti onaylandı** (2026-12-27, öğrenci aktarımı); G3 tamamlandı.
 
 ## Koşu bilgisi
 
@@ -82,7 +82,7 @@ tahminlerinin etiketle uyuşmadığını gold dosyasını açmadan da çıkarabi
 
 | Alan | Değer |
 |---|---|
-| Onaylanacak | Final alert dosyası ve manifesti (yukarıdaki SHA-256) |
-| Onaylayan | — |
-| Tarih | — |
-| Belge | — |
+| Onaylanan | Final alert dosyası ve manifesti (yukarıdaki SHA-256) |
+| Onaylayan | Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı) |
+| Tarih | 2026-12-27 |
+| Sonuç | Değişiklik istenmeden onaylandı; final batch artık değiştirilmez |
