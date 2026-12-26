@@ -1,0 +1,159 @@
+{
+  "run_id": "ids_test_20261226T190721Z",
+  "created_at_utc": "2026-12-26T19:07:21+00:00",
+  "git_commit": "a39f84b21bbbb11de1a505f490ec81b79a4d5044",
+  "git_dirty_tracked": false,
+  "config_sha256": "93294168e7e89bf2a7e8295a7e4aace9d3a1199a1f0c8c15d577de834dc238d0",
+  "partial": false,
+  "test_read": true,
+  "splits": [
+    "test"
+  ],
+  "settings": {
+    "ids_evaluation": {
+      "eval_batch_size": 4096,
+      "ece_bins": 15,
+      "latency": {
+        "batch_sizes": [
+          1,
+          256
+        ],
+        "warmup": 5,
+        "repeats": 10
+      },
+      "curve_points": 201,
+      "sensitivity": [
+        "no_conflict",
+        "no_near_duplicate"
+      ]
+    },
+    "near_duplicate_digits": 3,
+    "classes": [
+      "Benign",
+      "DDoS",
+      "DoS",
+      "Mirai",
+      "Recon",
+      "Spoofing",
+      "Web-Based",
+      "Brute Force"
+    ],
+    "features": [
+      "Header_Length",
+      "Protocol Type",
+      "Time_To_Live",
+      "Rate",
+      "fin_flag_number",
+      "syn_flag_number",
+      "rst_flag_number",
+      "psh_flag_number",
+      "ack_flag_number",
+      "ece_flag_number",
+      "cwr_flag_number",
+      "ack_count",
+      "syn_count",
+      "fin_count",
+      "rst_count",
+      "HTTP",
+      "HTTPS",
+      "DNS",
+      "Telnet",
+      "SMTP",
+      "SSH",
+      "IRC",
+      "TCP",
+      "UDP",
+      "DHCP",
+      "ARP",
+      "ICMP",
+      "IGMP",
+      "IPv",
+      "LLC",
+      "Tot sum",
+      "Min",
+      "Max",
+      "AVG",
+      "Std",
+      "Tot size",
+      "IAT",
+      "Number",
+      "Variance"
+    ],
+    "models": [
+      "DNN",
+      "1D-CNN",
+      "LSTM",
+      "GRU"
+    ],
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+    "preprocess_params_sha256": "78ed27ca4c726b28061105cb35a485b362089e9e86d579cd6367978774260486",
+    "checkpoint_lock": "a5bdba5bd8e116eb465d57dd8915a71885da931e7379d5d4c369d22678d4ae29",
+    "device": "cuda"
+  },
+  "code_sha256": {
+    "src/evaluate_ids.py": "cc01775562ea9b6efa33db915a6ab53640989d407ee7231efd195eb118514910",
+    "src/models.py": "b8c10dbce6ffba311439809bc246ef10ab6456fbd33a9be270cdcb28112142d9",
+    "src/training.py": "44e59c9d1001231004bb66642a3913ab1dc95b245baa8e4925c0d343818aa953",
+    "src/preprocess.py": "7041e77abae324461fbae472ad257e9c4c01de8738a173ae9fea49224f1aeb40",
+    "src/near_duplicate.py": "6d9828a360a598fee42aa4bb9915d4ffa9f12be7c634e86ed66af1cdcc76bfd9"
+  },
+  "checkpoint_lock_run_id": "final_20261225T004729Z",
+  "subset_rows": {
+    "no_conflict": 517879,
+    "no_near_duplicate": 419140
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "pandas": "3.0.6",
+    "torch": "2.16.0+cu132",
+    "cuda": "13.2"
+  },
+  "files": {
+    "results/09_ids/test/metrics.csv": "1df50c8ae0179efc5e6ca227021b4e4498fe3177a34a18573b8cb479e1d12b1d",
+    "results/09_ids/test/per_class_metrics.csv": "8d7d36232e852b13af8d4fc4855e3c6db1b47110737d6425348f0e7186a943e1",
+    "results/09_ids/test/confusion_matrices.csv": "97e88db01af7ae9d93979f01290bf56c3e1aeab7dd74c25998528659370fb68f",
+    "results/09_ids/test/reliability.csv": "f9005c2914eeeef3ea67dff68400d208315ff08930a98d3d0efdc15606635c08",
+    "results/09_ids/test/sensitivity.csv": "3cc31c4af63da74ef8b0c39564cf29dbb4c1f57b77726ab6c698595fb918ebae",
+    "results/09_ids/test/metrics_summary.csv": "e0560dfa0b6d120c284a5b8c66d71efb47a12553b955098738c38d811cf75d39",
+    "results/09_ids/test/curves.csv": "d49cea8d1a940871af4d897a7e29326c9eb9dbfd2d54e1637f74e81bc320ccbc",
+    "results/09_ids/evaluation_report_test.md": "72dadde1fe47179892397c67337d63fdf5b35c0671e6236adb8208d6fa41e58c"
+  },
+  "prediction_files": {
+    "data/predictions_v2/test/DNN_seed11.parquet": "8d531e09b5d4f175d08c1c084087fd687a333b380ce533807f3b3236c091e20f",
+    "data/predictions_v2/test/DNN_seed22.parquet": "f268053e98f3827570d91d4e46c35f7be27a342a36e98d8803d3a07d5505a516",
+    "data/predictions_v2/test/DNN_seed33.parquet": "a96ce85cf197135faf159e1b139dfbd40373c3acb39360d84c3fddc52c54df21",
+    "data/predictions_v2/test/DNN_seed44.parquet": "ff1e919d8ce89253ff0eb0617ca75d251fe3c0e4d34b765fcb98639c3b472611",
+    "data/predictions_v2/test/DNN_seed55.parquet": "bad270eb5b9586dd85bc3a8b7236df270ccda01ef5076c9ca4c06ddd0e5c41a1",
+    "data/predictions_v2/test/1D-CNN_seed11.parquet": "d2c30643ecd206f150a6d377083251c08d46b9fe72ebffba7c98be03bacf3223",
+    "data/predictions_v2/test/1D-CNN_seed22.parquet": "447959d7c5e7d54090e5c61f483567c3da28a78194ea4fe63e237acd9690a13c",
+    "data/predictions_v2/test/1D-CNN_seed33.parquet": "76b373a272aa6d24c5adcf6aaad02c189dd3364c044ebab88737a401bf3cf4d6",
+    "data/predictions_v2/test/1D-CNN_seed44.parquet": "149f9cbe8a0ee056e4439a29e984740a343558d4a5357f611c57e86c24e46fd7",
+    "data/predictions_v2/test/1D-CNN_seed55.parquet": "115f93f9325988b403f21db94dea4cd49b9cc4e249e75f99a1c1344427860ff9",
+    "data/predictions_v2/test/LSTM_seed11.parquet": "ffacca40a8de425b672cf75c75df2497ac1c12eb6bef5146291d7dc91f3df723",
+    "data/predictions_v2/test/LSTM_seed22.parquet": "5f40800d16f56383e5709ad3f57ec0b060152cd5f55e337184c9ed7e66740a4f",
+    "data/predictions_v2/test/LSTM_seed33.parquet": "2a1894446fe32c02dd8f9f44956cd08550612d47c36b7ac5e839e19536c88a34",
+    "data/predictions_v2/test/LSTM_seed44.parquet": "e6ad159b10d28930b159c388a9001e0865c113a1f504bb8f23041cb4b038bdd6",
+    "data/predictions_v2/test/LSTM_seed55.parquet": "88acd4ea06f1e423997ea0c1663fb3e7788552a6308209963a9b0f1e9c5ceafd",
+    "data/predictions_v2/test/GRU_seed11.parquet": "20ac328ac48d4aa2da754de8bf16268d096110d6f71333c1c0dd85a14ff71fee",
+    "data/predictions_v2/test/GRU_seed22.parquet": "20bec68f0ddba1aea743e467df31f859130aa40cf67805566ed1f9d70f420b63",
+    "data/predictions_v2/test/GRU_seed33.parquet": "10e27bea6039ba11db741537391769047af82691e3b9fd35aeec7eefbe35b3f5",
+    "data/predictions_v2/test/GRU_seed44.parquet": "1d0a017d53b769c4451e35036e41fef0d92293d2cac178ce9bbd802be7f578e9",
+    "data/predictions_v2/test/GRU_seed55.parquet": "205386be980d5583815bdb4e163250ae206ea12faab5a9709d9569b08565aac9"
+  },
+  "elapsed_s": 366.3
+}

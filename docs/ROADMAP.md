@@ -20,8 +20,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 05 | Ön işleme ve sınıf dengesizliği | **Tamamlandı** (v1 ve v2) | — |
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
-| 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** · test açılma kaydı G3'ten sonra doldurulur | G3 |
-| 09 | IDS metrikleri ve sonuç tabloları | Bekliyor | G3 |
+| 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** | G3 |
+| 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
@@ -35,11 +35,11 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 |---|---|---|---|
 | G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (v1 ve v2: 2026-12-23, öğrenci aktarımı) |
 | G2 | Model araması ve final konfigürasyon | 05–07 | **Onaylandı** (2026-12-25, öğrenci aktarımı) |
-| G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | Bekliyor |
+| G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | **Kısmen onaylandı** (2026-12-26, öğrenci aktarımı): checkpoint kilidi, testin açılması, alert seçim kuralı · alert manifesti Aşama 10'da sunulacak |
 | G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
 | G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Bekliyor |
 
-> Test seti ve gold dosyaları **G3 onayına kadar açılmaz**.
+> Test G3 onayından sonra bir kez ölçüldü (2026-12-26). Gold dosyası Aşama 10'da üretilir; yalnız offline değerlendirici okur.
 
 ## Danışman cevabı beklenen konular
 
@@ -155,23 +155,28 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 ## 08 — Beş bağımsız eğitim ve model kilidi · **Tamamlandı**
 
 > 20 eğitim bitti (run `final_20261225T004729Z`, 29,61 saat). Seçilen aile GRU, ajan checkpoint'i GRU seed 11; kilit
-> `artifacts/checkpoint_manifest.json`. Test açılma kaydının şablonu hazır; kayıt G3 onayından sonra test açılırken doldurulur.
+> `artifacts/checkpoint_manifest.json`. Test 2026-12-26'da açıldı; kayıt `results/08_final/test_opening_record.md`.
 
 - ☑ 20 model checkpoint'i ve eğitim logları hazır.
 - ☑ Seçim yalnız validation ile yapıldı.
 - ☑ Agent checkpoint ID ve SHA-256 donduruldu.
-- ☐ Test açılma kaydı oluşturuldu.
+- ☑ Test açılma kaydı oluşturuldu.
 
 **Üretilecek dosyalar:** `artifacts/checkpoints/<model>_seed<NN>.pt` (Git dışında), `results/08_final/training_logs/`, `artifacts/checkpoint_manifest.json`, `results/08_final/test_opening_record.md`, `figures/F4_learning_curves.*`, `results/08_final/stage_report.md`
 
-## 09 — IDS metrikleri ve sonuç tabloları · Bekliyor
+## 09 — IDS metrikleri ve sonuç tabloları · **Tamamlandı**
 
-- ☐ Üç split için metrikler ve 20 koşunun ham skorları var.
-- ☐ Her sınıfın skorları, confusion matrix ve PR/ROC grafikleri hazır.
+> Betik: `src/evaluate_ids.py`. Önce train ve validation ölçüldü; test, G3 onayından sonra aynı kodla bir kez ölçüldü
+> (run `ids_test_20261226T190721Z`).
 
-**Üretilecek dosyalar:** `results/09_ids/metrics.csv`, `per_class_metrics.csv`, `predictions.csv`, `probabilities.csv`, `confusion_matrices/`, `latency.csv`, T1 tablosu, `figures/F5–F7.*`, `results/09_ids/stage_report.md`
+- ☑ Üç split için metrikler ve 20 koşunun ham skorları var.
+- ☑ Her sınıfın skorları, confusion matrix ve PR/ROC grafikleri hazır.
+
+**Üretilecek dosyalar:** `results/09_ids/<split>/` (`metrics.csv`, `metrics_summary.csv`, `per_class_metrics.csv`, `confusion_matrices.csv`, `reliability.csv`; val ve test için `sensitivity.csv`, `curves.csv`), `latency.csv`, `latency_isolated.csv`, `evaluation_report_*.md` (T1 dahil), `data/predictions_v2/` (tahmin ve olasılıklar, Parquet, Git dışında), `figures/F5–F7.*`, `results/09_ids/stage_report.md`
 
 ## 10 — Test örnekleri ve JSON alert üretimi · Bekliyor
+
+> Seçim kuralı test açılmadan yazıldı: `results/10_alerts/selection_rule.md` (2026-12-26). Danışman onayladı (G3, 2026-12-26).
 
 - ☐ Yedi saldırı ailesinden birer benzersiz test kaydı; toplam 7, Benign yok.
 - ☐ Gold label, label kodu ve cevap anahtarı alert'te yok.

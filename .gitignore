@@ -22,6 +22,9 @@ artifacts/preprocess_sample/
 results/06_models_sample/
 results/07_search_sample/
 results/08_final_sample/
+results/09_ids_sample/
+# Satır bazında tahmin ve olasılıklar (Aşama 09); SHA-256'ları değerlendirme manifestinde
+data/predictions*/
 # Veri sürümü v2: azaltılmış CSV ve kesit denemeleri
 data/reduced*/
 results/*_v2_sample/

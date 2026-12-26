@@ -8,7 +8,7 @@
 
 | Dosya | İçerik | Durum |
 |---|---|---|
-| `data/splits_v2/private/test_labels.parquet` | Geçerli split'in (v2) test etiketleri | G3 onayına kadar açılmaz |
+| `data/splits_v2/private/test_labels.parquet` | Geçerli split'in (v2) test etiketleri | G3 onayından sonra bir kez açıldı (2026-12-26) |
 | `data/splits/private/test_labels.parquet` | Eski split'in (v1) test etiketleri | Hiç açılmadı, açılmayacak |
 | `data/interim/audit/row_feature_hash.parquet` | Bütün satırların sınıfını içerir | Test satırlarının `main_class` değeri kullanılmaz |
 | Ham CSV | Bütün etiketleri içerir | Test satırlarının etiketi okunmaz |
@@ -36,11 +36,14 @@ Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullan
 - ☑ 20 checkpoint'in (4 model × 5 seed) SHA-256 değerleri `artifacts/checkpoint_manifest.json` içinde.
 - ☑ Model ailesi ve ajan checkpoint'i yalnız validation ile seçildi.
 - ☑ Ön işleme nesneleri ve feature sırası kilitli.
-- ☐ Değerlendirme betiği commit edildi ve validation üzerinde denendi.
-- ☐ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
-- ☐ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi.
-- ☐ `docs/deviation_log.csv` içinde onaysız kayıt yok.
-- ☐ Danışmanın G3 onayı kayıtlı.
+- ☑ Değerlendirme betiği commit edildi ve validation üzerinde denendi (run `ids_trainval_20261226T163402Z`).
+- ☑ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
+- ☑ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi (`555d387`).
+- ☑ `docs/deviation_log.csv` içinde onaysız kayıt yok (10 kayıt, 2026-12-26).
+- ☑ Danışmanın G3 onayı kayıtlı (2026-12-26, yazılı mesaj, öğrenci aktarımı; `results/09_ids/g3_summary.md`).
+
+`src/evaluate_ids.py --open-test` bu koşulları denetler ve eksik varsa durur. Onay `configs/protocol.yaml` → `test_access`
+bölümüne yazılır; onay gelmeden bu bölüm değiştirilmez. Açılma kaydını (Bölüm 6) betik, test okunmadan hemen önce doldurur.
 
 ## 5. Açıldıktan sonra
 - Bütün modeller tek otomatik protokolle bir kez değerlendirilir.
@@ -49,6 +52,8 @@ Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullan
 - Kural ihlali olursa silinmez; `docs/deviation_log.csv`'ye `test_data_accessed = evet` olarak yazılır ve danışmana bildirilir.
 
 ## 6. Açılma kaydı şablonu (`results/08_final/test_opening_record.md`)
+
+Test 2026-12-26'da açıldı ve tek denemede ölçüldü (run `ids_test_20261226T190721Z`). Doldurulmuş kayıt yukarıdaki dosyadadır.
 
 | Alan | Değer |
 |---|---|

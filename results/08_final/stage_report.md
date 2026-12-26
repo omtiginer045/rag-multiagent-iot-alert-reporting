@@ -77,4 +77,4 @@ Validation hem early stopping hem seçim için kullanıldığından bu skorlar i
 - ☑ 20 model checkpoint'i ve eğitim logları hazır.
 - ☑ Seçim yalnız validation ile yapıldı.
 - ☑ Agent checkpoint ID ve SHA-256 donduruldu.
-- ☐ Test açılma kaydı oluşturuldu. *(Şablon hazır: `test_opening_record.md`. Danışmanın yazılı G3 onayından sonra, test açılırken doldurulur.)*
+- ☑ Test açılma kaydı oluşturuldu (`test_opening_record.md`, 2026-12-26).

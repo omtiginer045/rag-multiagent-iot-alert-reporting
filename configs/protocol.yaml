@@ -110,6 +110,26 @@ final_training:
   train_curve: {fraction: 0.10, seed: 42}
   sample_run: {seeds: [11, 22], max_epochs: 3}   # yalnız 100k kesit denemesi (--allow-partial)
 
+# Aşama 09: kilitli 20 checkpoint'in ölçümü (src/evaluate_ids.py). Değerler test görülmeden sabitlendi (2026-12-26).
+ids_evaluation:
+  eval_batch_size: 4096
+  ece_bins: 15                         # protokol değeri; eşit genişlikte
+  latency: {batch_sizes: [1, 256], warmup: 5, repeats: 10}   # protokol değerleri
+  curve_points: 201                    # ROC/PR figürlerinde sabit nokta sayısı; AUC ve AP'yi etkilemez
+  # Duyarlılık analizleri (danışman onayı 2026-12-22); near-duplicate seviyesi: near_duplicate.primary_digits
+  sensitivity: [no_conflict, no_near_duplicate]
+
+# Aşama 09: süre ölçümünün yalıtılmış tekrarı (src/measure_latency.py); ölçüm tanımı ids_evaluation.latency ile aynı
+latency_isolated:
+  warm_seconds: 2
+  rounds: 3
+
+# Test yalnız danışmanın YAZILI G3 onayından sonra açılır (docs/test_access_policy.md). Onay gelmeden değiştirilmez.
+test_access:
+  g3_approved: true
+  approval: "2026-12-26, danışmanın yazılı mesajı (öğrenci aktarımı)"                       # onay tarihi ve belgesi, örn. "YYYY-MM-DD, e-posta"
+  opened_by: "Ömer Coşkun"
+
 alerts:
   seed: 2026
   per_attack_family: 1
