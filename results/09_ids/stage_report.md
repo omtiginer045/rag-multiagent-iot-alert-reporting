@@ -1,15 +1,16 @@
 # Aşama 09 — IDS metrikleri ve sonuç tabloları: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. `—` alanları öğrencinin çalıştırdığı değerlendirmelerden sonra doldurulur.
+> **TASLAK.** AI yardımıyla yazıldı. Sayılar öğrencinin çalıştırdığı koşulardandır; test alanları (`—`) G3 onayından sonra doldurulur.
 > Test seti açılmadı.
 
 ## Koşu bilgisi
 
 | Alan | Train ve validation | Test |
 |---|---|---|
-| Run ID | — | — |
-| Git commit | — | — |
-| Cihaz | — | — |
+| Run ID | `ids_trainval_20261226T163402Z` | — |
+| Git commit | `e79bd01` | — |
+| Cihaz | RTX 3050 Laptop GPU | — |
+| Süre | 18,9 dk | — |
 | Rapor | `evaluation_report_trainval.md` | `evaluation_report_test.md` |
 
 ## Yöntem
@@ -27,7 +28,38 @@
 - **Dosya biçimi:** Satır bazındaki tahmin ve olasılıklar boyutları nedeniyle CSV yerine Parquet olarak, Git dışında saklanır.
   Train için satır bazında dosya yazılmaz; bütün metrikleri yazılır.
 
-## Sonuçlar
+## Validation sonuçları
+
+Ortalama ± SS, 5 seed. Early stopping ve model seçimi validation ile yapıldığı için iyimserdir; test başarımı değildir.
+
+| Model | Accuracy | Macro-F1 | Macro AP | FAR | MCC |
+|---|---|---|---|---|---|
+| DNN | 0,8422 ± 0,0008 | 0,7214 ± 0,0017 | 0,7682 ± 0,0011 | 0,1205 ± 0,0081 | 0,8073 ± 0,0011 |
+| 1D-CNN | 0,8374 ± 0,0011 | 0,7049 ± 0,0021 | 0,7592 ± 0,0012 | 0,1240 ± 0,0057 | 0,8013 ± 0,0013 |
+| LSTM | 0,8468 ± 0,0007 | 0,7291 ± 0,0022 | 0,7741 ± 0,0021 | 0,1148 ± 0,0083 | 0,8131 ± 0,0010 |
+| GRU | 0,8478 ± 0,0012 | 0,7305 ± 0,0040 | 0,7765 ± 0,0038 | 0,1201 ± 0,0152 | 0,8143 ± 0,0014 |
+
+- **Kontroller geçti:** 20 checkpoint'in train ve validation Macro-F1 değerleri Aşama 08 ile aynı. Validation CSV'den yeniden
+  üretildi ve Aşama 05 dosyasıyla birebir aynı çıktı.
+- **GRU ve LSTM çok yakın:** Macro-F1 farkı 0,0014; iki modelin seed sapmasından küçük.
+- **Zor sınıflar:** Web-Based (F1 en çok 0,28) ve Brute Force (en çok 0,44) bütün modellerde düşük. GRU'da Web-Based satırlarının
+  ortalama %48,5'i Recon, %25,8'i Benign olarak tahmin edildi. Etiket kaynaklı sınır için: `docs/limitations.md` L8.
+- **DDoS ve DoS karışıyor:** DDoS satırlarının yaklaşık %30'u bütün modellerde DoS olarak tahmin edildi.
+- **Yanlış alarm:** Benign satırlarının ortalama %11,5–12,4'ü saldırı sayıldı, çoğu Recon olarak. Ajan checkpoint'i GRU seed 11'in FAR değeri
+  0,1439 ile 20 koşunun en yükseğidir. Checkpoint, önceden yazılan kuralla (medyan Macro-F1) seçildi ve değiştirilmez.
+- **Kalibrasyon:** Ortalama ECE 0,0045–0,0058. Düşük skorlu aralıklarda çok az satır olduğu için oradaki noktalar güvenilir değildir.
+- **Duyarlılık:** Near-duplicate eşi olan satırlar çıkarılınca Macro-F1 düşmedi (GRU 0,7332). Bu satırların skoru yükselttiğine dair
+  işaret görülmedi. Çelişkili satırlar çıkarılınca Macro-F1 yaklaşık 0,012 arttı. Alt kümelerin sınıf dağılımı farklıdır.
+
+## Süre ölçümü
+
+Değerlendirme koşusundaki ölçüm (`latency.csv`) kararsız çıktı: aynı modelin 256'lık grubu 5 ile 25 ms arasında değişti, LSTM'de tek kayıt
+256 kayıttan uzun sürdü. Ölçüm uzun CPU hesaplarının arasında yapılmıştı; kesin neden doğrulanmadı. Aynı tanımla, GPU'da başka iş yokken
+`src/measure_latency.py` ile yinelenir. İki ölçüm de saklanır, tezde yalıtılmış ölçüm kullanılır.
+
+Sonuç: — (`latency_isolated_report.md`)
+
+## Test sonuçları
 
 | Model | Accuracy | Macro-F1 | Macro AP | FAR | MCC |
 |---|---|---|---|---|---|
@@ -36,7 +68,7 @@
 | LSTM | — | — | — | — | — |
 | GRU | — | — | — | — | — |
 
-T1 (test, ortalama ± SS). Train ve validation kopyaları değerlendirme raporlarındadır.
+T1 (test, ortalama ± SS). Train tablosu `evaluation_report_trainval.md` içindedir.
 
 ## Kontrol listesi (protokol Bölüm 09)
 

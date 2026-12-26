@@ -1,0 +1,1281 @@
+model,seed,split,true,predicted,n
+DNN,11,val,Benign,Benign,139894
+DNN,11,val,Benign,DDoS,0
+DNN,11,val,Benign,DoS,0
+DNN,11,val,Benign,Mirai,0
+DNN,11,val,Benign,Recon,15541
+DNN,11,val,Benign,Spoofing,2217
+DNN,11,val,Benign,Web-Based,37
+DNN,11,val,Benign,Brute Force,17
+DNN,11,val,DDoS,Benign,0
+DNN,11,val,DDoS,DDoS,51987
+DNN,11,val,DDoS,DoS,22965
+DNN,11,val,DDoS,Mirai,44
+DNN,11,val,DDoS,Recon,1
+DNN,11,val,DDoS,Spoofing,3
+DNN,11,val,DDoS,Web-Based,0
+DNN,11,val,DDoS,Brute Force,0
+DNN,11,val,DoS,Benign,1
+DNN,11,val,DoS,DDoS,6786
+DNN,11,val,DoS,DoS,68196
+DNN,11,val,DoS,Mirai,13
+DNN,11,val,DoS,Recon,2
+DNN,11,val,DoS,Spoofing,2
+DNN,11,val,DoS,Web-Based,0
+DNN,11,val,DoS,Brute Force,0
+DNN,11,val,Mirai,Benign,0
+DNN,11,val,Mirai,DDoS,36
+DNN,11,val,Mirai,DoS,61
+DNN,11,val,Mirai,Mirai,74901
+DNN,11,val,Mirai,Recon,0
+DNN,11,val,Mirai,Spoofing,1
+DNN,11,val,Mirai,Web-Based,1
+DNN,11,val,Mirai,Brute Force,0
+DNN,11,val,Recon,Benign,22811
+DNN,11,val,Recon,DDoS,1
+DNN,11,val,Recon,DoS,2
+DNN,11,val,Recon,Mirai,1
+DNN,11,val,Recon,Recon,74340
+DNN,11,val,Recon,Spoofing,1917
+DNN,11,val,Recon,Web-Based,40
+DNN,11,val,Recon,Brute Force,56
+DNN,11,val,Spoofing,Benign,7567
+DNN,11,val,Spoofing,DDoS,0
+DNN,11,val,Spoofing,DoS,0
+DNN,11,val,Spoofing,Mirai,1
+DNN,11,val,Spoofing,Recon,2628
+DNN,11,val,Spoofing,Spoofing,59676
+DNN,11,val,Spoofing,Web-Based,16
+DNN,11,val,Spoofing,Brute Force,2
+DNN,11,val,Web-Based,Benign,1242
+DNN,11,val,Web-Based,DDoS,0
+DNN,11,val,Web-Based,DoS,0
+DNN,11,val,Web-Based,Mirai,0
+DNN,11,val,Web-Based,Recon,1510
+DNN,11,val,Web-Based,Spoofing,322
+DNN,11,val,Web-Based,Web-Based,495
+DNN,11,val,Web-Based,Brute Force,1
+DNN,11,val,Brute Force,Benign,641
+DNN,11,val,Brute Force,DDoS,0
+DNN,11,val,Brute Force,DoS,0
+DNN,11,val,Brute Force,Mirai,0
+DNN,11,val,Brute Force,Recon,606
+DNN,11,val,Brute Force,Spoofing,89
+DNN,11,val,Brute Force,Web-Based,3
+DNN,11,val,Brute Force,Brute Force,539
+DNN,22,val,Benign,Benign,138584
+DNN,22,val,Benign,DDoS,0
+DNN,22,val,Benign,DoS,0
+DNN,22,val,Benign,Mirai,0
+DNN,22,val,Benign,Recon,16688
+DNN,22,val,Benign,Spoofing,2338
+DNN,22,val,Benign,Web-Based,75
+DNN,22,val,Benign,Brute Force,21
+DNN,22,val,DDoS,Benign,0
+DNN,22,val,DDoS,DDoS,51426
+DNN,22,val,DDoS,DoS,23503
+DNN,22,val,DDoS,Mirai,66
+DNN,22,val,DDoS,Recon,2
+DNN,22,val,DDoS,Spoofing,3
+DNN,22,val,DDoS,Web-Based,0
+DNN,22,val,DDoS,Brute Force,0
+DNN,22,val,DoS,Benign,1
+DNN,22,val,DoS,DDoS,6418
+DNN,22,val,DoS,DoS,68540
+DNN,22,val,DoS,Mirai,34
+DNN,22,val,DoS,Recon,3
+DNN,22,val,DoS,Spoofing,4
+DNN,22,val,DoS,Web-Based,0
+DNN,22,val,DoS,Brute Force,0
+DNN,22,val,Mirai,Benign,0
+DNN,22,val,Mirai,DDoS,20
+DNN,22,val,Mirai,DoS,32
+DNN,22,val,Mirai,Mirai,74945
+DNN,22,val,Mirai,Recon,0
+DNN,22,val,Mirai,Spoofing,2
+DNN,22,val,Mirai,Web-Based,1
+DNN,22,val,Mirai,Brute Force,0
+DNN,22,val,Recon,Benign,21639
+DNN,22,val,Recon,DDoS,1
+DNN,22,val,Recon,DoS,0
+DNN,22,val,Recon,Mirai,3
+DNN,22,val,Recon,Recon,75338
+DNN,22,val,Recon,Spoofing,2070
+DNN,22,val,Recon,Web-Based,58
+DNN,22,val,Recon,Brute Force,59
+DNN,22,val,Spoofing,Benign,8028
+DNN,22,val,Spoofing,DDoS,1
+DNN,22,val,Spoofing,DoS,0
+DNN,22,val,Spoofing,Mirai,0
+DNN,22,val,Spoofing,Recon,2680
+DNN,22,val,Spoofing,Spoofing,59136
+DNN,22,val,Spoofing,Web-Based,42
+DNN,22,val,Spoofing,Brute Force,3
+DNN,22,val,Web-Based,Benign,1116
+DNN,22,val,Web-Based,DDoS,0
+DNN,22,val,Web-Based,DoS,0
+DNN,22,val,Web-Based,Mirai,0
+DNN,22,val,Web-Based,Recon,1603
+DNN,22,val,Web-Based,Spoofing,317
+DNN,22,val,Web-Based,Web-Based,533
+DNN,22,val,Web-Based,Brute Force,1
+DNN,22,val,Brute Force,Benign,595
+DNN,22,val,Brute Force,DDoS,0
+DNN,22,val,Brute Force,DoS,0
+DNN,22,val,Brute Force,Mirai,0
+DNN,22,val,Brute Force,Recon,650
+DNN,22,val,Brute Force,Spoofing,97
+DNN,22,val,Brute Force,Web-Based,3
+DNN,22,val,Brute Force,Brute Force,533
+DNN,33,val,Benign,Benign,137110
+DNN,33,val,Benign,DDoS,0
+DNN,33,val,Benign,DoS,0
+DNN,33,val,Benign,Mirai,0
+DNN,33,val,Benign,Recon,17492
+DNN,33,val,Benign,Spoofing,3008
+DNN,33,val,Benign,Web-Based,57
+DNN,33,val,Benign,Brute Force,39
+DNN,33,val,DDoS,Benign,0
+DNN,33,val,DDoS,DDoS,52986
+DNN,33,val,DDoS,DoS,21918
+DNN,33,val,DDoS,Mirai,90
+DNN,33,val,DDoS,Recon,3
+DNN,33,val,DDoS,Spoofing,3
+DNN,33,val,DDoS,Web-Based,0
+DNN,33,val,DDoS,Brute Force,0
+DNN,33,val,DoS,Benign,2
+DNN,33,val,DoS,DDoS,7944
+DNN,33,val,DoS,DoS,66971
+DNN,33,val,DoS,Mirai,71
+DNN,33,val,DoS,Recon,5
+DNN,33,val,DoS,Spoofing,7
+DNN,33,val,DoS,Web-Based,0
+DNN,33,val,DoS,Brute Force,0
+DNN,33,val,Mirai,Benign,0
+DNN,33,val,Mirai,DDoS,6
+DNN,33,val,Mirai,DoS,17
+DNN,33,val,Mirai,Mirai,74970
+DNN,33,val,Mirai,Recon,2
+DNN,33,val,Mirai,Spoofing,4
+DNN,33,val,Mirai,Web-Based,1
+DNN,33,val,Mirai,Brute Force,0
+DNN,33,val,Recon,Benign,20926
+DNN,33,val,Recon,DDoS,1
+DNN,33,val,Recon,DoS,0
+DNN,33,val,Recon,Mirai,0
+DNN,33,val,Recon,Recon,75921
+DNN,33,val,Recon,Spoofing,2146
+DNN,33,val,Recon,Web-Based,73
+DNN,33,val,Recon,Brute Force,101
+DNN,33,val,Spoofing,Benign,6915
+DNN,33,val,Spoofing,DDoS,0
+DNN,33,val,Spoofing,DoS,0
+DNN,33,val,Spoofing,Mirai,0
+DNN,33,val,Spoofing,Recon,2923
+DNN,33,val,Spoofing,Spoofing,59970
+DNN,33,val,Spoofing,Web-Based,78
+DNN,33,val,Spoofing,Brute Force,4
+DNN,33,val,Web-Based,Benign,1127
+DNN,33,val,Web-Based,DDoS,0
+DNN,33,val,Web-Based,DoS,0
+DNN,33,val,Web-Based,Mirai,0
+DNN,33,val,Web-Based,Recon,1604
+DNN,33,val,Web-Based,Spoofing,327
+DNN,33,val,Web-Based,Web-Based,511
+DNN,33,val,Web-Based,Brute Force,1
+DNN,33,val,Brute Force,Benign,604
+DNN,33,val,Brute Force,DDoS,0
+DNN,33,val,Brute Force,DoS,0
+DNN,33,val,Brute Force,Mirai,0
+DNN,33,val,Brute Force,Recon,579
+DNN,33,val,Brute Force,Spoofing,113
+DNN,33,val,Brute Force,Web-Based,5
+DNN,33,val,Brute Force,Brute Force,577
+DNN,44,val,Benign,Benign,137893
+DNN,44,val,Benign,DDoS,0
+DNN,44,val,Benign,DoS,0
+DNN,44,val,Benign,Mirai,0
+DNN,44,val,Benign,Recon,17205
+DNN,44,val,Benign,Spoofing,2497
+DNN,44,val,Benign,Web-Based,92
+DNN,44,val,Benign,Brute Force,19
+DNN,44,val,DDoS,Benign,0
+DNN,44,val,DDoS,DDoS,52788
+DNN,44,val,DDoS,DoS,22143
+DNN,44,val,DDoS,Mirai,64
+DNN,44,val,DDoS,Recon,2
+DNN,44,val,DDoS,Spoofing,3
+DNN,44,val,DDoS,Web-Based,0
+DNN,44,val,DDoS,Brute Force,0
+DNN,44,val,DoS,Benign,2
+DNN,44,val,DoS,DDoS,7900
+DNN,44,val,DoS,DoS,67058
+DNN,44,val,DoS,Mirai,34
+DNN,44,val,DoS,Recon,2
+DNN,44,val,DoS,Spoofing,3
+DNN,44,val,DoS,Web-Based,1
+DNN,44,val,DoS,Brute Force,0
+DNN,44,val,Mirai,Benign,1
+DNN,44,val,Mirai,DDoS,29
+DNN,44,val,Mirai,DoS,34
+DNN,44,val,Mirai,Mirai,74923
+DNN,44,val,Mirai,Recon,0
+DNN,44,val,Mirai,Spoofing,13
+DNN,44,val,Mirai,Web-Based,0
+DNN,44,val,Mirai,Brute Force,0
+DNN,44,val,Recon,Benign,21202
+DNN,44,val,Recon,DDoS,0
+DNN,44,val,Recon,DoS,0
+DNN,44,val,Recon,Mirai,0
+DNN,44,val,Recon,Recon,75670
+DNN,44,val,Recon,Spoofing,2189
+DNN,44,val,Recon,Web-Based,53
+DNN,44,val,Recon,Brute Force,54
+DNN,44,val,Spoofing,Benign,7467
+DNN,44,val,Spoofing,DDoS,0
+DNN,44,val,Spoofing,DoS,0
+DNN,44,val,Spoofing,Mirai,0
+DNN,44,val,Spoofing,Recon,2844
+DNN,44,val,Spoofing,Spoofing,59550
+DNN,44,val,Spoofing,Web-Based,27
+DNN,44,val,Spoofing,Brute Force,2
+DNN,44,val,Web-Based,Benign,1082
+DNN,44,val,Web-Based,DDoS,0
+DNN,44,val,Web-Based,DoS,0
+DNN,44,val,Web-Based,Mirai,0
+DNN,44,val,Web-Based,Recon,1620
+DNN,44,val,Web-Based,Spoofing,369
+DNN,44,val,Web-Based,Web-Based,499
+DNN,44,val,Web-Based,Brute Force,0
+DNN,44,val,Brute Force,Benign,620
+DNN,44,val,Brute Force,DDoS,0
+DNN,44,val,Brute Force,DoS,0
+DNN,44,val,Brute Force,Mirai,0
+DNN,44,val,Brute Force,Recon,631
+DNN,44,val,Brute Force,Spoofing,97
+DNN,44,val,Brute Force,Web-Based,3
+DNN,44,val,Brute Force,Brute Force,527
+DNN,55,val,Benign,Benign,140062
+DNN,55,val,Benign,DDoS,0
+DNN,55,val,Benign,DoS,0
+DNN,55,val,Benign,Mirai,0
+DNN,55,val,Benign,Recon,15098
+DNN,55,val,Benign,Spoofing,2424
+DNN,55,val,Benign,Web-Based,72
+DNN,55,val,Benign,Brute Force,50
+DNN,55,val,DDoS,Benign,0
+DNN,55,val,DDoS,DDoS,53204
+DNN,55,val,DDoS,DoS,21739
+DNN,55,val,DDoS,Mirai,54
+DNN,55,val,DDoS,Recon,2
+DNN,55,val,DDoS,Spoofing,1
+DNN,55,val,DDoS,Web-Based,0
+DNN,55,val,DDoS,Brute Force,0
+DNN,55,val,DoS,Benign,0
+DNN,55,val,DoS,DDoS,8150
+DNN,55,val,DoS,DoS,66815
+DNN,55,val,DoS,Mirai,28
+DNN,55,val,DoS,Recon,2
+DNN,55,val,DoS,Spoofing,4
+DNN,55,val,DoS,Web-Based,1
+DNN,55,val,DoS,Brute Force,0
+DNN,55,val,Mirai,Benign,1
+DNN,55,val,Mirai,DDoS,51
+DNN,55,val,Mirai,DoS,29
+DNN,55,val,Mirai,Mirai,74912
+DNN,55,val,Mirai,Recon,0
+DNN,55,val,Mirai,Spoofing,6
+DNN,55,val,Mirai,Web-Based,1
+DNN,55,val,Mirai,Brute Force,0
+DNN,55,val,Recon,Benign,23191
+DNN,55,val,Recon,DDoS,1
+DNN,55,val,Recon,DoS,0
+DNN,55,val,Recon,Mirai,0
+DNN,55,val,Recon,Recon,73819
+DNN,55,val,Recon,Spoofing,1961
+DNN,55,val,Recon,Web-Based,84
+DNN,55,val,Recon,Brute Force,112
+DNN,55,val,Spoofing,Benign,7537
+DNN,55,val,Spoofing,DDoS,0
+DNN,55,val,Spoofing,DoS,0
+DNN,55,val,Spoofing,Mirai,0
+DNN,55,val,Spoofing,Recon,2743
+DNN,55,val,Spoofing,Spoofing,59582
+DNN,55,val,Spoofing,Web-Based,25
+DNN,55,val,Spoofing,Brute Force,3
+DNN,55,val,Web-Based,Benign,1123
+DNN,55,val,Web-Based,DDoS,0
+DNN,55,val,Web-Based,DoS,0
+DNN,55,val,Web-Based,Mirai,0
+DNN,55,val,Web-Based,Recon,1572
+DNN,55,val,Web-Based,Spoofing,329
+DNN,55,val,Web-Based,Web-Based,544
+DNN,55,val,Web-Based,Brute Force,2
+DNN,55,val,Brute Force,Benign,621
+DNN,55,val,Brute Force,DDoS,0
+DNN,55,val,Brute Force,DoS,0
+DNN,55,val,Brute Force,Mirai,0
+DNN,55,val,Brute Force,Recon,574
+DNN,55,val,Brute Force,Spoofing,103
+DNN,55,val,Brute Force,Web-Based,5
+DNN,55,val,Brute Force,Brute Force,575
+1D-CNN,11,val,Benign,Benign,139181
+1D-CNN,11,val,Benign,DDoS,0
+1D-CNN,11,val,Benign,DoS,0
+1D-CNN,11,val,Benign,Mirai,0
+1D-CNN,11,val,Benign,Recon,15812
+1D-CNN,11,val,Benign,Spoofing,2682
+1D-CNN,11,val,Benign,Web-Based,18
+1D-CNN,11,val,Benign,Brute Force,13
+1D-CNN,11,val,DDoS,Benign,0
+1D-CNN,11,val,DDoS,DDoS,54576
+1D-CNN,11,val,DDoS,DoS,20356
+1D-CNN,11,val,DDoS,Mirai,64
+1D-CNN,11,val,DDoS,Recon,3
+1D-CNN,11,val,DDoS,Spoofing,1
+1D-CNN,11,val,DDoS,Web-Based,0
+1D-CNN,11,val,DDoS,Brute Force,0
+1D-CNN,11,val,DoS,Benign,0
+1D-CNN,11,val,DoS,DDoS,9636
+1D-CNN,11,val,DoS,DoS,65319
+1D-CNN,11,val,DoS,Mirai,34
+1D-CNN,11,val,DoS,Recon,4
+1D-CNN,11,val,DoS,Spoofing,7
+1D-CNN,11,val,DoS,Web-Based,0
+1D-CNN,11,val,DoS,Brute Force,0
+1D-CNN,11,val,Mirai,Benign,0
+1D-CNN,11,val,Mirai,DDoS,46
+1D-CNN,11,val,Mirai,DoS,33
+1D-CNN,11,val,Mirai,Mirai,74916
+1D-CNN,11,val,Mirai,Recon,0
+1D-CNN,11,val,Mirai,Spoofing,5
+1D-CNN,11,val,Mirai,Web-Based,0
+1D-CNN,11,val,Mirai,Brute Force,0
+1D-CNN,11,val,Recon,Benign,23384
+1D-CNN,11,val,Recon,DDoS,2
+1D-CNN,11,val,Recon,DoS,0
+1D-CNN,11,val,Recon,Mirai,0
+1D-CNN,11,val,Recon,Recon,73563
+1D-CNN,11,val,Recon,Spoofing,2150
+1D-CNN,11,val,Recon,Web-Based,13
+1D-CNN,11,val,Recon,Brute Force,56
+1D-CNN,11,val,Spoofing,Benign,9036
+1D-CNN,11,val,Spoofing,DDoS,2
+1D-CNN,11,val,Spoofing,DoS,0
+1D-CNN,11,val,Spoofing,Mirai,0
+1D-CNN,11,val,Spoofing,Recon,2500
+1D-CNN,11,val,Spoofing,Spoofing,58340
+1D-CNN,11,val,Spoofing,Web-Based,11
+1D-CNN,11,val,Spoofing,Brute Force,1
+1D-CNN,11,val,Web-Based,Benign,1231
+1D-CNN,11,val,Web-Based,DDoS,0
+1D-CNN,11,val,Web-Based,DoS,0
+1D-CNN,11,val,Web-Based,Mirai,0
+1D-CNN,11,val,Web-Based,Recon,1596
+1D-CNN,11,val,Web-Based,Spoofing,380
+1D-CNN,11,val,Web-Based,Web-Based,363
+1D-CNN,11,val,Web-Based,Brute Force,0
+1D-CNN,11,val,Brute Force,Benign,662
+1D-CNN,11,val,Brute Force,DDoS,0
+1D-CNN,11,val,Brute Force,DoS,0
+1D-CNN,11,val,Brute Force,Mirai,0
+1D-CNN,11,val,Brute Force,Recon,656
+1D-CNN,11,val,Brute Force,Spoofing,94
+1D-CNN,11,val,Brute Force,Web-Based,2
+1D-CNN,11,val,Brute Force,Brute Force,464
+1D-CNN,22,val,Benign,Benign,137199
+1D-CNN,22,val,Benign,DDoS,0
+1D-CNN,22,val,Benign,DoS,0
+1D-CNN,22,val,Benign,Mirai,0
+1D-CNN,22,val,Benign,Recon,16916
+1D-CNN,22,val,Benign,Spoofing,3551
+1D-CNN,22,val,Benign,Web-Based,22
+1D-CNN,22,val,Benign,Brute Force,18
+1D-CNN,22,val,DDoS,Benign,0
+1D-CNN,22,val,DDoS,DDoS,52218
+1D-CNN,22,val,DDoS,DoS,22712
+1D-CNN,22,val,DDoS,Mirai,65
+1D-CNN,22,val,DDoS,Recon,2
+1D-CNN,22,val,DDoS,Spoofing,3
+1D-CNN,22,val,DDoS,Web-Based,0
+1D-CNN,22,val,DDoS,Brute Force,0
+1D-CNN,22,val,DoS,Benign,0
+1D-CNN,22,val,DoS,DDoS,7029
+1D-CNN,22,val,DoS,DoS,67931
+1D-CNN,22,val,DoS,Mirai,30
+1D-CNN,22,val,DoS,Recon,2
+1D-CNN,22,val,DoS,Spoofing,8
+1D-CNN,22,val,DoS,Web-Based,0
+1D-CNN,22,val,DoS,Brute Force,0
+1D-CNN,22,val,Mirai,Benign,0
+1D-CNN,22,val,Mirai,DDoS,30
+1D-CNN,22,val,Mirai,DoS,55
+1D-CNN,22,val,Mirai,Mirai,74908
+1D-CNN,22,val,Mirai,Recon,0
+1D-CNN,22,val,Mirai,Spoofing,7
+1D-CNN,22,val,Mirai,Web-Based,0
+1D-CNN,22,val,Mirai,Brute Force,0
+1D-CNN,22,val,Recon,Benign,21906
+1D-CNN,22,val,Recon,DDoS,1
+1D-CNN,22,val,Recon,DoS,0
+1D-CNN,22,val,Recon,Mirai,0
+1D-CNN,22,val,Recon,Recon,74776
+1D-CNN,22,val,Recon,Spoofing,2413
+1D-CNN,22,val,Recon,Web-Based,19
+1D-CNN,22,val,Recon,Brute Force,53
+1D-CNN,22,val,Spoofing,Benign,8144
+1D-CNN,22,val,Spoofing,DDoS,0
+1D-CNN,22,val,Spoofing,DoS,0
+1D-CNN,22,val,Spoofing,Mirai,0
+1D-CNN,22,val,Spoofing,Recon,2502
+1D-CNN,22,val,Spoofing,Spoofing,59233
+1D-CNN,22,val,Spoofing,Web-Based,10
+1D-CNN,22,val,Spoofing,Brute Force,1
+1D-CNN,22,val,Web-Based,Benign,1115
+1D-CNN,22,val,Web-Based,DDoS,0
+1D-CNN,22,val,Web-Based,DoS,0
+1D-CNN,22,val,Web-Based,Mirai,0
+1D-CNN,22,val,Web-Based,Recon,1669
+1D-CNN,22,val,Web-Based,Spoofing,413
+1D-CNN,22,val,Web-Based,Web-Based,373
+1D-CNN,22,val,Web-Based,Brute Force,0
+1D-CNN,22,val,Brute Force,Benign,603
+1D-CNN,22,val,Brute Force,DDoS,0
+1D-CNN,22,val,Brute Force,DoS,0
+1D-CNN,22,val,Brute Force,Mirai,0
+1D-CNN,22,val,Brute Force,Recon,695
+1D-CNN,22,val,Brute Force,Spoofing,108
+1D-CNN,22,val,Brute Force,Web-Based,2
+1D-CNN,22,val,Brute Force,Brute Force,470
+1D-CNN,33,val,Benign,Benign,139030
+1D-CNN,33,val,Benign,DDoS,0
+1D-CNN,33,val,Benign,DoS,0
+1D-CNN,33,val,Benign,Mirai,0
+1D-CNN,33,val,Benign,Recon,15920
+1D-CNN,33,val,Benign,Spoofing,2714
+1D-CNN,33,val,Benign,Web-Based,29
+1D-CNN,33,val,Benign,Brute Force,13
+1D-CNN,33,val,DDoS,Benign,0
+1D-CNN,33,val,DDoS,DDoS,51677
+1D-CNN,33,val,DDoS,DoS,23254
+1D-CNN,33,val,DDoS,Mirai,68
+1D-CNN,33,val,DDoS,Recon,1
+1D-CNN,33,val,DDoS,Spoofing,0
+1D-CNN,33,val,DDoS,Web-Based,0
+1D-CNN,33,val,DDoS,Brute Force,0
+1D-CNN,33,val,DoS,Benign,0
+1D-CNN,33,val,DoS,DDoS,6439
+1D-CNN,33,val,DoS,DoS,68525
+1D-CNN,33,val,DoS,Mirai,29
+1D-CNN,33,val,DoS,Recon,4
+1D-CNN,33,val,DoS,Spoofing,3
+1D-CNN,33,val,DoS,Web-Based,0
+1D-CNN,33,val,DoS,Brute Force,0
+1D-CNN,33,val,Mirai,Benign,0
+1D-CNN,33,val,Mirai,DDoS,38
+1D-CNN,33,val,Mirai,DoS,40
+1D-CNN,33,val,Mirai,Mirai,74917
+1D-CNN,33,val,Mirai,Recon,0
+1D-CNN,33,val,Mirai,Spoofing,5
+1D-CNN,33,val,Mirai,Web-Based,0
+1D-CNN,33,val,Mirai,Brute Force,0
+1D-CNN,33,val,Recon,Benign,23332
+1D-CNN,33,val,Recon,DDoS,1
+1D-CNN,33,val,Recon,DoS,0
+1D-CNN,33,val,Recon,Mirai,0
+1D-CNN,33,val,Recon,Recon,73683
+1D-CNN,33,val,Recon,Spoofing,2083
+1D-CNN,33,val,Recon,Web-Based,22
+1D-CNN,33,val,Recon,Brute Force,47
+1D-CNN,33,val,Spoofing,Benign,8827
+1D-CNN,33,val,Spoofing,DDoS,0
+1D-CNN,33,val,Spoofing,DoS,0
+1D-CNN,33,val,Spoofing,Mirai,0
+1D-CNN,33,val,Spoofing,Recon,2510
+1D-CNN,33,val,Spoofing,Spoofing,58525
+1D-CNN,33,val,Spoofing,Web-Based,27
+1D-CNN,33,val,Spoofing,Brute Force,1
+1D-CNN,33,val,Web-Based,Benign,1241
+1D-CNN,33,val,Web-Based,DDoS,0
+1D-CNN,33,val,Web-Based,DoS,0
+1D-CNN,33,val,Web-Based,Mirai,0
+1D-CNN,33,val,Web-Based,Recon,1579
+1D-CNN,33,val,Web-Based,Spoofing,367
+1D-CNN,33,val,Web-Based,Web-Based,383
+1D-CNN,33,val,Web-Based,Brute Force,0
+1D-CNN,33,val,Brute Force,Benign,641
+1D-CNN,33,val,Brute Force,DDoS,0
+1D-CNN,33,val,Brute Force,DoS,0
+1D-CNN,33,val,Brute Force,Mirai,0
+1D-CNN,33,val,Brute Force,Recon,673
+1D-CNN,33,val,Brute Force,Spoofing,105
+1D-CNN,33,val,Brute Force,Web-Based,3
+1D-CNN,33,val,Brute Force,Brute Force,456
+1D-CNN,44,val,Benign,Benign,137481
+1D-CNN,44,val,Benign,DDoS,0
+1D-CNN,44,val,Benign,DoS,0
+1D-CNN,44,val,Benign,Mirai,0
+1D-CNN,44,val,Benign,Recon,17291
+1D-CNN,44,val,Benign,Spoofing,2890
+1D-CNN,44,val,Benign,Web-Based,34
+1D-CNN,44,val,Benign,Brute Force,10
+1D-CNN,44,val,DDoS,Benign,1
+1D-CNN,44,val,DDoS,DDoS,53282
+1D-CNN,44,val,DDoS,DoS,21662
+1D-CNN,44,val,DDoS,Mirai,51
+1D-CNN,44,val,DDoS,Recon,1
+1D-CNN,44,val,DDoS,Spoofing,3
+1D-CNN,44,val,DDoS,Web-Based,0
+1D-CNN,44,val,DDoS,Brute Force,0
+1D-CNN,44,val,DoS,Benign,0
+1D-CNN,44,val,DoS,DDoS,8116
+1D-CNN,44,val,DoS,DoS,66847
+1D-CNN,44,val,DoS,Mirai,27
+1D-CNN,44,val,DoS,Recon,4
+1D-CNN,44,val,DoS,Spoofing,6
+1D-CNN,44,val,DoS,Web-Based,0
+1D-CNN,44,val,DoS,Brute Force,0
+1D-CNN,44,val,Mirai,Benign,0
+1D-CNN,44,val,Mirai,DDoS,46
+1D-CNN,44,val,Mirai,DoS,54
+1D-CNN,44,val,Mirai,Mirai,74895
+1D-CNN,44,val,Mirai,Recon,0
+1D-CNN,44,val,Mirai,Spoofing,5
+1D-CNN,44,val,Mirai,Web-Based,0
+1D-CNN,44,val,Mirai,Brute Force,0
+1D-CNN,44,val,Recon,Benign,21722
+1D-CNN,44,val,Recon,DDoS,1
+1D-CNN,44,val,Recon,DoS,0
+1D-CNN,44,val,Recon,Mirai,0
+1D-CNN,44,val,Recon,Recon,75179
+1D-CNN,44,val,Recon,Spoofing,2203
+1D-CNN,44,val,Recon,Web-Based,17
+1D-CNN,44,val,Recon,Brute Force,46
+1D-CNN,44,val,Spoofing,Benign,9337
+1D-CNN,44,val,Spoofing,DDoS,0
+1D-CNN,44,val,Spoofing,DoS,1
+1D-CNN,44,val,Spoofing,Mirai,0
+1D-CNN,44,val,Spoofing,Recon,2755
+1D-CNN,44,val,Spoofing,Spoofing,57774
+1D-CNN,44,val,Spoofing,Web-Based,23
+1D-CNN,44,val,Spoofing,Brute Force,0
+1D-CNN,44,val,Web-Based,Benign,1146
+1D-CNN,44,val,Web-Based,DDoS,0
+1D-CNN,44,val,Web-Based,DoS,0
+1D-CNN,44,val,Web-Based,Mirai,0
+1D-CNN,44,val,Web-Based,Recon,1681
+1D-CNN,44,val,Web-Based,Spoofing,352
+1D-CNN,44,val,Web-Based,Web-Based,391
+1D-CNN,44,val,Web-Based,Brute Force,0
+1D-CNN,44,val,Brute Force,Benign,630
+1D-CNN,44,val,Brute Force,DDoS,1
+1D-CNN,44,val,Brute Force,DoS,0
+1D-CNN,44,val,Brute Force,Mirai,0
+1D-CNN,44,val,Brute Force,Recon,668
+1D-CNN,44,val,Brute Force,Spoofing,104
+1D-CNN,44,val,Brute Force,Web-Based,3
+1D-CNN,44,val,Brute Force,Brute Force,472
+1D-CNN,55,val,Benign,Benign,137857
+1D-CNN,55,val,Benign,DDoS,0
+1D-CNN,55,val,Benign,DoS,0
+1D-CNN,55,val,Benign,Mirai,0
+1D-CNN,55,val,Benign,Recon,16881
+1D-CNN,55,val,Benign,Spoofing,2915
+1D-CNN,55,val,Benign,Web-Based,29
+1D-CNN,55,val,Benign,Brute Force,24
+1D-CNN,55,val,DDoS,Benign,0
+1D-CNN,55,val,DDoS,DDoS,51192
+1D-CNN,55,val,DDoS,DoS,23726
+1D-CNN,55,val,DDoS,Mirai,78
+1D-CNN,55,val,DDoS,Recon,1
+1D-CNN,55,val,DDoS,Spoofing,3
+1D-CNN,55,val,DDoS,Web-Based,0
+1D-CNN,55,val,DDoS,Brute Force,0
+1D-CNN,55,val,DoS,Benign,0
+1D-CNN,55,val,DoS,DDoS,6066
+1D-CNN,55,val,DoS,DoS,68877
+1D-CNN,55,val,DoS,Mirai,48
+1D-CNN,55,val,DoS,Recon,3
+1D-CNN,55,val,DoS,Spoofing,6
+1D-CNN,55,val,DoS,Web-Based,0
+1D-CNN,55,val,DoS,Brute Force,0
+1D-CNN,55,val,Mirai,Benign,0
+1D-CNN,55,val,Mirai,DDoS,25
+1D-CNN,55,val,Mirai,DoS,31
+1D-CNN,55,val,Mirai,Mirai,74939
+1D-CNN,55,val,Mirai,Recon,0
+1D-CNN,55,val,Mirai,Spoofing,5
+1D-CNN,55,val,Mirai,Web-Based,0
+1D-CNN,55,val,Mirai,Brute Force,0
+1D-CNN,55,val,Recon,Benign,22386
+1D-CNN,55,val,Recon,DDoS,1
+1D-CNN,55,val,Recon,DoS,0
+1D-CNN,55,val,Recon,Mirai,0
+1D-CNN,55,val,Recon,Recon,74479
+1D-CNN,55,val,Recon,Spoofing,2227
+1D-CNN,55,val,Recon,Web-Based,24
+1D-CNN,55,val,Recon,Brute Force,51
+1D-CNN,55,val,Spoofing,Benign,9494
+1D-CNN,55,val,Spoofing,DDoS,0
+1D-CNN,55,val,Spoofing,DoS,0
+1D-CNN,55,val,Spoofing,Mirai,1
+1D-CNN,55,val,Spoofing,Recon,2785
+1D-CNN,55,val,Spoofing,Spoofing,57563
+1D-CNN,55,val,Spoofing,Web-Based,47
+1D-CNN,55,val,Spoofing,Brute Force,0
+1D-CNN,55,val,Web-Based,Benign,1198
+1D-CNN,55,val,Web-Based,DDoS,0
+1D-CNN,55,val,Web-Based,DoS,0
+1D-CNN,55,val,Web-Based,Mirai,0
+1D-CNN,55,val,Web-Based,Recon,1630
+1D-CNN,55,val,Web-Based,Spoofing,395
+1D-CNN,55,val,Web-Based,Web-Based,347
+1D-CNN,55,val,Web-Based,Brute Force,0
+1D-CNN,55,val,Brute Force,Benign,621
+1D-CNN,55,val,Brute Force,DDoS,0
+1D-CNN,55,val,Brute Force,DoS,0
+1D-CNN,55,val,Brute Force,Mirai,0
+1D-CNN,55,val,Brute Force,Recon,701
+1D-CNN,55,val,Brute Force,Spoofing,98
+1D-CNN,55,val,Brute Force,Web-Based,1
+1D-CNN,55,val,Brute Force,Brute Force,457
+LSTM,11,val,Benign,Benign,139395
+LSTM,11,val,Benign,DDoS,0
+LSTM,11,val,Benign,DoS,1
+LSTM,11,val,Benign,Mirai,0
+LSTM,11,val,Benign,Recon,16702
+LSTM,11,val,Benign,Spoofing,1445
+LSTM,11,val,Benign,Web-Based,135
+LSTM,11,val,Benign,Brute Force,28
+LSTM,11,val,DDoS,Benign,1
+LSTM,11,val,DDoS,DDoS,49765
+LSTM,11,val,DDoS,DoS,25147
+LSTM,11,val,DDoS,Mirai,84
+LSTM,11,val,DDoS,Recon,0
+LSTM,11,val,DDoS,Spoofing,3
+LSTM,11,val,DDoS,Web-Based,0
+LSTM,11,val,DDoS,Brute Force,0
+LSTM,11,val,DoS,Benign,1
+LSTM,11,val,DoS,DDoS,4620
+LSTM,11,val,DoS,DoS,70325
+LSTM,11,val,DoS,Mirai,48
+LSTM,11,val,DoS,Recon,3
+LSTM,11,val,DoS,Spoofing,2
+LSTM,11,val,DoS,Web-Based,1
+LSTM,11,val,DoS,Brute Force,0
+LSTM,11,val,Mirai,Benign,0
+LSTM,11,val,Mirai,DDoS,11
+LSTM,11,val,Mirai,DoS,52
+LSTM,11,val,Mirai,Mirai,74934
+LSTM,11,val,Mirai,Recon,0
+LSTM,11,val,Mirai,Spoofing,3
+LSTM,11,val,Mirai,Web-Based,0
+LSTM,11,val,Mirai,Brute Force,0
+LSTM,11,val,Recon,Benign,20696
+LSTM,11,val,Recon,DDoS,5
+LSTM,11,val,Recon,DoS,0
+LSTM,11,val,Recon,Mirai,0
+LSTM,11,val,Recon,Recon,76826
+LSTM,11,val,Recon,Spoofing,1441
+LSTM,11,val,Recon,Web-Based,117
+LSTM,11,val,Recon,Brute Force,83
+LSTM,11,val,Spoofing,Benign,7186
+LSTM,11,val,Spoofing,DDoS,0
+LSTM,11,val,Spoofing,DoS,0
+LSTM,11,val,Spoofing,Mirai,0
+LSTM,11,val,Spoofing,Recon,2876
+LSTM,11,val,Spoofing,Spoofing,59786
+LSTM,11,val,Spoofing,Web-Based,33
+LSTM,11,val,Spoofing,Brute Force,9
+LSTM,11,val,Web-Based,Benign,963
+LSTM,11,val,Web-Based,DDoS,0
+LSTM,11,val,Web-Based,DoS,0
+LSTM,11,val,Web-Based,Mirai,0
+LSTM,11,val,Web-Based,Recon,1692
+LSTM,11,val,Web-Based,Spoofing,223
+LSTM,11,val,Web-Based,Web-Based,689
+LSTM,11,val,Web-Based,Brute Force,3
+LSTM,11,val,Brute Force,Benign,606
+LSTM,11,val,Brute Force,DDoS,0
+LSTM,11,val,Brute Force,DoS,0
+LSTM,11,val,Brute Force,Mirai,0
+LSTM,11,val,Brute Force,Recon,661
+LSTM,11,val,Brute Force,Spoofing,61
+LSTM,11,val,Brute Force,Web-Based,5
+LSTM,11,val,Brute Force,Brute Force,545
+LSTM,22,val,Benign,Benign,141224
+LSTM,22,val,Benign,DDoS,0
+LSTM,22,val,Benign,DoS,0
+LSTM,22,val,Benign,Mirai,0
+LSTM,22,val,Benign,Recon,14420
+LSTM,22,val,Benign,Spoofing,1954
+LSTM,22,val,Benign,Web-Based,90
+LSTM,22,val,Benign,Brute Force,18
+LSTM,22,val,DDoS,Benign,2
+LSTM,22,val,DDoS,DDoS,54504
+LSTM,22,val,DDoS,DoS,20446
+LSTM,22,val,DDoS,Mirai,44
+LSTM,22,val,DDoS,Recon,3
+LSTM,22,val,DDoS,Spoofing,1
+LSTM,22,val,DDoS,Web-Based,0
+LSTM,22,val,DDoS,Brute Force,0
+LSTM,22,val,DoS,Benign,3
+LSTM,22,val,DoS,DDoS,9490
+LSTM,22,val,DoS,DoS,65483
+LSTM,22,val,DoS,Mirai,18
+LSTM,22,val,DoS,Recon,4
+LSTM,22,val,DoS,Spoofing,2
+LSTM,22,val,DoS,Web-Based,0
+LSTM,22,val,DoS,Brute Force,0
+LSTM,22,val,Mirai,Benign,1
+LSTM,22,val,Mirai,DDoS,44
+LSTM,22,val,Mirai,DoS,66
+LSTM,22,val,Mirai,Mirai,74887
+LSTM,22,val,Mirai,Recon,0
+LSTM,22,val,Mirai,Spoofing,2
+LSTM,22,val,Mirai,Web-Based,0
+LSTM,22,val,Mirai,Brute Force,0
+LSTM,22,val,Recon,Benign,22888
+LSTM,22,val,Recon,DDoS,1
+LSTM,22,val,Recon,DoS,0
+LSTM,22,val,Recon,Mirai,0
+LSTM,22,val,Recon,Recon,74354
+LSTM,22,val,Recon,Spoofing,1768
+LSTM,22,val,Recon,Web-Based,97
+LSTM,22,val,Recon,Brute Force,60
+LSTM,22,val,Spoofing,Benign,7072
+LSTM,22,val,Spoofing,DDoS,0
+LSTM,22,val,Spoofing,DoS,0
+LSTM,22,val,Spoofing,Mirai,7
+LSTM,22,val,Spoofing,Recon,2542
+LSTM,22,val,Spoofing,Spoofing,60222
+LSTM,22,val,Spoofing,Web-Based,46
+LSTM,22,val,Spoofing,Brute Force,1
+LSTM,22,val,Web-Based,Benign,1107
+LSTM,22,val,Web-Based,DDoS,0
+LSTM,22,val,Web-Based,DoS,0
+LSTM,22,val,Web-Based,Mirai,0
+LSTM,22,val,Web-Based,Recon,1535
+LSTM,22,val,Web-Based,Spoofing,285
+LSTM,22,val,Web-Based,Web-Based,641
+LSTM,22,val,Web-Based,Brute Force,2
+LSTM,22,val,Brute Force,Benign,648
+LSTM,22,val,Brute Force,DDoS,0
+LSTM,22,val,Brute Force,DoS,0
+LSTM,22,val,Brute Force,Mirai,0
+LSTM,22,val,Brute Force,Recon,597
+LSTM,22,val,Brute Force,Spoofing,95
+LSTM,22,val,Brute Force,Web-Based,6
+LSTM,22,val,Brute Force,Brute Force,532
+LSTM,33,val,Benign,Benign,139781
+LSTM,33,val,Benign,DDoS,0
+LSTM,33,val,Benign,DoS,1
+LSTM,33,val,Benign,Mirai,0
+LSTM,33,val,Benign,Recon,15902
+LSTM,33,val,Benign,Spoofing,1905
+LSTM,33,val,Benign,Web-Based,79
+LSTM,33,val,Benign,Brute Force,38
+LSTM,33,val,DDoS,Benign,1
+LSTM,33,val,DDoS,DDoS,52057
+LSTM,33,val,DDoS,DoS,22899
+LSTM,33,val,DDoS,Mirai,40
+LSTM,33,val,DDoS,Recon,2
+LSTM,33,val,DDoS,Spoofing,1
+LSTM,33,val,DDoS,Web-Based,0
+LSTM,33,val,DDoS,Brute Force,0
+LSTM,33,val,DoS,Benign,1
+LSTM,33,val,DoS,DDoS,6965
+LSTM,33,val,DoS,DoS,67998
+LSTM,33,val,DoS,Mirai,30
+LSTM,33,val,DoS,Recon,2
+LSTM,33,val,DoS,Spoofing,4
+LSTM,33,val,DoS,Web-Based,0
+LSTM,33,val,DoS,Brute Force,0
+LSTM,33,val,Mirai,Benign,0
+LSTM,33,val,Mirai,DDoS,38
+LSTM,33,val,Mirai,DoS,83
+LSTM,33,val,Mirai,Mirai,74873
+LSTM,33,val,Mirai,Recon,1
+LSTM,33,val,Mirai,Spoofing,5
+LSTM,33,val,Mirai,Web-Based,0
+LSTM,33,val,Mirai,Brute Force,0
+LSTM,33,val,Recon,Benign,21219
+LSTM,33,val,Recon,DDoS,1
+LSTM,33,val,Recon,DoS,0
+LSTM,33,val,Recon,Mirai,0
+LSTM,33,val,Recon,Recon,75920
+LSTM,33,val,Recon,Spoofing,1799
+LSTM,33,val,Recon,Web-Based,76
+LSTM,33,val,Recon,Brute Force,153
+LSTM,33,val,Spoofing,Benign,6846
+LSTM,33,val,Spoofing,DDoS,0
+LSTM,33,val,Spoofing,DoS,0
+LSTM,33,val,Spoofing,Mirai,1
+LSTM,33,val,Spoofing,Recon,2580
+LSTM,33,val,Spoofing,Spoofing,60436
+LSTM,33,val,Spoofing,Web-Based,19
+LSTM,33,val,Spoofing,Brute Force,8
+LSTM,33,val,Web-Based,Benign,1051
+LSTM,33,val,Web-Based,DDoS,0
+LSTM,33,val,Web-Based,DoS,0
+LSTM,33,val,Web-Based,Mirai,0
+LSTM,33,val,Web-Based,Recon,1631
+LSTM,33,val,Web-Based,Spoofing,278
+LSTM,33,val,Web-Based,Web-Based,610
+LSTM,33,val,Web-Based,Brute Force,0
+LSTM,33,val,Brute Force,Benign,652
+LSTM,33,val,Brute Force,DDoS,0
+LSTM,33,val,Brute Force,DoS,0
+LSTM,33,val,Brute Force,Mirai,0
+LSTM,33,val,Brute Force,Recon,573
+LSTM,33,val,Brute Force,Spoofing,59
+LSTM,33,val,Brute Force,Web-Based,4
+LSTM,33,val,Brute Force,Brute Force,590
+LSTM,44,val,Benign,Benign,137615
+LSTM,44,val,Benign,DDoS,1
+LSTM,44,val,Benign,DoS,3
+LSTM,44,val,Benign,Mirai,0
+LSTM,44,val,Benign,Recon,18015
+LSTM,44,val,Benign,Spoofing,1878
+LSTM,44,val,Benign,Web-Based,169
+LSTM,44,val,Benign,Brute Force,25
+LSTM,44,val,DDoS,Benign,0
+LSTM,44,val,DDoS,DDoS,50638
+LSTM,44,val,DDoS,DoS,24283
+LSTM,44,val,DDoS,Mirai,75
+LSTM,44,val,DDoS,Recon,2
+LSTM,44,val,DDoS,Spoofing,2
+LSTM,44,val,DDoS,Web-Based,0
+LSTM,44,val,DDoS,Brute Force,0
+LSTM,44,val,DoS,Benign,1
+LSTM,44,val,DoS,DDoS,5395
+LSTM,44,val,DoS,DoS,69554
+LSTM,44,val,DoS,Mirai,44
+LSTM,44,val,DoS,Recon,3
+LSTM,44,val,DoS,Spoofing,2
+LSTM,44,val,DoS,Web-Based,1
+LSTM,44,val,DoS,Brute Force,0
+LSTM,44,val,Mirai,Benign,0
+LSTM,44,val,Mirai,DDoS,32
+LSTM,44,val,Mirai,DoS,28
+LSTM,44,val,Mirai,Mirai,74938
+LSTM,44,val,Mirai,Recon,0
+LSTM,44,val,Mirai,Spoofing,2
+LSTM,44,val,Mirai,Web-Based,0
+LSTM,44,val,Mirai,Brute Force,0
+LSTM,44,val,Recon,Benign,19367
+LSTM,44,val,Recon,DDoS,1
+LSTM,44,val,Recon,DoS,0
+LSTM,44,val,Recon,Mirai,0
+LSTM,44,val,Recon,Recon,77725
+LSTM,44,val,Recon,Spoofing,1774
+LSTM,44,val,Recon,Web-Based,187
+LSTM,44,val,Recon,Brute Force,114
+LSTM,44,val,Spoofing,Benign,6746
+LSTM,44,val,Spoofing,DDoS,0
+LSTM,44,val,Spoofing,DoS,0
+LSTM,44,val,Spoofing,Mirai,1
+LSTM,44,val,Spoofing,Recon,3116
+LSTM,44,val,Spoofing,Spoofing,59951
+LSTM,44,val,Spoofing,Web-Based,73
+LSTM,44,val,Spoofing,Brute Force,3
+LSTM,44,val,Web-Based,Benign,923
+LSTM,44,val,Web-Based,DDoS,0
+LSTM,44,val,Web-Based,DoS,0
+LSTM,44,val,Web-Based,Mirai,0
+LSTM,44,val,Web-Based,Recon,1736
+LSTM,44,val,Web-Based,Spoofing,265
+LSTM,44,val,Web-Based,Web-Based,644
+LSTM,44,val,Web-Based,Brute Force,2
+LSTM,44,val,Brute Force,Benign,585
+LSTM,44,val,Brute Force,DDoS,0
+LSTM,44,val,Brute Force,DoS,0
+LSTM,44,val,Brute Force,Mirai,0
+LSTM,44,val,Brute Force,Recon,661
+LSTM,44,val,Brute Force,Spoofing,77
+LSTM,44,val,Brute Force,Web-Based,12
+LSTM,44,val,Brute Force,Brute Force,543
+LSTM,55,val,Benign,Benign,139970
+LSTM,55,val,Benign,DDoS,0
+LSTM,55,val,Benign,DoS,1
+LSTM,55,val,Benign,Mirai,0
+LSTM,55,val,Benign,Recon,15499
+LSTM,55,val,Benign,Spoofing,2098
+LSTM,55,val,Benign,Web-Based,120
+LSTM,55,val,Benign,Brute Force,18
+LSTM,55,val,DDoS,Benign,0
+LSTM,55,val,DDoS,DDoS,51644
+LSTM,55,val,DDoS,DoS,23274
+LSTM,55,val,DDoS,Mirai,80
+LSTM,55,val,DDoS,Recon,2
+LSTM,55,val,DDoS,Spoofing,0
+LSTM,55,val,DDoS,Web-Based,0
+LSTM,55,val,DDoS,Brute Force,0
+LSTM,55,val,DoS,Benign,3
+LSTM,55,val,DoS,DDoS,6474
+LSTM,55,val,DoS,DoS,68474
+LSTM,55,val,DoS,Mirai,46
+LSTM,55,val,DoS,Recon,1
+LSTM,55,val,DoS,Spoofing,1
+LSTM,55,val,DoS,Web-Based,1
+LSTM,55,val,DoS,Brute Force,0
+LSTM,55,val,Mirai,Benign,0
+LSTM,55,val,Mirai,DDoS,27
+LSTM,55,val,Mirai,DoS,35
+LSTM,55,val,Mirai,Mirai,74935
+LSTM,55,val,Mirai,Recon,0
+LSTM,55,val,Mirai,Spoofing,3
+LSTM,55,val,Mirai,Web-Based,0
+LSTM,55,val,Mirai,Brute Force,0
+LSTM,55,val,Recon,Benign,22078
+LSTM,55,val,Recon,DDoS,2
+LSTM,55,val,Recon,DoS,0
+LSTM,55,val,Recon,Mirai,0
+LSTM,55,val,Recon,Recon,75125
+LSTM,55,val,Recon,Spoofing,1776
+LSTM,55,val,Recon,Web-Based,76
+LSTM,55,val,Recon,Brute Force,111
+LSTM,55,val,Spoofing,Benign,7139
+LSTM,55,val,Spoofing,DDoS,2
+LSTM,55,val,Spoofing,DoS,0
+LSTM,55,val,Spoofing,Mirai,1
+LSTM,55,val,Spoofing,Recon,2676
+LSTM,55,val,Spoofing,Spoofing,60036
+LSTM,55,val,Spoofing,Web-Based,33
+LSTM,55,val,Spoofing,Brute Force,3
+LSTM,55,val,Web-Based,Benign,1065
+LSTM,55,val,Web-Based,DDoS,0
+LSTM,55,val,Web-Based,DoS,0
+LSTM,55,val,Web-Based,Mirai,0
+LSTM,55,val,Web-Based,Recon,1622
+LSTM,55,val,Web-Based,Spoofing,295
+LSTM,55,val,Web-Based,Web-Based,585
+LSTM,55,val,Web-Based,Brute Force,3
+LSTM,55,val,Brute Force,Benign,593
+LSTM,55,val,Brute Force,DDoS,0
+LSTM,55,val,Brute Force,DoS,0
+LSTM,55,val,Brute Force,Mirai,0
+LSTM,55,val,Brute Force,Recon,630
+LSTM,55,val,Brute Force,Spoofing,97
+LSTM,55,val,Brute Force,Web-Based,5
+LSTM,55,val,Brute Force,Brute Force,553
+GRU,11,val,Benign,Benign,135018
+GRU,11,val,Benign,DDoS,0
+GRU,11,val,Benign,DoS,0
+GRU,11,val,Benign,Mirai,0
+GRU,11,val,Benign,Recon,19738
+GRU,11,val,Benign,Spoofing,2792
+GRU,11,val,Benign,Web-Based,118
+GRU,11,val,Benign,Brute Force,40
+GRU,11,val,DDoS,Benign,0
+GRU,11,val,DDoS,DDoS,53440
+GRU,11,val,DDoS,DoS,21499
+GRU,11,val,DDoS,Mirai,58
+GRU,11,val,DDoS,Recon,3
+GRU,11,val,DDoS,Spoofing,0
+GRU,11,val,DDoS,Web-Based,0
+GRU,11,val,DDoS,Brute Force,0
+GRU,11,val,DoS,Benign,1
+GRU,11,val,DoS,DDoS,8256
+GRU,11,val,DoS,DoS,66691
+GRU,11,val,DoS,Mirai,45
+GRU,11,val,DoS,Recon,5
+GRU,11,val,DoS,Spoofing,1
+GRU,11,val,DoS,Web-Based,1
+GRU,11,val,DoS,Brute Force,0
+GRU,11,val,Mirai,Benign,0
+GRU,11,val,Mirai,DDoS,32
+GRU,11,val,Mirai,DoS,37
+GRU,11,val,Mirai,Mirai,74926
+GRU,11,val,Mirai,Recon,0
+GRU,11,val,Mirai,Spoofing,5
+GRU,11,val,Mirai,Web-Based,0
+GRU,11,val,Mirai,Brute Force,0
+GRU,11,val,Recon,Benign,16624
+GRU,11,val,Recon,DDoS,1
+GRU,11,val,Recon,DoS,0
+GRU,11,val,Recon,Mirai,0
+GRU,11,val,Recon,Recon,79853
+GRU,11,val,Recon,Spoofing,2510
+GRU,11,val,Recon,Web-Based,102
+GRU,11,val,Recon,Brute Force,78
+GRU,11,val,Spoofing,Benign,5699
+GRU,11,val,Spoofing,DDoS,0
+GRU,11,val,Spoofing,DoS,0
+GRU,11,val,Spoofing,Mirai,3
+GRU,11,val,Spoofing,Recon,2943
+GRU,11,val,Spoofing,Spoofing,61166
+GRU,11,val,Spoofing,Web-Based,77
+GRU,11,val,Spoofing,Brute Force,2
+GRU,11,val,Web-Based,Benign,704
+GRU,11,val,Web-Based,DDoS,0
+GRU,11,val,Web-Based,DoS,0
+GRU,11,val,Web-Based,Mirai,0
+GRU,11,val,Web-Based,Recon,1872
+GRU,11,val,Web-Based,Spoofing,335
+GRU,11,val,Web-Based,Web-Based,657
+GRU,11,val,Web-Based,Brute Force,2
+GRU,11,val,Brute Force,Benign,492
+GRU,11,val,Brute Force,DDoS,0
+GRU,11,val,Brute Force,DoS,0
+GRU,11,val,Brute Force,Mirai,0
+GRU,11,val,Brute Force,Recon,704
+GRU,11,val,Brute Force,Spoofing,104
+GRU,11,val,Brute Force,Web-Based,10
+GRU,11,val,Brute Force,Brute Force,568
+GRU,22,val,Benign,Benign,137732
+GRU,22,val,Benign,DDoS,0
+GRU,22,val,Benign,DoS,1
+GRU,22,val,Benign,Mirai,0
+GRU,22,val,Benign,Recon,18017
+GRU,22,val,Benign,Spoofing,1835
+GRU,22,val,Benign,Web-Based,104
+GRU,22,val,Benign,Brute Force,17
+GRU,22,val,DDoS,Benign,0
+GRU,22,val,DDoS,DDoS,51574
+GRU,22,val,DDoS,DoS,23366
+GRU,22,val,DDoS,Mirai,58
+GRU,22,val,DDoS,Recon,2
+GRU,22,val,DDoS,Spoofing,0
+GRU,22,val,DDoS,Web-Based,0
+GRU,22,val,DDoS,Brute Force,0
+GRU,22,val,DoS,Benign,2
+GRU,22,val,DoS,DDoS,6339
+GRU,22,val,DoS,DoS,68617
+GRU,22,val,DoS,Mirai,38
+GRU,22,val,DoS,Recon,1
+GRU,22,val,DoS,Spoofing,2
+GRU,22,val,DoS,Web-Based,1
+GRU,22,val,DoS,Brute Force,0
+GRU,22,val,Mirai,Benign,0
+GRU,22,val,Mirai,DDoS,39
+GRU,22,val,Mirai,DoS,29
+GRU,22,val,Mirai,Mirai,74929
+GRU,22,val,Mirai,Recon,0
+GRU,22,val,Mirai,Spoofing,3
+GRU,22,val,Mirai,Web-Based,0
+GRU,22,val,Mirai,Brute Force,0
+GRU,22,val,Recon,Benign,19104
+GRU,22,val,Recon,DDoS,1
+GRU,22,val,Recon,DoS,1
+GRU,22,val,Recon,Mirai,0
+GRU,22,val,Recon,Recon,78255
+GRU,22,val,Recon,Spoofing,1608
+GRU,22,val,Recon,Web-Based,135
+GRU,22,val,Recon,Brute Force,64
+GRU,22,val,Spoofing,Benign,6268
+GRU,22,val,Spoofing,DDoS,1
+GRU,22,val,Spoofing,DoS,0
+GRU,22,val,Spoofing,Mirai,0
+GRU,22,val,Spoofing,Recon,3283
+GRU,22,val,Spoofing,Spoofing,60282
+GRU,22,val,Spoofing,Web-Based,53
+GRU,22,val,Spoofing,Brute Force,3
+GRU,22,val,Web-Based,Benign,821
+GRU,22,val,Web-Based,DDoS,0
+GRU,22,val,Web-Based,DoS,0
+GRU,22,val,Web-Based,Mirai,0
+GRU,22,val,Web-Based,Recon,1835
+GRU,22,val,Web-Based,Spoofing,229
+GRU,22,val,Web-Based,Web-Based,683
+GRU,22,val,Web-Based,Brute Force,2
+GRU,22,val,Brute Force,Benign,604
+GRU,22,val,Brute Force,DDoS,0
+GRU,22,val,Brute Force,DoS,0
+GRU,22,val,Brute Force,Mirai,0
+GRU,22,val,Brute Force,Recon,672
+GRU,22,val,Brute Force,Spoofing,47
+GRU,22,val,Brute Force,Web-Based,9
+GRU,22,val,Brute Force,Brute Force,546
+GRU,33,val,Benign,Benign,140587
+GRU,33,val,Benign,DDoS,0
+GRU,33,val,Benign,DoS,0
+GRU,33,val,Benign,Mirai,0
+GRU,33,val,Benign,Recon,15132
+GRU,33,val,Benign,Spoofing,1906
+GRU,33,val,Benign,Web-Based,50
+GRU,33,val,Benign,Brute Force,31
+GRU,33,val,DDoS,Benign,0
+GRU,33,val,DDoS,DDoS,50183
+GRU,33,val,DDoS,DoS,24734
+GRU,33,val,DDoS,Mirai,77
+GRU,33,val,DDoS,Recon,5
+GRU,33,val,DDoS,Spoofing,1
+GRU,33,val,DDoS,Web-Based,0
+GRU,33,val,DDoS,Brute Force,0
+GRU,33,val,DoS,Benign,1
+GRU,33,val,DoS,DDoS,5090
+GRU,33,val,DoS,DoS,69852
+GRU,33,val,DoS,Mirai,47
+GRU,33,val,DoS,Recon,7
+GRU,33,val,DoS,Spoofing,3
+GRU,33,val,DoS,Web-Based,0
+GRU,33,val,DoS,Brute Force,0
+GRU,33,val,Mirai,Benign,0
+GRU,33,val,Mirai,DDoS,12
+GRU,33,val,Mirai,DoS,51
+GRU,33,val,Mirai,Mirai,74932
+GRU,33,val,Mirai,Recon,0
+GRU,33,val,Mirai,Spoofing,5
+GRU,33,val,Mirai,Web-Based,0
+GRU,33,val,Mirai,Brute Force,0
+GRU,33,val,Recon,Benign,22667
+GRU,33,val,Recon,DDoS,1
+GRU,33,val,Recon,DoS,0
+GRU,33,val,Recon,Mirai,0
+GRU,33,val,Recon,Recon,74514
+GRU,33,val,Recon,Spoofing,1823
+GRU,33,val,Recon,Web-Based,62
+GRU,33,val,Recon,Brute Force,101
+GRU,33,val,Spoofing,Benign,6757
+GRU,33,val,Spoofing,DDoS,0
+GRU,33,val,Spoofing,DoS,0
+GRU,33,val,Spoofing,Mirai,0
+GRU,33,val,Spoofing,Recon,2858
+GRU,33,val,Spoofing,Spoofing,60242
+GRU,33,val,Spoofing,Web-Based,30
+GRU,33,val,Spoofing,Brute Force,3
+GRU,33,val,Web-Based,Benign,1142
+GRU,33,val,Web-Based,DDoS,0
+GRU,33,val,Web-Based,DoS,0
+GRU,33,val,Web-Based,Mirai,0
+GRU,33,val,Web-Based,Recon,1644
+GRU,33,val,Web-Based,Spoofing,265
+GRU,33,val,Web-Based,Web-Based,518
+GRU,33,val,Web-Based,Brute Force,1
+GRU,33,val,Brute Force,Benign,671
+GRU,33,val,Brute Force,DDoS,0
+GRU,33,val,Brute Force,DoS,0
+GRU,33,val,Brute Force,Mirai,0
+GRU,33,val,Brute Force,Recon,591
+GRU,33,val,Brute Force,Spoofing,61
+GRU,33,val,Brute Force,Web-Based,1
+GRU,33,val,Brute Force,Brute Force,554
+GRU,44,val,Benign,Benign,140245
+GRU,44,val,Benign,DDoS,0
+GRU,44,val,Benign,DoS,0
+GRU,44,val,Benign,Mirai,0
+GRU,44,val,Benign,Recon,15133
+GRU,44,val,Benign,Spoofing,2264
+GRU,44,val,Benign,Web-Based,50
+GRU,44,val,Benign,Brute Force,14
+GRU,44,val,DDoS,Benign,0
+GRU,44,val,DDoS,DDoS,53954
+GRU,44,val,DDoS,DoS,20996
+GRU,44,val,DDoS,Mirai,48
+GRU,44,val,DDoS,Recon,2
+GRU,44,val,DDoS,Spoofing,0
+GRU,44,val,DDoS,Web-Based,0
+GRU,44,val,DDoS,Brute Force,0
+GRU,44,val,DoS,Benign,1
+GRU,44,val,DoS,DDoS,8857
+GRU,44,val,DoS,DoS,66108
+GRU,44,val,DoS,Mirai,27
+GRU,44,val,DoS,Recon,5
+GRU,44,val,DoS,Spoofing,2
+GRU,44,val,DoS,Web-Based,0
+GRU,44,val,DoS,Brute Force,0
+GRU,44,val,Mirai,Benign,0
+GRU,44,val,Mirai,DDoS,36
+GRU,44,val,Mirai,DoS,66
+GRU,44,val,Mirai,Mirai,74894
+GRU,44,val,Mirai,Recon,0
+GRU,44,val,Mirai,Spoofing,4
+GRU,44,val,Mirai,Web-Based,0
+GRU,44,val,Mirai,Brute Force,0
+GRU,44,val,Recon,Benign,21412
+GRU,44,val,Recon,DDoS,1
+GRU,44,val,Recon,DoS,0
+GRU,44,val,Recon,Mirai,0
+GRU,44,val,Recon,Recon,75525
+GRU,44,val,Recon,Spoofing,2081
+GRU,44,val,Recon,Web-Based,82
+GRU,44,val,Recon,Brute Force,67
+GRU,44,val,Spoofing,Benign,6963
+GRU,44,val,Spoofing,DDoS,1
+GRU,44,val,Spoofing,DoS,0
+GRU,44,val,Spoofing,Mirai,0
+GRU,44,val,Spoofing,Recon,2270
+GRU,44,val,Spoofing,Spoofing,60617
+GRU,44,val,Spoofing,Web-Based,35
+GRU,44,val,Spoofing,Brute Force,4
+GRU,44,val,Web-Based,Benign,1020
+GRU,44,val,Web-Based,DDoS,0
+GRU,44,val,Web-Based,DoS,0
+GRU,44,val,Web-Based,Mirai,0
+GRU,44,val,Web-Based,Recon,1609
+GRU,44,val,Web-Based,Spoofing,303
+GRU,44,val,Web-Based,Web-Based,636
+GRU,44,val,Web-Based,Brute Force,2
+GRU,44,val,Brute Force,Benign,639
+GRU,44,val,Brute Force,DDoS,0
+GRU,44,val,Brute Force,DoS,0
+GRU,44,val,Brute Force,Mirai,0
+GRU,44,val,Brute Force,Recon,600
+GRU,44,val,Brute Force,Spoofing,77
+GRU,44,val,Brute Force,Web-Based,2
+GRU,44,val,Brute Force,Brute Force,560
+GRU,55,val,Benign,Benign,140274
+GRU,55,val,Benign,DDoS,0
+GRU,55,val,Benign,DoS,1
+GRU,55,val,Benign,Mirai,0
+GRU,55,val,Benign,Recon,15115
+GRU,55,val,Benign,Spoofing,2201
+GRU,55,val,Benign,Web-Based,84
+GRU,55,val,Benign,Brute Force,31
+GRU,55,val,DDoS,Benign,1
+GRU,55,val,DDoS,DDoS,51395
+GRU,55,val,DDoS,DoS,23551
+GRU,55,val,DDoS,Mirai,49
+GRU,55,val,DDoS,Recon,4
+GRU,55,val,DDoS,Spoofing,0
+GRU,55,val,DDoS,Web-Based,0
+GRU,55,val,DDoS,Brute Force,0
+GRU,55,val,DoS,Benign,1
+GRU,55,val,DoS,DDoS,6127
+GRU,55,val,DoS,DoS,68826
+GRU,55,val,DoS,Mirai,33
+GRU,55,val,DoS,Recon,11
+GRU,55,val,DoS,Spoofing,2
+GRU,55,val,DoS,Web-Based,0
+GRU,55,val,DoS,Brute Force,0
+GRU,55,val,Mirai,Benign,0
+GRU,55,val,Mirai,DDoS,74
+GRU,55,val,Mirai,DoS,26
+GRU,55,val,Mirai,Mirai,74897
+GRU,55,val,Mirai,Recon,0
+GRU,55,val,Mirai,Spoofing,3
+GRU,55,val,Mirai,Web-Based,0
+GRU,55,val,Mirai,Brute Force,0
+GRU,55,val,Recon,Benign,20890
+GRU,55,val,Recon,DDoS,0
+GRU,55,val,Recon,DoS,1
+GRU,55,val,Recon,Mirai,0
+GRU,55,val,Recon,Recon,75733
+GRU,55,val,Recon,Spoofing,2263
+GRU,55,val,Recon,Web-Based,116
+GRU,55,val,Recon,Brute Force,165
+GRU,55,val,Spoofing,Benign,6559
+GRU,55,val,Spoofing,DDoS,0
+GRU,55,val,Spoofing,DoS,0
+GRU,55,val,Spoofing,Mirai,1
+GRU,55,val,Spoofing,Recon,2381
+GRU,55,val,Spoofing,Spoofing,60915
+GRU,55,val,Spoofing,Web-Based,33
+GRU,55,val,Spoofing,Brute Force,1
+GRU,55,val,Web-Based,Benign,913
+GRU,55,val,Web-Based,DDoS,0
+GRU,55,val,Web-Based,DoS,0
+GRU,55,val,Web-Based,Mirai,0
+GRU,55,val,Web-Based,Recon,1693
+GRU,55,val,Web-Based,Spoofing,347
+GRU,55,val,Web-Based,Web-Based,611
+GRU,55,val,Web-Based,Brute Force,6
+GRU,55,val,Brute Force,Benign,639
+GRU,55,val,Brute Force,DDoS,0
+GRU,55,val,Brute Force,DoS,0
+GRU,55,val,Brute Force,Mirai,0
+GRU,55,val,Brute Force,Recon,573
+GRU,55,val,Brute Force,Spoofing,70
+GRU,55,val,Brute Force,Web-Based,10
+GRU,55,val,Brute Force,Brute Force,586

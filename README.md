@@ -194,6 +194,13 @@ model ailesi ve ajan checkpoint'i validation ile seçilir, `artifacts/checkpoint
 .venv\Scripts\python src/evaluate_ids.py
 ```
 
+Süre ölçümü GPU'da başka iş yokken ayrıca yapılır:
+
+```powershell
+.venv\Scripts\python src/measure_latency.py --allow-partial
+.venv\Scripts\python src/measure_latency.py
+```
+
 Test yalnız danışmanın yazılı G3 onayından sonra, bir kez `--open-test` ile açılır. Koşullar eksikse betik durur
 (`docs/test_access_policy.md` Bölüm 4). Çıktılar `results/09_ids/` altındadır; satır bazındaki tahmin ve olasılıklar
 `data/predictions_v2/` altında Parquet olarak saklanır (Git dışında).

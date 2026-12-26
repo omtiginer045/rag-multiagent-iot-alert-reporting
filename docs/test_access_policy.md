@@ -36,7 +36,7 @@ Bu denetimlerin sonuçları model, feature veya hiperparametre seçiminde kullan
 - ☑ 20 checkpoint'in (4 model × 5 seed) SHA-256 değerleri `artifacts/checkpoint_manifest.json` içinde.
 - ☑ Model ailesi ve ajan checkpoint'i yalnız validation ile seçildi.
 - ☑ Ön işleme nesneleri ve feature sırası kilitli.
-- ☐ Değerlendirme betiği commit edildi ve validation üzerinde denendi.
+- ☑ Değerlendirme betiği commit edildi ve validation üzerinde denendi (run `ids_trainval_20261226T163402Z`).
 - ☑ Ek duyarlılık analizlerinin kuralları yazılı: çelişkisiz alt küme; near-duplicate eşi olmayan alt küme (3 anlamlı basamak).
 - ☐ Alert seçim kuralı (`results/10_alerts/selection_rule.md`, seed 2026) commit edildi.
 - ☐ `docs/deviation_log.csv` içinde onaysız kayıt yok.

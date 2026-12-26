@@ -1,0 +1,166 @@
+{
+  "run_id": "ids_trainval_20261226T163402Z",
+  "created_at_utc": "2026-12-26T16:34:02+00:00",
+  "git_commit": "e79bd01e9a86f7ede69ca9074b69ab215bcb656c",
+  "git_dirty_tracked": false,
+  "config_sha256": "f8d38783ea22204e46ce57d2d3a9b8eea5e85c216ef2db5beec0e0c0947126ad",
+  "partial": false,
+  "test_read": false,
+  "splits": [
+    "train",
+    "val"
+  ],
+  "settings": {
+    "ids_evaluation": {
+      "eval_batch_size": 4096,
+      "ece_bins": 15,
+      "latency": {
+        "batch_sizes": [
+          1,
+          256
+        ],
+        "warmup": 5,
+        "repeats": 10
+      },
+      "curve_points": 201,
+      "sensitivity": [
+        "no_conflict",
+        "no_near_duplicate"
+      ]
+    },
+    "near_duplicate_digits": 3,
+    "classes": [
+      "Benign",
+      "DDoS",
+      "DoS",
+      "Mirai",
+      "Recon",
+      "Spoofing",
+      "Web-Based",
+      "Brute Force"
+    ],
+    "features": [
+      "Header_Length",
+      "Protocol Type",
+      "Time_To_Live",
+      "Rate",
+      "fin_flag_number",
+      "syn_flag_number",
+      "rst_flag_number",
+      "psh_flag_number",
+      "ack_flag_number",
+      "ece_flag_number",
+      "cwr_flag_number",
+      "ack_count",
+      "syn_count",
+      "fin_count",
+      "rst_count",
+      "HTTP",
+      "HTTPS",
+      "DNS",
+      "Telnet",
+      "SMTP",
+      "SSH",
+      "IRC",
+      "TCP",
+      "UDP",
+      "DHCP",
+      "ARP",
+      "ICMP",
+      "IGMP",
+      "IPv",
+      "LLC",
+      "Tot sum",
+      "Min",
+      "Max",
+      "AVG",
+      "Std",
+      "Tot size",
+      "IAT",
+      "Number",
+      "Variance"
+    ],
+    "models": [
+      "DNN",
+      "1D-CNN",
+      "LSTM",
+      "GRU"
+    ],
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+    "preprocess_params_sha256": "78ed27ca4c726b28061105cb35a485b362089e9e86d579cd6367978774260486",
+    "checkpoint_lock": "a5bdba5bd8e116eb465d57dd8915a71885da931e7379d5d4c369d22678d4ae29",
+    "device": "cuda"
+  },
+  "code_sha256": {
+    "src/evaluate_ids.py": "cc01775562ea9b6efa33db915a6ab53640989d407ee7231efd195eb118514910",
+    "src/models.py": "b8c10dbce6ffba311439809bc246ef10ab6456fbd33a9be270cdcb28112142d9",
+    "src/training.py": "44e59c9d1001231004bb66642a3913ab1dc95b245baa8e4925c0d343818aa953",
+    "src/preprocess.py": "7041e77abae324461fbae472ad257e9c4c01de8738a173ae9fea49224f1aeb40",
+    "src/near_duplicate.py": "6d9828a360a598fee42aa4bb9915d4ffa9f12be7c634e86ed66af1cdcc76bfd9"
+  },
+  "checkpoint_lock_run_id": "final_20261225T004729Z",
+  "subset_rows": {
+    "no_conflict": 517879,
+    "no_near_duplicate": 419091
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.4.5",
+    "pandas": "3.0.6",
+    "torch": "2.16.0+cu132",
+    "cuda": "13.2"
+  },
+  "files": {
+    "results/09_ids/train/metrics.csv": "437d7f7171e4d9a124f743e6d73cca162b5fe09fb8997b5c1ac270e9abc693ee",
+    "results/09_ids/train/per_class_metrics.csv": "53a11de54d2be157a1fa33653502a0ebcc8a05e117900ad9bf3ba1851fd50557",
+    "results/09_ids/train/confusion_matrices.csv": "a43d96a3cf0309b1a968e0e4d83a0bebba43265517ba01321ec6dff9e0d6aa9b",
+    "results/09_ids/train/reliability.csv": "05f4b79c07079f18b1fba68a2e2e97f81cc82220b2f5616e417ed8b412d16260",
+    "results/09_ids/train/metrics_summary.csv": "fde39588371509e5c5f7bc8c32dbf22b7ae605e2e09ac8680ce70ced0dfb6ca0",
+    "results/09_ids/val/metrics.csv": "fc29c27003d7b0ac92841b5091ce64d0ca0a474dea8b6e0f7feb180134cad883",
+    "results/09_ids/val/per_class_metrics.csv": "6f2d6464fad083fb9004560dc37ef21f621adc2a990b5ee44e556bbaa18aa424",
+    "results/09_ids/val/confusion_matrices.csv": "ad3e43d491eec9656f14874c23573d3df2fa30abd73159b21cebde1f307fa1c5",
+    "results/09_ids/val/reliability.csv": "edf848d2c29a327e3191c496b9967ac77d7dd274987a98bcd0619f679ada2f97",
+    "results/09_ids/val/sensitivity.csv": "da912ea74ae41055f74b2b4804ebeb2d6725732a1db3aa68cf28ca10f795a5a7",
+    "results/09_ids/val/metrics_summary.csv": "af5a3ee85ac6bec5b84c1e5c429105acd441a1a50297a3e78ce1fb91e0dd9ce9",
+    "results/09_ids/val/curves.csv": "89a2f4e7e25c219318f8cce211a158cd4a9d558eea9170b270743346302e6693",
+    "results/09_ids/latency.csv": "7f7ec115af335f206c84912f6b10936cfe60f609492bedbfc3d26d1423028054",
+    "results/09_ids/evaluation_report_trainval.md": "0d81357475dcbecfec4a2843f7397659bd3f336cacfafdda4d04927a64f52bf9"
+  },
+  "prediction_files": {
+    "data/predictions_v2/val/DNN_seed11.parquet": "ca4312c84681db9052b7b4efe72e56b5fe56846005fefcb19b6dfd95867a508f",
+    "data/predictions_v2/val/DNN_seed22.parquet": "b4be928a419f40fc8f890ba26a43d059345393cdc1fac727d9c9aefe65093a2b",
+    "data/predictions_v2/val/DNN_seed33.parquet": "920c8776900a64d0e9721b6677ab22eb982089e913418dc984fc617f828c22bb",
+    "data/predictions_v2/val/DNN_seed44.parquet": "ef231e16bcf9c27d8ddfed369fc8618d6dc4e4a9bbd24224c7720199c80e77e7",
+    "data/predictions_v2/val/DNN_seed55.parquet": "1123866bde834b95b3f71dfcb1df520fbb6158a13e02b549f87d9424e82dbdf4",
+    "data/predictions_v2/val/1D-CNN_seed11.parquet": "8b40d45f96469bcb25817125ce127f04538b0c9d259e8fe1a7bd869e091eda62",
+    "data/predictions_v2/val/1D-CNN_seed22.parquet": "008136483d6132a5c68008f27b85d08fd4e3faad763b8d356d3494713f775142",
+    "data/predictions_v2/val/1D-CNN_seed33.parquet": "579340eb03b75ef7f4491026e529025faa8475e85cb6ebe5fd06d26512e204d6",
+    "data/predictions_v2/val/1D-CNN_seed44.parquet": "f907cf0728b47b92f0e9fedb61aa087c1e1b70513805d6de99bbebfb12a24839",
+    "data/predictions_v2/val/1D-CNN_seed55.parquet": "e37cc802bfc050060d94ea4c4e8f7c5dc05008f4c65b48bca9ca27cc2b287d86",
+    "data/predictions_v2/val/LSTM_seed11.parquet": "6c3848e3ecae9257e6798d795bcd25c456d76ddbaf722b8773837953e771bcc8",
+    "data/predictions_v2/val/LSTM_seed22.parquet": "1dc7a1584de0c486b25958031807ef2e5839d33247a96aa89da86c83d9840d37",
+    "data/predictions_v2/val/LSTM_seed33.parquet": "3ebcc5bc0dbedc9866977b3544b1131af97d85e77e7f8647c37aded0cf008ccf",
+    "data/predictions_v2/val/LSTM_seed44.parquet": "613e05d5c33b73b7b0929e7ae75983e166cbfae9758ee4aac0efe77a5e436b5c",
+    "data/predictions_v2/val/LSTM_seed55.parquet": "1a03092f7ff6e3f6b09ed34f92819c43ddb49d697ea2a49fd968c58233ddfeff",
+    "data/predictions_v2/val/GRU_seed11.parquet": "a882dcf0ea042267a880d79f1ef90aeda9b3e6790a48e40568431c0ac0a594b0",
+    "data/predictions_v2/val/GRU_seed22.parquet": "d2590f9b5f210031f271cd9bbbb93fb1bd9e08b51476c3321ccd7d1acfddd256",
+    "data/predictions_v2/val/GRU_seed33.parquet": "ba5c95b7dacdf4c12dc7846241e85e13f87f7aa097bb11f234e59620943d425d",
+    "data/predictions_v2/val/GRU_seed44.parquet": "f37d57db4b468fd0c94a4e1f35eed7151ff2bfe6f9296450f1caf27460e8db17",
+    "data/predictions_v2/val/GRU_seed55.parquet": "f3610e638091cf132cbae0531fac143dded976b76c43cc63507485fd9edfce01"
+  },
+  "elapsed_s": 1132.6
+}

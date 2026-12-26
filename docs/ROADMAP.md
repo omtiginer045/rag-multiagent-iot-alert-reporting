@@ -21,7 +21,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** · test açılma kaydı G3'ten sonra doldurulur | G3 |
-| 09 | IDS metrikleri ve sonuç tabloları | **Devam ediyor** · kesit denemesi tamam, tam veride train ve validation ölçümü sırada; test kapalı | G3 |
+| 09 | IDS metrikleri ve sonuç tabloları | **Devam ediyor** · train ve validation ölçüldü; süre ölçümünün tekrarı ve G3 onayı bekleniyor; test kapalı | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
@@ -174,6 +174,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 **Üretilecek dosyalar:** `results/09_ids/<split>/` (`metrics.csv`, `metrics_summary.csv`, `per_class_metrics.csv`, `confusion_matrices.csv`, `reliability.csv`; val ve test için `sensitivity.csv`, `curves.csv`), `latency.csv`, `evaluation_report_*.md` (T1 dahil), `data/predictions_v2/` (tahmin ve olasılıklar, Parquet, Git dışında), `figures/F5–F7.*`, `results/09_ids/stage_report.md`
 
 ## 10 — Test örnekleri ve JSON alert üretimi · Bekliyor
+
+> Seçim kuralı test açılmadan yazıldı: `results/10_alerts/selection_rule.md` (2026-12-26). Danışman onayı G3 ile istenir.
 
 - ☐ Yedi saldırı ailesinden birer benzersiz test kaydı; toplam 7, Benign yok.
 - ☐ Gold label, label kodu ve cevap anahtarı alert'te yok.

@@ -119,6 +119,11 @@ ids_evaluation:
   # Duyarlılık analizleri (danışman onayı 2026-12-22); near-duplicate seviyesi: near_duplicate.primary_digits
   sensitivity: [no_conflict, no_near_duplicate]
 
+# Aşama 09: süre ölçümünün yalıtılmış tekrarı (src/measure_latency.py); ölçüm tanımı ids_evaluation.latency ile aynı
+latency_isolated:
+  warm_seconds: 2
+  rounds: 3
+
 # Test yalnız danışmanın YAZILI G3 onayından sonra açılır (docs/test_access_policy.md). Onay gelmeden değiştirilmez.
 test_access:
   g3_approved: false
