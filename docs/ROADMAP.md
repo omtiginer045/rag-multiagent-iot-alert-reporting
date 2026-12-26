@@ -21,7 +21,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 06 | Dört deep learning modeli | **Tamamlandı** (v1 ve v2) | G2 |
 | 07 | Random Search ve hiperparametre seçimi | **Tamamlandı** | **G2** |
 | 08 | Beş bağımsız eğitim ve model kilidi | **Tamamlandı** · test açılma kaydı G3'ten sonra doldurulur | G3 |
-| 09 | IDS metrikleri ve sonuç tabloları | **Devam ediyor** · betik yazıldı, kesit denemesi sırada; test kapalı | G3 |
+| 09 | IDS metrikleri ve sonuç tabloları | **Devam ediyor** · kesit denemesi tamam, tam veride train ve validation ölçümü sırada; test kapalı | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | Bekliyor | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | Bekliyor | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |

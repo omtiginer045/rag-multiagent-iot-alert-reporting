@@ -398,10 +398,12 @@ def draw_reliability(reliability, names, stem):
     for ax, name in zip(axes, names):
         ax.plot([0, 1], [0, 1], color=MUTED, linewidth=0.8, linestyle=(0, (4, 3)))
         for _, d in reliability[(reliability["model"] == name) & (reliability["n"] > 0)].groupby("seed"):
-            ax.plot(d["mean_confidence"], d["accuracy"], "-o", color=COLORS[0], alpha=0.6, linewidth=1, markersize=2.5)
+            ax.plot(d["mean_confidence"], d["accuracy"], "-o", color=COLORS[0], alpha=0.6, linewidth=1, markersize=2.5,
+                    clip_on=False)
         ax.set_title(name, loc="left", fontsize=9, color=INK)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
+        ax.set_xticks([0, 0.5, 1], ["0", "0.5", "1"])
         ax.grid(color=GRID, linewidth=0.6)
         clean_axes(ax)
     axes[0].set_ylabel("Accuracy")
