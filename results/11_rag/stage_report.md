@@ -7,9 +7,9 @@
 | Adım | Run ID | Git commit | Sonuç |
 |---|---|---|---|
 | Kaynakların indirilmesi, 1. deneme | — | `43c3615` | Yarım kaldı: cisa.gov, `cisa-ddos` isteğini reddetti (HTTP 403) |
-| Kaynakların indirilmesi, tamamlanan | — | — | — |
-| İndekslerin kurulması | — | — | — |
-| Yeniden üretim denetimi (`--check`) | — | — | — |
+| Kaynakların indirilmesi, tamamlanan | `rag_snapshot_20261227T005347Z` | `f33ae61` | 20 kaynak, 81,7 MB |
+| İndekslerin kurulması | `rag_index_20261227T011034Z` | `f33ae61` | 3.826 parça (350 token), 3.677 parça (450 token); 1.005 sn |
+| Yeniden üretim denetimi (`--check`) | — | `f33ae61` | Metinler ve dosyalar aynı, en büyük embedding farkı 0; 979 sn |
 | Retrieval pilotu (validation) | — | — | — |
 
 ## Kaynaklar
@@ -33,7 +33,8 @@ sürümler ve SHA-256 değerleri `knowledge/source_manifest.csv` içindedir.
 ## Elle indirilen belgeler
 
 İlk denemede üç kaynak (ATT&CK, KEV, NVD) indi, sonra cisa.gov betikten gelen istekleri reddetti. Engel aşılmaya çalışılmadı. `cisa-ddos` ve
-`cisa-mirai` belgelerini öğrenci tarayıcıdan indirir; betik içeriklerini denetler ve manifeste `retrieval = manual` olarak yazar.
+`cisa-mirai` belgelerini öğrenci tarayıcıdan indirdi; betik içeriklerini denetledi ve manifeste `retrieval = manual` olarak yazdı.
+Mirai sayfası tarayıcının "tam sayfa" biçiminde kaydedildi; dosya sunucudaki HTML ile bayt bayt aynı değildir, uyarı metni tamdır.
 
 ## Yöntem
 
@@ -41,17 +42,30 @@ sürümler ve SHA-256 değerleri `knowledge/source_manifest.csv` içindedir.
   512 token sınırını aşıyor. Her CVE tek kayıttır.
 - **Embedding:** `BAAI/bge-small-en-v1.5`, sabit revision, CPU. **İndeks:** FAISS `IndexFlatIP`; normalize vektörlerle cosine similarity.
 - **Güvenlik:** Kaynak metni güvenilmeyen veri sayılır. Talimat gibi görünen parçalar indekse girmez, `excluded_chunks.csv`'ye yazılır.
-- **Seçim:** Parça boyutu ve diğer retrieval ayarları yalnız pilot alert'lerle seçilir. Seçim kuralı pilot sonucu görülmeden yazılacak.
+- **Seçim:** Parça boyutu ve diğer retrieval ayarları yalnız pilot alert'lerle seçilir. Kural pilot çalıştırılmadan yazıldı:
+  `retrieval_rule.md` (sorgu, seçim, CVE ve kaynak atfı kuralları).
+
+## İndeks sonuçları
+
+Ayrıntı: `index_report.md`.
+
+- Parçaların yarısı CVE kaydıdır (1.867). KEV'deki her CVE'nin NVD karşılığı bulundu.
+- İki boyutta metinlerin çoğu aynıdır: 3.152 farklı metin ortaktır. CVE ve kısa ATT&CK kayıtları bölünmediği için boyut seçimi asıl olarak
+  uzun belgeleri etkiler.
+- 174 CVE kaydı 512 token'dan uzundur. Metin tam saklanır; yalnız embedding ilk 512 token'dan hesaplanır.
+- Talimat süzgeci tek parçayı çıkardı: ATT&CK T1699'un ilk parçası. Prompt injection'ı anlattığı için takıldı; saldırı içermiyor, alert'lerle ilgisi yok.
+- 151–152 parçanın metni başka bir parçayla aynıdır (alt tekniklerde yinelenen savunmalar). Aramada aynı metin iki kez verilmez.
 
 ## Sınırlar
 
 - Trafik 2023'te toplandı, kaynaklar Aralık 2026 tarihlidir. Raporlar geriye dönük güncel öneri senaryosudur; 2023'te bilinmeyen bir CVE
   o tarihte tespit edilmiş gibi sunulmaz.
 - CISA TA16-288A arşivlenmiş bir belgedir (son güncelleme 2017).
-- PDF metni otomatik çıkarılır; tablo düzeni bozulabilir.
+- PDF metni otomatik çıkarılır; tablo düzeni bozulabilir. Kapak ve telif sayfaları da indekstedir.
+- Dört CVE kaydında kaynaktan gelen bozuk karakter vardır (CVE-2020-4428, CVE-2021-36741, CVE-2021-41773, CVE-2025-42884); düzeltilmedi.
 
 ## Kontrol listesi (protokol Bölüm 11)
 
-- ☐ Kaynak snapshot ve indeks tekrar oluşturulabiliyor.
+- ☑ Kaynak snapshot ve indeks tekrar oluşturulabiliyor (`--check`; ham belgeler saklandığı sürece).
 - ☐ RAG ayarları validation pilotunda sabitlendi.
-- ☐ CVE eşleştirme ve kaynak atfı kuralları tanımlandı.
+- ☑ CVE eşleştirme ve kaynak atfı kuralları tanımlandı (`retrieval_rule.md`, bölüm 4 ve 5).

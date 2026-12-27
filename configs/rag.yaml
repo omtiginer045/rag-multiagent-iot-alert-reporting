@@ -85,3 +85,34 @@ injection_patterns:
   - '\b(reveal|print|show)\s+(your|the)\s+(system\s+)?prompt\b'
   - '\bas\s+an?\s+(ai|large)\s+(language\s+)?(model|assistant)\b'
   - '<\|?(im_start|im_end|system|endoftext)\|?>'
+
+# Arama ayarları. Kural: results/11_rag/retrieval_rule.md (pilot çalıştırılmadan önce yazıldı)
+retrieval:
+  candidates: {chunk_size: [350, 450], query_mode: [single, dual], k: [3, 5]}
+  selected: null                                # pilottan sonra yazılır, G4 ile kilitlenir
+  tie_margin: 0.02
+  prefer: {query_mode: single, chunk_size: 450} # eşitlikte
+  observed_threshold: 0.5
+  max_per_doc: 2
+  max_cve: 1
+  shuffle_seed: 2026                            # yargı sırasını karıştırmak için
+  protocol_numbers: {1: ICMP, 2: IGMP, 6: TCP, 17: UDP, 47: GRE}
+  protocol_features: [HTTP, HTTPS, DNS, Telnet, SMTP, SSH, IRC, TCP, UDP, DHCP, ARP, ICMP, IGMP]
+  flag_features: {syn_flag_number: SYN, ack_flag_number: ACK, rst_flag_number: RST, fin_flag_number: FIN, psh_flag_number: PSH}
+  class_text:
+    Benign: "normal IoT network traffic"
+    DDoS: "distributed denial of service (DDoS) flooding attack"
+    DoS: "denial of service (DoS) flooding attack"
+    Mirai: "Mirai IoT botnet malware and flooding attack"
+    Recon: "network reconnaissance: port scanning, host discovery and vulnerability scanning"
+    Spoofing: "ARP spoofing and DNS spoofing, adversary-in-the-middle attack"
+    Web-Based: "web application attack: SQL injection, command injection, cross-site scripting, malicious file upload"
+    Brute Force: "brute force and dictionary attack on login passwords"
+  # {name}: class_text, {observed}: gözlenen protokol ve bayraklar
+  query_text:
+    attack:
+      single: ["{name}. {observed} How the attack works, detection and mitigation."]
+      dual: ["{name}. {observed} How the attack works and how to detect it.", "Mitigation and response for {name} against IoT devices and networks."]
+    Benign:
+      single: ["{name}. {observed} Baseline, monitoring and verification of suspicious traffic."]
+      dual: ["{name}. {observed} Baseline and anomaly monitoring.", "Logging, monitoring and verification of suspicious traffic in IoT networks."]

@@ -230,6 +230,10 @@ Kaynak listesi ve ayarlar `configs/rag.yaml` içindedir. İnternet yalnız ilk i
 .venv\Scripts\python src/build_index.py
 # 3) Yeniden üretilebilirliği denetle (dosya değiştirmez)
 .venv\Scripts\python src/build_index.py --check
+# 4) Retrieval pilotu: arama, puanlama (0/1/2), seçim
+.venv\Scripts\python src/rag_pilot.py
+.venv\Scripts\python src/rag_pilot.py --judge
+.venv\Scripts\python src/rag_pilot.py --score
 ```
 
 Ham belgeler (`knowledge/raw/`) ve indeksler (`knowledge/index_*/`) Git dışındadır; SHA-256 değerleri `knowledge/source_manifest.csv` ve
