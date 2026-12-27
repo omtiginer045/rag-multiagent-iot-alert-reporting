@@ -224,7 +224,7 @@ Ajanlara yalnız `alerts_batch.json` verilir. Gerçek sınıflar `data/gold/` al
 Kaynak listesi ve ayarlar `configs/rag.yaml` içindedir. İnternet yalnız ilk iki adımda gerekir (kaynaklar ve embedding modeli).
 
 ```powershell
-# 1) Kaynakları bir kez indir ve dondur
+# 1) Kaynakları bir kez indir ve dondur (iki CISA belgesi tarayıcıdan indirilir; betik adresi ve yolu yazar)
 .venv\Scripts\python src/fetch_sources.py
 # 2) İndeksleri kur (350 ve 450 token)
 .venv\Scripts\python src/build_index.py

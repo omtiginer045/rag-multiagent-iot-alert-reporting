@@ -6,7 +6,8 @@
 
 | Adım | Run ID | Git commit | Sonuç |
 |---|---|---|---|
-| Kaynakların indirilmesi | — | — | — |
+| Kaynakların indirilmesi, 1. deneme | — | `43c3615` | Yarım kaldı: cisa.gov, `cisa-ddos` isteğini reddetti (HTTP 403) |
+| Kaynakların indirilmesi, tamamlanan | — | — | — |
 | İndekslerin kurulması | — | — | — |
 | Yeniden üretim denetimi (`--check`) | — | — | — |
 | Retrieval pilotu (validation) | — | — | — |
@@ -28,6 +29,11 @@ sürümler ve SHA-256 değerleri `knowledge/source_manifest.csv` içindedir.
 - **Bilerek eklenmeyenler:** CICIoT2023 makalesi ve belgeleri, alert ve gold dosyaları, bu projenin sonuçları.
 - **CVE kapsamı:** Yalnız CISA KEV'deki, yani gerçekte istismar edildiği bilinen CVE'ler. NVD'nin tamamı alınmaz.
 - **Üretici duyuruları:** Alert'lerde ürün ve sürüm bilgisi olmadığı için eklenmedi (protokol "varsa" diyor).
+
+## Elle indirilen belgeler
+
+İlk denemede üç kaynak (ATT&CK, KEV, NVD) indi, sonra cisa.gov betikten gelen istekleri reddetti. Engel aşılmaya çalışılmadı. `cisa-ddos` ve
+`cisa-mirai` belgelerini öğrenci tarayıcıdan indirir; betik içeriklerini denetler ve manifeste `retrieval = manual` olarak yazar.
 
 ## Yöntem
 

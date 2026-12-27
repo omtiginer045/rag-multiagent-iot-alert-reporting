@@ -9,6 +9,9 @@ Kullanım:
     python src/fetch_sources.py            # indirir; yarım kalırsa aynı komut eksikleri tamamlar
     python src/fetch_sources.py --check    # indirmez; dosyaların manifestle aynı olduğunu denetler
 
+configs/rag.yaml'da "manual: true" olan belgeler betikle indirilmez: site betikleri reddediyor. Belge tarayıcıdan indirilip betiğin
+yazdığı yola kaydedilir; betik içeriğini denetler ve manifeste retrieval=manual olarak işler.
+
 Manifest yazıldıktan sonra betik hiçbir dosyayı değiştirmez, yalnız denetler.
 Çıktılar: knowledge/raw/*, knowledge/source_manifest.csv, results/11_rag/snapshot_manifest.json
 """
@@ -30,7 +33,7 @@ from split_data import git, hardware, sha256_file
 
 EXT = {"attack": "json", "kev": "json", "nvd": "json", "pdf": "pdf", "html": "html", "rfc": "txt", "markdown": "md"}
 FIELDS = ["source_id", "type", "publisher", "title", "version", "published", "url", "license", "last_modified",
-          "retrieved_at_utc", "file", "bytes", "sha256"]
+          "retrieved_at_utc", "file", "bytes", "sha256", "retrieval"]
 SNAPSHOT = "results/11_rag/snapshot_manifest.json"
 
 
@@ -74,7 +77,7 @@ def check_content(src, data):
         mark = {"html": "</html>", "rfc": "[Page 2]", "markdown": "\n## "}[kind]
         ok = len(text) > 2000 and mark in text
     if not ok:
-        sys.exit(f"[DUR] {src['id']}: içerik beklenen biçimde değil ({len(data):,} bayt). Dosya kaydedilmedi.")
+        sys.exit(f"[DUR] {src['id']}: içerik beklenen biçimde değil ({len(data):,} bayt). Manifeste işlenmedi.")
     return version, published
 
 
@@ -111,24 +114,41 @@ def main():
     os.makedirs(os.path.dirname(SNAPSHOT), exist_ok=True)
     log_path = f"{snap['raw_dir']}/_progress.json"
     done = read_json(log_path) if os.path.exists(log_path) else {}
+    waiting = []
     for i, src in enumerate(sources, 1):
         path = f"{snap['raw_dir']}/{src['id']}.{EXT[src['type']]}"
         old = done.get(src["id"])
         if old and old["url"] == src["url"] and os.path.exists(path) and sha256_file(path) == old["sha256"]:
             print(f"[{i}/{len(sources)}] {src['id']}: zaten indirilmiş")
             continue
-        data, modified = download(src["url"], snap["user_agent"], snap["timeout_s"])
-        version, published = check_content(src, data)
-        with open(path + ".tmp", "wb") as f:
-            f.write(data)
-        os.replace(path + ".tmp", path)
+        if src.get("manual"):
+            if not os.path.exists(path):
+                waiting.append((src["url"], path))
+                print(f"[{i}/{len(sources)}] {src['id']}: elle indirilecek")
+                continue
+            with open(path, "rb") as f:
+                data = f.read()
+            version, published = check_content(src, data)
+            modified, retrieved = "", datetime.fromtimestamp(os.path.getmtime(path), timezone.utc)
+        else:
+            data, modified = download(src["url"], snap["user_agent"], snap["timeout_s"])
+            version, published = check_content(src, data)
+            with open(path + ".tmp", "wb") as f:
+                f.write(data)
+            os.replace(path + ".tmp", path)
+            retrieved = datetime.now(timezone.utc)
         done[src["id"]] = dict(zip(FIELDS, [
             src["id"], src["type"], src["publisher"], src["title"], version, published, src["url"], src["license"], modified,
-            datetime.now(timezone.utc).isoformat(timespec="seconds"), path, len(data), hashlib.sha256(data).hexdigest()]))
+            retrieved.isoformat(timespec="seconds"), path, len(data), hashlib.sha256(data).hexdigest(),
+            "manual" if src.get("manual") else "script"]))
         write_json(done, log_path)
         print(f"[{i}/{len(sources)}] {src['id']}: {len(data):,} bayt, sürüm {version}")
 
-    rows = [done[s["id"]] for s in sources]
+    if waiting:
+        sys.exit("[DUR] Diğer kaynaklar hazır. Şu belgeleri tarayıcıdan indirip yazılan yola kaydet, sonra aynı komutu çalıştır:\n"
+                 + "\n".join(f"  {url}\n    -> {os.path.abspath(path)}" for url, path in waiting))
+    # Bu alan eklenmeden önce betikle indirilen kaynaklar
+    rows = [{**done[s["id"]], "retrieval": done[s["id"]].get("retrieval", "script")} for s in sources]
     with open(snap["manifest"], "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS, lineterminator="\n")
         w.writeheader()

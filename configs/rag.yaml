@@ -18,10 +18,11 @@ sources:
      url: "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=2000",
      license: "NVD Terms of Use (this product uses the NVD API but is not endorsed or certified by the NVD)"}
 
-  - {id: cisa-ddos, type: pdf, publisher: "CISA, FBI, MS-ISAC", title: "Understanding and Responding to Distributed Denial-of-Service Attacks",
+  # manual: cisa.gov betikten gelen istekleri reddediyor (HTTP 403); belge tarayıcıdan elle indirilir, aynı denetimden geçer.
+  - {id: cisa-ddos, type: pdf, manual: true, publisher: "CISA, FBI, MS-ISAC", title: "Understanding and Responding to Distributed Denial-of-Service Attacks",
      version: "2024-03-21", published: 2024-03-21, license: "US Government work",
      url: "https://www.cisa.gov/sites/default/files/2024-03/understanding-and-responding-to-distributed-denial-of-service-attacks_508c.pdf"}
-  - {id: cisa-mirai, type: html, publisher: CISA, title: "TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets",
+  - {id: cisa-mirai, type: html, manual: true, publisher: CISA, title: "TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets",
      version: "2017-10-17 (archived)", published: 2016-10-14, license: "US Government work", container_class: csaf-imported,
      url: "https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets"}
   - {id: nist-800-61r3, type: pdf, publisher: NIST, title: "SP 800-61r3: Incident Response Recommendations and Considerations",
