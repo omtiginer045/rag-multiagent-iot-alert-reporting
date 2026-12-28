@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Consolidated incident report",
+  "description": "Common output of all agent architectures (protocol Section 13).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_id",
+    "executive_summary",
+    "alert_analyses",
+    "risk_priorities",
+    "incident_correlation",
+    "limitations",
+    "references"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string"
+    },
+    "executive_summary": {
+      "type": "string"
+    },
+    "alert_analyses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alert_id",
+          "detector_prediction",
+          "observed_evidence",
+          "interpretation",
+          "uncertainty",
+          "risk_assessment",
+          "recommended_actions",
+          "cve_candidates",
+          "citations"
+        ],
+        "properties": {
+          "alert_id": {
+            "type": "string"
+          },
+          "detector_prediction": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "predicted_class",
+              "probability"
+            ],
+            "properties": {
+              "predicted_class": {
+                "type": "string",
+                "enum": [
+                  "Benign",
+                  "DDoS",
+                  "DoS",
+                  "Mirai",
+                  "Recon",
+                  "Spoofing",
+                  "Web-Based",
+                  "Brute Force"
+                ]
+              },
+              "probability": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "observed_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_id",
+                "observation"
+              ],
+              "properties": {
+                "evidence_id": {
+                  "type": "string"
+                },
+                "observation": {
+                  "type": "string"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "interpretation": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statement",
+                "evidence_ids",
+                "source_ids"
+              ],
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "evidence_id from the alert, e.g. P0001-E05"
+                  }
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "source_id from the supplied sources; empty if none"
+                  }
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "risk_assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "rationale",
+              "evidence_ids",
+              "source_ids"
+            ],
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "undetermined"
+                ]
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "evidence_id from the alert, e.g. P0001-E05"
+                }
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "source_id from the supplied sources; empty if none"
+                }
+              }
+            }
+          },
+          "recommended_actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "condition",
+                "source_ids"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "condition": {
+                  "type": "string",
+                  "description": "when the action applies or what must be verified first"
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "source_id from the supplied sources; empty if none"
+                  }
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "cve_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cve_id",
+                "source_id",
+                "applicability"
+              ],
+              "properties": {
+                "cve_id": {
+                  "type": "string"
+                },
+                "source_id": {
+                  "type": "string"
+                },
+                "applicability": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "every evidence_id and source_id used for this alert"
+            }
+          }
+        }
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "risk_priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rank",
+          "alert_id",
+          "reason"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "alert_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "incident_correlation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "explanation",
+        "evidence_ids"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "not_supported",
+            "unknown"
+          ]
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "evidence_id from the alert, e.g. P0001-E05"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "title"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

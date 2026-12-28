@@ -10,8 +10,11 @@
 
 ## 2. Kişisel veri, IP ve cihaz kimlikleri
 - Veri denetiminde kişisel/IP/cihaz kimliği içeren sütun olup olmadığı: `[TODO: Aşama 03 audit sonucuna göre]`
-- Dış API'ye (Gemini) gönderilecek alert'ler: yalnızca izinli ve anonimleştirilmiş alanlar. Anonimleştirme kuralı: `[TODO: Aşama 12]`
-- Ücretsiz katmanda gönderilen verinin ürün iyileştirmede kullanılabileceği riski ve alınan önlem: `[TODO]`
+- Dış API'ye (Gemini) gönderilecek alert'ler: yalnızca izinli ve anonimleştirilmiş alanlar. Kural: alert'e yalnız 39 trafik özelliği, IDS tahmini ve olasılıklar yazılır;
+  IP, cihaz, zaman, satır numarası ve gerçek sınıf yazılmaz (`configs/protocol.yaml`, `results/10_alerts/alert_schema.json`).
+- Ücretsiz katmanda gönderilen verinin ürün iyileştirmede kullanılabileceği riski: Google koşullarına göre ücretsiz katman
+  içeriği ürün geliştirmede kullanılabilir ve insan tarafından incelenebilir. Önlem: kişisel ya da gizli bilgi gönderilmez; danışman kullanımı
+  onayladı (2026-12-26, öğrenci aktarımı).
 
 ## 3. Etik kurul
 - Etik kurul gerekliliğini danışman/kurum belirler; otomatik muafiyet varsayılmaz.
@@ -20,7 +23,7 @@
 
 ## 4. Yapay zekâ kullanımı
 - Ayrıntılar: [`docs/AI_USAGE.md`](AI_USAGE.md). Deneylerin tamamı öğrenci tarafından çalıştırılmıştır.
-- Deney katmanında kullanılan LLM (model ID, sürüm, SDK): `[TODO: Aşama 12]`
+- Deney katmanında kullanılan LLM (model ID, sürüm, SDK): `gemini-3.8-flash`, `google-genai` 3.12.0.
 
 ## 5. Araştırma bütünlüğü taahhütleri
 - Kaynak uydurma, sonuç seçme, test verisiyle tuning ve başarısız deney gizleme yasaktır.

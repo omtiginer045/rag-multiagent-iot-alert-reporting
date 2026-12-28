@@ -157,7 +157,9 @@ Test bir kez ölçüldü (run `ids_test_20261226T190721Z`, `results/09_ids/evalu
 - Aşama 05: sınıf dengesizliği (v2'de Web-Based %0,64; Brute Force %0,34), split sonrası yeniden örnekleme yasağı — bkz. L13
 - Aşama 11: 2023 trafiği ile Aralık 2026 tarihli CVE bilgisi arasındaki zaman farkı; raporlar geriye dönük güncel öneri senaryosudur
   (`results/11_rag/stage_report.md`)
-- Aşama 12: ücretsiz API kota/model erişim değişkenliği; API seed desteği yoksa determinism iddiası yok — `[TODO]`
+- Aşama 12: Ücretsiz API'nin kotası ve model erişimi değişebilir. Temperature ayarlanamıyor ve seed gönderilmiyor; üç tekrar bağımsız
+  çağrıdır, determinism iddiası yoktur. Mimariler farklı sayıda çağrı ve token kullanır; bu fark karıştırıcı etkendir
+  (`results/12_agents/stage_report.md`)
 - Aşama 14: değerlendiriciler danışman ve öğrencidir; ikisi de projenin içindedir ve öğrenci ajan koşularını kendisi çalıştırır.
   Mimari adı gizlense de körlük tam olmayabilir — `[TODO: kör puanlama koşulları]`. İkisi de alert seçim kuralını bilir; Benign
   tahminlerinin etiketle uyuşmadığını gold dosyasını açmadan çıkarabilirler (`results/10_alerts/stage_report.md`).

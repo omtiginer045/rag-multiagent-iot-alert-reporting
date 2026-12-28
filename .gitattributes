@@ -1,3 +1,4 @@
 # Alert dosyalarinin SHA-256 degeri manifestte tutulur; Windows satir sonu donusumu hash degerini bozmasin.
 results/10_alerts/*.json -text
 results/11_rag/pilot/* -text
+results/13_runs/** -text

@@ -240,6 +240,20 @@ Ham belgeler (`knowledge/raw/`) ve indeksler (`knowledge/index_*/`) Git dışın
 `results/11_rag/` içindedir. This product uses the NVD API but is not endorsed or certified by the NVD. © 2026 The MITRE Corporation.
 This work is reproduced and distributed with the permission of The MITRE Corporation.
 
+## Aşama 12 — Ajan mimarileri
+
+`src/agents.py` M0–M5'i, `src/report.py` ortak rapor denetimini, `src/run_agents.py` koşuları içerir. Ayarlar `configs/agents.yaml`, görev
+metinleri `prompts/` altındadır. API anahtarı `.env` dosyasında tutulur (örnek: `.env.example`) ve Git'e girmez.
+
+```powershell
+# 1) Plan: sıra, dosya hash'leri ve RAG araması (API çağrısı yok; önce commit gerekir)
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v1 --plan
+# 2) LLM'siz deneme
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v1 --only M0
+# 3) Kalan mimariler (yarıda kalırsa aynı komut)
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v1
+```
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

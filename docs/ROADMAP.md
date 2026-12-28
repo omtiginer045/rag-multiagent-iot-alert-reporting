@@ -24,7 +24,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | **Tamamlandı** · final batch kilitli | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
-| 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
+| 12 | Karşılaştırılacak ajan mimarileri | **Devam ediyor** · kod ve prompt'lar yazıldı; pilot koşusu bekleniyor | G4 |
 | 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
 | 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
 | 15 | Figürler, etik ve nihai teslim | Bekliyor | **G5** |
@@ -198,13 +198,15 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `knowledge/source_manifest.csv` (URL, ID, tarih, SHA-256, lisans), `knowledge/index_<boyut>/` (`chunks.jsonl`, `index.faiss`; Git dışında), `configs/rag.yaml`, `results/11_rag/` (`snapshot_manifest.json`, `index_manifest.json`, `index_report.md`, `excluded_chunks.csv`, `retrieval_rule.md`, `pilot/`, `stage_report.md`)
 
-## 12 — Karşılaştırılacak ajan mimarileri · Bekliyor
+## 12 — Karşılaştırılacak ajan mimarileri · **Devam ediyor**
+
+> Tasarım ve hata kuralları: `results/12_agents/stage_report.md`. Raporlar Türkçe yazılır (öğrenci kararı, 2026-12-28).
 
 - ☐ Altı konfigürasyon aynı giriş ve final schema ile çalışıyor.
 - ☐ Model ve prompt sürümleri donduruldu. Gemini model ID, SDK, kota, anonimleştirme ve çağrı logları doğrulandı.
 - ☐ Gerçek ağda otomatik aksiyon yok.
 
-**Üretilecek dosyalar:** `src/agents/` (M0–M5), `configs/agents.yaml`, `prompts/*.md`, `configs/report_schema.json`, `results/12_agents/stage_report.md`
+**Üretilecek dosyalar:** `src/agents.py` (M0–M5), `src/report.py`, `src/run_agents.py`, `configs/agents.yaml`, `configs/m0_templates.yaml`, `prompts/*.md`, `configs/report_schema.json`, `configs/supervisor_schema.json`, `results/12_agents/stage_report.md`
 
 ## 13 — Agent deney yürütümü ve değerlendirme · Bekliyor
 
