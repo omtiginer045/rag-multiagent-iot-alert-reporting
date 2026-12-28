@@ -144,10 +144,8 @@ def used_today(cfg):
 
 # ----------------------------------------------------------------------------- koşu
 def price(cfg, day):
-    periods = [p for p in cfg["price_usd_per_million"]["periods"] if p["from"] <= day]
-    if not periods:
-        sys.exit("[DUR] Bu tarih için fiyat yok (configs/agents.yaml).")
-    return max(periods, key=lambda p: p["from"])
+    """O gün (UTC) geçerli tarife. "from" yazmayan satır, sonraki tarifeye kadar geçerlidir."""
+    return max((p for p in cfg["price_usd_per_million"]["periods"] if p.get("from", "") <= day), key=lambda p: p.get("from", ""))
 
 
 def execute(run, pos, out, cfg, rag, m0, batch, batch_text, retrieval, chunks, schemas, llm):

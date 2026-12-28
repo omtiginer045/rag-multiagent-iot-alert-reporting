@@ -186,7 +186,7 @@ def run_llm(cfg, arch, llm, batch_text, sources, schemas, log, save):
 
 def run_m0(tpl, rag_cfg, batch, limits):
     """Kural tabanlı rapor: sabit metinler ve alert'teki sayılar. Aynı girdi her zaman aynı raporu verir."""
-    fmt = lambda v: f"{v:.4g}" if isinstance(v, float) else str(v)
+    fmt = lambda v: (f"{v:.0f}" if abs(v) >= 1000 else f"{v:.4g}") if isinstance(v, float) else str(v)
     rt, order = rag_cfg["retrieval"], {"high": 0, "medium": 1, "low": 2}
     analyses = []
     for a in batch["alerts"]:

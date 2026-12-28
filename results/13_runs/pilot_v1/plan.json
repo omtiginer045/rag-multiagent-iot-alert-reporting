@@ -1,0 +1,71 @@
+{
+  "plan_id": "agents_pilot_v1_20261228T234141Z",
+  "created_at_utc": "2026-12-28T23:41:41+00:00",
+  "kind": "pilot",
+  "name": "pilot_v1",
+  "git_commit": "4b250f1ddf24f50bad4b7df27d398c3ed2315305",
+  "alerts": {
+    "path": "results/10_alerts/pilot_alerts_batch.json",
+    "sha256": "672a4a417be9daaf8cfa55b95702e60930cc096f146af5c666885f244bdfb2ff"
+  },
+  "retrieval_sha256": "43d33cc16fb6b819ab953e7237704d6479de39d6dd25478501b339ce2cfc5377",
+  "order_seed": 2026,
+  "runs": [
+    {
+      "run_id": "pilot_v1_M4_r1",
+      "architecture": "M4",
+      "repeat": 1
+    },
+    {
+      "run_id": "pilot_v1_M1_r1",
+      "architecture": "M1",
+      "repeat": 1
+    },
+    {
+      "run_id": "pilot_v1_M3_r1",
+      "architecture": "M3",
+      "repeat": 1
+    },
+    {
+      "run_id": "pilot_v1_M5_r1",
+      "architecture": "M5",
+      "repeat": 1
+    },
+    {
+      "run_id": "pilot_v1_M2_r1",
+      "architecture": "M2",
+      "repeat": 1
+    },
+    {
+      "run_id": "pilot_v1_M0_r1",
+      "architecture": "M0",
+      "repeat": 1
+    }
+  ],
+  "frozen": {
+    "configs/agents.yaml": "3e75e63e9461efd41c1fd09d9f85a6a716dd0ae19d8c708325956292c1ba2325",
+    "configs/protocol.yaml": "42e699d7ac6e93438570f1a2581fc2914960006c19b27b7ada32b2e2524dae71",
+    "configs/rag.yaml": "0eca70ec37a71836e744cb8a3a3e55d3333193e9c1f7437edf0373b6828a7070",
+    "configs/m0_templates.yaml": "7d756066a552d3f17fba10fa2bfd772d3c9967417032d202506ef312b20a51cc",
+    "configs/report_schema.json": "255807fc79c29a0b1654d439c3d45cbcbae9bb6345d8479b889a977c99a9174d",
+    "configs/supervisor_schema.json": "2deb496a92b01e509d8384933bb0a21ff8c07fad03390dda41103ecef238e29b",
+    "prompts/common.md": "911e9076c5a9b996b73982d0a870dee503ca70a57b680e43b0d3a2f61d08face",
+    "prompts/revision.md": "3d0f505147188e2619c26967e7ddfa09a4056c72c13ff78acb3b3765b9f34263",
+    "prompts/task_analysis.md": "9253cbffba9241712f203d0d331800239d64225c285cf09ea83a1c3dd1056c99",
+    "prompts/task_remediation.md": "adbd0cf4dcf0120b5c39386a85c5e6d69194e1fbe090a8d8c19d2cda5253c16e",
+    "prompts/task_report.md": "6772bd0f100b1b314c96978d0e6ae66c40d2784fd9d09f96fd3d692576dcc81b",
+    "prompts/task_supervision.md": "d1a4772dcd0c87d79e82e6554a74e6325c4a9e16e9103eef8d6e77066756ff54",
+    "src/agents.py": "16334ca2471019c10de771bc028062347d0cea11ea9eb3ed25d3b5d684b43f65",
+    "src/report.py": "a8474acaa9cfae11228918f66ba0d58bb2d0fd9a4e7e05a848bb7ab0441b8873",
+    "src/retrieval.py": "25e5d763345794ae40dc3d54631405262477ad7eb699eebd4821601622cae119",
+    "src/run_agents.py": "3349a38177e0c981e3fc7fc419bc0fe37252c5036c0a73be9b1c0eb5a5ef2eb2"
+  },
+  "model": "gemini-3.8-flash",
+  "g4_approval": null,
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  }
+}

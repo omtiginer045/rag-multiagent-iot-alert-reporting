@@ -1,6 +1,6 @@
 # Aşama 12 — Karşılaştırılacak ajan mimarileri: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. Kod henüz çalıştırılmadı; `—` alanları öğrencinin koşularından sonra doldurulur.
+> **TASLAK.** AI yardımıyla yazıldı. LLM koşuları henüz yapılmadı; `—` alanları öğrencinin koşularından sonra doldurulur.
 
 ## Mimariler
 
@@ -68,9 +68,14 @@ Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez. 
 
 | Adım | Sonuç |
 |---|---|
-| Pilot planı (`--plan`) | — |
-| M0 denemesi | — |
-| M1–M5 pilot koşuları | — |
+| `pilot_v1` planı | Yazıldı: `agents_pilot_v1_20261228T234141Z`, commit `4b250f1`. Arama sonuçları Aşama 11 pilotuyla aynı |
+| `pilot_v1` M0 denemesi | Yarıda kaldı: rapor yazıldı, maliyet hesabında betik durdu. API çağrısı yapılmadı |
+| `pilot_v2` planı ve M0 | — |
+| `pilot_v2` M1–M5 | — |
+
+**`pilot_v1` neden durdu?** Fiyat tablosu 29 Aralık'ta başlıyordu, betik ise UTC tarihini kullandı ve orada gün henüz 28 Aralık'tı.
+Tablodaki başlangıç tarihi kaldırıldı. Aynı düzeltmede M0 raporundaki büyük sayıların yazımı da okunur yapıldı (`2.135e+04` → `21350` gibi).
+Kod ve ayar değiştiği için yeni plan `pilot_v2` adıyla yapılır; `pilot_v1` klasörü silinmez.
 
 ## Danışmana sorulacaklar
 

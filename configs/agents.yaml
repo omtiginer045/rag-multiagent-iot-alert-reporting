@@ -24,7 +24,7 @@ calls:
 price_usd_per_million:                  # ücretli katman tarifesi; gerçek ücret 0 (ücretsiz katman), rapora tahmini maliyet yazılır
   source: "https://aistudio.google.com/docs/pricing (2026-12-29'da okundu)"
   periods:                              # çıktı fiyatı düşünme token'larını kapsar
-    - {from: "2026-12-29", input: 0.75, output: 3.75}
+    - {input: 0.75, output: 3.75}       # 2026-12-31 dahil (UTC)
     - {from: "2027-01-01", input: 1.50, output: 7.50}
 
 report:
