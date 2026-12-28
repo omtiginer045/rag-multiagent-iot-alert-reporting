@@ -31,6 +31,10 @@ data/reduced*/
 results/*_v2_sample/
 artifacts/*_v2_sample/
 
+# RAG: ham kaynaklar ve indeksler (Aşama 11); SHA-256'ları manifestlerde
+knowledge/raw/
+knowledge/index_*/
+
 # Büyük çıktılar
 artifacts/checkpoints/
 *.h5

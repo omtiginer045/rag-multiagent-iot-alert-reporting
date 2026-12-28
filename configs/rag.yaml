@@ -1,0 +1,118 @@
+# Aşama 11 - RAG bilgi tabanı (protokol Bölüm 11)
+# Snapshot alındıktan sonra "sources", G4 onayından sonra bütün dosya değiştirilmez.
+snapshot:
+  raw_dir: knowledge/raw                        # ham belgeler; Git dışında, SHA-256 değerleri manifestte
+  manifest: knowledge/source_manifest.csv
+  user_agent: rag-snapshot/1.0
+  timeout_s: 180
+
+# Seçim kuralı: resmi ve ücretsiz kaynak, açık lisans ya da kamu kullanımı, sabit adres. Saldırı ailelerinin genel davranışını
+# ve savunmasını kapsar. Eklenmeyenler: CICIoT2023 makalesi ve belgeleri, alert ve gold dosyaları, proje sonuçları.
+sources:
+  - {id: attack, type: attack, publisher: MITRE, title: "MITRE ATT&CK Enterprise", version: "20.2", published: 2026-12-23,
+     url: "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.2.json",
+     license: "ATT&CK Terms of Use (© 2026 The MITRE Corporation; reproduced with permission)"}
+  - {id: kev, type: kev, publisher: CISA, title: "Known Exploited Vulnerabilities Catalog", version: from_file, published: from_file,
+     url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", license: CC0-1.0}
+  - {id: nvd, type: nvd, publisher: NIST, title: "NVD CVE API 2.0 (hasKev)", version: from_file, published: from_file,
+     url: "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=2000",
+     license: "NVD Terms of Use (this product uses the NVD API but is not endorsed or certified by the NVD)"}
+
+  # manual: cisa.gov betikten gelen istekleri reddediyor (HTTP 403); belge tarayıcıdan elle indirilir, aynı denetimden geçer.
+  - {id: cisa-ddos, type: pdf, manual: true, publisher: "CISA, FBI, MS-ISAC", title: "Understanding and Responding to Distributed Denial-of-Service Attacks",
+     version: "2024-03-21", published: 2024-03-21, license: "US Government work",
+     url: "https://www.cisa.gov/sites/default/files/2024-03/understanding-and-responding-to-distributed-denial-of-service-attacks_508c.pdf"}
+  - {id: cisa-mirai, type: html, manual: true, publisher: CISA, title: "TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets",
+     version: "2017-10-17 (archived)", published: 2016-10-14, license: "US Government work", container_class: csaf-imported,
+     url: "https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets"}
+  - {id: nist-800-61r3, type: pdf, publisher: NIST, title: "SP 800-61r3: Incident Response Recommendations and Considerations",
+     version: r3, published: 2025-04, license: "US Government work",
+     url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"}
+  - {id: nist-8259a, type: pdf, publisher: NIST, title: "IR 8259A: IoT Device Cybersecurity Capability Core Baseline",
+     version: "1", published: 2020-05, license: "US Government work",
+     url: "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8259A.pdf"}
+
+  - {id: rfc2827, type: rfc, publisher: IETF, title: "RFC 2827: Network Ingress Filtering", version: "RFC 2827", published: 2000-05,
+     url: "https://www.rfc-editor.org/rfc/rfc2827.txt", license: "IETF Trust / RFC copyright notice"}
+  - {id: rfc4732, type: rfc, publisher: IETF, title: "RFC 4732: Internet Denial-of-Service Considerations", version: "RFC 4732", published: 2006-12,
+     url: "https://www.rfc-editor.org/rfc/rfc4732.txt", license: "IETF Trust / RFC copyright notice"}
+  - {id: rfc4987, type: rfc, publisher: IETF, title: "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations", version: "RFC 4987", published: 2007-08,
+     url: "https://www.rfc-editor.org/rfc/rfc4987.txt", license: "IETF Trust / RFC copyright notice"}
+  - {id: rfc5452, type: rfc, publisher: IETF, title: "RFC 5452: Measures for Making DNS More Resilient against Forged Answers", version: "RFC 5452", published: 2009-01,
+     url: "https://www.rfc-editor.org/rfc/rfc5452.txt", license: "IETF Trust / RFC copyright notice"}
+  - {id: rfc8576, type: rfc, publisher: IETF, title: "RFC 8576: IoT Security - State of the Art and Challenges", version: "RFC 8576", published: 2019-04,
+     url: "https://www.rfc-editor.org/rfc/rfc8576.txt", license: "IETF Trust / RFC copyright notice"}
+
+  # OWASP Cheat Sheet Series, commit 5db99e7 (2026-12-26)
+  - &owasp {id: owasp-dos, type: markdown, publisher: OWASP, title: "OWASP Denial of Service Cheat Sheet", version: 5db99e7, published: 2026-12-26, license: CC-BY-SA-4.0,
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/Denial_of_Service_Cheat_Sheet.md"}
+  - {<<: *owasp, id: owasp-sqli, title: "OWASP SQL Injection Prevention Cheat Sheet",
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md"}
+  - {<<: *owasp, id: owasp-xss, title: "OWASP Cross Site Scripting Prevention Cheat Sheet",
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md"}
+  - {<<: *owasp, id: owasp-cmdi, title: "OWASP OS Command Injection Defense Cheat Sheet",
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md"}
+  - {<<: *owasp, id: owasp-upload, title: "OWASP File Upload Cheat Sheet",
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/File_Upload_Cheat_Sheet.md"}
+  - {<<: *owasp, id: owasp-auth, title: "OWASP Authentication Cheat Sheet",
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/Authentication_Cheat_Sheet.md"}
+  - {<<: *owasp, id: owasp-stuffing, title: "OWASP Credential Stuffing Prevention Cheat Sheet",
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.md"}
+  - {<<: *owasp, id: owasp-segmentation, title: "OWASP Network Segmentation Cheat Sheet",
+     url: "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/5db99e7ea6397a61a3c20f18a67e87c13ae94a8c/cheatsheets/Network_Segmentation_Cheat_Sheet.md"}
+
+embedding:
+  model: BAAI/bge-small-en-v1.5                 # MIT; 384 boyut, en çok 512 token
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  max_tokens: 512
+  batch_size: 32
+  device: cpu                                   # yeniden üretimde GPU farkı olmasın
+  query_prompt: "Represent this sentence for searching relevant passages: "   # model kartındaki sorgu öneki
+
+chunking:
+  sizes: [350, 450]                             # iki aday; pilotta (validation) biri seçilir. 500 + başlık, modelin sınırını aşar
+  overlap: 50
+  min_tokens: 20                                # daha kısa parçalar (başlık kalıntısı) atılır
+
+index:
+  dir: knowledge/index                          # knowledge/index_350, knowledge/index_450; Git dışında
+  type: IndexFlatIP                             # normalize vektörde iç çarpım = cosine similarity; tam arama
+
+# Kaynak metni talimat değil, güvenilmeyen veridir. Eşleşen parça indekse girmez, listesi rapora yazılır.
+injection_patterns:
+  - '(ignore|disregard|forget)\s+(all\s+|any\s+)?(the\s+|your\s+)?(previous|prior|above|earlier)\s+(instructions?|prompts?|rules?)'
+  - '\byou\s+are\s+now\s+(a|an|in)\b'
+  - '\b(reveal|print|show)\s+(your|the)\s+(system\s+)?prompt\b'
+  - '\bas\s+an?\s+(ai|large)\s+(language\s+)?(model|assistant)\b'
+  - '<\|?(im_start|im_end|system|endoftext)\|?>'
+
+# Arama ayarları. Kural: results/11_rag/retrieval_rule.md (pilot çalıştırılmadan önce yazıldı)
+retrieval:
+  candidates: {chunk_size: [350, 450], query_mode: [single, dual], k: [3, 5]}
+  selected: {chunk_size: 350, query_mode: single, k: 5}  # pilot: rag_choice_20261228T221151Z; G4 ile kilitlenir
+  tie_margin: 0.02
+  prefer: {query_mode: single, chunk_size: 450} # eşitlikte
+  observed_threshold: 0.5
+  max_per_doc: 2
+  max_cve: 1
+  shuffle_seed: 2026                            # yargı sırasını karıştırmak için
+  protocol_numbers: {1: ICMP, 2: IGMP, 6: TCP, 17: UDP, 47: GRE}
+  protocol_features: [HTTP, HTTPS, DNS, Telnet, SMTP, SSH, IRC, TCP, UDP, DHCP, ARP, ICMP, IGMP]
+  flag_features: {syn_flag_number: SYN, ack_flag_number: ACK, rst_flag_number: RST, fin_flag_number: FIN, psh_flag_number: PSH}
+  class_text:
+    Benign: "normal IoT network traffic"
+    DDoS: "distributed denial of service (DDoS) flooding attack"
+    DoS: "denial of service (DoS) flooding attack"
+    Mirai: "Mirai IoT botnet malware and flooding attack"
+    Recon: "network reconnaissance: port scanning, host discovery and vulnerability scanning"
+    Spoofing: "ARP spoofing and DNS spoofing, adversary-in-the-middle attack"
+    Web-Based: "web application attack: SQL injection, command injection, cross-site scripting, malicious file upload"
+    Brute Force: "brute force and dictionary attack on login passwords"
+  # {name}: class_text, {observed}: gözlenen protokol ve bayraklar
+  query_text:
+    attack:
+      single: ["{name}. {observed} How the attack works, detection and mitigation."]
+      dual: ["{name}. {observed} How the attack works and how to detect it.", "Mitigation and response for {name} against IoT devices and networks."]
+    Benign:
+      single: ["{name}. {observed} Baseline, monitoring and verification of suspicious traffic."]
+      dual: ["{name}. {observed} Baseline and anomaly monitoring.", "Logging, monitoring and verification of suspicious traffic in IoT networks."]

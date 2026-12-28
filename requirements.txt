@@ -18,5 +18,10 @@ jsonschema==4.26.0
 #   python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cu132
 # (TensorFlow kullanılmıyor: Windows'ta native GPU desteği yok.)
 
-# Aşama 11-12 (o aşamada sabitlenecek):
-# faiss-cpu  google-genai
+# --- Aşama 11: RAG ---
+faiss-cpu==1.16.1
+sentence-transformers==6.3.0
+pypdf==7.4.2
+
+# Aşama 12 (o aşamada sabitlenecek):
+# google-genai

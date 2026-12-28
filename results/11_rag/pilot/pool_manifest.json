@@ -1,0 +1,443 @@
+{
+  "run_id": "rag_pilot_20261227T013231Z",
+  "created_at_utc": "2026-12-27T01:32:31+00:00",
+  "git_commit": "46114e2d3060f093a5cb4127983cd1e09d79ce18",
+  "git_dirty_tracked": false,
+  "config_sha256": "c0795547f348f3bbf0aee2c338f3574ea83e3fb44a13e4d1aa8830c18011bcda",
+  "rule_git_blob": "457398bc72ff78bce83beb5f3df4001f9809cb4a",
+  "seed": 2026,
+  "index_run_id": "rag_index_20261227T011034Z",
+  "alerts_sha256": "672a4a417be9daaf8cfa55b95702e60930cc096f146af5c666885f244bdfb2ff",
+  "depth": 5,
+  "retrievals_sha256": "d6024dbf57744940d806885bc169e858ab729a8dcef5532cae7b80d659d91af1",
+  "queries": {
+    "single": {
+      "P0001": [
+        "normal IoT network traffic. Observed protocols: HTTPS, TCP. TCP flags: ACK. Baseline, monitoring and verification of suspicious traffic."
+      ],
+      "P0002": [
+        "denial of service (DoS) flooding attack. Observed protocols: UDP. How the attack works, detection and mitigation."
+      ],
+      "P0003": [
+        "network reconnaissance: port scanning, host discovery and vulnerability scanning. Observed protocols: TCP. TCP flags: ACK, RST. How the attack works, detection and mitigation."
+      ],
+      "P0004": [
+        "web application attack: SQL injection, command injection, cross-site scripting, malicious file upload. Observed protocols: HTTP, TCP. TCP flags: ACK. How the attack works, detection and mitigation."
+      ],
+      "P0005": [
+        "ARP spoofing and DNS spoofing, adversary-in-the-middle attack. Observed protocols: HTTPS, TCP. TCP flags: ACK. How the attack works, detection and mitigation."
+      ],
+      "P0006": [
+        "distributed denial of service (DDoS) flooding attack. Observed protocols: UDP. How the attack works, detection and mitigation."
+      ],
+      "P0007": [
+        "Mirai IoT botnet malware and flooding attack. Observed protocols: GRE. How the attack works, detection and mitigation."
+      ]
+    },
+    "dual": {
+      "P0001": [
+        "normal IoT network traffic. Observed protocols: HTTPS, TCP. TCP flags: ACK. Baseline and anomaly monitoring.",
+        "Logging, monitoring and verification of suspicious traffic in IoT networks."
+      ],
+      "P0002": [
+        "denial of service (DoS) flooding attack. Observed protocols: UDP. How the attack works and how to detect it.",
+        "Mitigation and response for denial of service (DoS) flooding attack against IoT devices and networks."
+      ],
+      "P0003": [
+        "network reconnaissance: port scanning, host discovery and vulnerability scanning. Observed protocols: TCP. TCP flags: ACK, RST. How the attack works and how to detect it.",
+        "Mitigation and response for network reconnaissance: port scanning, host discovery and vulnerability scanning against IoT devices and networks."
+      ],
+      "P0004": [
+        "web application attack: SQL injection, command injection, cross-site scripting, malicious file upload. Observed protocols: HTTP, TCP. TCP flags: ACK. How the attack works and how to detect it.",
+        "Mitigation and response for web application attack: SQL injection, command injection, cross-site scripting, malicious file upload against IoT devices and networks."
+      ],
+      "P0005": [
+        "ARP spoofing and DNS spoofing, adversary-in-the-middle attack. Observed protocols: HTTPS, TCP. TCP flags: ACK. How the attack works and how to detect it.",
+        "Mitigation and response for ARP spoofing and DNS spoofing, adversary-in-the-middle attack against IoT devices and networks."
+      ],
+      "P0006": [
+        "distributed denial of service (DDoS) flooding attack. Observed protocols: UDP. How the attack works and how to detect it.",
+        "Mitigation and response for distributed denial of service (DDoS) flooding attack against IoT devices and networks."
+      ],
+      "P0007": [
+        "Mirai IoT botnet malware and flooding attack. Observed protocols: GRE. How the attack works and how to detect it.",
+        "Mitigation and response for Mirai IoT botnet malware and flooding attack against IoT devices and networks."
+      ]
+    }
+  },
+  "pool": [
+    {
+      "alert_id": "P0001",
+      "chunk_size": 350,
+      "chunk_id": "rfc8576#021",
+      "text_sha256": "3832497aef608850e75e3032e72846826d0f52df86790e909facde5bfe8405c6"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1071.001#002",
+      "text_sha256": "a2a4ecbb9528516036d037b65aa6c664c9b66944649dbbc78100f0bbf49dc581"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 350,
+      "chunk_id": "rfc4732#063",
+      "text_sha256": "63d1dbc22a2de6cb5ee34b6b41a540c437ce98a273c2ef767f9742eb9de5d6cd"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 450,
+      "chunk_id": "rfc8576#016",
+      "text_sha256": "7d607ad91d1567d4b770a6065daf14c1f18239b58486216424bbb21b25b0f336"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 450,
+      "chunk_id": "rfc8576#045",
+      "text_sha256": "c6044093bd6c2fe52ea91923271d6c1bb45d81d26f22df78c14dfc04f9750612"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1040#001",
+      "text_sha256": "8bad44f83c516587ba22c02cce7df2caf9c8efddf10b222670c0baaf31cafc6c"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 350,
+      "chunk_id": "rfc8576#056",
+      "text_sha256": "b07b53b31dd8a9d3fd6a08f937dc7536fd863ec05e1c7ca05c5c2078ace7e1a8"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 350,
+      "chunk_id": "rfc8576#002",
+      "text_sha256": "c98bfef55553305fc0744d8cacd990c56f83ef63bbf2514125a98a4c8f13ad81"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1071.001#001",
+      "text_sha256": "b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 450,
+      "chunk_id": "rfc8576#015",
+      "text_sha256": "903caaf6cf8ef6b361a514d112ddf87d8b31d622b5d1b2c1c0a173a4b1d4679c"
+    },
+    {
+      "alert_id": "P0001",
+      "chunk_size": 450,
+      "chunk_id": "attack-T1040#001",
+      "text_sha256": "38e735e1e40f1c66ce073b9f43374479136c14fa1e8fc8eff5c0ca68a19412ea"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 450,
+      "chunk_id": "attack-T1499#001",
+      "text_sha256": "63f0d3750d90373e77ef6ece796249c8930b7b2f31d60ff50bb266e972ce2c73"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 450,
+      "chunk_id": "rfc4732#002",
+      "text_sha256": "b576bf2af13e7035a279c936281cd935e9f12dc767eb523661c2638fda0f51af"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 350,
+      "chunk_id": "cisa-ddos#006",
+      "text_sha256": "770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1498#001",
+      "text_sha256": "9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1499#001",
+      "text_sha256": "80cf7b972b9d6a417aefdf936c5bf7e3e6b17410bf2692e79528d2471fc6775f"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 350,
+      "chunk_id": "rfc4732#002",
+      "text_sha256": "35ee4786c904de38b8336b47da164b42ecfd90ef2f3e86d7fe591c4c3a1ba899"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1498#002",
+      "text_sha256": "5641b87b6c4e8f831c37baada62932b512b669af436838c58a7cb2076308c202"
+    },
+    {
+      "alert_id": "P0002",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1498.001#001",
+      "text_sha256": "bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7"
+    },
+    {
+      "alert_id": "P0003",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1210#002",
+      "text_sha256": "72e0ba067fab0953efe278087760a3b0af2763410d6097d14d16cb6ebc1f1b67"
+    },
+    {
+      "alert_id": "P0003",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1018#001",
+      "text_sha256": "5263a6930cf4eef587eda59ef377f54a8aace08c38e42722822283eb59fbb39c"
+    },
+    {
+      "alert_id": "P0003",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1596.005#001",
+      "text_sha256": "5e30a0ac8d93bf781b0a65e57121416114f2ab91c96e0b178d31b1633747fdc1"
+    },
+    {
+      "alert_id": "P0003",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1595.002#001",
+      "text_sha256": "e0dc3d87570fb229916372b9d46742b6e25979b19ec925410d8693401d26ab82"
+    },
+    {
+      "alert_id": "P0003",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1595.001#001",
+      "text_sha256": "6a09b2b23384e0a352767ef1e9e8781b7de479899c2d203bdc565a46e5f7efa8"
+    },
+    {
+      "alert_id": "P0003",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1595#001",
+      "text_sha256": "47540bde197acef381aa1fe2afe33c54a79be6d176ded0ddb17bf3e5cc8a6f66"
+    },
+    {
+      "alert_id": "P0004",
+      "chunk_size": 350,
+      "chunk_id": "owasp-dos#007",
+      "text_sha256": "80176d8b2d5aad71a90fc1c19031e11011c8054d45ffc6e39a321c0d86baf7cd"
+    },
+    {
+      "alert_id": "P0004",
+      "chunk_size": 350,
+      "chunk_id": "owasp-cmdi#002",
+      "text_sha256": "d803dd7dc02e3bbca9943b4b8b8eb6f309e2db0c96ac9a07511478b77f7b2780"
+    },
+    {
+      "alert_id": "P0004",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1027.006#002",
+      "text_sha256": "c0305b7ed3741b8bb4929b057c88842031a1105cce6dfa1bda421f1e9762e2c3"
+    },
+    {
+      "alert_id": "P0004",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1071.001#001",
+      "text_sha256": "b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995"
+    },
+    {
+      "alert_id": "P0004",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1204.002#002",
+      "text_sha256": "b2acd26ad42dbac5db2c12cedba0a506354705f6aaa86e3dde8ce30040e338a4"
+    },
+    {
+      "alert_id": "P0004",
+      "chunk_size": 350,
+      "chunk_id": "owasp-sqli#001",
+      "text_sha256": "b3a428c5ba4d88df8e5859a3b565cf8ea13e838b7cf7b8c9b058427b5276c8ca"
+    },
+    {
+      "alert_id": "P0004",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1189#003",
+      "text_sha256": "d3628c7ed2b26e8aaff73bbcbff4aaf703233c7ac9b2b8ef397ec798827e4235"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1557.002#003",
+      "text_sha256": "3970d3fc54fb2256c66ceeb561fa94039c5e0ddc1b71d7e588637b91c2d101bd"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1071.004#002",
+      "text_sha256": "19f0372371b8a1bc27641f6921a7beaeeb414ab90995508817c7ec7216869098"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 350,
+      "chunk_id": "rfc4732#019",
+      "text_sha256": "addecb75ab53f73e2f45831c554fb5240d015c14d15c8872f87198c7a3aae3ad"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 450,
+      "chunk_id": "owasp-dos#005",
+      "text_sha256": "39658c67f414c4c4a11ab1a0d3f362f5ccd62d0ec253a86ba900d67e9c291b9e"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 450,
+      "chunk_id": "attack-T1557.003#001",
+      "text_sha256": "072ba9f3a32fb0c46028e94dc2723ea729c537e9b36d82d9051452cfffd1d472"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 350,
+      "chunk_id": "rfc2827#007",
+      "text_sha256": "7b66cc201f066200cbc60e0ea9887db3adf93735123d03905b0ae56014847fdf"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 350,
+      "chunk_id": "owasp-dos#017",
+      "text_sha256": "b8bfe19e0e894bf0c8063d1f38bd0305b3dc0a4fb11e4167b24d161cacb4083e"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1557.003#001",
+      "text_sha256": "9aaba5f90b5accdb5476cc05f51349f638159e11c8f6537e0cf6edc68d2bf2bd"
+    },
+    {
+      "alert_id": "P0005",
+      "chunk_size": 350,
+      "chunk_id": "rfc5452#027",
+      "text_sha256": "7de328fe258534447657c83681f3c14a2d59d353ec1beee86abd4881ca5fb4e2"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 450,
+      "chunk_id": "cisa-ddos#013",
+      "text_sha256": "7a20ea8d07b036e31eebfcedc623de25a49e6d8bfc12c1389657ae0851fa244d"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 350,
+      "chunk_id": "cisa-ddos#017",
+      "text_sha256": "60ff190250f2c7bb264969c3219af43666f5e31a95905d716d18e09ba442b9c8"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 350,
+      "chunk_id": "rfc4732#002",
+      "text_sha256": "35ee4786c904de38b8336b47da164b42ecfd90ef2f3e86d7fe591c4c3a1ba899"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1498.001#001",
+      "text_sha256": "bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1498#001",
+      "text_sha256": "9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 450,
+      "chunk_id": "cisa-ddos#006",
+      "text_sha256": "770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 450,
+      "chunk_id": "rfc4987#002",
+      "text_sha256": "2e6dcbbe4786d4b4b63045bb3abbc2957adb58d5a2026f1af5063099ef25c5de"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 350,
+      "chunk_id": "cisa-ddos#004",
+      "text_sha256": "e7a0e251260f802fba0de10efba14a5f43d5739c6162e73263b82d4a874861c1"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 350,
+      "chunk_id": "cisa-mirai#001",
+      "text_sha256": "36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 450,
+      "chunk_id": "cisa-ddos#004",
+      "text_sha256": "93880d1799abbd10f611566daf08acbe8dfe1f79021d5d4beb80ac041cbd103c"
+    },
+    {
+      "alert_id": "P0006",
+      "chunk_size": 350,
+      "chunk_id": "cisa-ddos#005",
+      "text_sha256": "6d2a7416399783151eb2503b5e6015fd76d264c69c429914f11db36860f5c339"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 350,
+      "chunk_id": "attack-T1498.001#001",
+      "text_sha256": "bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 450,
+      "chunk_id": "cisa-mirai#002",
+      "text_sha256": "4c4c2176b77c2ea23c9c7b048963d2ba227514740b1c708a0fcdeb944b89e3c6"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 350,
+      "chunk_id": "rfc8576#011",
+      "text_sha256": "d9949ab85247e9fae865e39444684adec8b1489196957e57684edb2ecb0028d9"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 350,
+      "chunk_id": "cisa-mirai#001",
+      "text_sha256": "36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 450,
+      "chunk_id": "rfc8576#052",
+      "text_sha256": "4fe6c785759bd6b8a7cd4fecd23e7e769a8230320cab7daa34e875911849b2e7"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 450,
+      "chunk_id": "rfc8576#009",
+      "text_sha256": "c5489e81543cda9871313a44a607e45fb495789a6b47050ce6d993a3eeec654f"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 450,
+      "chunk_id": "rfc8576#013",
+      "text_sha256": "ba1544344b9b35a0e2a21b1089282092f3366363b2293cb7c694067cb9bf19ad"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 350,
+      "chunk_id": "rfc8576#012",
+      "text_sha256": "c1b58223dc362d784519f468adf50da998b34892a4fdfcccc33da7f10ab0f13d"
+    },
+    {
+      "alert_id": "P0007",
+      "chunk_size": 350,
+      "chunk_id": "cisa-mirai#002",
+      "text_sha256": "4b2c147e421dfbf5e215a3f6231a792cdbfd5d3944a92eaf5756d620d341b5bb"
+    }
+  ],
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  },
+  "elapsed_s": 10.2
+}

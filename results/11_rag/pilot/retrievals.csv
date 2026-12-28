@@ -1,0 +1,141 @@
+chunk_size,query_mode,alert_id,rank,score,query_no,chunk_id,title,section,tokens,text_sha256,retrieval_ms
+350,single,P0001,1,0.744618,1,rfc8576#056,RFC 8576: IoT Security - State of the Art and Challenges,5.6.  Verifying Device Behavior,115,b07b53b31dd8a9d3fd6a08f937dc7536fd863ec05e1c7ca05c5c2078ace7e1a8,1607.7
+350,single,P0001,2,0.738151,1,rfc8576#002,RFC 8576: IoT Security - State of the Art and Challenges,,266,c98bfef55553305fc0744d8cacd990c56f83ef63bbf2514125a98a4c8f13ad81,1607.7
+350,single,P0001,3,0.733365,1,rfc4732#063,RFC 4732: Internet Denial-of-Service Considerations,4.4.2.2.  Establish a Monitoring Framework,97,63d1dbc22a2de6cb5ee34b6b41a540c437ce98a273c2ef767f9742eb9de5d6cd,1607.7
+350,single,P0001,4,0.728567,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,1607.7
+350,single,P0001,5,0.719119,1,attack-T1071.001#002,MITRE ATT&CK T1071.001: Web Protocols,Mitigations,106,a2a4ecbb9528516036d037b65aa6c664c9b66944649dbbc78100f0bbf49dc581,1607.7
+350,single,P0002,1,0.825884,1,rfc4732#002,RFC 4732: Internet Denial-of-Service Considerations,1.  Introduction,344,35ee4786c904de38b8336b47da164b42ecfd90ef2f3e86d7fe591c4c3a1ba899,18.0
+350,single,P0002,2,0.818254,1,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,18.0
+350,single,P0002,3,0.811261,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,18.0
+350,single,P0002,4,0.798785,1,attack-T1499#001,MITRE ATT&CK T1499: Endpoint Denial of Service,Description,341,80cf7b972b9d6a417aefdf936c5bf7e3e6b17410bf2692e79528d2471fc6775f,18.0
+350,single,P0002,5,0.796959,1,cisa-ddos#006,Understanding and Responding to Distributed Denial-of-Service Attacks,page 5,83,770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b,18.0
+350,single,P0003,1,0.75845,1,attack-T1595#001,MITRE ATT&CK T1595: Active Scanning,Description,151,47540bde197acef381aa1fe2afe33c54a79be6d176ded0ddb17bf3e5cc8a6f66,22.8
+350,single,P0003,2,0.747703,1,attack-T1595.002#001,MITRE ATT&CK T1595.002: Vulnerability Scanning,Description,165,e0dc3d87570fb229916372b9d46742b6e25979b19ec925410d8693401d26ab82,22.8
+350,single,P0003,3,0.737304,1,attack-T1018#001,MITRE ATT&CK T1018: Remote System Discovery,Description,197,5263a6930cf4eef587eda59ef377f54a8aace08c38e42722822283eb59fbb39c,22.8
+350,single,P0003,4,0.735606,1,attack-T1596.005#001,MITRE ATT&CK T1596.005: Scan Databases,Description,173,5e30a0ac8d93bf781b0a65e57121416114f2ab91c96e0b178d31b1633747fdc1,22.8
+350,single,P0003,5,0.72982,1,attack-T1595.001#001,MITRE ATT&CK T1595.001: Scanning IP Blocks,Description,164,6a09b2b23384e0a352767ef1e9e8781b7de479899c2d203bdc565a46e5f7efa8,22.8
+350,single,P0004,1,0.773859,1,owasp-sqli#001,OWASP SQL Injection Prevention Cheat Sheet,Introduction,347,b3a428c5ba4d88df8e5859a3b565cf8ea13e838b7cf7b8c9b058427b5276c8ca,21.9
+350,single,P0004,2,0.748322,1,owasp-cmdi#002,OWASP OS Command Injection Defense Cheat Sheet,Argument Injection,186,d803dd7dc02e3bbca9943b4b8b8eb6f309e2db0c96ac9a07511478b77f7b2780,21.9
+350,single,P0004,3,0.748276,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,21.9
+350,single,P0004,4,0.743088,1,owasp-dos#007,OWASP Denial of Service Cheat Sheet,Application attacks,225,80176d8b2d5aad71a90fc1c19031e11011c8054d45ffc6e39a321c0d86baf7cd,21.9
+350,single,P0004,5,0.740792,1,attack-T1027.006#002,MITRE ATT&CK T1027.006: HTML Smuggling,Mitigations,235,c0305b7ed3741b8bb4929b057c88842031a1105cce6dfa1bda421f1e9762e2c3,21.9
+350,single,P0005,1,0.786699,1,rfc4732#019,RFC 4732: Internet Denial-of-Service Considerations,2.3.  Attacks on Ongoing Communications,333,addecb75ab53f73e2f45831c554fb5240d015c14d15c8872f87198c7a3aae3ad,23.4
+350,single,P0005,2,0.767631,1,attack-T1557.003#001,MITRE ATT&CK T1557.003: DHCP Spoofing,Description,314,9aaba5f90b5accdb5476cc05f51349f638159e11c8f6537e0cf6edc68d2bf2bd,23.4
+350,single,P0005,3,0.751153,1,rfc5452#027,RFC 5452: Measures for Making DNS More Resilient against Forged Answers,9.3.  Spoof Detection and Countermeasure,72,7de328fe258534447657c83681f3c14a2d59d353ec1beee86abd4881ca5fb4e2,23.4
+350,single,P0005,4,0.746263,1,rfc2827#007,RFC 2827: Network Ingress Filtering,2. Background,173,7b66cc201f066200cbc60e0ea9887db3adf93735123d03905b0ae56014847fdf,23.4
+350,single,P0005,5,0.74558,1,owasp-dos#017,OWASP Denial of Service Cheat Sheet,ISP-Level remediations,88,b8bfe19e0e894bf0c8063d1f38bd0305b3dc0a4fb11e4167b24d161cacb4083e,23.4
+350,single,P0006,1,0.805881,1,cisa-ddos#005,Understanding and Responding to Distributed Denial-of-Service Attacks,page 4,231,6d2a7416399783151eb2503b5e6015fd76d264c69c429914f11db36860f5c339,17.9
+350,single,P0006,2,0.7919,1,cisa-ddos#004,Understanding and Responding to Distributed Denial-of-Service Attacks,page 4,347,e7a0e251260f802fba0de10efba14a5f43d5739c6162e73263b82d4a874861c1,17.9
+350,single,P0006,3,0.788348,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,17.9
+350,single,P0006,4,0.77759,1,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,17.9
+350,single,P0006,5,0.767902,1,rfc4732#002,RFC 4732: Internet Denial-of-Service Considerations,1.  Introduction,344,35ee4786c904de38b8336b47da164b42ecfd90ef2f3e86d7fe591c4c3a1ba899,17.9
+350,single,P0007,1,0.784187,1,cisa-mirai#002,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Overview,340,4b2c147e421dfbf5e215a3f6231a792cdbfd5d3944a92eaf5756d620d341b5bb,20.8
+350,single,P0007,2,0.771623,1,cisa-mirai#001,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Systems Affected,46,36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5,20.8
+350,single,P0007,3,0.722149,1,rfc8576#011,RFC 8576: IoT Security - State of the Art and Challenges,3.  Security Threats and Managing Risk,350,d9949ab85247e9fae865e39444684adec8b1489196957e57684edb2ecb0028d9,20.8
+350,single,P0007,4,0.713513,1,rfc8576#012,RFC 8576: IoT Security - State of the Art and Challenges,3.  Security Threats and Managing Risk,341,c1b58223dc362d784519f468adf50da998b34892a4fdfcccc33da7f10ab0f13d,20.8
+350,single,P0007,5,0.707989,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,20.8
+350,dual,P0001,1,0.743668,1,rfc8576#021,RFC 8576: IoT Security - State of the Art and Challenges,4.1.  IP-Based IoT Protocols and Standards,342,3832497aef608850e75e3032e72846826d0f52df86790e909facde5bfe8405c6,29.2
+350,dual,P0001,2,0.80907,2,rfc8576#056,RFC 8576: IoT Security - State of the Art and Challenges,5.6.  Verifying Device Behavior,115,b07b53b31dd8a9d3fd6a08f937dc7536fd863ec05e1c7ca05c5c2078ace7e1a8,29.2
+350,dual,P0001,3,0.743375,1,rfc4732#063,RFC 4732: Internet Denial-of-Service Considerations,4.4.2.2.  Establish a Monitoring Framework,97,63d1dbc22a2de6cb5ee34b6b41a540c437ce98a273c2ef767f9742eb9de5d6cd,29.2
+350,dual,P0001,4,0.778123,2,attack-T1040#001,MITRE ATT&CK T1040: Network Sniffing,Description,345,8bad44f83c516587ba22c02cce7df2caf9c8efddf10b222670c0baaf31cafc6c,29.2
+350,dual,P0001,5,0.721111,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,29.2
+350,dual,P0002,1,0.825897,1,rfc4732#002,RFC 4732: Internet Denial-of-Service Considerations,1.  Introduction,344,35ee4786c904de38b8336b47da164b42ecfd90ef2f3e86d7fe591c4c3a1ba899,26.6
+350,dual,P0002,2,0.824255,2,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,26.6
+350,dual,P0002,3,0.803393,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,26.6
+350,dual,P0002,4,0.82362,2,attack-T1498#002,MITRE ATT&CK T1498: Network Denial of Service,Mitigations,155,5641b87b6c4e8f831c37baada62932b512b669af436838c58a7cb2076308c202,26.6
+350,dual,P0002,5,0.792502,1,cisa-ddos#006,Understanding and Responding to Distributed Denial-of-Service Attacks,page 5,83,770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b,26.6
+350,dual,P0003,1,0.754065,1,attack-T1595#001,MITRE ATT&CK T1595: Active Scanning,Description,151,47540bde197acef381aa1fe2afe33c54a79be6d176ded0ddb17bf3e5cc8a6f66,34.7
+350,dual,P0003,2,0.769982,2,attack-T1595.002#001,MITRE ATT&CK T1595.002: Vulnerability Scanning,Description,165,e0dc3d87570fb229916372b9d46742b6e25979b19ec925410d8693401d26ab82,34.7
+350,dual,P0003,3,0.735618,1,attack-T1018#001,MITRE ATT&CK T1018: Remote System Discovery,Description,197,5263a6930cf4eef587eda59ef377f54a8aace08c38e42722822283eb59fbb39c,34.7
+350,dual,P0003,4,0.760576,2,attack-T1210#002,MITRE ATT&CK T1210: Exploitation of Remote Services,Mitigations,314,72e0ba067fab0953efe278087760a3b0af2763410d6097d14d16cb6ebc1f1b67,34.7
+350,dual,P0003,5,0.73313,1,attack-T1596.005#001,MITRE ATT&CK T1596.005: Scan Databases,Description,173,5e30a0ac8d93bf781b0a65e57121416114f2ab91c96e0b178d31b1633747fdc1,34.7
+350,dual,P0004,1,0.774232,1,owasp-sqli#001,OWASP SQL Injection Prevention Cheat Sheet,Introduction,347,b3a428c5ba4d88df8e5859a3b565cf8ea13e838b7cf7b8c9b058427b5276c8ca,35.6
+350,dual,P0004,2,0.783459,2,attack-T1189#003,MITRE ATT&CK T1189: Drive-by Compromise,Mitigations,291,d3628c7ed2b26e8aaff73bbcbff4aaf703233c7ac9b2b8ef397ec798827e4235,35.6
+350,dual,P0004,3,0.748531,1,owasp-cmdi#002,OWASP OS Command Injection Defense Cheat Sheet,Argument Injection,186,d803dd7dc02e3bbca9943b4b8b8eb6f309e2db0c96ac9a07511478b77f7b2780,35.6
+350,dual,P0004,4,0.776001,2,attack-T1204.002#002,MITRE ATT&CK T1204.002: Malicious File,Mitigations,148,b2acd26ad42dbac5db2c12cedba0a506354705f6aaa86e3dde8ce30040e338a4,35.6
+350,dual,P0004,5,0.743651,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,35.6
+350,dual,P0005,1,0.785379,1,rfc4732#019,RFC 4732: Internet Denial-of-Service Considerations,2.3.  Attacks on Ongoing Communications,333,addecb75ab53f73e2f45831c554fb5240d015c14d15c8872f87198c7a3aae3ad,35.6
+350,dual,P0005,2,0.802038,2,attack-T1071.004#002,MITRE ATT&CK T1071.004: DNS,Mitigations,87,19f0372371b8a1bc27641f6921a7beaeeb414ab90995508817c7ec7216869098,35.6
+350,dual,P0005,3,0.764744,1,attack-T1557.003#001,MITRE ATT&CK T1557.003: DHCP Spoofing,Description,314,9aaba5f90b5accdb5476cc05f51349f638159e11c8f6537e0cf6edc68d2bf2bd,35.6
+350,dual,P0005,4,0.776963,2,attack-T1557.002#003,MITRE ATT&CK T1557.002: ARP Cache Poisoning,Mitigations,259,3970d3fc54fb2256c66ceeb561fa94039c5e0ddc1b71d7e588637b91c2d101bd,35.6
+350,dual,P0005,5,0.746796,1,rfc5452#027,RFC 5452: Measures for Making DNS More Resilient against Forged Answers,9.3.  Spoof Detection and Countermeasure,72,7de328fe258534447657c83681f3c14a2d59d353ec1beee86abd4881ca5fb4e2,35.6
+350,dual,P0006,1,0.80179,1,cisa-ddos#005,Understanding and Responding to Distributed Denial-of-Service Attacks,page 4,231,6d2a7416399783151eb2503b5e6015fd76d264c69c429914f11db36860f5c339,27.7
+350,dual,P0006,2,0.838218,2,cisa-ddos#017,Understanding and Responding to Distributed Denial-of-Service Attacks,page 13,253,60ff190250f2c7bb264969c3219af43666f5e31a95905d716d18e09ba442b9c8,27.7
+350,dual,P0006,3,0.779242,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,27.7
+350,dual,P0006,4,0.798811,2,cisa-mirai#001,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Systems Affected,46,36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5,27.7
+350,dual,P0006,5,0.769491,1,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,27.7
+350,dual,P0007,1,0.780789,1,cisa-mirai#002,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Overview,340,4b2c147e421dfbf5e215a3f6231a792cdbfd5d3944a92eaf5756d620d341b5bb,28.1
+350,dual,P0007,2,0.838541,2,cisa-mirai#001,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Systems Affected,46,36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5,28.1
+350,dual,P0007,3,0.714303,1,rfc8576#011,RFC 8576: IoT Security - State of the Art and Challenges,3.  Security Threats and Managing Risk,350,d9949ab85247e9fae865e39444684adec8b1489196957e57684edb2ecb0028d9,28.1
+350,dual,P0007,4,0.759982,2,rfc8576#012,RFC 8576: IoT Security - State of the Art and Challenges,3.  Security Threats and Managing Risk,341,c1b58223dc362d784519f468adf50da998b34892a4fdfcccc33da7f10ab0f13d,28.1
+350,dual,P0007,5,0.70436,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,28.1
+450,single,P0001,1,0.739925,1,rfc8576#045,RFC 8576: IoT Security - State of the Art and Challenges,5.6.  Verifying Device Behavior,409,c6044093bd6c2fe52ea91923271d6c1bb45d81d26f22df78c14dfc04f9750612,19.9
+450,single,P0001,2,0.733365,1,rfc4732#056,RFC 4732: Internet Denial-of-Service Considerations,4.4.2.2.  Establish a Monitoring Framework,97,63d1dbc22a2de6cb5ee34b6b41a540c437ce98a273c2ef767f9742eb9de5d6cd,19.9
+450,single,P0001,3,0.728567,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,19.9
+450,single,P0001,4,0.721624,1,rfc8576#015,RFC 8576: IoT Security - State of the Art and Challenges,4.  State of the Art,132,903caaf6cf8ef6b361a514d112ddf87d8b31d622b5d1b2c1c0a173a4b1d4679c,19.9
+450,single,P0001,5,0.719119,1,attack-T1071.001#002,MITRE ATT&CK T1071.001: Web Protocols,Mitigations,106,a2a4ecbb9528516036d037b65aa6c664c9b66944649dbbc78100f0bbf49dc581,19.9
+450,single,P0002,1,0.818254,1,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,17.3
+450,single,P0002,2,0.817881,1,rfc4732#002,RFC 4732: Internet Denial-of-Service Considerations,1.  Introduction,442,b576bf2af13e7035a279c936281cd935e9f12dc767eb523661c2638fda0f51af,17.3
+450,single,P0002,3,0.811261,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,17.3
+450,single,P0002,4,0.796959,1,cisa-ddos#006,Understanding and Responding to Distributed Denial-of-Service Attacks,page 5,83,770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b,17.3
+450,single,P0002,5,0.793942,1,attack-T1499#001,MITRE ATT&CK T1499: Endpoint Denial of Service,Description,448,63f0d3750d90373e77ef6ece796249c8930b7b2f31d60ff50bb266e972ce2c73,17.3
+450,single,P0003,1,0.75845,1,attack-T1595#001,MITRE ATT&CK T1595: Active Scanning,Description,151,47540bde197acef381aa1fe2afe33c54a79be6d176ded0ddb17bf3e5cc8a6f66,23.8
+450,single,P0003,2,0.747703,1,attack-T1595.002#001,MITRE ATT&CK T1595.002: Vulnerability Scanning,Description,165,e0dc3d87570fb229916372b9d46742b6e25979b19ec925410d8693401d26ab82,23.8
+450,single,P0003,3,0.737304,1,attack-T1018#001,MITRE ATT&CK T1018: Remote System Discovery,Description,197,5263a6930cf4eef587eda59ef377f54a8aace08c38e42722822283eb59fbb39c,23.8
+450,single,P0003,4,0.735606,1,attack-T1596.005#001,MITRE ATT&CK T1596.005: Scan Databases,Description,173,5e30a0ac8d93bf781b0a65e57121416114f2ab91c96e0b178d31b1633747fdc1,23.8
+450,single,P0003,5,0.72982,1,attack-T1595.001#001,MITRE ATT&CK T1595.001: Scanning IP Blocks,Description,164,6a09b2b23384e0a352767ef1e9e8781b7de479899c2d203bdc565a46e5f7efa8,23.8
+450,single,P0004,1,0.773858,1,owasp-sqli#001,OWASP SQL Injection Prevention Cheat Sheet,Introduction,347,b3a428c5ba4d88df8e5859a3b565cf8ea13e838b7cf7b8c9b058427b5276c8ca,21.1
+450,single,P0004,2,0.748322,1,owasp-cmdi#002,OWASP OS Command Injection Defense Cheat Sheet,Argument Injection,186,d803dd7dc02e3bbca9943b4b8b8eb6f309e2db0c96ac9a07511478b77f7b2780,21.1
+450,single,P0004,3,0.748276,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,21.1
+450,single,P0004,4,0.743088,1,owasp-dos#006,OWASP Denial of Service Cheat Sheet,Application attacks,225,80176d8b2d5aad71a90fc1c19031e11011c8054d45ffc6e39a321c0d86baf7cd,21.1
+450,single,P0004,5,0.740792,1,attack-T1027.006#002,MITRE ATT&CK T1027.006: HTML Smuggling,Mitigations,235,c0305b7ed3741b8bb4929b057c88842031a1105cce6dfa1bda421f1e9762e2c3,21.1
+450,single,P0005,1,0.786699,1,rfc4732#018,RFC 4732: Internet Denial-of-Service Considerations,2.3.  Attacks on Ongoing Communications,333,addecb75ab53f73e2f45831c554fb5240d015c14d15c8872f87198c7a3aae3ad,18.0
+450,single,P0005,2,0.77337,1,owasp-dos#005,OWASP Denial of Service Cheat Sheet,1) Overview of potential DoS weaknesses,146,39658c67f414c4c4a11ab1a0d3f362f5ccd62d0ec253a86ba900d67e9c291b9e,18.0
+450,single,P0005,3,0.7531,1,attack-T1557.003#001,MITRE ATT&CK T1557.003: DHCP Spoofing,Description,433,072ba9f3a32fb0c46028e94dc2723ea729c537e9b36d82d9051452cfffd1d472,18.0
+450,single,P0005,4,0.751153,1,rfc5452#025,RFC 5452: Measures for Making DNS More Resilient against Forged Answers,9.3.  Spoof Detection and Countermeasure,72,7de328fe258534447657c83681f3c14a2d59d353ec1beee86abd4881ca5fb4e2,18.0
+450,single,P0005,5,0.74558,1,owasp-dos#015,OWASP Denial of Service Cheat Sheet,ISP-Level remediations,88,b8bfe19e0e894bf0c8063d1f38bd0305b3dc0a4fb11e4167b24d161cacb4083e,18.0
+450,single,P0006,1,0.796995,1,cisa-ddos#004,Understanding and Responding to Distributed Denial-of-Service Attacks,page 4,449,93880d1799abbd10f611566daf08acbe8dfe1f79021d5d4beb80ac041cbd103c,16.6
+450,single,P0006,2,0.790669,1,cisa-ddos#006,Understanding and Responding to Distributed Denial-of-Service Attacks,page 5,83,770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b,16.6
+450,single,P0006,3,0.788348,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,16.6
+450,single,P0006,4,0.77759,1,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,16.6
+450,single,P0006,5,0.766997,1,rfc4987#002,RFC 4987: TCP SYN Flooding Attacks and Common Mitigations,1.  Introduction,418,2e6dcbbe4786d4b4b63045bb3abbc2957adb58d5a2026f1af5063099ef25c5de,16.6
+450,single,P0007,1,0.790088,1,cisa-mirai#002,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Overview,408,4c4c2176b77c2ea23c9c7b048963d2ba227514740b1c708a0fcdeb944b89e3c6,18.0
+450,single,P0007,2,0.771623,1,cisa-mirai#001,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Systems Affected,46,36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5,18.0
+450,single,P0007,3,0.725794,1,rfc8576#009,RFC 8576: IoT Security - State of the Art and Challenges,3.  Security Threats and Managing Risk,450,c5489e81543cda9871313a44a607e45fb495789a6b47050ce6d993a3eeec654f,18.0
+450,single,P0007,4,0.707989,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,18.0
+450,single,P0007,5,0.701128,1,rfc8576#052,RFC 8576: IoT Security - State of the Art and Challenges,5.11.  Trustworthy IoT Operation,302,4fe6c785759bd6b8a7cd4fecd23e7e769a8230320cab7daa34e875911849b2e7,18.0
+450,dual,P0001,1,0.743376,1,rfc4732#056,RFC 4732: Internet Denial-of-Service Considerations,4.4.2.2.  Establish a Monitoring Framework,97,63d1dbc22a2de6cb5ee34b6b41a540c437ce98a273c2ef767f9742eb9de5d6cd,22.2
+450,dual,P0001,2,0.796718,2,rfc8576#045,RFC 8576: IoT Security - State of the Art and Challenges,5.6.  Verifying Device Behavior,409,c6044093bd6c2fe52ea91923271d6c1bb45d81d26f22df78c14dfc04f9750612,22.2
+450,dual,P0001,3,0.723208,1,rfc8576#016,RFC 8576: IoT Security - State of the Art and Challenges,4.1.  IP-Based IoT Protocols and Standards,449,7d607ad91d1567d4b770a6065daf14c1f18239b58486216424bbb21b25b0f336,22.2
+450,dual,P0001,4,0.774909,2,attack-T1040#001,MITRE ATT&CK T1040: Network Sniffing,Description,392,38e735e1e40f1c66ce073b9f43374479136c14fa1e8fc8eff5c0ca68a19412ea,22.2
+450,dual,P0001,5,0.721111,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,22.2
+450,dual,P0002,1,0.816939,1,rfc4732#002,RFC 4732: Internet Denial-of-Service Considerations,1.  Introduction,442,b576bf2af13e7035a279c936281cd935e9f12dc767eb523661c2638fda0f51af,21.8
+450,dual,P0002,2,0.824255,2,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,21.8
+450,dual,P0002,3,0.803393,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,21.8
+450,dual,P0002,4,0.82362,2,attack-T1498#002,MITRE ATT&CK T1498: Network Denial of Service,Mitigations,155,5641b87b6c4e8f831c37baada62932b512b669af436838c58a7cb2076308c202,21.8
+450,dual,P0002,5,0.792502,1,cisa-ddos#006,Understanding and Responding to Distributed Denial-of-Service Attacks,page 5,83,770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b,21.8
+450,dual,P0003,1,0.754065,1,attack-T1595#001,MITRE ATT&CK T1595: Active Scanning,Description,151,47540bde197acef381aa1fe2afe33c54a79be6d176ded0ddb17bf3e5cc8a6f66,25.0
+450,dual,P0003,2,0.769982,2,attack-T1595.002#001,MITRE ATT&CK T1595.002: Vulnerability Scanning,Description,165,e0dc3d87570fb229916372b9d46742b6e25979b19ec925410d8693401d26ab82,25.0
+450,dual,P0003,3,0.735618,1,attack-T1018#001,MITRE ATT&CK T1018: Remote System Discovery,Description,197,5263a6930cf4eef587eda59ef377f54a8aace08c38e42722822283eb59fbb39c,25.0
+450,dual,P0003,4,0.760576,2,attack-T1210#002,MITRE ATT&CK T1210: Exploitation of Remote Services,Mitigations,314,72e0ba067fab0953efe278087760a3b0af2763410d6097d14d16cb6ebc1f1b67,25.0
+450,dual,P0003,5,0.73313,1,attack-T1596.005#001,MITRE ATT&CK T1596.005: Scan Databases,Description,173,5e30a0ac8d93bf781b0a65e57121416114f2ab91c96e0b178d31b1633747fdc1,25.0
+450,dual,P0004,1,0.774232,1,owasp-sqli#001,OWASP SQL Injection Prevention Cheat Sheet,Introduction,347,b3a428c5ba4d88df8e5859a3b565cf8ea13e838b7cf7b8c9b058427b5276c8ca,26.5
+450,dual,P0004,2,0.783459,2,attack-T1189#003,MITRE ATT&CK T1189: Drive-by Compromise,Mitigations,291,d3628c7ed2b26e8aaff73bbcbff4aaf703233c7ac9b2b8ef397ec798827e4235,26.5
+450,dual,P0004,3,0.748531,1,owasp-cmdi#002,OWASP OS Command Injection Defense Cheat Sheet,Argument Injection,186,d803dd7dc02e3bbca9943b4b8b8eb6f309e2db0c96ac9a07511478b77f7b2780,26.5
+450,dual,P0004,4,0.776001,2,attack-T1204.002#002,MITRE ATT&CK T1204.002: Malicious File,Mitigations,148,b2acd26ad42dbac5db2c12cedba0a506354705f6aaa86e3dde8ce30040e338a4,26.5
+450,dual,P0004,5,0.743651,1,attack-T1071.001#001,MITRE ATT&CK T1071.001: Web Protocols,Description,124,b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995,26.5
+450,dual,P0005,1,0.785379,1,rfc4732#018,RFC 4732: Internet Denial-of-Service Considerations,2.3.  Attacks on Ongoing Communications,333,addecb75ab53f73e2f45831c554fb5240d015c14d15c8872f87198c7a3aae3ad,27.3
+450,dual,P0005,2,0.802038,2,attack-T1071.004#002,MITRE ATT&CK T1071.004: DNS,Mitigations,87,19f0372371b8a1bc27641f6921a7beaeeb414ab90995508817c7ec7216869098,27.3
+450,dual,P0005,3,0.772119,1,owasp-dos#005,OWASP Denial of Service Cheat Sheet,1) Overview of potential DoS weaknesses,146,39658c67f414c4c4a11ab1a0d3f362f5ccd62d0ec253a86ba900d67e9c291b9e,27.3
+450,dual,P0005,4,0.776963,2,attack-T1557.002#002,MITRE ATT&CK T1557.002: ARP Cache Poisoning,Mitigations,259,3970d3fc54fb2256c66ceeb561fa94039c5e0ddc1b71d7e588637b91c2d101bd,27.3
+450,dual,P0005,5,0.750874,1,attack-T1557.003#001,MITRE ATT&CK T1557.003: DHCP Spoofing,Description,433,072ba9f3a32fb0c46028e94dc2723ea729c537e9b36d82d9051452cfffd1d472,27.3
+450,dual,P0006,1,0.795835,1,cisa-ddos#013,Understanding and Responding to Distributed Denial-of-Service Attacks,page 11,446,7a20ea8d07b036e31eebfcedc623de25a49e6d8bfc12c1389657ae0851fa244d,24.4
+450,dual,P0006,2,0.838218,2,cisa-ddos#017,Understanding and Responding to Distributed Denial-of-Service Attacks,page 13,253,60ff190250f2c7bb264969c3219af43666f5e31a95905d716d18e09ba442b9c8,24.4
+450,dual,P0006,3,0.779242,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,24.4
+450,dual,P0006,4,0.798811,2,cisa-mirai#001,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Systems Affected,46,36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5,24.4
+450,dual,P0006,5,0.769491,1,attack-T1498#001,MITRE ATT&CK T1498: Network Denial of Service,Description,306,9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52,24.4
+450,dual,P0007,1,0.786359,1,cisa-mirai#002,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Overview,408,4c4c2176b77c2ea23c9c7b048963d2ba227514740b1c708a0fcdeb944b89e3c6,21.1
+450,dual,P0007,2,0.838541,2,cisa-mirai#001,TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets,Systems Affected,46,36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5,21.1
+450,dual,P0007,3,0.718615,1,rfc8576#009,RFC 8576: IoT Security - State of the Art and Challenges,3.  Security Threats and Managing Risk,450,c5489e81543cda9871313a44a607e45fb495789a6b47050ce6d993a3eeec654f,21.1
+450,dual,P0007,4,0.728577,2,rfc8576#013,RFC 8576: IoT Security - State of the Art and Challenges,3.  Security Threats and Managing Risk,446,ba1544344b9b35a0e2a21b1089282092f3366363b2293cb7c694067cb9bf19ad,21.1
+450,dual,P0007,5,0.704359,1,attack-T1498.001#001,MITRE ATT&CK T1498.001: Direct Network Flood,Description,276,bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7,21.1
