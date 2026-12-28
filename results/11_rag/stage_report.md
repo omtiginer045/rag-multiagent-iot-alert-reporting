@@ -1,6 +1,6 @@
 # Aşama 11 — RAG bilgi tabanı ve güncellik: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. `—` alanları öğrencinin koşularından sonra doldurulur.
+> AI yardımıyla yazıldı; sayılar öğrencinin koşularından alındı. RAG snapshot'ının danışman onayı G4'ün parçasıdır ve bekliyor.
 
 ## Koşu bilgisi
 
@@ -10,7 +10,8 @@
 | Kaynakların indirilmesi, tamamlanan | `rag_snapshot_20261227T005347Z` | `f33ae61` | 20 kaynak, 81,7 MB |
 | İndekslerin kurulması | `rag_index_20261227T011034Z` | `f33ae61` | 3.826 parça (350 token), 3.677 parça (450 token); 1.005 sn |
 | Yeniden üretim denetimi (`--check`) | — | `f33ae61` | Metinler ve dosyalar aynı, en büyük embedding farkı 0; 979 sn |
-| Retrieval pilotu (validation) | — | — | — |
+| Retrieval pilotu: arama (validation) | `rag_pilot_20261227T013231Z` | `46114e2` | 7 alert, 4 ayar, puanlanacak 61 parça |
+| Retrieval pilotu: seçim | `rag_choice_20261228T221151Z` | `de7c298` | 350 token, `single`, k = 5 |
 
 ## Kaynaklar
 
@@ -56,8 +57,27 @@ Ayrıntı: `index_report.md`.
 - Talimat süzgeci tek parçayı çıkardı: ATT&CK T1699'un ilk parçası. Prompt injection'ı anlattığı için takıldı; saldırı içermiyor, alert'lerle ilgisi yok.
 - 151–152 parçanın metni başka bir parçayla aynıdır (alt tekniklerde yinelenen savunmalar). Aramada aynı metin iki kez verilmez.
 
+## Retrieval pilotu
+
+Öğrenci 61 parçanın hepsini puanladı (26 tane 2, 30 tane 1, 5 tane 0). Puanlar seçimden önce commit edildi. Ayrıntı: `pilot/pilot_report.md`.
+
+| Boyut | Sorgu | nDCG@5 | İlgili oranı (ilk 5) | 4–5. sırada ilgili |
+|---|---|---|---|---|
+| 350 | `dual` | 0,759 | 0,91 | 0,86 |
+| **350** | **`single`** | **0,754** | **0,94** | **0,93** |
+| 450 | `dual` | 0,667 | 0,89 | 0,86 |
+| 450 | `single` | 0,620 | 0,91 | 0,86 |
+
+- **Seçim:** İlk iki ayarın farkı 0,004; kuraldaki 0,02 eşiğinin altında olduğu için eşit sayıldı ve daha basit olan `single` seçildi.
+  4–5. sıradaki parçaların %93'ü ilgili olduğu için k = 5.
+- **Zayıf nokta:** Spoofing alert'inde (P0005) seçilen ayar 0,475, `dual` 0,817 aldı. Web-Based alert'inde (P0004) sıra tersidir: 0,703 ve 0,456.
+  Sınıf başına tek alert olduğundan bundan genelleme yapılmaz; kural sonuçtan sonra değiştirilmedi.
+- **Puanlamada yardım:** Kaynaklar İngilizce olduğu için öğrenciye 61 parçanın AI ile hazırlanmış Türkçe özeti verildi. Özetler puan önerisi
+  ya da ayar bilgisi içermiyordu; puanları öğrenci verdi.
+
 ## Sınırlar
 
+- Pilot puanlarını tek kişi, yedi alert üzerinde verdi. Değerler yalnız ayar seçmek içindir; RAG başarısı olarak raporlanmaz.
 - Trafik 2023'te toplandı, kaynaklar Aralık 2026 tarihlidir. Raporlar geriye dönük güncel öneri senaryosudur; 2023'te bilinmeyen bir CVE
   o tarihte tespit edilmiş gibi sunulmaz.
 - CISA TA16-288A arşivlenmiş bir belgedir (son güncelleme 2017).
@@ -67,5 +87,5 @@ Ayrıntı: `index_report.md`.
 ## Kontrol listesi (protokol Bölüm 11)
 
 - ☑ Kaynak snapshot ve indeks tekrar oluşturulabiliyor (`--check`; ham belgeler saklandığı sürece).
-- ☐ RAG ayarları validation pilotunda sabitlendi.
+- ☑ RAG ayarları validation pilotunda sabitlendi (`configs/rag.yaml` → `retrieval.selected`).
 - ☑ CVE eşleştirme ve kaynak atfı kuralları tanımlandı (`retrieval_rule.md`, bölüm 4 ve 5).

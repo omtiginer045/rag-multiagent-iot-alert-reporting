@@ -89,7 +89,7 @@ injection_patterns:
 # Arama ayarları. Kural: results/11_rag/retrieval_rule.md (pilot çalıştırılmadan önce yazıldı)
 retrieval:
   candidates: {chunk_size: [350, 450], query_mode: [single, dual], k: [3, 5]}
-  selected: null                                # pilottan sonra yazılır, G4 ile kilitlenir
+  selected: {chunk_size: 350, query_mode: single, k: 5}  # pilot: rag_choice_20261228T221151Z; G4 ile kilitlenir
   tie_margin: 0.02
   prefer: {query_mode: single, chunk_size: 450} # eşitlikte
   observed_threshold: 0.5

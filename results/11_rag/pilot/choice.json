@@ -1,0 +1,53 @@
+{
+  "run_id": "rag_choice_20261228T221151Z",
+  "created_at_utc": "2026-12-28T22:11:51+00:00",
+  "git_commit": "de7c2980bde32f5216593fdc431ed8e89d362439",
+  "git_dirty_tracked": false,
+  "config_sha256": "c0795547f348f3bbf0aee2c338f3574ea83e3fb44a13e4d1aa8830c18011bcda",
+  "rule_git_blob": "457398bc72ff78bce83beb5f3df4001f9809cb4a",
+  "pilot_run_id": "rag_pilot_20261227T013231Z",
+  "judgments_sha256": "5ee19419b4238019645d5c646decdf44245f5b2da3cff41eeb5cd53f417aecb2",
+  "selected": {
+    "chunk_size": 350,
+    "query_mode": "single",
+    "k": 5
+  },
+  "table": [
+    {
+      "chunk_size": 350,
+      "query_mode": "dual",
+      "ndcg5": 0.758842,
+      "precision5": 0.914286,
+      "mean_relevance": 1.4,
+      "relevant_rank45": 0.857143,
+      "mean_context_tokens": 1116.142857
+    },
+    {
+      "chunk_size": 350,
+      "query_mode": "single",
+      "ndcg5": 0.754458,
+      "precision5": 0.942857,
+      "mean_relevance": 1.4,
+      "relevant_rank45": 0.928571,
+      "mean_context_tokens": 1123.142857
+    },
+    {
+      "chunk_size": 450,
+      "query_mode": "dual",
+      "ndcg5": 0.667243,
+      "precision5": 0.885714,
+      "mean_relevance": 1.285714,
+      "relevant_rank45": 0.857143,
+      "mean_context_tokens": 1291.428571
+    },
+    {
+      "chunk_size": 450,
+      "query_mode": "single",
+      "ndcg5": 0.620443,
+      "precision5": 0.914286,
+      "mean_relevance": 1.257143,
+      "relevant_rank45": 0.857143,
+      "mean_context_tokens": 1210.857143
+    }
+  ]
+}
