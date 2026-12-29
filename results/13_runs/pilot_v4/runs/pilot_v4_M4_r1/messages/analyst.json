@@ -1,0 +1,381 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "P0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.6996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0001-E04",
+          "observation": "Rate degeri 80.17 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0001-E17",
+          "observation": "HTTPS degeri 0.8 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0001-E23",
+          "observation": "TCP degeri 0.8 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0001-E31",
+          "observation": "Tot sum degeri 5355 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0001-E34",
+          "observation": "AVG degeri 535.5 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0001-E38",
+          "observation": "Number degeri 10 olarak olculmustur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi 0.6996 olasilikla Benign olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0001-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Trafik özellikleri HTTPS ve TCP protokollerinin kullanımına işaret etmektedir.",
+          "evidence_ids": [
+            "P0001-E17",
+            "P0001-E23"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Olasilik dagiliminda Recon sinifi icin 0.2765 oraninda ikincil bir olasilik bulunmaktadir ancak varlik kimligi ve zaman bilgisi eksiktir."
+    },
+    {
+      "alert_id": "P0002",
+      "detector_prediction": {
+        "predicted_class": "DoS",
+        "probability": 0.69
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0002-E02",
+          "observation": "Protocol Type degeri 17 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0002-E04",
+          "observation": "Rate degeri 21353.75 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0002-E24",
+          "observation": "UDP degeri 1 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0002-E36",
+          "observation": "Tot size degeri 60 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0002-E38",
+          "observation": "Number degeri 100 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0002-E37",
+          "observation": "IAT degeri 0.00004683 olarak olculmustur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi 0.69 olasilikla DoS olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0002-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Yuksek paket orani ve UDP protokol kullanimi ag tabanli DoS saldiri gostergeleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0002-E02",
+            "P0002-E24"
+          ],
+          "source_ids": [
+            "attack-T1498#001",
+            "attack-T1498.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "DDoS sinifi icin 0.3099 oraninda yakin bir olasilik mevcuttur; adres ve zaman bilgisi bulunmadigindan saldirinin olcegi kesin olarak belirlenemez."
+    },
+    {
+      "alert_id": "P0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0003-E02",
+          "observation": "Protocol Type degeri 6 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0003-E04",
+          "observation": "Rate degeri 390.79 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0003-E07",
+          "observation": "rst_flag_number degeri 0.9 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0003-E09",
+          "observation": "ack_flag_number degeri 0.9 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0003-E15",
+          "observation": "rst_count degeri 9 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0003-E23",
+          "observation": "TCP degeri 1 olarak olculmustur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi 0.9996 olasilikla Recon olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0003-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "TCP bayraklarindaki RST ve ACK degerleri aktif tarama faaliyetleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0003-E07",
+            "P0003-E09"
+          ],
+          "source_ids": [
+            "attack-T1595#001"
+          ]
+        }
+      ],
+      "uncertainty": "Yuksek olasiliga ragmen varlik baglami eksiktir ve hedef sistem dogrulamasi gereklidir."
+    },
+    {
+      "alert_id": "P0004",
+      "detector_prediction": {
+        "predicted_class": "Web-Based",
+        "probability": 0.982
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0004-E04",
+          "observation": "Rate degeri 384.47 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0004-E16",
+          "observation": "HTTP degeri 1 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0004-E23",
+          "observation": "TCP degeri 1 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0004-E31",
+          "observation": "Tot sum degeri 1584 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0004-E33",
+          "observation": "Max degeri 645 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0004-E34",
+          "observation": "AVG degeri 158.4 olarak olculmustur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi 0.982 olasilikla Web-Based olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0004-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "HTTP protokolunun aktif kullanimi web tabanli trafik karakteristikleriyle uyumludur.",
+          "evidence_ids": [
+            "P0004-E16"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Varlik surum ve kimlik bilgileri eksik oldugundan olasi web zafiyetleri dogrulanamamaktadir."
+    },
+    {
+      "alert_id": "P0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9998
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0005-E04",
+          "observation": "Rate degeri 69.93 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0005-E09",
+          "observation": "ack_flag_number degeri 1 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0005-E17",
+          "observation": "HTTPS degeri 1 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0005-E23",
+          "observation": "TCP degeri 1 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0005-E32",
+          "observation": "Min degeri 54 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0005-E33",
+          "observation": "Max degeri 1500 olarak olculmustur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi 0.9998 olasilikla Spoofing olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0005-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Olculen bayrak ve protokol degerleri ag protokollerindeki sapmalarla uyumlu olabilir.",
+          "evidence_ids": [
+            "P0005-E09",
+            "P0005-E23"
+          ],
+          "source_ids": [
+            "attack-T1557.003#001"
+          ]
+        }
+      ],
+      "uncertainty": "Hangi protokol veya adres alaninin hedef alindigina dair ek baglam bilgisi gereklidir."
+    },
+    {
+      "alert_id": "P0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5222
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0006-E02",
+          "observation": "Protocol Type degeri 17 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0006-E04",
+          "observation": "Rate degeri 36750.23 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0006-E24",
+          "observation": "UDP degeri 1 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0006-E36",
+          "observation": "Tot size degeri 60 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0006-E38",
+          "observation": "Number degeri 100 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0006-E37",
+          "observation": "IAT degeri 0.00002723 olarak olculmustur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi 0.5222 olasilikla DDoS olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0006-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Cok yuksek paket orani ve UDP kullanimi dogrudan ag taskini saldirilari ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0006-E02",
+            "P0006-E24"
+          ],
+          "source_ids": [
+            "attack-T1498.001#001",
+            "cisa-ddos#005"
+          ]
+        }
+      ],
+      "uncertainty": "DoS sinifi icin 0.4777 gibi cok yakin bir olasilik vardir; iki sinif arasinda ayrim yapmak icin daha fazla ag oturum bilgisi gereklidir."
+    },
+    {
+      "alert_id": "P0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0007-E02",
+          "observation": "Protocol Type degeri 47 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0007-E04",
+          "observation": "Rate degeri 2135.47 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0007-E26",
+          "observation": "ARP degeri 0.02 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0007-E29",
+          "observation": "IPv degeri 0.98 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0007-E30",
+          "observation": "LLC degeri 0.98 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0007-E38",
+          "observation": "Number degeri 100 olarak olculmustur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi 1.0 olasilikla Mirai olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0007-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Protokol turu ve trafik karakteristikleri IoT tabanli zararli yazilim faaliyetleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0007-E02"
+          ],
+          "source_ids": [
+            "cisa-mirai#002",
+            "rfc8576#011"
+          ]
+        }
+      ],
+      "uncertainty": "Cihaz kimligi ve urun surumu bilinmediginden etkilenen cihazin dogrulanmasi gereklidir."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Kayitlar arasinda adres, zaman damgasi veya oturum bilgisi bulunmadigindan olaylar arasindaki iliski bilinmemektedir.",
+    "evidence_ids": []
+  }
+}

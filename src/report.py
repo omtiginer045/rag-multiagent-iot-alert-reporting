@@ -11,11 +11,22 @@ from jsonschema import Draft202012Validator
 LEVELS = {"high": "Yüksek", "medium": "Orta", "low": "Düşük", "undetermined": "Belirlenemedi"}
 CORRELATION = {"supported": "Kanıt var", "not_supported": "Kanıt yok", "unknown": "Bilinmiyor"}
 CVE = re.compile(r"CVE-\d{4}-\d{4,}")
+TURKISH = re.compile("[çğıöşüÇĞİÖŞÜ]")
+
+
+LIMITS = ("minItems", "maxItems", "minimum", "maximum")
 
 
 def api_schema(schema):
-    """API'ye giden kopya: açıklayıcı üst alanlar çıkarılır, kurallar aynı kalır."""
-    return {k: v for k, v in schema.items() if k not in ("$schema", "title", "description")}
+    """
+    API'ye giden kopya: açıklayıcı üst alanlar ve sayı/uzunluk sınırları çıkarılır; Gemini iç içe sınırları "too many states" diye reddediyor.
+    Alanlar, türler ve sabit seçenekler aynı kalır. Sınırlar prompt'ta yazar ve yanıt geldikten sonra asıl şemayla denetlenir.
+    """
+    def strip(obj):
+        if isinstance(obj, dict):
+            return {k: strip(v) for k, v in obj.items() if k not in LIMITS}
+        return [strip(v) for v in obj] if isinstance(obj, list) else obj
+    return strip({k: v for k, v in schema.items() if k not in ("$schema", "title", "description")})
 
 
 def stage_schema(schema, fields):
@@ -49,6 +60,11 @@ def words(obj):
     if isinstance(obj, dict):
         return sum(words(v) for k, v in obj.items() if k not in skip)
     return sum(map(words, obj)) if isinstance(obj, list) else 0
+
+
+def ascii_texts(obj):
+    """En az 60 harfli olup hiç Türkçe harf içermeyen metin sayısı ("olculmustur" gibi yazım). Kaynak başlıkları verilmez."""
+    return sum(sum(c.isalpha() for c in s) >= 60 and not TURKISH.search(s) for s in strings(obj))
 
 
 def check_report(report, schema, batch, retrieved, limits):
@@ -108,6 +124,9 @@ def check_report(report, schema, batch, retrieved, limits):
         note("references_mismatch", "REPORT", x)
     all_cves = {c for d in retrieved.values() for t in d.values() for c in CVE.findall(t)}
     general = {k: v for k, v in report.items() if k != "alert_analyses"}
+    n = ascii_texts({k: v for k, v in report.items() if k != "references"})
+    if n:
+        note("no_turkish_letters", "REPORT", f"{n} metin")
     for c in sorted({c for t in strings(general) for c in CVE.findall(t)} - all_cves):
         note("cve_not_retrieved", "REPORT", c)
     for name, value, limit in (("executive_summary", words(report["executive_summary"]), limits["summary_words"]),

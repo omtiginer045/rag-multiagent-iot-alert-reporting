@@ -19,7 +19,7 @@ Final: M1–M5 üçer kez, teknik tekrarlar hariç en çok 39 çağrı.
 
 - **Aynı girdi:** Yedi alert'lik batch, dosyadaki metniyle bütün ajanlara gider. SHA-256 her koşudan önce denetlenir.
 - **Aynı talimat:** Ortak kurallar ve görev metinleri tektir (`prompts/`). M1 ve M2 üç görevi tek çağrıda, M3–M5 ayrı ajanlarda alır.
-- **Aynı çıktı:** Bütün raporlar `configs/report_schema.json` ile üretilir ve aynı şablonla Markdown'a çevrilir. Uzunluk sınırları aynıdır.
+- **Aynı çıktı:** Bütün raporlar `configs/report_schema.json` ile denetlenir ve aynı şablonla Markdown'a çevrilir. Uzunluk sınırları aynıdır.
 - **Aynı kaynaklar:** RAG araması bir kez yapılır (350 token, `single`, k = 5); M2, M4 ve M5 aynı parçaları alır.
 - **Aynı model:** Model, düşünme seviyesi ve token sınırı bütün çağrılarda aynıdır.
 - **Bağımsız koşular:** Önceki koşunun çıktısı ya da belleği kullanılmaz (`store=False`). Sıra, her tekrar bloğunun içinde karıştırılır.
@@ -79,7 +79,14 @@ Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez v
 | `pilot_v2` M0 | Tamamlandı: şema geçerli, 7/7 kayıt, denetim bulgusu 0, 886 kelime, API çağrısı 0 |
 | `pilot_v2` M1–M5 | 5/5 `failed`: Google sunucusu HTTP 503 döndürdü ("high demand"). 11 denemenin 10'u 503, biri başarılı |
 | `pilot_v3` | Tamamlanmadı: M4'ün ilk çağrısında 4/4 deneme HTTP 503 verdi, oturum durdu. Model değiştiği için sürdürülmeyecek |
-| `pilot_v4` (`gemini-3.5-flash-lite`) | — |
+| `pilot_v4` (`gemini-3.5-flash-lite`) | Tamamlanmadı: M4'te Analyst (12,4 sn) ve Remediator (10,1 sn) yanıt verdi, Reporter isteği HTTP 400 ile reddedildi |
+| `pilot_v5` | — |
+
+**`pilot_v4` neden durdu?** Gemini, rapor şemasını iç içe uzunluk ve sayı sınırları yüzünden reddetti ("too many states for serving").
+[Google belgesi](https://aistudio.google.com/docs/structured-output) bu sınırların prompt'a taşınmasını ve yanıt geldikten sonra denetlenmesini öneriyor. API'ye giden kopyadan
+`minItems`, `maxItems`, `minimum` ve `maximum` çıkarıldı; asıl şema (`configs/report_schema.json`) değişmedi ve her rapor yine onunla
+denetlenir. "En az 1" kuralları prompt'lara yazıldı. Analyst çıktısı yine çoğunlukla Türkçe harfsizdi. Prompt'taki kötü örnek kaldırıldı, bütün
+ajanların girdisinin sonuna aynı dil hatırlatması eklendi ve denetime `no_turkish_letters` bulgusu kondu.
 
 **`pilot_v2` ne gösterdi?** Başarısızlıkların hiçbiri model çıktısından gelmedi; model aşırı yoğundu (2026-12-29, 00.12–00.22 UTC).
 Tek başarılı çağrı (M3 Analyst) şemaya uydu: 14.545 girdi, 3.341 çıktı, 2.979 düşünme token'ı, 189 sn. Bu çıktıda Türkçe harf hiç

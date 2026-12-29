@@ -16,6 +16,7 @@ from report import api_schema, schema_errors, stage_schema
 
 PROMPTS = "prompts"
 SOURCE_FIELDS = ("title", "section", "text")
+REMINDER = "Yukarıdaki kurallara göre yalnız JSON döndür. Açıklamaları doğru Türkçe yazımla, ç, ğ, ı, İ, ö, ş ve ü harflerini kullanarak yaz."
 CAPACITY = {429: "kota sınırı", 503: "model aşırı yoğun"}      # hizmet kapasitesi: model sonuç üretmedi, koşu başarısız sayılmaz
 
 
@@ -47,11 +48,11 @@ def system_prompt(cfg, role, revision=False):
 
 
 def user_input(batch_text, sources=None, **blocks):
-    """Girdi blokları. Alert batch'i dosyadaki metniyle, değiştirilmeden gönderilir."""
+    """Girdi blokları. Alert batch'i dosyadaki metniyle, değiştirilmeden gönderilir. Son satır bütün ajanlarda aynıdır."""
     parts = [f"ALERT_BATCH:\n{batch_text.strip()}"]
     if sources is not None:
         parts.append(f"SOURCES:\n{dumps(sources)}")
-    return "\n\n".join(parts + [f"{name}:\n{dumps(value)}" for name, value in blocks.items()])
+    return "\n\n".join(parts + [f"{name}:\n{dumps(value)}" for name, value in blocks.items()] + [REMINDER])
 
 
 def source_block(retrieval, chunks):

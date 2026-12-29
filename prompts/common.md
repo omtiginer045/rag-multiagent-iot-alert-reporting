@@ -26,7 +26,7 @@ Bir IoT ağındaki saldırı tespit sisteminin (IDS) ürettiği yedi kaydı ince
 
 **Dil ve biçim**
 - Bütün açıklamaları Türkçe yaz. JSON alan adları, sınıf adları, özellik adları, CVE ve ATT&CK kimlikleri ile sabit seçenekler (`high`, `unknown` gibi) değişmez.
-- Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) her zaman kullan: "olculmustur" değil "ölçülmüştür".
+- Bütün metinlerde Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) eksiksiz kullan.
 - Açıklama metinlerinde uzun ondalık sayıları en çok 4 anlamlı basamakla yaz: 80.17187726984272 yerine 80.17.
 - Kısa ve açık yaz, aynı bilgiyi tekrarlama. Yedi kaydın hepsini, her birini bir kez işle.
 - Yalnız istenen JSON'u döndür.
