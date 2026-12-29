@@ -29,17 +29,19 @@ Final: M1–M5 üçer kez, teknik tekrarlar hariç en çok 39 çağrı.
 
 | Alan | Değer |
 |---|---|
-| Model | `gemini-3.8-flash`; pilot sonunda (G4) kilitlenir |
+| Model | `gemini-3.5-flash-lite`; pilot sonunda (G4) kilitlenir |
 | SDK | `google-genai` 3.12.0, Interactions API |
-| Düşünme seviyesi | `medium` (modelin varsayılanı) |
+| Düşünme seviyesi | `medium` (modelin varsayılanı `minimal`; kanıt karşılaştırması için yükseltildi) |
 | Çıktı sınırı | 32.768 token, düşünme token'ları dahil |
 | Temperature | Gönderilmez; model bu ayarı yok sayıyor (sapma önerisi) |
 | Seed | Gönderilmez; üç tekrar bağımsız çağrıdır, determinism iddiası yoktur |
-| Hesap kotası (öğrenci bildirdi, 2026-12-29) | 5 istek/dk, 250.000 token/dk, 20 istek/gün |
+| Hesap kotası (öğrenci bildirdi, 2026-12-29) | 15 istek/dk, 250.000 token/dk, 500 istek/gün (başka bir projede görüldü; `bitirme-iot-ajan` için doğrulanacak) |
 
-**Model seçimi:** Ücretsiz katmanda bulunan kararlı sürümler arasından seçildi. `gemini-3.5-flash-lite` günde 500 istek veriyor, ama daha hafif bir
-modeldir. Pilot en çok 13, final en çok 39 istek ister; günde 20 istekle pilot bir güne sığar, final birkaç güne bölünür. Kota proje
-başına sayıldığı için deney ayrı bir projede yapılacaktır.
+**Model seçimi:** İlk seçim `gemini-3.8-flash` idi. `pilot_v2` ve `pilot_v3`'te 15 denemenin 14'ü HTTP 503 verdi; geliştirici forumunda da aynı
+sorun bildiriliyor ([örnek](https://discuss.ai.google.dev/t/gemini-3-8-flash-api-consistently-returns-503-unavailable-despite-available-quota/207507)). Bu yüzden pilotta, final koşulardan önce `gemini-3.5-flash-lite` modeline geçildi
+(öğrenci kararı). Kararlı sürümdür, ücretsiz katmanda vardır, JSON şemasını destekler ve kapanış tarihi duyurulmamıştır. Daha hafif bir model
+olduğu için rapor kalitesi 3.8 Flash'tan düşük olabilir; bütün LLM mimarileri aynı modeli kullandığından karşılaştırma etkilenmez, ama sonuçlar
+yalnız bu model için geçerlidir. Pilot en çok 13, final en çok 39 istek ister.
 
 Kaynaklar (2026-12-29'da okundu): [modeller](https://aistudio.google.com/docs/models),
 [fiyatlar](https://aistudio.google.com/docs/pricing), [metin üretimi](https://aistudio.google.com/docs/text-generation),
@@ -76,7 +78,8 @@ Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez v
 | `pilot_v2` planı | `agents_pilot_v2_20261228T234528Z`, commit `0344081`; arama sonuçları `pilot_v1` ile aynı |
 | `pilot_v2` M0 | Tamamlandı: şema geçerli, 7/7 kayıt, denetim bulgusu 0, 886 kelime, API çağrısı 0 |
 | `pilot_v2` M1–M5 | 5/5 `failed`: Google sunucusu HTTP 503 döndürdü ("high demand"). 11 denemenin 10'u 503, biri başarılı |
-| `pilot_v3` | — |
+| `pilot_v3` | Tamamlanmadı: M4'ün ilk çağrısında 4/4 deneme HTTP 503 verdi, oturum durdu. Model değiştiği için sürdürülmeyecek |
+| `pilot_v4` (`gemini-3.5-flash-lite`) | — |
 
 **`pilot_v2` ne gösterdi?** Başarısızlıkların hiçbiri model çıktısından gelmedi; model aşırı yoğundu (2026-12-29, 00.12–00.22 UTC).
 Tek başarılı çağrı (M3 Analyst) şemaya uydu: 14.545 girdi, 3.341 çıktı, 2.979 düşünme token'ı, 189 sn. Bu çıktıda Türkçe harf hiç

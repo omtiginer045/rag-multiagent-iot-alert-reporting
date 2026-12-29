@@ -23,7 +23,8 @@
 
 ## 4. Yapay zekâ kullanımı
 - Ayrıntılar: [`docs/AI_USAGE.md`](AI_USAGE.md). Deneylerin tamamı öğrenci tarafından çalıştırılmıştır.
-- Deney katmanında kullanılan LLM (model ID, sürüm, SDK): `gemini-3.8-flash`, `google-genai` 3.12.0.
+- Deney katmanında kullanılan LLM (model ID, sürüm, SDK): `gemini-3.5-flash-lite`, `google-genai` 3.12.0
+  (ilk denemelerde `gemini-3.8-flash`).
 
 ## 5. Araştırma bütünlüğü taahhütleri
 - Kaynak uydurma, sonuç seçme, test verisiyle tuning ve başarısız deney gizleme yasaktır.

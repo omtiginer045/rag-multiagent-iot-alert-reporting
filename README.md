@@ -247,11 +247,11 @@ metinleri `prompts/` altındadır. API anahtarı `.env` dosyasında tutulur (ör
 
 ```powershell
 # 1) Plan: sıra, dosya hash'leri ve RAG araması (API çağrısı yok; önce commit gerekir)
-.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v3 --plan
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v4 --plan
 # 2) LLM'siz deneme
-.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v3 --only M0
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v4 --only M0
 # 3) Kalan mimariler (yarıda kalırsa aynı komut)
-.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v3
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v4
 ```
 
 ## Kurallar

@@ -2,17 +2,17 @@
 # Bütün LLM mimarileri aynı model, ayar, girdi, kural ve rapor şemasını kullanır.
 
 model:
-  id: gemini-3.8-flash                  # M1-M5 boyunca aynı; pilot sonunda (G4) kilitlenir
+  id: gemini-3.5-flash-lite             # M1-M5 boyunca aynı; pilot sonunda (G4) kilitlenir
   api: interactions                     # google-genai: client.interactions.create
-  thinking_level: medium                # modelin varsayılanı; açıkça gönderilir
+  thinking_level: medium                # açıkça gönderilir; modelin varsayılanı minimal
   max_output_tokens: 32768              # düşünme token'ları dahil; her çağrıda aynı
   # temperature, top_p, top_k gönderilmez: model bu ayarları yok sayıyor (Google belgesi, 2026-12-29'da okundu)
   api_key_env: GEMINI_API_KEY           # .env dosyasında; Git'e girmez, kayıtlara yazılmaz
 
 quota:                                  # AI Studio'daki hesap sınırları (öğrenci bildirdi, 2026-12-29)
-  requests_per_minute: 5
+  requests_per_minute: 15
   tokens_per_minute: 250000             # bilgi için; kod yalnız istek sayısını sınırlar
-  requests_per_day: 20                  # proje başına
+  requests_per_day: 500                 # proje ve model başına
   day_timezone: America/Los_Angeles     # günlük kota Pasifik saatiyle gece yarısı sıfırlanır (Google belgesi)
 
 calls:
@@ -23,9 +23,8 @@ calls:
 
 price_usd_per_million:                  # ücretli katman tarifesi; gerçek ücret 0 (ücretsiz katman), rapora tahmini maliyet yazılır
   source: "https://aistudio.google.com/docs/pricing (2026-12-29'da okundu)"
-  periods:                              # çıktı fiyatı düşünme token'larını kapsar
-    - {input: 0.75, output: 3.75}       # 2026-12-31 dahil (UTC)
-    - {from: "2027-01-01", input: 1.50, output: 7.50}
+  periods:                              # çıktı fiyatı düşünme token'larını kapsar; tarife değişirse {from: "YYYY-AA-GG", ...} satırı eklenir
+    - {input: 0.30, output: 2.50}
 
 report:
   language: Türkçe

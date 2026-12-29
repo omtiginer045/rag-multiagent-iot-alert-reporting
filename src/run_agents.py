@@ -133,12 +133,12 @@ def calls_max(cfg, arch):
 
 
 def used_today(cfg):
-    """Bu betiğin bugünkü (kota günü) istek sayısı. AI Studio'da elle yapılan istekler burada görünmez."""
+    """Bu betiğin bugün (kota günü) seçili modele gönderdiği istek sayısı. AI Studio'da elle yapılan istekler burada görünmez."""
     tz = ZoneInfo(cfg["quota"]["day_timezone"])
     today, n = datetime.now(tz).date(), 0
     for path in glob.glob(f"{ROOT}/*/runs/*/calls.jsonl"):
-        n += sum(datetime.fromisoformat(json.loads(line)["started_at_utc"]).astimezone(tz).date() == today
-                 for line in read_text(path).split("\n") if line)
+        n += sum(r["model_requested"] == cfg["model"]["id"] and datetime.fromisoformat(r["started_at_utc"]).astimezone(tz).date() == today
+                 for r in map(json.loads, filter(None, read_text(path).split("\n"))))
     return n
 
 
