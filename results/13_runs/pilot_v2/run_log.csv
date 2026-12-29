@@ -1,0 +1,7 @@
+run_id,batch_id,architecture,repeat,position,status,schema_valid,findings,alerts_covered,words,latency_s,wait_s,retrieval_ms,calls,attempts,input_tokens,output_tokens,thought_tokens,cost_usd_paid,cost_usd_estimated,revised,report_sha256,started_at_utc,error
+pilot_v2_M4_r1,BATCH-P,M4,1,1,failed,0,0,,,225.16,15.0,330.5,0,2,0,0,0,0.0,0.0,,,2026-12-29T00:12:43+00:00,"analyst: InternalServerError (HTTP 503), teknik tekrar hakkı bitti"
+pilot_v2_M1_r1,BATCH-P,M1,1,2,failed,0,0,,,43.837,15.0,0,0,2,0,0,0,0.0,0.0,,,2026-12-29T00:16:43+00:00,"single: InternalServerError (HTTP 503), teknik tekrar hakkı bitti"
+pilot_v2_M3_r1,BATCH-P,M3,1,3,failed,0,0,,,190.331,15.0,0,1,3,14545,3341,2979,0.0,0.034609,,,2026-12-29T00:17:42+00:00,"remediator: InternalServerError (HTTP 503), teknik tekrar hakkı bitti"
+pilot_v2_M5_r1,BATCH-P,M5,1,4,failed,0,0,,,12.764,15.0,330.5,0,2,0,0,0,0.0,0.0,,,2026-12-29T00:21:07+00:00,"analyst: InternalServerError (HTTP 503), teknik tekrar hakkı bitti"
+pilot_v2_M2_r1,BATCH-P,M2,1,5,failed,0,0,,,12.739,15.0,330.5,0,2,0,0,0,0.0,0.0,,,2026-12-29T00:21:35+00:00,"single: InternalServerError (HTTP 503), teknik tekrar hakkı bitti"
+pilot_v2_M0_r1,BATCH-P,M0,1,6,completed,1,0,7,886,0.0,0,0,0,0,0,0,0,0,0.0,,5cbc060334a633c4cb209774eedf24f0efde5021c5d9f0baddf28cb26f1a9bef,2026-12-28T23:46:21+00:00,

@@ -16,6 +16,7 @@ from report import api_schema, schema_errors, stage_schema
 
 PROMPTS = "prompts"
 SOURCE_FIELDS = ("title", "section", "text")
+CAPACITY = {429: "kota sınırı", 503: "model aşırı yoğun"}      # hizmet kapasitesi: model sonuç üretmedi, koşu başarısız sayılmaz
 
 
 class CallFailed(Exception):
@@ -23,7 +24,7 @@ class CallFailed(Exception):
 
 
 class RunStopped(Exception):
-    """Kota ya da ayar sorunu; model sonuç üretmedi. Koşu başarısız sayılmaz, daha sonra baştan çalıştırılır."""
+    """Kota, yoğunluk ya da ayar sorunu; model sonuç üretmedi. Koşu başarısız sayılmaz, daha sonra baştan çalıştırılır."""
 
 
 def read_text(path):
@@ -114,11 +115,11 @@ class Gemini:
                 rec.update(outcome="api_error", http_status=code, error_type=type(e).__name__,
                            error=str(e).replace(self.key, "***")[:1000], latency_s=round(time.perf_counter() - t, 3))
                 log(rec)
-                if code == 429:
-                    if waits == len(self.calls["rate_limit_waits_s"]):
-                        raise RunStopped("Kota doldu (HTTP 429).") from e
-                    print(f"      kota sınırı; {self.calls['rate_limit_waits_s'][waits]} sn bekleniyor")
-                    time.sleep(self.calls["rate_limit_waits_s"][waits])
+                if code in CAPACITY:
+                    if waits == len(self.calls["capacity_waits_s"]):
+                        raise RunStopped(f"{step}: {CAPACITY[code]} (HTTP {code}), beklemeler bitti.") from e
+                    print(f"      {CAPACITY[code]} (HTTP {code}); {self.calls['capacity_waits_s'][waits]} sn bekleniyor")
+                    time.sleep(self.calls["capacity_waits_s"][waits])
                     waits += 1
                     continue
                 if code is not None and 400 <= code < 500 and code != 408:

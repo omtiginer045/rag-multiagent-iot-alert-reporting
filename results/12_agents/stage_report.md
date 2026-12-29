@@ -45,18 +45,21 @@ Kaynaklar (2026-12-29'da okundu): [modeller](https://aistudio.google.com/docs/mo
 [fiyatlar](https://aistudio.google.com/docs/pricing), [metin üretimi](https://aistudio.google.com/docs/text-generation),
 [bölgeler](https://aistudio.google.com/docs/available-regions), [kullanım koşulları](https://aistudio.google.com/docs/terms).
 
-## Hata kuralları (koşulardan önce yazıldı)
+## Hata kuralları
+
+Koşulardan önce yazıldı. 503 kuralı `pilot_v2`'den sonra, final koşulardan önce değiştirildi (sapma önerisi, danışman onayı bekliyor).
 
 | Durum | Ne yapılır? |
 |---|---|
-| Bağlantı hatası, zaman aşımı, 5xx | En çok 1 teknik tekrar; yine olmazsa koşu `failed` |
+| Bağlantı hatası, zaman aşımı, 503 dışındaki 5xx | En çok 1 teknik tekrar; yine olmazsa koşu `failed` |
 | Geçersiz JSON ya da yarım yanıt | Tekrarlanmaz; koşu `failed` |
 | Şemaya uymayan rapor | Kaydedilir, `schema_valid = 0` |
-| Kota (429) | 60, 120 ve 300 sn beklenir; yine olmazsa oturum durur, koşu daha sonra baştan çalışır |
+| Kota (429) ya da model aşırı yoğun (503) | Her çağrıda en çok 60, 120 ve 300 sn beklenir; yine olmazsa oturum durur, koşu daha sonra baştan çalışır |
 | Günlük istek sınırı koşuya yetmiyor | Koşu hiç başlamaz; kota sıfırlanınca aynı komutla devam edilir |
 | İstek reddi (diğer 4xx) | Oturum durur; model sonuç üretmediği için başarısız koşu sayılmaz |
 
-Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez. SDK'nın kendi gizli tekrarları kapalıdır.
+Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez ve sayıları `run_log.csv` içinde `restarts` olarak verilir.
+429 ve 503 beklemeleri `latency_s` süresine katılmaz, `wait_s` olarak ayrı yazılır. SDK'nın kendi gizli tekrarları kapalıdır.
 
 ## Güvenlik
 
@@ -70,8 +73,15 @@ Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez. 
 |---|---|
 | `pilot_v1` planı | Yazıldı: `agents_pilot_v1_20261228T234141Z`, commit `4b250f1`. Arama sonuçları Aşama 11 pilotuyla aynı |
 | `pilot_v1` M0 denemesi | Yarıda kaldı: rapor yazıldı, maliyet hesabında betik durdu. API çağrısı yapılmadı |
-| `pilot_v2` planı ve M0 | — |
-| `pilot_v2` M1–M5 | — |
+| `pilot_v2` planı | `agents_pilot_v2_20261228T234528Z`, commit `0344081`; arama sonuçları `pilot_v1` ile aynı |
+| `pilot_v2` M0 | Tamamlandı: şema geçerli, 7/7 kayıt, denetim bulgusu 0, 886 kelime, API çağrısı 0 |
+| `pilot_v2` M1–M5 | 5/5 `failed`: Google sunucusu HTTP 503 döndürdü ("high demand"). 11 denemenin 10'u 503, biri başarılı |
+| `pilot_v3` | — |
+
+**`pilot_v2` ne gösterdi?** Başarısızlıkların hiçbiri model çıktısından gelmedi; model aşırı yoğundu (2026-12-29, 00.12–00.22 UTC).
+Tek başarılı çağrı (M3 Analyst) şemaya uydu: 14.545 girdi, 3.341 çıktı, 2.979 düşünme token'ı, 189 sn. Bu çıktıda Türkçe harf hiç
+kullanılmamıştı ve sayılar 14 basamağa kadar yazılmıştı. `prompts/common.md` dosyasına bu iki konu için birer kural eklendi. Sonraki pilot
+`pilot_v3` adıyla yapılır; `pilot_v2` kayıtları silinmez.
 
 **`pilot_v1` neden durdu?** Fiyat tablosu 29 Aralık'ta başlıyordu, betik ise UTC tarihini kullandı ve orada gün henüz 28 Aralık'tı.
 Tablodaki başlangıç tarihi kaldırıldı. Aynı düzeltmede M0 raporundaki büyük sayıların yazımı da okunur yapıldı (`2.135e+04` → `21350` gibi).
@@ -79,7 +89,7 @@ Kod ve ayar değiştiği için yeni plan `pilot_v2` adıyla yapılır; `pilot_v1
 
 ## Danışmana sorulacaklar
 
-- Temperature sapması (`docs/deviation_log.csv`, 2026-12-29).
+- Temperature ve 503 sapmaları (`docs/deviation_log.csv`, 2026-12-29).
 - Protokol Bölüm 12'deki ek denemeler: eşit token bütçeli koşu ve tek ajanın kendi raporunu denetlemesi ("mümkünse"). Henüz kurulmadı;
   pilotta token kullanımı görülünce karar verilmesi önerilir.
 

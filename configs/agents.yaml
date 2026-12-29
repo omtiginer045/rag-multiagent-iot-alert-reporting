@@ -17,9 +17,9 @@ quota:                                  # AI Studio'daki hesap sınırları (ö�
 
 calls:
   timeout_s: 600
-  technical_retries: 1                  # bağlantı hatası, zaman aşımı ya da 5xx (protokol Bölüm 13)
+  technical_retries: 1                  # bağlantı hatası, zaman aşımı ya da 503 dışındaki 5xx (protokol Bölüm 13)
   technical_retry_wait_s: 15
-  rate_limit_waits_s: [60, 120, 300]    # 429'da bekleme; sonra koşu yarım bırakılır, kaldığı yerden değil baştan başlar
+  capacity_waits_s: [60, 120, 300]      # 429 (kota) ve 503 (model yoğun): her çağrıda en çok bu beklemeler; sonra oturum durur, koşu baştan başlar
 
 price_usd_per_million:                  # ücretli katman tarifesi; gerçek ücret 0 (ücretsiz katman), rapora tahmini maliyet yazılır
   source: "https://aistudio.google.com/docs/pricing (2026-12-29'da okundu)"

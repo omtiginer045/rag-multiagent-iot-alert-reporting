@@ -11,7 +11,7 @@ Final batch (G4 onayından sonra): --batch final (ad her zaman "final", --only k
 Kurallar:
   - Plan bir kez yazılır. Prompt, şema, ayar ya da kod plandan sonra değişirse koşu başlamaz; pilotta yeni bir ad verilir.
   - Her koşu bağımsızdır: önceki koşunun çıktısı ya da belleği kullanılmaz (store=False).
-  - Başarısız koşu tekrarlanmaz, "failed" olarak kaydedilir. Kota nedeniyle yarım kalan koşu baştan çalıştırılır; önceki denemenin
+  - Başarısız koşu tekrarlanmaz, "failed" olarak kaydedilir. Kota ya da sunucu yoğunluğu nedeniyle yarım kalan koşu baştan çalıştırılır; önceki denemenin
     çağrıları calls.jsonl'da kalır.
 
 Çıktılar (results/13_runs/<ad>/):
@@ -32,7 +32,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 import agents
-from agents import CallFailed, Gemini, RunStopped, dumps, now, read_text, run_llm, run_m0, source_block
+from agents import CAPACITY, CallFailed, Gemini, RunStopped, dumps, now, read_text, run_llm, run_m0, source_block
 from preprocess import read_json, write_json
 from report import check_report, to_markdown
 from split_data import git, hardware, sha256_file
@@ -42,7 +42,7 @@ AGENTS, PROTOCOL, RAG, M0 = "configs/agents.yaml", "configs/protocol.yaml", "con
 ALERTS = {"pilot": ("results/10_alerts/pilot_alerts_batch.json", "results/10_alerts/pilot_alert_manifest.json"),
           "final": ("results/10_alerts/alerts_batch.json", "results/10_alerts/alert_manifest.json")}
 LOG_FIELDS = ["run_id", "batch_id", "architecture", "repeat", "position", "status", "schema_valid", "findings", "alerts_covered", "words",
-              "latency_s", "wait_s", "retrieval_ms", "calls", "attempts", "input_tokens", "output_tokens", "thought_tokens",
+              "latency_s", "wait_s", "retrieval_ms", "calls", "attempts", "restarts", "input_tokens", "output_tokens", "thought_tokens",
               "cost_usd_paid", "cost_usd_estimated", "revised", "report_sha256", "started_at_utc", "error"]
 
 
@@ -157,9 +157,12 @@ def execute(run, pos, out, cfg, rag, m0, batch, batch_text, retrieval, chunks, s
     by_alert = {a["alert_id"]: [h["chunk_id"] for h in a["hits"]] for a in retrieval["alerts"]}
     retrieved = {i: {c: chunks[c]["text"] for c in ids} for i, ids in by_alert.items()} if uses_rag else {}
 
+    log_path = f"{folder}/calls.jsonl"                   # restarts: bu koşunun daha önce yarım kalan oturum sayısı
+    restarts = len({json.loads(line)["session"] for line in read_text(log_path).split("\n") if line}) if os.path.exists(log_path) else 0
+
     def log(rec):
         attempts.append(rec)
-        with open(f"{folder}/calls.jsonl", "a", encoding="utf-8", newline="\n") as f:
+        with open(log_path, "a", encoding="utf-8", newline="\n") as f:
             f.write(dumps({"run_id": run["run_id"], "session": session, **rec}) + "\n")
 
     t, report, info, error = time.perf_counter(), None, {}, None
@@ -185,9 +188,9 @@ def execute(run, pos, out, cfg, rag, m0, batch, batch_text, retrieval, chunks, s
                 f.write(to_markdown(report))
     p = price(cfg, session[:10])
     tokens = {k: sum(a.get(f"{k}_tokens") or 0 for a in attempts) for k in ("input", "output", "thought", "cached")}
-    api_s = sum(a["latency_s"] for a in attempts if a.get("http_status") != 429)
+    api_s = sum(a["latency_s"] for a in attempts if a.get("http_status") not in CAPACITY)
     ms = sum(a["retrieval_ms"] for a in retrieval["alerts"]) if uses_rag else 0
-    rec.update(tokens=tokens, calls=sum(a["outcome"] == "response" for a in attempts), attempts=len(attempts),
+    rec.update(tokens=tokens, calls=sum(a["outcome"] == "response" for a in attempts), attempts=len(attempts), restarts=restarts,
                latency_s=round((wall if arch == "M0" else api_s) + ms / 1000, 3), wait_s=round(max(wall - api_s, 0), 1) if arch != "M0" else 0,
                retrieval_ms=round(ms, 1), cost_usd_paid=0.0 if arch != "M0" else 0,
                cost_usd_estimated=round((tokens["input"] * p["input"] + (tokens["output"] + tokens["thought"]) * p["output"]) / 1e6, 6),
