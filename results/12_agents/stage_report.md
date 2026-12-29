@@ -31,7 +31,7 @@ Final: M1–M5 üçer kez, teknik tekrarlar hariç en çok 39 çağrı.
 |---|---|
 | Model | `gemini-3.5-flash-lite`; pilot sonunda (G4) kilitlenir |
 | SDK | `google-genai` 3.12.0, Interactions API |
-| Düşünme seviyesi | `medium` (modelin varsayılanı `minimal`; kanıt karşılaştırması için yükseltildi) |
+| Düşünme seviyesi | `high` (modelin varsayılanı `minimal`; `pilot_v5`'ten sonra `medium`'dan yükseltildi) |
 | Çıktı sınırı | 32.768 token, düşünme token'ları dahil |
 | Temperature | Gönderilmez; model bu ayarı yok sayıyor (sapma önerisi) |
 | Seed | Gönderilmez; üç tekrar bağımsız çağrıdır, determinism iddiası yoktur |
@@ -80,7 +80,30 @@ Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez v
 | `pilot_v2` M1–M5 | 5/5 `failed`: Google sunucusu HTTP 503 döndürdü ("high demand"). 11 denemenin 10'u 503, biri başarılı |
 | `pilot_v3` | Tamamlanmadı: M4'ün ilk çağrısında 4/4 deneme HTTP 503 verdi, oturum durdu. Model değiştiği için sürdürülmeyecek |
 | `pilot_v4` (`gemini-3.5-flash-lite`) | Tamamlanmadı: M4'te Analyst (12,4 sn) ve Remediator (10,1 sn) yanıt verdi, Reporter isteği HTTP 400 ile reddedildi |
-| `pilot_v5` | — |
+| `pilot_v5` | 6/6 tamamlandı, hepsi şemaya uydu ve 7/7 kaydı kapsadı; ayrıntı aşağıda |
+| `pilot_v6` | — |
+
+### `pilot_v5` sonuçları
+
+Koşu `23c962b` commit'iyle yapıldı; düşünme seviyesi `medium`.
+
+| | M0 | M1 | M2 | M3 | M4 | M5 |
+|---|---|---|---|---|---|---|
+| Çağrı | 0 | 1 | 1 | 3 | 3 | 5 |
+| Süre (sn, beklemeler hariç) | 0,0 | 13,2 | 17,2 | 29,3 | 31,7 | 60,1 |
+| Toplam token | 0 | 20.116 | 28.765 | 59.988 | 87.659 | 153.358 |
+| Rapor kelimesi | 886 | 433 | 596 | 590 | 550 | 784 |
+| Başka kayda ait kaynak | — | — | 3 | — | 1 | 6 |
+| Türkçe harfsiz uzun metin | 0 | 0 | 0 | 0 | 22 | 1 |
+
+Bunlar pilot değerleridir; mimari karşılaştırması olarak kullanılmaz. Görülen sorunlar ve yapılan genel düzeltmeler:
+
+- **Yanlış kayda bağlanan kaynak:** On atfın hepsi batch'te gerçekten vardı, ama başka kayıt için getirilmişti; uydurma kaynak yok. Her parçaya
+  `for_alerts` alanı eklendi. Denetim artık `source_from_other_alert` ile `unknown_source_id` bulgularını ayırıyor.
+- **Yüzeysel analiz:** M1 ve M3 çoğu kayıtta yalnız IDS tahminini yineledi. Prompt artık ölçümün tahmini destekleyip desteklemediğini istiyor.
+- **Türkçe harfsiz metin:** 13 çağrının ikisinde (M4 Reporter, M5 Analyst) görüldü. Prompt'a doğru yazım örneği eklendi. Sorun yine çıkarsa koşu
+  tekrarlanmaz, sonuç olarak kaydedilir.
+- **Düşünme token'ı:** 13 çağrının dördünde model `medium` seviyesinde hiç düşünme token'ı kullanmadı. Seviye bütün mimariler için `high` yapıldı.
 
 **`pilot_v4` neden durdu?** Gemini, rapor şemasını iç içe uzunluk ve sayı sınırları yüzünden reddetti ("too many states for serving").
 [Google belgesi](https://aistudio.google.com/docs/structured-output) bu sınırların prompt'a taşınmasını ve yanıt geldikten sonra denetlenmesini öneriyor. API'ye giden kopyadan

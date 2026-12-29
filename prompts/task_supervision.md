@@ -4,7 +4,7 @@
 - `contradicts_evidence`: Alert'teki tahmin, olasılık ya da ölçümle çelişki
 - `unsupported_claim`: Kanıtı ya da kaynağı olmayan iddia; kanıtsız ilişkilendirme
 - `invalid_cve`: Getirilen parçalarda olmayan CVE ya da olayın nedeni gibi sunulan CVE
-- `invalid_citation`: Var olmayan, başka kayda ait ya da iddiayı desteklemeyen kimlik
+- `invalid_citation`: Var olmayan, başka kayda ait (`for_alerts` içinde o kayıt yok) ya da iddiayı desteklemeyen kimlik. Bütün `source_ids` değerlerini tek tek kontrol et
 - `overconfidence`: Tahmini doğrulanmış olay gibi sunan ya da bilinmeyeni gizleyen ifade
 - `missing_content`: Eksik kayıt ya da boş bırakılmış zorunlu bilgi
 

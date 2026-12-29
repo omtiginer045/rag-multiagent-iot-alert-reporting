@@ -56,9 +56,10 @@ def user_input(batch_text, sources=None, **blocks):
 
 
 def source_block(retrieval, chunks):
-    """retrieval: {alert_id: [chunk_id]}. Birden çok kayda gelen parça bir kez yazılır."""
+    """retrieval: {alert_id: [chunk_id]}. Birden çok kayda gelen parça bir kez yazılır; for_alerts hangi kayıtlarda kullanılabileceğini gösterir."""
     order = list(dict.fromkeys(c for ids in retrieval.values() for c in ids))
-    return {"by_alert": retrieval, "documents": [{"source_id": c, **{k: chunks[c][k] for k in SOURCE_FIELDS}} for c in order]}
+    return {"by_alert": retrieval, "documents": [{"source_id": c, "for_alerts": [i for i, ids in retrieval.items() if c in ids],
+                                                      **{k: chunks[c][k] for k in SOURCE_FIELDS}} for c in order]}
 
 
 # ----------------------------------------------------------------------------- Gemini

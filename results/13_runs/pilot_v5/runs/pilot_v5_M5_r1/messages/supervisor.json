@@ -1,0 +1,12 @@
+{
+  "needs_revision": true,
+  "issues": [
+    {
+      "alert_id": "P0006",
+      "field": "risk_assessment",
+      "issue_type": "overconfidence",
+      "problem": "Saldırının gerçekleştiği kesin bir dille ('göstergesidir') ifade edilmiştir.",
+      "correction": "İfade '...ile uyumlu olabilir' şeklinde değiştirilmelidir."
+    }
+  ]
+}

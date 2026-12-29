@@ -1,0 +1,81 @@
+{
+  "run_id": "pilot_v5_M5_r1",
+  "architecture": "M5",
+  "repeat": 1,
+  "position": 4,
+  "batch_id": "BATCH-P",
+  "started_at_utc": "2026-12-29T01:16:03+00:00",
+  "finished_at_utc": "2026-12-29T01:18:04+00:00",
+  "status": "completed",
+  "error": null,
+  "stage_schema_errors": {},
+  "revised": true,
+  "issues": 1,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0002",
+        "detail": "owasp-dos#017"
+      },
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0002",
+        "detail": "rfc4732#063"
+      },
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0004",
+        "detail": "attack-T1071.001#002"
+      },
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0006",
+        "detail": "cisa-ddos#006"
+      },
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0006",
+        "detail": "owasp-dos#017"
+      },
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0007",
+        "detail": "rfc8576#056"
+      },
+      {
+        "type": "no_turkish_letters",
+        "alert_id": "REPORT",
+        "detail": "1 metin"
+      }
+    ],
+    "words": 784,
+    "alerts_covered": 7
+  },
+  "report_sha256": "64d228227f5d12a1125cd18704cab1a2bb13fad131267a57afa55afa18bc5fc4",
+  "tokens": {
+    "input": 130833,
+    "output": 17458,
+    "thought": 5067,
+    "cached": 0
+  },
+  "calls": 5,
+  "attempts": 6,
+  "restarts": 0,
+  "latency_s": 60.136,
+  "wait_s": 61.3,
+  "retrieval_ms": 114.5,
+  "cost_usd_paid": 0.0,
+  "cost_usd_estimated": 0.095562,
+  "price": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "git_commit": "23c962b7aa4c9fc50bed728bc0c31a6a01c4ce21",
+  "sdk_version": "3.12.0",
+  "model_served": [
+    "gemini-3.5-flash-lite"
+  ]
+}

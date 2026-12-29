@@ -89,7 +89,7 @@ def check_report(report, schema, batch, retrieved, limits):
     if sorted(ranks) != list(range(1, len(alerts) + 1)) or sorted(ranked) != sorted(alerts):
         note("risk_priorities", "REPORT", "her kayıt ve her sıra bir kez kullanılmamış")
 
-    used_sources = set()
+    used_sources, all_sources = set(), {c for d in retrieved.values() for c in d}
     for a in report["alert_analyses"]:
         i = a["alert_id"]
         if i not in alerts:
@@ -106,7 +106,7 @@ def check_report(report, schema, batch, retrieved, limits):
         for x in sorted(set(ev) - evidence):
             note("unknown_evidence_id", i, x)
         for x in sorted(set(so) - set(sources)):
-            note("unknown_source_id", i, x)
+            note("source_from_other_alert" if x in all_sources else "unknown_source_id", i, x)
         for x in sorted(set(ev + so) ^ set(a["citations"])):
             note("citations_mismatch", i, x)
         used_sources |= set(so)
