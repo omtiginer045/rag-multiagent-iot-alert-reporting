@@ -59,7 +59,7 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 | Konu | Etkilediği aşama | Cevap |
 |---|---|---|
 | GPU sunucusu erişimi | 08 | Gerek kalmadı; eğitimler laptop'ta yapıldı (2026-12-25) |
-| İkinci kör değerlendirici | 14 | Danışman; diğer değerlendirici öğrenci (2026-12-26) |
+| İkinci kör değerlendirici | 14 | Yok; danışman puanlamadan çekildi, raporları yalnız öğrenci puanlar (2026-12-29) |
 | Gemini ücretsiz API kullanımı (veri gönderimi/anonimleştirme) | 12–13 | Kullanılabilir; yalnız anonimleştirilmiş alert gönderilir (2026-12-26) |
 | Etik kurul gerekliliği | 15 (ve 12'de dış API) | Gerekmiyor (2026-12-26) |
 

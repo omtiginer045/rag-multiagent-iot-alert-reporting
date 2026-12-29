@@ -254,6 +254,18 @@ metinleri `prompts/` altındadır. API anahtarı `.env` dosyasında tutulur (ör
 .venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v6
 ```
 
+## Aşama 14 — Kör puanlama formu
+
+Rubrik `configs/rubric.yaml`, referans taslağı `results/14_eval/reference_draft.md` dosyasındadır. Betik, biten raporlardan internetsiz açılan tek bir
+HTML formu üretir. `blind_key.json` puanlama bitmeden açılmaz.
+
+```powershell
+# Deneme formu (pilot raporları)
+.venv\Scripts\python src/make_review_form.py --name pilot_v6 --allow-partial
+# Final formu (G4 onayından ve 16 koşudan sonra)
+.venv\Scripts\python src/make_review_form.py --name final
+```
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

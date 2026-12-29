@@ -81,7 +81,7 @@ Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez v
 | `pilot_v3` | Tamamlanmadı: M4'ün ilk çağrısında 4/4 deneme HTTP 503 verdi, oturum durdu. Model değiştiği için sürdürülmeyecek |
 | `pilot_v4` (`gemini-3.5-flash-lite`) | Tamamlanmadı: M4'te Analyst (12,4 sn) ve Remediator (10,1 sn) yanıt verdi, Reporter isteği HTTP 400 ile reddedildi |
 | `pilot_v5` | 6/6 tamamlandı, hepsi şemaya uydu ve 7/7 kaydı kapsadı; ayrıntı aşağıda |
-| `pilot_v6` | — |
+| `pilot_v6` | Devam ediyor: M1, M3 ve M4 tamamlandı; M5 HTTP 503 yüzünden yarım kaldı, M0 ve M2 bekliyor (`results/12_agents/g4_package.md`) |
 
 ### `pilot_v5` sonuçları
 

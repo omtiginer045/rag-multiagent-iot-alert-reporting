@@ -68,7 +68,7 @@ Gerçek sınıflar ve tahminlerin doğruluğu burada yazılmaz; ajan koşuları 
 
 Kuralın 6. bölümündeki sınırlar geçerlidir: yedi kayıt model başarımını ya da Benign kaynaklı yanlış alarmı ölçmez; kayıtlar aynı olaya ait değildir.
 
-Değerlendiriciler (danışman ve öğrenci) seçim kuralını bilir. Batch'te gerçek sınıfı Benign olan kayıt bulunmadığı için, Benign
+Değerlendirici (öğrenci; 2026-12-29'a kadar danışman da planlanmıştı) seçim kuralını bilir. Batch'te gerçek sınıfı Benign olan kayıt bulunmadığı için, Benign
 tahminlerinin etiketle uyuşmadığını gold dosyasını açmadan da çıkarabilirler. Raporların hangi mimariden geldiği yine gizlenebilir.
 
 ## Kontrol listesi (protokol Bölüm 10)

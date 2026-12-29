@@ -50,7 +50,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | v2 arama bütçesi: train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok 30 epoch, patience 5 | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): Furkan Hoca onayladı; Prof. Dr. İstanbullu, Furkan Hoca'nın kararlarını onayladığını belirtti |
 | Final eğitimlerin epoch sınırı ve patience değeri | 08 | Onaylandı (2026-12-25, öğrenci aktarımı): protokoldeki gibi en çok 100 epoch, patience 12 |
 | GPU sunucusu erişimi (20 final eğitim) | 08 | Gerek kalmadı: danışman eğitimlerin laptop'ta yapılmasını onayladı (2026-12-25, öğrenci aktarımı) |
-| İkinci kör değerlendirici | 14 | Cevaplandı (2026-12-26, öğrenci aktarımı): raporları danışman da puanlayacak; iki değerlendirici danışman ve öğrenci |
+| İkinci kör değerlendirici | 14 | Değişti (2026-12-29, öğrenci aktarımı): danışman puanlamayacak; tek değerlendirici öğrenci. Sapma önerisi yazıldı |
 | Gemini ücretsiz API kullanımı | 12–13 | Onaylandı (2026-12-26, öğrenci aktarımı); yalnız anonimleştirilmiş alert gönderilir |
 | Etik kurul gerekliliği | 12, 15 | Gerekmiyor (2026-12-26, öğrenci aktarımı) |
 | Etiket eşlemesi onayı (`configs/label_mapping.csv`) | 03 | Onaylandı (2026-12-22) |
@@ -206,7 +206,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 - ☐ Model ve prompt sürümleri donduruldu. Gemini model ID, SDK, kota, anonimleştirme ve çağrı logları doğrulandı.
 - ☐ Gerçek ağda otomatik aksiyon yok.
 
-**Üretilecek dosyalar:** `src/agents.py` (M0–M5), `src/report.py`, `src/run_agents.py`, `configs/agents.yaml`, `configs/m0_templates.yaml`, `prompts/*.md`, `configs/report_schema.json`, `configs/supervisor_schema.json`, `results/12_agents/stage_report.md`
+**Üretilecek dosyalar:** `src/agents.py` (M0–M5), `src/report.py`, `src/run_agents.py`, `configs/agents.yaml`, `configs/m0_templates.yaml`, `prompts/*.md`, `configs/report_schema.json`, `configs/supervisor_schema.json`, `results/12_agents/stage_report.md`, `results/12_agents/g4_package.md`
 
 ## 13 — Agent deney yürütümü ve değerlendirme · Bekliyor
 
@@ -226,10 +226,12 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 Ek B kontrol listesi:
 - ☐ Gold referans, rubrik ve ağırlıklar kilitli.
 - ☐ 16 rapor aynı batch ve şema üzerinden üretildi.
-- ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır.
+- ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır. *(Karşılanamayacak: tek değerlendirici, sapma önerisi 2026-12-29)*
 - ☐ Her oran için pay/payda, N/A ve hata sayıları kayıtlı.
 
-**Üretilecek dosyalar:** `results/14_eval/gold_references/` (private), `claims.csv`, `review_scores.csv`, `agreement.json` (weighted kappa), `report_metrics.csv`, T2–T3 tabloları, `results/14_eval/stage_report.md`
+> Rubrik, referans taslağı ve puanlama formu G4 onayı için önceden hazırlandı (2026-12-29); puanlama Aşama 13'ten sonra yapılır.
+
+**Üretilecek dosyalar:** `configs/rubric.yaml`, `src/make_review_form.py`, `results/14_eval/gold_references/` (private), `claims.csv`, `review_scores.csv`, `report_metrics.csv`, T2–T3 tabloları, `results/14_eval/stage_report.md`
 
 ## 15 — Figürler, etik ve nihai teslim · Bekliyor
 

@@ -160,6 +160,7 @@ Test bir kez ölçüldü (run `ids_test_20261226T190721Z`, `results/09_ids/evalu
 - Aşama 12: Ücretsiz API'nin kotası ve model erişimi değişebilir. Temperature ayarlanamıyor ve seed gönderilmiyor; üç tekrar bağımsız
   çağrıdır, determinism iddiası yoktur. Mimariler farklı sayıda çağrı ve token kullanır; bu fark karıştırıcı etkendir
   (`results/12_agents/stage_report.md`)
-- Aşama 14: değerlendiriciler danışman ve öğrencidir; ikisi de projenin içindedir ve öğrenci ajan koşularını kendisi çalıştırır.
-  Mimari adı gizlense de körlük tam olmayabilir — `[TODO: kör puanlama koşulları]`. İkisi de alert seçim kuralını bilir; Benign
-  tahminlerinin etiketle uyuşmadığını gold dosyasını açmadan çıkarabilirler (`results/10_alerts/stage_report.md`).
+- Aşama 14: raporları tek kişi (öğrenci) puanlar; projenin içindedir ve ajan koşularını kendisi çalıştırır. İkinci puanlayıcı olmadığı için
+  değerlendiriciler arası uyum (Cohen kappa) hesaplanamaz; kalite puanlarının güvenilirliği ölçülmemiştir.
+  Mimari adı gizlense de körlük tam olmayabilir — `[TODO: kör puanlama koşulları]`. Değerlendirici alert seçim kuralını bilir; Benign
+  tahminlerinin etiketle uyuşmadığını gold dosyasını açmadan çıkarabilir (`results/10_alerts/stage_report.md`).
