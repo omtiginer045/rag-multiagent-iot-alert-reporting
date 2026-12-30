@@ -217,17 +217,17 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `results/13_runs/pilot/`, `results/13_runs/final/reports/*.json|md` (16 rapor), `run_log.csv`, `agent_messages/`, `retrieval_logs/`, `results/13_runs/stage_report.md`
 
-## 14 — Ground truth ve istatistiksel analiz · Bekliyor
+## 14 — Ground truth ve istatistiksel analiz · Sonuçlar hazır, gerekçeleri öğrenci inceliyor
 
 - ☐ Gold, judge ve test sistemleri ayrıldı.
-- ☐ İnsan değerlendirme ve agreement raporu hazır.
-- ☐ Pilot için betimleyici analiz; genişletilmiş deneyde eşleşmiş analiz planı hazır.
+- ☐ İnsan değerlendirme ve agreement raporu hazır. *(Karşılanamayacak: puanları yapay zekâ verdi, uyum N/A; sapma kaydı 2026-12-30)*
+- ☐ Pilot için betimleyici analiz; genişletilmiş deneyde eşleşmiş analiz planı hazır. *(Betimleyici analiz hazır; genişletme planı yazılmadı)*
 
 Ek B kontrol listesi:
-- ☐ Gold referans, rubrik ve ağırlıklar kilitli.
+- ☑ Gold referans, rubrik ve ağırlıklar kilitli.
 - ☑ 16 rapor aynı batch ve şema üzerinden üretildi.
 - ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır. *(Karşılanamayacak: tek değerlendirici yapay zekâ, sapma önerisi 2026-12-30)*
-- ☐ Her oran için pay/payda, N/A ve hata sayıları kayıtlı.
+- ☑ Her oran için pay/payda, N/A ve hata sayıları kayıtlı (`results/14_eval/final/report_metrics.csv`).
 
 > Rubrik, referans taslağı ve puanlama formu G4 onayı için önceden hazırlandı (2026-12-29); puanlama Aşama 13'ten sonra yapılır.
 
@@ -250,6 +250,6 @@ Ek F son teslim kontrolü (bkz. tutarsızlık (a): F12 dahil edilmeli):
 - ☐ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
 - ☐ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
 - ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı
-- ☐ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
+- ☑ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
 
 **Üretilecek dosyalar:** `figures/F1–F12.{png,pdf}` (400 dpi + vektör) ve üretim kodu, `docs/ethics.md`, `docs/limitations.md`, `docs/AI_USAGE.md`, final akademik rapor, `results/15_final/stage_report.md`

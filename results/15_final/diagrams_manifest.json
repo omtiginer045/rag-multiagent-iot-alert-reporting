@@ -1,0 +1,20 @@
+{
+  "run_id": "diagrams_20261230T231730Z",
+  "created_at_utc": "2026-12-30T23:17:30+00:00",
+  "git_commit": "8930e4737ca6f12184200c6f9729b81cb5a2dfc0",
+  "split_hash": "b86f4697cba428e7a99c9b55b6f0d6d933df594ce6d4e06e8a68bd669528da67",
+  "seed": null,
+  "inputs_sha256": {
+    "configs/protocol.yaml": "77a105d4ce536ab61298ee231c2f221b05938998a889c1f55f51e8ec0e6dceed",
+    "configs/agents.yaml": "71bdea8cdab77acd8a5bf479a932d557968d6bf1bed5ebb499296e5f259fc44e",
+    "results/04_split_v2/split_summary.csv": "be399ceee7a23164a1806c9387831c8d1b9ca8ad00d5efdff6ffde088ff05452",
+    "results/04_split_v2/split_class_distribution.csv": "bb4ca08776d6e6c872d6481e96e74e480d59dce5a91443d08c57038e1e299cde",
+    "src/make_diagrams.py": "4ddce13f88c0ed8d523edf91596da2e757d56c9a49d6e8ba58e584ba93edc34a"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  }
+}

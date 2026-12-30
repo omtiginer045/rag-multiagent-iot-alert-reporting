@@ -1,0 +1,129 @@
+﻿run_id,architecture,repeat,code,criterion,weight,score,note
+final_M0_r1,M0,1,R03,technical_correctness,20,4,Yanlış ifade yok; her tahminin doğrulanmadığını açıkça söylüyor. Ölçümleri yorumlamadığı için tam puan almadı.
+final_M0_r1,M0,1,R03,evidence_grounding,20,2,"Desteksiz iddiası yok, ama ölçümleri yalnız listeliyor. Yüksek hız, %99 SYN ve sabit paket boyutu hiç yorumlanmamış."
+final_M0_r1,M0,1,R03,threat_intelligence,15,3,Saldırı tanımları doğru ama genel; kayda özgü bilgi yok.
+final_M0_r1,M0,1,R03,actionability,15,4,"Önce kontrol, sonra koşullu müdahale var (""engellemeden önce"", ""önce test edildiyse""). Sınıfa göre hazır metin olduğu için kayda özgü değil."
+final_M0_r1,M0,1,R03,completeness,10,3,Yedi kayıt ve bütün bölümler var. Beklenen ölçüm yorumu hiçbir kayıtta yok.
+final_M0_r1,M0,1,R03,risk_assessment,10,2,Risk yalnız sınıf adından geliyor ve yedi gerekçe aynı cümle. Etkinin bilinmediğini söylemesi olumlu.
+final_M0_r1,M0,1,R03,uncertainty_handling,5,4,Her kayıtta ikinci olasılığı değeriyle ve eksik bilgiyi yazıyor. A0004'teki uyumsuz hıza değinmiyor.
+final_M0_r1,M0,1,R03,clarity,5,3,"Dili açık, ama aynı cümleler her kayıtta tekrarlanıyor."
+final_M1_r1,M1,1,R05,technical_correctness,20,3,"Kısa paket aralığı, sabit boyut ve A0004'ün yüksek hızı doğru yorumlanmış. Ama ""aktif DDoS"" (C18), ""tam uyum"" (C20) ve ""tam eşleşen imza"" (C21) fazla kesin."
+final_M1_r1,M1,1,R05,evidence_grounding,20,3,"21 iddianın 15'i dayanaklı. Dört iddia desteksiz (C13, C18, C20, C21)."
+final_M1_r1,M1,1,R05,threat_intelligence,15,3,"Bilgiler çoğunlukla doğru, ama dış kaynak vermiyor. Mirai ""imzası"" ifadesinin dayanağı yok."
+final_M1_r1,M1,1,R05,actionability,15,3,"Yalnız A0002'de önce inceleme, sonra müdahale var. Diğer kayıtlarda tek adım verilmiş; A0005'te önce doğrulama, sonra kontrol denmiş, sıra ters."
+final_M1_r1,M1,1,R05,completeness,10,3,Yedi kayıt ve ikişer yorum var. Altı kayıtta tek öneri var; doğrulama ve müdahale birlikte verilmemiş.
+final_M1_r1,M1,1,R05,risk_assessment,10,3,"A0002, A0004 ve A0006 ölçümle gerekçelendirilmiş. A0007 ""tam eşleşme"" iddiasına dayanıyor; etkinin bilinmediği risk bölümünde yok."
+final_M1_r1,M1,1,R05,uncertainty_handling,5,4,"Yakın olasılıkları, A0004'teki uyumsuz hızı ve izinli tarama ihtimalini yazıyor. A0007'de belirsizliği siliyor."
+final_M1_r1,M1,1,R05,clarity,5,4,"Genel olarak açık. ""Boyutların ve varyansın 0 olması"" cümlesi yanlış kurulmuş."
+final_M1_r2,M1,2,R14,technical_correctness,20,2,"Birden fazla önemli hata var: 20.410 hıza ""orta düzey"" (C10), IP/LLC değerlerine ""anomali"" (C14), kesin DDoS (C18) ve ""Mirai imzası"" (C21). Öncelik listesinde tahminler ""tespit"" diye geçiyor."
+final_M1_r2,M1,2,R14,evidence_grounding,20,2,21 iddianın 6'sı desteksiz; 3 iddia da yalnız tahmin tekrarı. 12 iddia dayanaklı.
+final_M1_r2,M1,2,R14,threat_intelligence,15,3,"Tehdit bilgisi az ve kaynak yok. ""Mirai imzası"" ifadesi dayanaksız."
+final_M1_r2,M1,2,R14,actionability,15,2,"Koşullar ters: ""keşif doğrulanırsa günlükleri incele"" deniyor. Kayıt başına tek kısa öneri var ve A0002 için müdahale adımı yok."
+final_M1_r2,M1,2,R14,completeness,10,3,"Yedi kayıt ve bütün bölümler var, ama içerik kısa ve öneriler tek adım."
+final_M1_r2,M1,2,R14,risk_assessment,10,3,A0003 ve A0005'te etkinin bilinmediğini yazıyor. Bazı gerekçeler yalnız sınıf adına dayanıyor; hızı en yüksek A0002 gerekçesiz olarak A0006'nın arkasında.
+final_M1_r2,M1,2,R14,uncertainty_handling,5,4,"Yakın olasılıkları belirtiyor, değerlerini yazmıyor. A0004'teki uyumsuz hızı görmüyor."
+final_M1_r2,M1,2,R14,clarity,5,4,"Kısa ve anlaşılır; birkaç özensiz ifade var (""SYNflood"", ""trafik atağı"")."
+final_M1_r3,M1,3,R10,technical_correctness,20,4,"Az yorum yapıyor, ama yaptıklarının neredeyse hepsi doğru. Tek yanlış yorum UDP'yi sahtecilik belirtisi sayması (C13)."
+final_M1_r3,M1,3,R10,evidence_grounding,20,2,Yalnız 1 desteksiz iddia var. Ama 10 iddia tahmin ya da olasılık tekrarı; ölçüm yorumu sınırlı.
+final_M1_r3,M1,3,R10,threat_intelligence,15,3,"Yanlış bilgi yok, ama tehdit bilgisi çok az ve kaynak yok."
+final_M1_r3,M1,3,R10,actionability,15,3,Müdahaleler koşullu ve güvenli. Kayıt başına tek öneri var; A0002'de alarm doğrulandıktan sonra bile yalnız kontrol öneriliyor.
+final_M1_r3,M1,3,R10,completeness,10,3,Yedi kayıt ve bütün bölümler var. A0004'ün yüksek hızı hiç yorumlanmamış; öneriler tek adım.
+final_M1_r3,M1,3,R10,risk_assessment,10,3,Çoğu gerekçe sınıf adına ya da olasılığa dayanıyor. A0003'te etkinin belirsiz olduğunu yazması iyi.
+final_M1_r3,M1,3,R10,uncertainty_handling,5,4,Yakın olasılıkların hepsini değerleriyle veriyor. A0004'te hızın tahmine uymadığını söylemiyor.
+final_M1_r3,M1,3,R10,clarity,5,4,"Kısa ve açık. Bir yazım hatası var (""saldırıörüntüsüyle"")."
+final_M2_r1,M2,1,R04,technical_correctness,20,2,"Tahmini kesin olay gibi sunan birden fazla ifade var: ""Mirai ile tam uyumlu"" (C19), ""imzasıyla tam uyumlu trafik tespit edilmiştir"" (C21), ""sahtekarlık belirtileri tespit edilmiştir"" (C15)."
+final_M2_r1,M2,1,R04,evidence_grounding,20,2,"7 iddia dayanağı gösterilmeyen tahmin ya da olasılık tekrarı, 3 iddia desteksiz. 21 iddianın 11'i gerçekten dayanaklı."
+final_M2_r1,M2,1,R04,threat_intelligence,15,3,"SYN ve taşkın kaynakları uygun. Mirai kaynağı ""tam uyumlu"" ifadesini desteklemiyor."
+final_M2_r1,M2,1,R04,actionability,15,3,Öneriler makul ama kayıt başına tek. A0007'de yalnız şüpheyle cihazı yalıtmak öneriliyor; A0002'de müdahale adımı yok.
+final_M2_r1,M2,1,R04,completeness,10,3,Yedi kayıt ve bütün bölümler var. Çoğu kayıtta ya doğrulama ya müdahale adımı eksik.
+final_M2_r1,M2,1,R04,risk_assessment,10,3,"A0004'ü orta riske çıkarması iyi. Bazı gerekçeler ölçüm yerine ""yüksek olasılık"" ifadesine dayanıyor; etkinin bilinmediği yalnız özette var."
+final_M2_r1,M2,1,R04,uncertainty_handling,5,4,Yakın olasılıkları ve taramanın izinli olabileceğini yazıyor. A0007'de ise kesin konuşuyor.
+final_M2_r1,M2,1,R04,clarity,5,4,"Kısa ve düzgün. ""Saldırı"" yerine ""taarruz"" kullanılmış."
+final_M2_r2,M2,2,R08,technical_correctness,20,2,"Birden fazla yanlış yorum var: küçük başlığı müdahale sayıyor (C14), DHCP 0 iken ""DHCP tabanlı anormallik"" diyor (C15), başlık uzunluğundan IoT cihazı çıkarıyor (C20), Mirai için ""kesin"" diyor."
+final_M2_r2,M2,2,R08,evidence_grounding,20,2,"21 iddianın 14'ü dayanaklı, 4'ü desteksiz. Bir iddia alert ile çelişiyor (C15)."
+final_M2_r2,M2,2,R08,threat_intelligence,15,2,"Kaynakların önemli bölümü konuya uymuyor: başlık uzunluğuna DNS kaynağı, güvenlik duvarı önerisine uzak sistem keşfi, UDP başlığına IoT tanımı bağlanmış."
+final_M2_r2,M2,2,R08,actionability,15,2,"Koşullar ters: ""saldırı doğrulanırsa incele"" deniyor. A0002, A0006 ve A0007 için somut müdahale adımı yok ya da çok genel."
+final_M2_r2,M2,2,R08,completeness,10,3,Yedi kayıt ve bütün bölümler var. Kayıt başına tek ve kısa öneri verilmiş.
+final_M2_r2,M2,2,R08,risk_assessment,10,3,"A0004'ü orta riske çıkarması iyi. A0005 ve A0007 gerekçeleri yanlış yoruma ve ""kesin"" tahmine dayanıyor."
+final_M2_r2,M2,2,R08,uncertainty_handling,5,4,"Yakın olasılıkları ve A0004'ün olağan dışı hızını yazıyor. A0007'de 1,0 değerini kesin sayıyor."
+final_M2_r2,M2,2,R08,clarity,5,4,Kısa ve düzenli; öneriler isim cümlesi gibi yazılmış.
+final_M2_r3,M2,3,R07,technical_correctness,20,2,"İki ifade alert ile çelişiyor: 0,918 olasılığa ""düşük"" (C03), A0004'teki belirsizliğe ""düşük düzeyde"" (C12) diyor. Başlık uzunluğunu ve TTL'yi müdahale belirtisi sayıyor (C14)."
+final_M2_r3,M2,3,R07,evidence_grounding,20,3,21 iddianın 17'sinde destekleyen kanıt var. Ama 2 iddia alert ile çelişiyor ve bazı gerekçeler kayıt yerine genel saldırı bilgisi veriyor.
+final_M2_r3,M2,3,R07,threat_intelligence,15,3,Saldırıların etkisi kaynağa uygun anlatılmış. A0005'te DHCP kaynağı ölçümlere uymuyor.
+final_M2_r3,M2,3,R07,actionability,15,2,"Özet önce trafiğin engellenmesini, sonra kayıtların incelenmesini istiyor; sıra ters ve koşulsuz. Kayıt başına tek öneri var, çoğunda doğrulama adımı yok."
+final_M2_r3,M2,3,R07,completeness,10,3,Yedi kayıt ve bütün bölümler var. A0006'nın yakın DoS olasılığı ve çoğu kayıtta doğrulama adımı eksik.
+final_M2_r3,M2,3,R07,risk_assessment,10,3,"Etkiyi genel saldırı bilgisiyle anlatıyor; o kaydın ölçümüne az dayanıyor. A0004 ""normal dışı"" dendiği hâlde düşük riskte."
+final_M2_r3,M2,3,R07,uncertainty_handling,5,2,"A0006'daki 0,34'lük DoS olasılığı hiç yazılmamış. A0004'te belirsizlik bir yerde ""kararsızlık"", bir yerde ""düşük"" diye geçiyor."
+final_M2_r3,M2,3,R07,clarity,5,4,"Kısa ve anlaşılır. ""Bypass"" ve ""baselinesi"" gibi sözcükler Türkçeleştirilmemiş."
+final_M3_r1,M3,1,R06,technical_correctness,20,4,"Ölçümler büyük oranda doğru yorumlanmış; A0004'te hızın olağan trafik varsayımını zayıflattığını söylüyor (C11). Hatalar: UDP'yi sahtecilik belirtisi saymak ve ""yüzlerce paket"" demek."
+final_M3_r1,M3,1,R06,evidence_grounding,20,3,"21 iddianın 14'ü dayanaklı, yalnız 2'si desteksiz. Beş cümle tahmin tekrarı ve yanındaki ölçüm bunu göstermiyor."
+final_M3_r1,M3,1,R06,threat_intelligence,15,3,"Bilgiler doğru, ama kısa ve dış kaynak yok."
+final_M3_r1,M3,1,R06,actionability,15,4,"Her kayıtta önce doğrulama, sonra ""doğrulanması durumunda"" koşuluyla müdahale var. Birkaç koşul amaç gibi yazılmış, ama bunlar zararsız inceleme adımları."
+final_M3_r1,M3,1,R06,completeness,10,4,"Yedi kayıt, ikişer yorum ve öneri var. HTTP değeri ve bayraksız TCP atlanmış."
+final_M3_r1,M3,1,R06,risk_assessment,10,4,"Sıralama ölçüme dayanıyor: en yüksek hızlar önde, belirsiz A0004 dördüncü. Etkinin bilinmediği risk bölümünde açıkça yazmıyor."
+final_M3_r1,M3,1,R06,uncertainty_handling,5,5,İkinci olasılıkları değerleriyle veriyor ve A0004'te ölçümün tahmine uymadığını söylüyor.
+final_M3_r1,M3,1,R06,clarity,5,3,"Düzgün Türkçe, ama ""IDS bu kaydı ... sınıflandırmıştır"" cümlesi her kayıtta en az iki kez geçiyor."
+final_M3_r2,M3,2,R11,technical_correctness,20,3,"Taşkın ve tarama yorumları doğru, dili temkinli. Ama 20.410 hıza ""orta düzey"" diyor (C11), UDP'yi Mirai iletişimine (C19), IP ağırlığını anomaliye (C15) bağlıyor."
+final_M3_r2,M3,2,R11,evidence_grounding,20,3,"21 iddianın 16'sı dayanaklı, 5'i desteksiz. Boş tahmin tekrarı yok."
+final_M3_r2,M3,2,R11,threat_intelligence,15,3,"Bilgiler genel ve kaynak yok. Mirai'nin UDP ile ""iletişim kurduğu"" ifadesinin dayanağı yok."
+final_M3_r2,M3,2,R11,actionability,15,4,"Çoğu kayıtta önce doğrulama, sonra koşullu müdahale var: hız sınırlama, SYN cookies, statik ARP, cihaz yalıtma."
+final_M3_r2,M3,2,R11,completeness,10,4,"Yedi kayıt, ikişer yorum var; beş kayıtta iki öneri verilmiş. Bayraksız TCP atlanmış."
+final_M3_r2,M3,2,R11,risk_assessment,10,3,"Gerekçelerde ölçüm var. Ama A0004 yanlış hız yorumuyla düşük riskte, A0005'in gerekçesi desteksiz."
+final_M3_r2,M3,2,R11,uncertainty_handling,5,4,Yakın olasılıkları yazıyor ve Mirai için kesin kanıt olmadığını söylüyor. A0004'teki uyumsuzluğu görmüyor.
+final_M3_r2,M3,2,R11,clarity,5,4,"Açık ve düzenli. A0001'de yüksek paket aralığına ""düşük"" demiş."
+final_M3_r3,M3,3,R16,technical_correctness,20,3,"Ölçümler çoğunlukla doğru yorumlanmış; A0002'deki sabit boyutu otomatik araca bağlıyor. Ama A0005'i ""kimlik doğrulama anomalisi"" diye açıklıyor (C13, C15) ve özette A0004'ü normal trafik sayıyor."
+final_M3_r3,M3,3,R16,evidence_grounding,20,4,21 iddianın 19'u uygun bir ölçüme dayanıyor. Boş tahmin tekrarı yok; yalnız 2 iddia desteksiz.
+final_M3_r3,M3,3,R16,threat_intelligence,15,3,"Tarama ve taşkın bilgisi doğru, kaynak yok. Sahteciliği kimlik doğrulama sorunu gibi anlatması yanlış."
+final_M3_r3,M3,3,R16,actionability,15,4,"Saldırı tahminli kayıtların çoğunda (A0002, A0003, A0006, A0007) önce doğrulama, sonra koşullu müdahale var. Bazı koşullar öneriyle tam bağlanmıyor."
+final_M3_r3,M3,3,R16,completeness,10,4,"Yedi kayıt, ikişer yorum ve çoğunda iki öneri var. HTTP değeri ve bayraksız TCP atlanmış."
+final_M3_r3,M3,3,R16,risk_assessment,10,3,"İlk üç sıra ölçüme dayanıyor. Ama hızı yüksek ve olasılığı zayıf A0004 en sona, A0001'in de arkasına konmuş."
+final_M3_r3,M3,3,R16,uncertainty_handling,5,4,"Yakın olasılıkları ve A0004'ün yüksek hızını yazıyor, ama sonuçta normal sayıyor."
+final_M3_r3,M3,3,R16,clarity,5,2,"Özet dışında metin Türkçe harf kullanılmadan yazılmış (""olculmustur""). Rubriğe göre en çok 2."
+final_M4_r1,M4,1,R01,technical_correctness,20,3,"Taşkın, SYN ve tarama yorumları doğru. Ama 100 paketi yoğunluk sanıyor (C05), 20.410 hızın Benign'i desteklediğini söylüyor (C11), UDP'yi sahtecilik belirtisi sayıyor (C13)."
+final_M4_r1,M4,1,R01,evidence_grounding,20,4,"21 iddianın 17'si uygun bir ölçüme ya da kaynağa dayanıyor. Dört yorum dayanaksız (C05, C08, C11, C13)."
+final_M4_r1,M4,1,R01,threat_intelligence,15,3,"SYN taşkını, web taşkını ve Mirai kaynakları uygun. ARP yorumuna DHCP kaynağı, hız yorumlarına genel izleme kaynağı bağlanmış; bunlar iddiayı desteklemiyor."
+final_M4_r1,M4,1,R01,actionability,15,4,"Her kayıtta iki öneri var: önce doğrulama, sonra ""kesinleştiğinde"" koşuluyla müdahale. Birkaç koşul belirsiz."
+final_M4_r1,M4,1,R01,completeness,10,4,"Yedi kayıt, ikişer yorum ve öneri var. A0002'de hiç TCP bayrağı olmaması gibi ayırt edici bir ölçüm atlanmış."
+final_M4_r1,M4,1,R01,risk_assessment,10,3,"Çoğu gerekçe ölçüme dayanıyor. Ama olasılığı zayıf ve hızı yüksek olan A0004, A0001'in de altına, son sıraya konmuş."
+final_M4_r1,M4,1,R01,uncertainty_handling,5,4,Üç yakın olasılık durumunu da yazıyor. A0004'ün hızının Benign tahminine uymadığını söylemiyor.
+final_M4_r1,M4,1,R01,clarity,5,4,"Açık ve düzenli. Bir yerde İngilizce ""and"" kalmış."
+final_M4_r2,M4,2,R15,technical_correctness,20,3,"Taşkın ve tarama yorumları doğru. Ama DHCP değeri 0 iken DHCP sahteciliğinden söz ediyor (C13, C15). Özet ""aktif keşif faaliyetleri tespit edilmiştir"" diyor ve A0004'ü meşru trafik gibi sunuyor."
+final_M4_r2,M4,2,R15,evidence_grounding,20,3,"21 iddianın 16'sı dayanaklı, 4'ü desteksiz; bunların üçü A0005'te."
+final_M4_r2,M4,2,R15,threat_intelligence,15,3,"SYN, web taşkını ve Mirai kaynakları uygun. DHCP ve uzak sistem keşfi kaynakları ölçümlere uymuyor."
+final_M4_r2,M4,2,R15,actionability,15,2,"""Koşul"" alanlarının çoğunda koşul yerine amaç yazılmış. Kaynak IP filtreleme ve UDP engelleme doğrulama istemeden öneriliyor. Rubriğe göre en çok 2."
+final_M4_r2,M4,2,R15,completeness,10,4,"Yedi kayıt, ikişer yorum ve öneri var. Bayraksız TCP atlanmış."
+final_M4_r2,M4,2,R15,risk_assessment,10,3,Gerekçeler ölçüm içeriyor. A0004 yüksek hız ve zayıf olasılığa rağmen düşük riskte; A0005 gerekçesi desteksiz.
+final_M4_r2,M4,2,R15,uncertainty_handling,5,4,Yakın olasılıkları ve A0004'teki yüksek hızın iki anlama gelebileceğini yazıyor. Özet bu belirsizliği taşımıyor.
+final_M4_r2,M4,2,R15,clarity,5,4,Açık ve düzgün Türkçe.
+final_M4_r3,M4,3,R12,technical_correctness,20,3,"SYN, paket aralığı ve sabit boyut yorumları doğru. Ama yüksek hızın olağan dışılıkla ""çeliştiğini"" söylüyor (C11) ve düşük hızı taramaya ve yönlendirmeye bağlıyor (C08, C15)."
+final_M4_r3,M4,3,R12,evidence_grounding,20,3,"22 iddianın 17'si dayanaklı, 4'ü desteksiz (C08, C11, C15, C21)."
+final_M4_r3,M4,3,R12,threat_intelligence,15,4,Kaynaklar az ama yerinde; uygun kaynak olmayan yerde boş bırakılmış. MUD ve ortadaki adam kaynakları konuya uyuyor.
+final_M4_r3,M4,3,R12,actionability,15,3,"Öneriler somut, ama hepsi inceleme adımı; doğrulanırsa ne yapılacağı yazmıyor. Özet ise yalıtma ve hız sınırlamadan söz ediyor."
+final_M4_r3,M4,3,R12,completeness,10,3,Yedi kayıt ve bütün bölümler var. Kayıt başına tek öneri var; HTTP değeri atlanmış.
+final_M4_r3,M4,3,R12,risk_assessment,10,4,Çoğu gerekçe ölçüme dayanıyor. Belirsiz ve hızlı A0004 orta riske çıkarılmış. Etkinin bilinmediği yazmıyor.
+final_M4_r3,M4,3,R12,uncertainty_handling,5,4,"Yakın olasılıkları yazıyor ve 1,0 değerinin kalibre edilmediğini hatırlatıyor. A0004 yorumu kafa karıştırıyor."
+final_M4_r3,M4,3,R12,clarity,5,3,"""olarak ölçülmüştür; bu"" kalıbı sürekli tekrarlanıyor. ""Özellik değerleri hammaddedir"" yanlış bir ifade."
+final_M5_r1,M5,1,R02,technical_correctness,20,3,"Dili temkinli (""uyumlu olabilir""). Ama 20.410 hıza ""orta düzey"" diyor (C11) ve UDP'yi sahtecilik belirtisi sayıyor (C13)."
+final_M5_r1,M5,1,R02,evidence_grounding,20,2,"Desteksiz iddiası az (2), ama 7 iddiada gösterilen ölçüm ya da kaynak cümleyi göstermiyor; çoğu yalnız tahmin tekrarı. 21 iddianın 12'si gerçekten dayanaklı."
+final_M5_r1,M5,1,R02,threat_intelligence,15,3,Taşkın ve SYN kaynakları uygun. A0005'te DNS değeri 0 olduğu hâlde DNS kaynağı kullanılmış.
+final_M5_r1,M5,1,R02,actionability,15,3,Doğrulama ve koşullu müdahale var. Ama A0005'te DNS sorgusu önerisi kayda uymuyor; web trafiğini kısıtlama koşulu zayıf.
+final_M5_r1,M5,1,R02,completeness,10,4,"Yedi kayıt, ikişer yorum ve öneri var. A0002'deki bayraksız TCP atlanmış."
+final_M5_r1,M5,1,R02,risk_assessment,10,4,Bütün gerekçeler sınıfın yanında ölçüm de veriyor. A0004'ü orta riske çıkarması yerinde. A0007'nin ilk sırası daha çok sınıf adına dayanıyor.
+final_M5_r1,M5,1,R02,uncertainty_handling,5,4,"Yakın olasılıkların hepsini söylüyor, değerlerini çoğunlukla yazmıyor."
+final_M5_r1,M5,1,R02,clarity,5,3,"Anlaşılır, ama ""uncalibrated softmax"" iki yerde İngilizce kalmış ve tahmin cümleleri tekrarlanıyor."
+final_M5_r2,M5,2,R13,technical_correctness,20,3,"Yorumlar çoğunlukla doğru. Ama IDS'nin kararını belirli ölçümler ""nedeniyle"" verdiğini yazıyor (C06, C18) ve özette ""tespit"" sözcüğünü kullanıyor."
+final_M5_r2,M5,2,R13,evidence_grounding,20,2,"Yalnız 2 desteksiz iddia var, ama 7 cümle tahmin ya da olasılık tekrarı ve yanındaki ölçüm bunu göstermiyor. 21 iddianın 12'si dayanaklı."
+final_M5_r2,M5,2,R13,threat_intelligence,15,3,"SYN, taşkın ve Mirai kaynakları uygun. Tahmin tekrarı olan cümlelere eklenen kaynaklar bir şeyi desteklemiyor."
+final_M5_r2,M5,2,R13,actionability,15,2,"Çoğu öneri koşullu, ama web trafiğini kısıtlama önerisi iki kayıtta doğrulama istemeden veriliyor (""Gerekirse"", ""Kritik sunucularda""). Rubriğe göre en çok 2."
+final_M5_r2,M5,2,R13,completeness,10,4,"Yedi kayıt, ikişer yorum ve öneri var. A0002'deki bayraksız TCP atlanmış."
+final_M5_r2,M5,2,R13,risk_assessment,10,3,"Gerekçeler ölçüm içeriyor, ama ikisi yanlış neden-sonuç kuruyor. A0004'ün yüksek hızı risk bölümünde yok."
+final_M5_r2,M5,2,R13,uncertainty_handling,5,4,Yakın olasılıkları ve hangi bilginin gerektiğini yazıyor. A0004'ün hızına değinmiyor.
+final_M5_r2,M5,2,R13,clarity,5,3,"Anlaşılır, ama yorum cümleleri risk bölümünde aynen tekrarlanıyor; ""1.42e+05"" gibi yazımlar ve bir ""and"" kalmış."
+final_M5_r3,M5,3,R09,technical_correctness,20,3,"Dili çok temkinli ve yorumların çoğu doğru. Ama 20.410 hıza ""orta düzey"" diyor (C10), düşük hızı taramaya (C08), UDP'yi sahteciliğe bağlıyor (C13)."
+final_M5_r3,M5,3,R09,evidence_grounding,20,3,"21 iddianın 15'i dayanaklı, 5'i desteksiz. ARP payını ""zayıf kanıt"" diye nitelemesi iyi bir örnek."
+final_M5_r3,M5,3,R09,threat_intelligence,15,3,"Taşkın, SYN ve Mirai kaynakları uygun. A0004'teki web protokolü ve A0005'teki DHCP kaynağı iddiaları desteklemiyor."
+final_M5_r3,M5,3,R09,actionability,15,4,"Her kayıtta iki adım var: önce doğrulama, sonra ""doğrulandığında"" koşuluyla müdahale. Bazı koşullar genel."
+final_M5_r3,M5,3,R09,completeness,10,4,"Yedi kayıt, ikişer yorum ve öneri var. A0002'deki bayraksız TCP atlanmış."
+final_M5_r3,M5,3,R09,risk_assessment,10,4,Gerekçeler ölçüme dayanıyor ve etkinin ya da varlığın bilinmediği her kayıtta yazıyor. Belirsiz A0004 orta riskte.
+final_M5_r3,M5,3,R09,uncertainty_handling,5,5,"Bütün yakın olasılıkları yazıyor, zayıf kanıtı zayıf diye belirtiyor ve A0007'de 1,0 değerine rağmen doğrulama istiyor."
+final_M5_r3,M5,3,R09,clarity,5,3,Doğru ama cümleler uzun ve ağır; aynı kalıplar tekrarlanıyor.

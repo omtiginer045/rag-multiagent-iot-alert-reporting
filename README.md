@@ -269,6 +269,18 @@ HTML formu üretir. `blind_key.json` puanlama bitmeden açılmaz.
 .venv\Scripts\python src/make_review_form.py --name final
 ```
 
+Puanlar commit edildikten sonra kod anahtarı açılır, tablolar (T2, T3) ve figürler (F9–F12) üretilir. Betik puan değiştirmez.
+
+```powershell
+.venv\Scripts\python src/evaluate_reports.py
+```
+
+## Aşama 15 — Akış, dağılım ve mimari figürleri (F1, F2, F8)
+
+```powershell
+.venv\Scripts\python src/make_diagrams.py
+```
+
 ## Kurallar
 
 - Ham CSV, `.env`, API anahtarları ve gold dosyaları commit edilmez.

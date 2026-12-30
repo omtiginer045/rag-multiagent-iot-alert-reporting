@@ -163,5 +163,7 @@ Test bir kez ölçüldü (run `ids_test_20261226T190721Z`, `results/09_ids/evalu
 - Aşama 14: raporları insan yerine yapay zekâ (Claude Opus 5.6) puanlar (2026-12-30). Rubriği, referans taslağını, prompt'ları ve ajan kodunu da aynı
   yapay zekâ yazdı; bağımsız değildir. İnsan puanı ve ikinci puanlayıcı olmadığı için uyum (Cohen kappa) hesaplanamaz; puanların insan yargısıyla
   ne kadar örtüştüğü ölçülmemiştir. Pilot puanlaması kör değildi: mimari adları formda yoktu, ama değerlendirici raporları önceden adlarıyla görmüştü.
-  Mimari adı gizlense de körlük tam olmayabilir — `[TODO: kör puanlama koşulları]`. Değerlendirici alert seçim kuralını bilir; Benign
+  Final puanlaması da tam kör değildi: anahtar puanlar commit
+  edildikten sonra açıldı, ama şablon rapor (M0), Türkçe harfsiz rapor ve kaynak gösteren (RAG) raporlar biçimlerinden tanınabiliyordu
+  (`results/14_eval/stage_report.md`). Değerlendirici alert seçim kuralını bilir; Benign
   tahminlerinin etiketle uyuşmadığını gold dosyasını açmadan çıkarabilir (`results/10_alerts/stage_report.md`).
