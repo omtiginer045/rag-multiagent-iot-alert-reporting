@@ -16,7 +16,7 @@ Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi deney deposu.
    split'ten önce 500.000'er satıra indirilir ([veri sürümü v2](docs/dataset_versions.md)).
 2. **Raporlama:** Seçilen sabit IDS checkpoint'inin 7 saldırı ailesinden birer test kaydı için ürettiği JSON alert'ler
    tek batch halinde altı mimariye verilir: M0 kural tabanlı, M1 tek LLM, M2 tek LLM + RAG, M3 çok ajan,
-   M4 çok ajan + RAG, M5 çok ajan + RAG + Supervisor. 16 konsolide rapor, kör insan değerlendirmesi ve
+   M4 çok ajan + RAG, M5 çok ajan + RAG + Supervisor. 16 konsolide rapor, yapay zekâ puanlaması (insan puanı yok, [sınırlılık](docs/limitations.md)) ve
    iddia bazlı metriklerle (unsupported claim rate, completeness, factual correctness) karşılaştırılır.
 
 Protokol: [`docs/protocol.md`](docs/protocol.md) (Deney Protokolü v2.1; bağlayıcı belge `docs/Omer_Deney_Protokolu_FINAL_v2_1.docx`)

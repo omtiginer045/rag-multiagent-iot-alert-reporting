@@ -50,7 +50,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | v2 arama bütçesi: train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok 30 epoch, patience 5 | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): Furkan Hoca onayladı; Prof. Dr. İstanbullu, Furkan Hoca'nın kararlarını onayladığını belirtti |
 | Final eğitimlerin epoch sınırı ve patience değeri | 08 | Onaylandı (2026-12-25, öğrenci aktarımı): protokoldeki gibi en çok 100 epoch, patience 12 |
 | GPU sunucusu erişimi (20 final eğitim) | 08 | Gerek kalmadı: danışman eğitimlerin laptop'ta yapılmasını onayladı (2026-12-25, öğrenci aktarımı) |
-| İkinci kör değerlendirici | 14 | Değişti (2026-12-29, öğrenci aktarımı): danışman puanlamayacak; tek değerlendirici öğrenci. Sapma önerisi yazıldı |
+| İkinci kör değerlendirici | 14 | Değişti (2026-12-29, öğrenci aktarımı): danışman puanlamayacak. 2026-12-30: süre yetmediği için tek değerlendirici yapay zekâ (Claude); öğrenci gerekçeleri inceler. Sapma önerisi yazıldı |
 | Gemini ücretsiz API kullanımı | 12–13 | Onaylandı (2026-12-26, öğrenci aktarımı); yalnız anonimleştirilmiş alert gönderilir |
 | Etik kurul gerekliliği | 12, 15 | Gerekmiyor (2026-12-26, öğrenci aktarımı) |
 | Etiket eşlemesi onayı (`configs/label_mapping.csv`) | 03 | Onaylandı (2026-12-22) |
@@ -226,7 +226,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 Ek B kontrol listesi:
 - ☐ Gold referans, rubrik ve ağırlıklar kilitli.
 - ☐ 16 rapor aynı batch ve şema üzerinden üretildi.
-- ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır. *(Karşılanamayacak: tek değerlendirici, sapma önerisi 2026-12-29)*
+- ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır. *(Karşılanamayacak: tek değerlendirici yapay zekâ, sapma önerisi 2026-12-30)*
 - ☐ Her oran için pay/payda, N/A ve hata sayıları kayıtlı.
 
 > Rubrik, referans taslağı ve puanlama formu G4 onayı için önceden hazırlandı (2026-12-29); puanlama Aşama 13'ten sonra yapılır.

@@ -12,13 +12,15 @@
 | 4 | Referans listesi, final raporları görülmeden kontrol edilip sabitlenir | `results/14_eval/reference_draft.md` |
 | 5 | Sapma: model `temperature` ayarını yok saydığı için varsayılan ayar kullanılır | `docs/deviation_log.csv`, 2026-12-29 |
 | 6 | Sapma: sunucu yoğunken (HTTP 503) koşu başarısız sayılmaz, sonra baştan yapılır | `docs/deviation_log.csv`, 2026-12-29 |
-| 7 | Sapma: 16 raporu tek değerlendirici (öğrenci) puanlar, uyum ölçüsü verilmez | `docs/deviation_log.csv`, 2026-12-29 |
+| 7 | Sapma: 16 raporu insan yerine yapay zekâ (Claude) puanlar, uyum ölçüsü verilmez | `docs/deviation_log.csv`, 2026-12-30 |
 | 8 | Eşit token bütçeli ek deney ve tek ajanın kendi raporunu denetlemesi bu teslimde yapılmaz, sınırlılık olarak yazılır | Protokol Bölüm 12; ikinci deney orada "mümkünse" diye geçiyor |
 
-## Değişiklik: tek değerlendirici
+## Değişiklik: tek değerlendirici yapay zekâ
 
-Protokol iki bağımsız insan değerlendirici istiyor. Danışman puanlamadan çekildi; 16 raporu yalnız öğrenci puanlayacak (2026-12-29, öğrenci aktarımı).
-Bu yüzden uyum ölçüsü (Cohen kappa) hesaplanamaz ve kalite puanları tek kişinin değerlendirmesi olarak sunulur.
+Protokol iki bağımsız insan değerlendirici istiyor. Danışman puanlamadan çekildi (2026-12-29); teslim tarihi nedeniyle raporları yapay zekâ puanlar,
+öğrenci gerekçeleri inceler (2026-12-30, öğrenci aktarımı). Protokol yapay zekâ değerlendirmesini yalnız insan puanına yardımcı olarak öngörüyor.
+Bu yüzden uyum ölçüsü (Cohen kappa) hesaplanamaz ve kalite puanları insan değerlendirmesi olarak değil, AI puanı olarak sunulur.
+Pilot puanları: `results/14_eval/pilot_v6/ai_puanlama.pdf`.
 
 ## Pilot sonuçları
 
@@ -67,8 +69,8 @@ risk değerlendirmesi 10, belirsizlik 5, açıklık 5. Her kritere kısa bir pua
 
 ## Bilinen sınırlar
 
-- **Körlük tam değildir.** Koşuları öğrenci yapıyor, kaynak kullanan raporlar kaynaklarından tanınabilir ve şablon raporun (M0) dili farklıdır. 
-  Puanlayan kişi projenin içindedir; ikinci bir puanla karşılaştırma yoktur.
+- **Körlük tam değildir.** Puanlayan yapay zekâ rubriği, prompt'ları ve ajan kodunu da yazdı ve pilot raporlarını mimari adlarıyla görmüştü; kaynak kullanan raporlar kaynaklarından tanınabilir ve şablon raporun (M0) dili farklıdır. 
+  İnsan puanıyla karşılaştırma yoktur.
 - Tek alert batch'i vardır; anlamlılık testi yapılmaz ve sonuçlar betimleyicidir.
 - Sonuçlar yalnız seçilen Gemini modeli için geçerlidir.
 

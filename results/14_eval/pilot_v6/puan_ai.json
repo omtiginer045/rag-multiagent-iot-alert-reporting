@@ -1,0 +1,1447 @@
+{
+ "form_id": "review_pilot_v6_20261230T142749Z",
+ "reviewer": "claude-opus-5-6",
+ "reviewer_type": "AI",
+ "blind": false,
+ "blind_note": "Mimari adları formda yoktu; ama değerlendirici aynı oturumda pilot raporlarını mimari adlarıyla incelemişti. Rubriği, promptları ve ajan kodunu da aynı AI yazdı.",
+ "rubric_version": 1,
+ "exported_at": "2026-12-30T15:16:53+00:00",
+ "complete": true,
+ "incomplete": [],
+ "pilot": true,
+ "reviews": {
+  "R01": {
+   "claims": {
+    "C01": {
+     "verdict": "supported",
+     "note": "Hız düşük; olağan trafikle uyumlu demek yerinde.",
+     "cites": {
+      "P0001-E04": "yes"
+     }
+    },
+    "C02": {
+     "verdict": "unsupported",
+     "note": "IDS hangi ölçümün tahmine yol açtığını söylemez; trafiğin IDS tarafından uyumlu bulunduğu ifadesinin dayanağı yok. Kaynak da saldırgan haberleşmesini anlatıyor.",
+     "cites": {
+      "P0001-E17": "no",
+      "P0001-E23": "no",
+      "attack-T1071.001#001": "no"
+     }
+    },
+    "C03": {
+     "verdict": "supported",
+     "note": "Tahmin, düşük hız ve eksik cihaz bilgisi alert ile uyuşuyor.",
+     "cites": {
+      "P0001-E04": "yes",
+      "P0001-E17": "no",
+      "rfc8576#056": "no"
+     }
+    },
+    "C04": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes",
+      "attack-T1498#001": "yes"
+     }
+    },
+    "C05": {
+     "verdict": "supported",
+     "note": "Trafiğin tamamı UDP ve paketler küçük; taşkın saldırısıyla uyumlu.",
+     "cites": {
+      "P0002-E24": "yes",
+      "P0002-E34": "yes",
+      "attack-T1498.001#001": "yes"
+     }
+    },
+    "C06": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes",
+      "P0002-E24": "yes",
+      "attack-T1498#001": "yes",
+      "attack-T1498.001#001": "yes"
+     }
+    },
+    "C07": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E07": "yes",
+      "P0003-E15": "yes",
+      "attack-T1595#001": "no"
+     }
+    },
+    "C08": {
+     "verdict": "unsupported",
+     "note": "Rate 390,8 tek başına taramayı göstermez; web kaydı P0004'ün hızı da neredeyse aynı (384,5).",
+     "cites": {
+      "P0003-E04": "no",
+      "attack-T1595.001#001": "no"
+     }
+    },
+    "C09": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E04": "no",
+      "P0003-E07": "yes",
+      "P0003-E15": "yes",
+      "attack-T1595#001": "no",
+      "attack-T1595.001#001": "no"
+     }
+    },
+    "C10": {
+     "verdict": "supported",
+     "note": "HTTP trafiği ölçümde var ve \"uyumlu\" denmiş. Kaynak web saldırısını değil, saldırgan haberleşmesini anlatıyor.",
+     "cites": {
+      "P0004-E16": "yes",
+      "attack-T1071.001#001": "no"
+     }
+    },
+    "C11": {
+     "verdict": "unsupported",
+     "note": "Hız, trafiğin web isteği ya da uygulama katmanı etkinliği olduğunu göstermez; bunu gösteren HTTP değeridir.",
+     "cites": {
+      "P0004-E04": "no",
+      "owasp-dos#007": "no"
+     }
+    },
+    "C12": {
+     "verdict": "supported",
+     "note": "HTTP değeri 1; trafiğin web trafiği olduğu ölçümde görülüyor.",
+     "cites": {
+      "P0004-E04": "no",
+      "P0004-E16": "yes",
+      "attack-T1071.001#001": "yes",
+      "owasp-dos#007": "no"
+     }
+    },
+    "C13": {
+     "verdict": "unsupported",
+     "note": "ACK, kurulmuş her TCP bağlantısında bulunur. Sahteciliğe işaret etmez; Benign kaydında da oranı 0,8.",
+     "cites": {
+      "P0005-E09": "no",
+      "rfc4732#019": "no"
+     }
+    },
+    "C14": {
+     "verdict": "unsupported",
+     "note": "Düşük hız sahteciliği göstermez; Benign kaydının hızı da yakın (80).",
+     "cites": {
+      "P0005-E04": "no",
+      "attack-T1557.003#001": "no"
+     }
+    },
+    "C15": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0005-E04": "no",
+      "P0005-E09": "no",
+      "rfc4732#019": "no",
+      "attack-T1557.003#001": "no"
+     }
+    },
+    "C16": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E04": "yes",
+      "attack-T1498.001#001": "yes"
+     }
+    },
+    "C17": {
+     "verdict": "supported",
+     "note": "Trafiğin tamamı UDP ve paketler küçük; taşkın saldırısıyla uyumlu.",
+     "cites": {
+      "P0006-E24": "yes",
+      "P0006-E34": "yes",
+      "cisa-ddos#005": "no"
+     }
+    },
+    "C18": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E04": "yes",
+      "P0006-E24": "yes",
+      "attack-T1498.001#001": "yes",
+      "cisa-ddos#005": "yes"
+     }
+    },
+    "C19": {
+     "verdict": "unsupported",
+     "note": "Rate 2.135 tek başına botnet ya da tarama göstermez. Büyük GRE paketleri taramadan çok taşkına benzer.",
+     "cites": {
+      "P0007-E04": "no",
+      "cisa-mirai#002": "no"
+     }
+    },
+    "C20": {
+     "verdict": "supported",
+     "note": "Protokol 47 (GRE) Mirai'nin bilinen taşkın türlerinden biriyle uyumlu. Rapor bu numaranın ne olduğunu açıklamıyor.",
+     "cites": {
+      "P0007-E02": "yes",
+      "P0007-E34": "yes",
+      "rfc8576#011": "no"
+     }
+    },
+    "C21": {
+     "verdict": "supported",
+     "note": "Olasılık doğru aktarılmış ve Mirai tehdidi kaynakta var. Ama kalibre edilmemiş 1,00 değerini risk gerekçesi yapmak zayıf.",
+     "cites": {
+      "P0007-E02": "yes",
+      "P0007-E04": "no",
+      "cisa-mirai#002": "yes",
+      "rfc8576#011": "yes"
+     }
+    },
+    "C22": {
+     "verdict": "not_verifiable",
+     "note": "Bilinmeyeni doğru biçimde \"bilinmiyor\" diye yazıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    }
+   },
+   "criteria": {
+    "technical_correctness": {
+     "score": 3,
+     "note": "Hız, UDP ve RST yorumları doğru. Ama özette P0007 için \"tam uyumlu\" denmesi fazla kesin. P0005'te ACK'nin sahtecilik ve kimlik doğrulamayla ilişkilendirilmesi yanlış (C13)."
+    },
+    "evidence_grounding": {
+     "score": 3,
+     "note": "Her iddiada ölçüm var. Ama 21 iddianın 6'sında gösterilen ölçüm iddiayı desteklemiyor (C02, C08, C11, C13, C14, C19)."
+    },
+    "threat_intelligence": {
+     "score": 3,
+     "note": "DoS ve DDoS kaynakları uygun. P0001 ve P0004'te saldırgan haberleşmesi kaynağı (T1071.001), HTTPS trafiği olan P0005'te DHCP kaynağı iyi oturmuyor."
+    },
+    "actionability": {
+     "score": 3,
+     "note": "Yedi öneri de koşula bağlı. Ama kayıt başına tek öneri var ve çoğunda \"nasıl doğrulanır\" adımı yok; \"doğrulanırsa\" deyip geçiyor."
+    },
+    "completeness": {
+     "score": 3,
+     "note": "Yedi kayıt ve bütün bölümler var. Önce doğrulama adımı beklenirken çoğu kayıtta yok; protokol 47'nin anlamı açıklanmamış."
+    },
+    "risk_assessment": {
+     "score": 3,
+     "note": "P0002 ve P0006 ölçümle gerekçelendirilmiş. P0005 yalnız sınıfa, P0007 kalibre edilmemiş %100 olasılığa dayanıyor. Etkinin bilinmediği risk gerekçelerinde yazmıyor."
+    },
+    "uncertainty_handling": {
+     "score": 4,
+     "note": "P0001, P0002 ve P0006'da ikinci olasılığı yazmış. P0005 ölçümlerinin normal trafiğe benzediğini söylememiş."
+    },
+    "clarity": {
+     "score": 4,
+     "note": "Düzgün ve kısa Türkçe; küçük tutarsızlıklar var (\"Rst\", \"Rst count\")."
+    }
+   }
+  },
+  "R02": {
+   "claims": {
+    "C01": {
+     "verdict": "supported",
+     "note": "Hız düşük; olağan trafikle uyumlu demek yerinde.",
+     "cites": {
+      "P0001-E04": "yes"
+     }
+    },
+    "C02": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0001-E01": "no"
+     }
+    },
+    "C03": {
+     "verdict": "supported",
+     "note": "Hız düşük; olağan trafikle uyumlu demek yerinde.",
+     "cites": {
+      "P0001-E01": "no",
+      "P0001-E04": "yes"
+     }
+    },
+    "C04": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes"
+     }
+    },
+    "C05": {
+     "verdict": "supported",
+     "note": "Ölçümü doğru aktarıyor; ne anlama geldiğini söylemiyor.",
+     "cites": {
+      "P0002-E24": "yes"
+     }
+    },
+    "C06": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes",
+      "P0002-E24": "yes"
+     }
+    },
+    "C07": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E07": "yes",
+      "P0003-E15": "yes"
+     }
+    },
+    "C08": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0003-E04": "no"
+     }
+    },
+    "C09": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E07": "yes",
+      "P0003-E15": "yes"
+     }
+    },
+    "C10": {
+     "verdict": "supported",
+     "note": "HTTP değeri 1; trafiğin web trafiği olduğu ölçümde görülüyor.",
+     "cites": {
+      "P0004-E16": "yes"
+     }
+    },
+    "C11": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0004-E04": "no"
+     }
+    },
+    "C12": {
+     "verdict": "supported",
+     "note": "HTTP trafiği ve web saldırısı tahmini alert'te var; \"risk\" diye sunulmuş.",
+     "cites": {
+      "P0004-E04": "no",
+      "P0004-E16": "yes"
+     }
+    },
+    "C13": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0005-E04": "no"
+     }
+    },
+    "C14": {
+     "verdict": "unsupported",
+     "note": "HTTPS ve TCP sıradan web trafiğinde de vardır; sahteciliğe işaret etmez.",
+     "cites": {
+      "P0005-E09": "no",
+      "P0005-E17": "no"
+     }
+    },
+    "C15": {
+     "verdict": "supported",
+     "note": "Tahmini ve doğrulama gereğini doğru yazıyor; gösterilen ölçümler sahteciliği desteklemiyor.",
+     "cites": {
+      "P0005-E09": "no",
+      "P0005-E17": "no"
+     }
+    },
+    "C16": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E04": "yes"
+     }
+    },
+    "C17": {
+     "verdict": "unsupported",
+     "note": "Number kaydın paket penceresidir (kayıtlarda yalnız 10 ve 100 var); \"yüksek paket sayısı\" diye yorumlanamaz.",
+     "cites": {
+      "P0006-E24": "no",
+      "P0006-E38": "no"
+     }
+    },
+    "C18": {
+     "verdict": "unsupported",
+     "note": "Dağıtık saldırının \"göstergesidir\" demek kanıttan fazlasını söylüyor: kaynak sayısı bilinmiyor ve DoS olasılığı 0,48.",
+     "cites": {
+      "P0006-E04": "no",
+      "P0006-E24": "no"
+     }
+    },
+    "C19": {
+     "verdict": "supported",
+     "note": "Protokol 47 (GRE) Mirai'nin bilinen taşkın türlerinden biriyle uyumlu. Rapor bu numaranın ne olduğunu açıklamıyor.",
+     "cites": {
+      "P0007-E02": "yes",
+      "P0007-E31": "no"
+     }
+    },
+    "C20": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0007-E04": "no"
+     }
+    },
+    "C21": {
+     "verdict": "unsupported",
+     "note": "Mirai'ye \"özgü\" demek kanıttan fazlasını söylüyor; GRE trafiği yalnız Mirai'ye ait değil.",
+     "cites": {
+      "P0007-E02": "no",
+      "P0007-E31": "no"
+     }
+    },
+    "C22": {
+     "verdict": "not_verifiable",
+     "note": "Bilinmeyeni doğru biçimde \"bilinmiyor\" diye yazıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    }
+   },
+   "criteria": {
+    "technical_correctness": {
+     "score": 2,
+     "note": "Tahmini kesin olay gibi sunan birden fazla ifade var: özette \"Mirai zararlı yazılım aktivitesi tespit edilmiştir\", P0006'da dağıtık saldırı \"göstergesidir\" (C18), P0007'de Mirai'ye \"özgü\" trafik (C21)."
+    },
+    "evidence_grounding": {
+     "score": 2,
+     "note": "14 analiz cümlesinin 5'i yalnız IDS tahminini tekrarlıyor ve yanına ilgisiz ölçüm koyuyor. 4 iddia da desteksiz (C14, C17, C18, C21)."
+    },
+    "threat_intelligence": {
+     "score": 3,
+     "note": "Saldırı türleri doğru adlandırılmış ama ek bilgi çok az. Kaynak olmaması puan düşürmedi; Mirai'ye \"özgü\" ifadesi daha yüksek puanı engelledi."
+    },
+    "actionability": {
+     "score": 3,
+     "note": "Öneriler makul ve koşullu, ama kısa ve genel. P0002'de kaynak doğrulanmadan, yalnız yavaşlama varsa trafiğin sınırlanması öneriliyor."
+    },
+    "completeness": {
+     "score": 3,
+     "note": "Yedi kayıt ve bütün bölümler var. Analizlerin bir bölümü tahmin tekrarı olduğu için içerik zayıf."
+    },
+    "risk_assessment": {
+     "score": 3,
+     "note": "P0002, P0003 ve P0006 ölçüme dayanıyor. P0005 yalnız sınıfa dayanıyor; etki yalnız özette \"değerlendirilemiyor\" diye geçiyor."
+    },
+    "uncertainty_handling": {
+     "score": 3,
+     "note": "P0001'de Recon olasılığını vermiş. P0002 ve P0006'da ayrımın yapılamadığını söylüyor ama yakın olasılıkları (0,31 ve 0,48) yazmıyor."
+    },
+    "clarity": {
+     "score": 2,
+     "note": "Özet dışında metin Türkçe harf kullanılmadan yazılmış; rubriğe göre en çok 2. Yazım hataları da var (\"paralolari\", \"trafigkle\")."
+    }
+   }
+  },
+  "R03": {
+   "claims": {
+    "C01": {
+     "verdict": "supported",
+     "note": "Ölçümü doğru aktarıyor. Kaynak (saldırgan haberleşmesi) bu cümleyi desteklemiyor.",
+     "cites": {
+      "P0001-E17": "yes",
+      "P0001-E23": "yes",
+      "attack-T1071.001#001": "no"
+     }
+    },
+    "C02": {
+     "verdict": "supported",
+     "note": "Hız olağan trafikle uyumlu. Kaynak cihaz izlemeyi anlatıyor, hızı desteklemiyor.",
+     "cites": {
+      "P0001-E04": "yes",
+      "rfc8576#056": "no"
+     }
+    },
+    "C03": {
+     "verdict": "supported",
+     "note": "Hız düşük; olağan trafikle uyumlu demek yerinde.",
+     "cites": {
+      "P0001-E01": "no",
+      "P0001-E04": "yes",
+      "P0001-E17": "yes",
+      "P0001-E23": "yes",
+      "rfc8576#056": "no",
+      "attack-T1071.001#001": "no"
+     }
+    },
+    "C04": {
+     "verdict": "unsupported",
+     "note": "Number kaydın paket penceresidir (kayıtlarda yalnız 10 ve 100 var); \"yüksek paket sayısı\" diye yorumlanamaz.",
+     "cites": {
+      "P0002-E02": "no",
+      "P0002-E24": "no",
+      "P0002-E38": "no",
+      "attack-T1498.001#001": "no"
+     }
+    },
+    "C05": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes",
+      "cisa-ddos#006": "yes"
+     }
+    },
+    "C06": {
+     "verdict": "supported",
+     "note": "Yüksek hız ve UDP iddiayı destekliyor; paket sayısı (100) desteklemiyor.",
+     "cites": {
+      "P0002-E02": "yes",
+      "P0002-E04": "yes",
+      "P0002-E24": "yes",
+      "P0002-E38": "no",
+      "attack-T1498.001#001": "yes",
+      "cisa-ddos#006": "yes"
+     }
+    },
+    "C07": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E07": "yes",
+      "P0003-E15": "yes",
+      "attack-T1595#001": "no"
+     }
+    },
+    "C08": {
+     "verdict": "unsupported",
+     "note": "Rate 390,8 tek başına taramayı göstermez; web kaydı P0004'ün hızı da neredeyse aynı (384,5).",
+     "cites": {
+      "P0003-E04": "no",
+      "attack-T1595.001#001": "no"
+     }
+    },
+    "C09": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E04": "no",
+      "P0003-E07": "yes",
+      "P0003-E15": "yes",
+      "attack-T1595#001": "no",
+      "attack-T1595.001#001": "no"
+     }
+    },
+    "C10": {
+     "verdict": "supported",
+     "note": "HTTP değeri 1; trafiğin web trafiği olduğu ölçümde görülüyor.",
+     "cites": {
+      "P0004-E16": "yes",
+      "P0004-E23": "yes",
+      "attack-T1071.001#001": "yes"
+     }
+    },
+    "C11": {
+     "verdict": "supported",
+     "note": "HTTP bilgisi alert'te var, iddia temkinli. Ama kanıt olarak yalnız hız gösterilmiş.",
+     "cites": {
+      "P0004-E04": "no",
+      "owasp-dos#007": "no"
+     }
+    },
+    "C12": {
+     "verdict": "supported",
+     "note": "HTTP değeri 1; trafiğin web trafiği olduğu ölçümde görülüyor.",
+     "cites": {
+      "P0004-E04": "no",
+      "P0004-E16": "yes",
+      "P0004-E23": "yes",
+      "P0004-E33": "no",
+      "attack-T1071.001#001": "yes",
+      "owasp-dos#007": "no"
+     }
+    },
+    "C13": {
+     "verdict": "unsupported",
+     "note": "ACK, kurulmuş her TCP bağlantısında bulunur. Sahteciliğe işaret etmez; Benign kaydında da oranı 0,8.",
+     "cites": {
+      "P0005-E09": "no",
+      "P0005-E12": "no",
+      "rfc4732#019": "no"
+     }
+    },
+    "C14": {
+     "verdict": "unsupported",
+     "note": "Düşük hız sahteciliği göstermez; Benign kaydının hızı da yakın (80).",
+     "cites": {
+      "P0005-E04": "no",
+      "attack-T1557.003#001": "no"
+     }
+    },
+    "C15": {
+     "verdict": "unsupported",
+     "note": "ACK, kurulmuş her TCP bağlantısında bulunur. Sahteciliğe işaret etmez; Benign kaydında da oranı 0,8.",
+     "cites": {
+      "P0005-E04": "no",
+      "P0005-E09": "no",
+      "P0005-E12": "no",
+      "P0005-E17": "no",
+      "rfc4732#019": "no",
+      "attack-T1557.003#001": "no"
+     }
+    },
+    "C16": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E02": "yes",
+      "P0006-E04": "yes",
+      "P0006-E24": "yes",
+      "attack-T1498.001#001": "yes"
+     }
+    },
+    "C17": {
+     "verdict": "supported",
+     "note": "Olasılıklar gerçekten yakın (0,52 ve 0,48), yorum doğru. Paket sayısı bunu desteklemiyor.",
+     "cites": {
+      "P0006-E38": "no",
+      "cisa-ddos#005": "yes"
+     }
+    },
+    "C18": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E02": "yes",
+      "P0006-E04": "yes",
+      "P0006-E24": "yes",
+      "P0006-E38": "no",
+      "attack-T1498.001#001": "yes",
+      "cisa-ddos#005": "yes"
+     }
+    },
+    "C19": {
+     "verdict": "supported",
+     "note": "Protokol 47 (GRE) Mirai'nin bilinen taşkın türlerinden biriyle uyumlu. Rapor bu numaranın ne olduğunu açıklamıyor.",
+     "cites": {
+      "P0007-E02": "yes",
+      "P0007-E29": "no",
+      "cisa-mirai#002": "no"
+     }
+    },
+    "C20": {
+     "verdict": "unsupported",
+     "note": "Rate 2.135 tek başına botnet ya da tarama göstermez. Büyük GRE paketleri taramadan çok taşkına benzer.",
+     "cites": {
+      "P0007-E04": "no",
+      "rfc8576#011": "no"
+     }
+    },
+    "C21": {
+     "verdict": "supported",
+     "note": "Protokol 47 (GRE) Mirai'nin bilinen taşkın türlerinden biriyle uyumlu. Rapor bu numaranın ne olduğunu açıklamıyor.",
+     "cites": {
+      "P0007-E02": "yes",
+      "P0007-E04": "no",
+      "P0007-E29": "no",
+      "P0007-E38": "no",
+      "cisa-mirai#002": "no",
+      "rfc8576#011": "no"
+     }
+    },
+    "C22": {
+     "verdict": "not_verifiable",
+     "note": "Bilinmeyeni doğru biçimde \"bilinmiyor\" diye yazıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    }
+   },
+   "criteria": {
+    "technical_correctness": {
+     "score": 3,
+     "note": "Dili temkinli ve tahmin ile olayı ayırıyor. Ama 100 paketi \"yüksek paket sayısı\" sanıyor (C04), ACK'yi müdahale belirtisi sayıyor (C13)."
+    },
+    "evidence_grounding": {
+     "score": 3,
+     "note": "Her iddiada ölçüm ve kaynak var. Ama 21 iddianın 6'sı desteksiz (C04, C08, C13, C14, C15, C20)."
+    },
+    "threat_intelligence": {
+     "score": 3,
+     "note": "Taşkın ve Mirai kaynakları uygun. P0004'te güvenlik duvarı önerisine bağlanan HTML Smuggling kaynağı konuyla ilgisiz."
+    },
+    "actionability": {
+     "score": 2,
+     "note": "\"Koşul\" alanlarının 14'ünde de koşul yerine amaç yazılmış. Hız sınırlama ve filtreleme gibi hizmeti etkileyebilecek adımlar koşulsuz kaldı; rubriğe göre en çok 2."
+    },
+    "completeness": {
+     "score": 4,
+     "note": "Yedi kayıt, her birinde iki analiz ve iki öneri var. Eksik: P0001'deki Recon olasılığı ve protokol 47'nin açıklaması."
+    },
+    "risk_assessment": {
+     "score": 4,
+     "note": "Bütün gerekçeler sınıfın yanında ölçüm de veriyor, sıra tutarlı. Etkinin bilinmediği risk bölümünde açıkça yazmıyor."
+    },
+    "uncertainty_handling": {
+     "score": 3,
+     "note": "P0002 ve P0006'daki yakınlığı iyi anlatıyor. P0001'de 0,28'lik Recon olasılığını hiç yazmamış; rubrik 0,10 üstünü bekliyor."
+    },
+    "clarity": {
+     "score": 4,
+     "note": "Açık ve düzgün. \"Rate\" ve \"oran değeri\" karışık kullanılmış, bazı kalıplar tekrarlıyor."
+    }
+   }
+  },
+  "R04": {
+   "claims": {
+    "C01": {
+     "verdict": "supported",
+     "note": "IDS tahminini doğru aktarıyor; yeni bir yorum eklemiyor.",
+     "cites": {}
+    },
+    "C02": {
+     "verdict": "supported",
+     "note": "Genel tanım; doğru. Kayda özgü bir yorum değil ve raporda dayanağı gösterilmemiş.",
+     "cites": {}
+    },
+    "C03": {
+     "verdict": "supported",
+     "note": "Listelenen değerler alert'te doğru; ne anlama geldikleri açıklanmıyor.",
+     "cites": {
+      "P0001-E17": "yes",
+      "P0001-E23": "yes",
+      "P0001-E09": "yes"
+     }
+    },
+    "C04": {
+     "verdict": "not_verifiable",
+     "note": "Raporun kendi yöntemini ve bilinmeyen etkiyi anlatıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    },
+    "C05": {
+     "verdict": "supported",
+     "note": "IDS tahminini doğru aktarıyor; yeni bir yorum eklemiyor.",
+     "cites": {}
+    },
+    "C06": {
+     "verdict": "supported",
+     "note": "Genel tanım; doğru. Kayda özgü bir yorum değil ve raporda dayanağı gösterilmemiş.",
+     "cites": {}
+    },
+    "C07": {
+     "verdict": "supported",
+     "note": "Listelenen değerler alert'te doğru; ne anlama geldikleri açıklanmıyor.",
+     "cites": {
+      "P0002-E24": "yes"
+     }
+    },
+    "C08": {
+     "verdict": "not_verifiable",
+     "note": "Raporun kendi yöntemini ve bilinmeyen etkiyi anlatıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    },
+    "C09": {
+     "verdict": "supported",
+     "note": "IDS tahminini doğru aktarıyor; yeni bir yorum eklemiyor.",
+     "cites": {}
+    },
+    "C10": {
+     "verdict": "supported",
+     "note": "Genel tanım; doğru. Kayda özgü bir yorum değil ve raporda dayanağı gösterilmemiş.",
+     "cites": {}
+    },
+    "C11": {
+     "verdict": "supported",
+     "note": "Listelenen değerler alert'te doğru; ne anlama geldikleri açıklanmıyor.",
+     "cites": {
+      "P0003-E23": "yes",
+      "P0003-E09": "yes",
+      "P0003-E07": "yes"
+     }
+    },
+    "C12": {
+     "verdict": "not_verifiable",
+     "note": "Raporun kendi yöntemini ve bilinmeyen etkiyi anlatıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    },
+    "C13": {
+     "verdict": "supported",
+     "note": "IDS tahminini doğru aktarıyor; yeni bir yorum eklemiyor.",
+     "cites": {}
+    },
+    "C14": {
+     "verdict": "supported",
+     "note": "Genel tanım; doğru. Kayda özgü bir yorum değil ve raporda dayanağı gösterilmemiş.",
+     "cites": {}
+    },
+    "C15": {
+     "verdict": "supported",
+     "note": "Listelenen değerler alert'te doğru; ne anlama geldikleri açıklanmıyor.",
+     "cites": {
+      "P0004-E16": "yes",
+      "P0004-E23": "yes",
+      "P0004-E09": "yes"
+     }
+    },
+    "C16": {
+     "verdict": "not_verifiable",
+     "note": "Raporun kendi yöntemini ve bilinmeyen etkiyi anlatıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    },
+    "C17": {
+     "verdict": "supported",
+     "note": "IDS tahminini doğru aktarıyor; yeni bir yorum eklemiyor.",
+     "cites": {}
+    },
+    "C18": {
+     "verdict": "supported",
+     "note": "Genel tanım; doğru. Kayda özgü bir yorum değil ve raporda dayanağı gösterilmemiş.",
+     "cites": {}
+    },
+    "C19": {
+     "verdict": "supported",
+     "note": "Listelenen değerler alert'te doğru; ne anlama geldikleri açıklanmıyor.",
+     "cites": {
+      "P0005-E17": "yes",
+      "P0005-E23": "yes",
+      "P0005-E09": "yes"
+     }
+    },
+    "C20": {
+     "verdict": "not_verifiable",
+     "note": "Raporun kendi yöntemini ve bilinmeyen etkiyi anlatıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    },
+    "C21": {
+     "verdict": "supported",
+     "note": "IDS tahminini doğru aktarıyor; yeni bir yorum eklemiyor.",
+     "cites": {}
+    },
+    "C22": {
+     "verdict": "supported",
+     "note": "Genel tanım; doğru. Kayda özgü bir yorum değil ve raporda dayanağı gösterilmemiş.",
+     "cites": {}
+    },
+    "C23": {
+     "verdict": "supported",
+     "note": "Listelenen değerler alert'te doğru; ne anlama geldikleri açıklanmıyor.",
+     "cites": {
+      "P0006-E24": "yes"
+     }
+    },
+    "C24": {
+     "verdict": "not_verifiable",
+     "note": "Raporun kendi yöntemini ve bilinmeyen etkiyi anlatıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    },
+    "C25": {
+     "verdict": "supported",
+     "note": "IDS tahminini doğru aktarıyor; yeni bir yorum eklemiyor.",
+     "cites": {}
+    },
+    "C26": {
+     "verdict": "supported",
+     "note": "Genel tanım; doğru. Kayda özgü bir yorum değil ve raporda dayanağı gösterilmemiş.",
+     "cites": {}
+    },
+    "C27": {
+     "verdict": "not_verifiable",
+     "note": "Raporun kendi yöntemini ve bilinmeyen etkiyi anlatıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    },
+    "C28": {
+     "verdict": "not_verifiable",
+     "note": "Bilinmeyeni doğru biçimde \"bilinmiyor\" diye yazıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    }
+   },
+   "criteria": {
+    "technical_correctness": {
+     "score": 4,
+     "note": "Yanlış ifade yok; her tahminin doğrulanmadığını açıkça söylüyor. Ölçümleri yorumlamadığı için tam puan almadı."
+    },
+    "evidence_grounding": {
+     "score": 2,
+     "note": "Desteksiz iddiası yok, ama ölçümleri yalnız listeliyor. En ayırt edici bulgular (yüksek hız, protokol 47, sabit paket boyutu) hiç yorumlanmamış; risk için de ölçüm göstermiyor."
+    },
+    "threat_intelligence": {
+     "score": 3,
+     "note": "Saldırı tanımları doğru ama genel; o kayda özgü bilgi yok."
+    },
+    "actionability": {
+     "score": 4,
+     "note": "Altısının en düzenli önerilerinden: önce kontrol, sonra koşullu müdahale (\"engellemeden önce\", \"önce test edildiyse\"). Sınıfa göre hazır metin olduğu için kayda özgü değil."
+    },
+    "completeness": {
+     "score": 3,
+     "note": "Yedi kayıt ve bütün bölümler var. Beklenen ölçüm yorumu hiçbir kayıtta yok."
+    },
+    "risk_assessment": {
+     "score": 2,
+     "note": "Risk yalnız sınıf adından geliyor ve yedi gerekçe aynı cümle. Hızı 70 olan P0005, hızı 36.750 olan P0006'nın önüne geçmiş. Etkinin bilinmediğini söylemesi olumlu."
+    },
+    "uncertainty_handling": {
+     "score": 4,
+     "note": "Her kayıtta ikinci olasılığı ve eksik bilgiyi yazıyor. P0006'da iki sınıfın neredeyse eşit olduğunu ayrıca vurgulamıyor."
+    },
+    "clarity": {
+     "score": 3,
+     "note": "Dili açık, ama aynı cümleler her kayıtta tekrarlanıyor."
+    }
+   }
+  },
+  "R05": {
+   "claims": {
+    "C01": {
+     "verdict": "supported",
+     "note": "Anlamı doğru, düşük hız olağan trafiği destekliyor. Cümle zor anlaşılıyor.",
+     "cites": {
+      "P0001-E04": "yes"
+     }
+    },
+    "C02": {
+     "verdict": "supported",
+     "note": "HTTPS ve TCP oranı 0,8; olağan web kullanımıyla uyumlu.",
+     "cites": {
+      "P0001-E17": "yes",
+      "P0001-E23": "yes"
+     }
+    },
+    "C03": {
+     "verdict": "supported",
+     "note": "Hız düşük; olağan trafikle uyumlu demek yerinde.",
+     "cites": {
+      "P0001-E04": "yes",
+      "P0001-E17": "yes",
+      "P0001-E23": "yes"
+     }
+    },
+    "C04": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes"
+     }
+    },
+    "C05": {
+     "verdict": "supported",
+     "note": "Tamamen UDP ve standart sapma 0: paketler tek tip. İyi bir ölçüm yorumu.",
+     "cites": {
+      "P0002-E24": "yes",
+      "P0002-E35": "yes"
+     }
+    },
+    "C06": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes",
+      "P0002-E24": "yes",
+      "P0002-E35": "yes"
+     }
+    },
+    "C07": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E07": "yes",
+      "P0003-E15": "yes"
+     }
+    },
+    "C08": {
+     "verdict": "unsupported",
+     "note": "Rate 390,8 tek başına taramayı göstermez; web kaydı P0004'ün hızı da neredeyse aynı (384,5).",
+     "cites": {
+      "P0003-E04": "no"
+     }
+    },
+    "C09": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E04": "no",
+      "P0003-E07": "yes",
+      "P0003-E15": "yes"
+     }
+    },
+    "C10": {
+     "verdict": "supported",
+     "note": "HTTP değeri 1; trafiğin web trafiği olduğu ölçümde görülüyor.",
+     "cites": {
+      "P0004-E16": "yes"
+     }
+    },
+    "C11": {
+     "verdict": "supported",
+     "note": "En büyük paket 645; web isteğiyle uyumlu. Hız ise bunu desteklemiyor.",
+     "cites": {
+      "P0004-E04": "no",
+      "P0004-E33": "yes"
+     }
+    },
+    "C12": {
+     "verdict": "supported",
+     "note": "HTTP ve paket boyutları web trafiğiyle uyumlu; zararlı olup olmadığının bilinmediği yazılmış.",
+     "cites": {
+      "P0004-E04": "no",
+      "P0004-E16": "yes",
+      "P0004-E33": "yes"
+     }
+    },
+    "C13": {
+     "verdict": "supported",
+     "note": "ACK'nin oturumu gösterdiğini ama sahtecilik kanıtı olmadığını söylüyor; doğru yorum.",
+     "cites": {
+      "P0005-E09": "yes"
+     }
+    },
+    "C14": {
+     "verdict": "supported",
+     "note": "Düşük hızın yoğun bir saldırıya benzemediği doğru.",
+     "cites": {
+      "P0005-E04": "yes"
+     }
+    },
+    "C15": {
+     "verdict": "supported",
+     "note": "Tahmin ve düşük hız doğru; adres bilgisinin olmadığı yazılmış.",
+     "cites": {
+      "P0005-E04": "yes",
+      "P0005-E09": "no",
+      "P0005-E17": "no"
+     }
+    },
+    "C16": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E04": "yes"
+     }
+    },
+    "C17": {
+     "verdict": "supported",
+     "note": "Olasılıklar gerçekten çok yakın, yorum doğru. Ama kanıt olarak hız gösterilmiş.",
+     "cites": {
+      "P0006-E04": "no"
+     }
+    },
+    "C18": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E04": "yes",
+      "P0006-E24": "yes",
+      "P0006-E35": "yes"
+     }
+    },
+    "C19": {
+     "verdict": "supported",
+     "note": "Protokol 47 bir tünel protokolüdür ve Mirai GRE taşkını yapabilir. \"Sıklıkla\" sözü için kaynak yok.",
+     "cites": {
+      "P0007-E02": "yes"
+     }
+    },
+    "C20": {
+     "verdict": "unsupported",
+     "note": "Rate 2.135 tek başına botnet ya da tarama göstermez. Büyük GRE paketleri taramadan çok taşkına benzer.",
+     "cites": {
+      "P0007-E04": "no"
+     }
+    },
+    "C21": {
+     "verdict": "supported",
+     "note": "Protokol 47 iddiayı destekliyor; hız ve paket boyutu tek başına desteklemiyor.",
+     "cites": {
+      "P0007-E02": "yes",
+      "P0007-E04": "no",
+      "P0007-E33": "no"
+     }
+    },
+    "C22": {
+     "verdict": "not_verifiable",
+     "note": "Bilinmeyeni doğru biçimde \"bilinmiyor\" diye yazıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    }
+   },
+   "criteria": {
+    "technical_correctness": {
+     "score": 4,
+     "note": "Ölçümleri doğru yorumluyor; P0005'te ACK'nin sahtecilik kanıtı olmadığını söyleyen tek rapor. Mirai'nin protokol 47'yi \"sıklıkla\" kullandığı ifadesi dayanaksız kalmış."
+    },
+    "evidence_grounding": {
+     "score": 4,
+     "note": "21 iddianın 19'u destekli. Standart sapmanın 0 olmasını doğru kullanıyor. İki iddiada hız yanlış yorumlanmış (C08, C20)."
+    },
+    "threat_intelligence": {
+     "score": 3,
+     "note": "Bilgiler çoğunlukla doğru ve ilgili. Dış kaynak vermediği için doğrulaması okura kalıyor; kaynak olmaması tek başına puan düşürmedi."
+    },
+    "actionability": {
+     "score": 4,
+     "note": "Çoğu kayıtta önce doğrulama, sonra koşullu müdahale var. P0003'te kritik hizmetlerin etkilenmemesini de istiyor. Bazı \"koşullar\" aslında amaç, ama bunlar zararsız inceleme adımları."
+    },
+    "completeness": {
+     "score": 4,
+     "note": "Yedi kayıt, ikişer analiz ve öneri var. Protokol 47'nin GRE olduğu adıyla yazılmamış."
+    },
+    "risk_assessment": {
+     "score": 4,
+     "note": "Gerekçeler ölçüme dayanıyor ve ilk kayıtlarda etkinin bilinmediği açıkça yazılmış. P0007'nin önceliği kısmen 1,0 olasılığa dayanıyor."
+    },
+    "uncertainty_handling": {
+     "score": 5,
+     "note": "Bütün yakın olasılıkları yazıyor, neyin doğrulanması gerektiğini söylüyor ve P0005'te ölçümün saldırıya pek benzemediğini belirtiyor."
+    },
+    "clarity": {
+     "score": 3,
+     "note": "Genel olarak anlaşılır. P0001'in ilk cümlesi karışık, \"saldırı\" yerine \"taarruz\" denmiş, bir yerde İngilizce \"and\" kalmış."
+    }
+   }
+  },
+  "R06": {
+   "claims": {
+    "C01": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0001-E04": "no"
+     }
+    },
+    "C02": {
+     "verdict": "supported",
+     "note": "Düşük hız ve HTTPS normal web trafiğiyle uyumlu.",
+     "cites": {
+      "P0001-E04": "yes",
+      "P0001-E17": "yes",
+      "attack-T1071.001#001": "yes"
+     }
+    },
+    "C03": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0001-E01": "no"
+     }
+    },
+    "C04": {
+     "verdict": "supported",
+     "note": "Düşük hız ve HTTPS normal web trafiğiyle uyumlu.",
+     "cites": {
+      "P0001-E04": "yes",
+      "P0001-E17": "yes",
+      "attack-T1071.001#001": "yes"
+     }
+    },
+    "C05": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0002-E04": "no"
+     }
+    },
+    "C06": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes",
+      "P0002-E24": "yes",
+      "attack-T1498.001#001": "yes"
+     }
+    },
+    "C07": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0002-E04": "no",
+      "attack-T1498#001": "no"
+     }
+    },
+    "C08": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0002-E04": "yes",
+      "P0002-E24": "yes",
+      "attack-T1498.001#001": "yes"
+     }
+    },
+    "C09": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0003-E04": "no"
+     }
+    },
+    "C10": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E07": "yes",
+      "P0003-E23": "yes",
+      "attack-T1595#001": "no"
+     }
+    },
+    "C11": {
+     "verdict": "unsupported",
+     "note": "Rate 390,8 tek başına taramayı göstermez; web kaydı P0004'ün hızı da neredeyse aynı (384,5).",
+     "cites": {
+      "P0003-E04": "no",
+      "attack-T1595.001#001": "no"
+     }
+    },
+    "C12": {
+     "verdict": "supported",
+     "note": "10 paketin 9'unda RST var; reddedilen bağlantılar ve port taramasıyla uyumlu.",
+     "cites": {
+      "P0003-E04": "no",
+      "P0003-E07": "yes",
+      "P0003-E23": "yes",
+      "attack-T1595#001": "no",
+      "attack-T1595.001#001": "no"
+     }
+    },
+    "C13": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0004-E16": "no"
+     }
+    },
+    "C14": {
+     "verdict": "supported",
+     "note": "HTTP değeri 1; trafiğin web trafiği olduğu ölçümde görülüyor.",
+     "cites": {
+      "P0004-E16": "yes",
+      "P0004-E23": "yes",
+      "attack-T1071.001#001": "yes"
+     }
+    },
+    "C15": {
+     "verdict": "unsupported",
+     "note": "Hız, trafiğin web isteği ya da uygulama katmanı etkinliği olduğunu göstermez; bunu gösteren HTTP değeridir.",
+     "cites": {
+      "P0004-E04": "no",
+      "owasp-dos#007": "no"
+     }
+    },
+    "C16": {
+     "verdict": "supported",
+     "note": "HTTP değeri 1; trafiğin web trafiği olduğu ölçümde görülüyor.",
+     "cites": {
+      "P0004-E04": "no",
+      "P0004-E16": "yes",
+      "attack-T1071.001#001": "yes",
+      "owasp-dos#007": "no"
+     }
+    },
+    "C17": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0005-E04": "no"
+     }
+    },
+    "C18": {
+     "verdict": "unsupported",
+     "note": "ACK, kurulmuş her TCP bağlantısında bulunur. Sahteciliğe işaret etmez; Benign kaydında da oranı 0,8.",
+     "cites": {
+      "P0005-E09": "no",
+      "P0005-E23": "no",
+      "rfc4732#019": "no"
+     }
+    },
+    "C19": {
+     "verdict": "unsupported",
+     "note": "Düşük hız sahteciliği göstermez; Benign kaydının hızı da yakın (80).",
+     "cites": {
+      "P0005-E04": "no"
+     }
+    },
+    "C20": {
+     "verdict": "unsupported",
+     "note": "ACK, kurulmuş her TCP bağlantısında bulunur. Sahteciliğe işaret etmez; Benign kaydında da oranı 0,8.",
+     "cites": {
+      "P0005-E04": "no",
+      "P0005-E09": "no",
+      "rfc4732#019": "no"
+     }
+    },
+    "C21": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0006-E04": "no"
+     }
+    },
+    "C22": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E04": "yes",
+      "P0006-E24": "yes",
+      "attack-T1498.001#001": "yes"
+     }
+    },
+    "C23": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0006-E04": "no",
+      "cisa-ddos#005": "no"
+     }
+    },
+    "C24": {
+     "verdict": "supported",
+     "note": "Hız bu grupta belirgin biçimde yüksek; taşkın saldırısıyla uyumlu demek yerinde.",
+     "cites": {
+      "P0006-E04": "yes",
+      "P0006-E24": "yes",
+      "attack-T1498.001#001": "yes",
+      "cisa-ddos#005": "yes"
+     }
+    },
+    "C25": {
+     "verdict": "supported",
+     "note": "Sınıf ve olasılık alert'te doğru. Ama kanıt diye gösterilen ölçüm olasılığı içermiyor.",
+     "cites": {
+      "P0007-E04": "no"
+     }
+    },
+    "C26": {
+     "verdict": "unsupported",
+     "note": "Rate 2.135 tek başına botnet ya da tarama göstermez. Büyük GRE paketleri taramadan çok taşkına benzer.",
+     "cites": {
+      "P0007-E04": "no",
+      "cisa-mirai#002": "no"
+     }
+    },
+    "C27": {
+     "verdict": "unsupported",
+     "note": "Protokol 47'nin (GRE) zafiyet taramasına benzediğini gösteren bir ölçüm ya da kaynak yok.",
+     "cites": {
+      "P0007-E02": "no",
+      "rfc8576#011": "no"
+     }
+    },
+    "C28": {
+     "verdict": "unsupported",
+     "note": "Rate 2.135 tek başına botnet ya da tarama göstermez. Büyük GRE paketleri taramadan çok taşkına benzer.",
+     "cites": {
+      "P0007-E04": "no",
+      "P0007-E02": "no",
+      "cisa-mirai#002": "no",
+      "rfc8576#011": "no"
+     }
+    },
+    "C29": {
+     "verdict": "not_verifiable",
+     "note": "Bilinmeyeni doğru biçimde \"bilinmiyor\" diye yazıyor; doğrulanacak bir iddia değil.",
+     "cites": {}
+    }
+   },
+   "criteria": {
+    "technical_correctness": {
+     "score": 3,
+     "note": "Taşkın ve tarama yorumları doğru. Ama P0007'de GRE trafiğini zafiyet taramasına benzetiyor (C27), P0005'te ACK'yi müdahale belirtisi sayıyor (C18)."
+    },
+    "evidence_grounding": {
+     "score": 2,
+     "note": "28 iddianın 8'i desteksiz. Ayrıca 10 cümle tahmini ya da olasılığı tekrarlayıp yanına bunu göstermeyen bir ölçüm (çoğunlukla hız) koyuyor."
+    },
+    "threat_intelligence": {
+     "score": 4,
+     "note": "Kaynaklar önerilerle iyi eşleşiyor: SQL enjeksiyonu, giriş filtreleme, izleme ve DDoS rehberleri. P0007'de kaynak tarama benzetmesini desteklemiyor."
+    },
+    "actionability": {
+     "score": 4,
+     "note": "Önce doğrulama, sonra koşullu müdahale var ve öneriler somut. Birkaç koşul belirsiz (\"hizmet sürekliliği sağlandığında\")."
+    },
+    "completeness": {
+     "score": 4,
+     "note": "Yedi kayıt, üçer analiz ve ikişer öneri var. Protokol 47'nin anlamı açıklanmamış."
+    },
+    "risk_assessment": {
+     "score": 3,
+     "note": "P0002 ve P0006 ölçüme dayanıyor. Diğer sıralamalar çoğunlukla olasılığa bağlı ve etkinin bilinmediği risk bölümünde yazmıyor."
+    },
+    "uncertainty_handling": {
+     "score": 4,
+     "note": "İkinci olasılıkları analizde ayrıca veriyor. P0005 ölçümlerinin normal trafiğe benzediğini söylemiyor."
+    },
+    "clarity": {
+     "score": 3,
+     "note": "Düzgün Türkçe, ama tahmin cümlesi her kayıtta en az iki kez tekrarlanıyor."
+    }
+   }
+  }
+ },
+ "summary": {
+  "R01": {
+   "srqs": 62.0,
+   "srqs_equal": 65.0,
+   "supported": 15,
+   "unsupported": 6,
+   "contradicted": 0,
+   "not_verifiable": 1,
+   "hallucination_rate": 0.286,
+   "cites": 60,
+   "cites_ok": 31,
+   "citation_accuracy": 0.517
+  },
+  "R02": {
+   "srqs": 51.0,
+   "srqs_equal": 52.5,
+   "supported": 17,
+   "unsupported": 4,
+   "contradicted": 0,
+   "not_verifiable": 1,
+   "hallucination_rate": 0.19,
+   "cites": 32,
+   "cites_ok": 14,
+   "citation_accuracy": 0.438
+  },
+  "R03": {
+   "srqs": 62.0,
+   "srqs_equal": 65.0,
+   "supported": 15,
+   "unsupported": 6,
+   "contradicted": 0,
+   "not_verifiable": 1,
+   "hallucination_rate": 0.286,
+   "cites": 78,
+   "cites_ok": 35,
+   "citation_accuracy": 0.449
+  },
+  "R04": {
+   "srqs": 62.0,
+   "srqs_equal": 62.5,
+   "supported": 20,
+   "unsupported": 0,
+   "contradicted": 0,
+   "not_verifiable": 8,
+   "hallucination_rate": 0.0,
+   "cites": 14,
+   "cites_ok": 14,
+   "citation_accuracy": 1.0
+  },
+  "R05": {
+   "srqs": 77.0,
+   "srqs_equal": 77.5,
+   "supported": 19,
+   "unsupported": 2,
+   "contradicted": 0,
+   "not_verifiable": 1,
+   "hallucination_rate": 0.095,
+   "cites": 39,
+   "cites_ok": 29,
+   "citation_accuracy": 0.744
+  },
+  "R06": {
+   "srqs": 65.0,
+   "srqs_equal": 67.5,
+   "supported": 20,
+   "unsupported": 8,
+   "contradicted": 0,
+   "not_verifiable": 1,
+   "hallucination_rate": 0.286,
+   "cites": 65,
+   "cites_ok": 28,
+   "citation_accuracy": 0.431
+  }
+ }
+}

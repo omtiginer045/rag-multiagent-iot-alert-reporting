@@ -63,9 +63,9 @@ claims:
 
 rules:                          # hesaplama kuralları; final sonuçlarından önce yazıldı
   srqs: "SRQS = toplam(ağırlık x puan / 5). Ayrıca sekiz kriterin eşit ağırlıklı sürümü verilir."
-  reviewer: "Tek değerlendirici: öğrenci. Danışman puanlamadan çekildi (2026-12-29, protokolden sapma önerisi)."
+  reviewer: "Tek değerlendirici: yapay zekâ (Claude Opus 5.6); insan puanı yoktur ve puanlar her yerde AI puanı olarak sunulur (2026-12-30, protokolden sapma önerisi)."
   key: "Bütün puanlar dışa aktarılıp commit edilmeden kod anahtarı açılmaz; anahtar açıldıktan sonra puan değiştirilmez."
-  agreement: "Hesaplanmaz (N/A): Cohen kappa ve uyum için ikinci insan puanlayıcı gerekir."
+  agreement: "Hesaplanmaz (N/A): Cohen kappa ve uyum için en az iki değerlendirici gerekir."
   hallucination_rate: "unsupported / (supported + unsupported + contradicted). Çelişkili iddialar ayrı oran olarak verilir. Payda 0 ise N/A."
   citation_accuracy: "İddiayı destekleyen atıf / iddialardaki tüm atıflar. Payda 0 ise N/A."
   cve: "Validity: o kayıt için getirilen kaynakta geçen CVE / tüm CVE (otomatik). Relevance: supported kararı alan CVE / tüm CVE. CVE yoksa N/A."
