@@ -59,4 +59,4 @@ Bulgular raporları geçersiz kılmaz; raporlar düzeltilmedi ve koşular yinele
 
 - Üç tekrar bağımsız çağrıdır; seed gönderilmediği için sonuçlar birebir yeniden üretilemez.
 - Puanlayıcı yapay zekâ bu tabloyu ve bulgu türlerini puanlamadan önce gördü. Rapor metinlerini açmadı, ama uzunluk ya da Türkçe harf eksikliği bazı raporların mimarisini ele verebilir; puanlama tam kör sayılmaz.
-- Referans listesinin öğrenci kontrolü, final raporları üretilmeden önce kayda geçmedi.
+- Referans listesinin öğrenci kontrolü final raporları üretildikten sonra, puanlamadan önce yapıldı (2026-12-31); listede değişiklik olmadı.

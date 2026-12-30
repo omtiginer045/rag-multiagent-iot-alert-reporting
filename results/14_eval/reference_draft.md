@@ -1,9 +1,9 @@
-# Referans listesi (gold) — TASLAK
+# Referans listesi (gold)
 
 > AI yardımıyla, yalnız kilitli alert batch'ine (`results/10_alerts/alerts_batch.json`) bakılarak yazıldı. Final raporları üretilmeden önce öğrenci ve
 > danışman kontrol edip düzeltir. **Gerçek sınıflar bu dosyaya yazılmaz**; `data/gold/` içinde kalır ve yalnız offline değerlendirici bakar.
 
-**Kontrol ve onay:** — (öğrenci: … · danışman G4 onayı: 2026-12-30, öğrenci aktarımı)
+**Kontrol ve onay:** öğrenci: 2026-12-31, değişiklik yok (final koşulardan sonra, puanlamadan önce) · danışman G4 onayı: 2026-12-30, öğrenci aktarımı
 
 ## Bütün kayıtlarda beklenenler
 
