@@ -26,8 +26,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | **Tamamlandı** · pilot `pilot_v6`; G4 onayı verildi (2026-12-30) | G4 |
 | 13 | Agent deney yürütümü ve değerlendirme | **Tamamlandı** · 16 final koşu, hepsi geçerli | **G4** (pilot) / G5 (final) |
-| 14 | Ground truth ve istatistiksel analiz | **Devam ediyor** · AI puanları ve karşılaştırma hazır; öğrenci incelemesi ve G5 bekliyor | G5 |
-| 15 | Figürler, etik ve nihai teslim | **Devam ediyor** · figürler hazır; akademik rapor ve G5 bekliyor | **G5** |
+| 14 | Ground truth ve istatistiksel analiz | **Devam ediyor** · sonuçlar onaylandı (G5, 2026-12-31); öğrencinin gerekçe incelemesi kaldı | G5 |
+| 15 | Figürler, etik ve nihai teslim | **Devam ediyor** · sonuç, figür ve kod onaylandı (G5, 2026-12-31); akademik rapor bekliyor | **G5** |
 
 ## Onay kapıları (protokol Bölüm 16)
 
@@ -37,7 +37,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | G2 | Model araması ve final konfigürasyon | 05–07 | **Onaylandı** (2026-12-25, öğrenci aktarımı) |
 | G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | **Onaylandı** (öğrenci aktarımı): checkpoint kilidi, testin açılması, alert seçim kuralı (2026-12-26); alert manifesti (2026-12-27) |
 | G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | **Onaylandı** (2026-12-30, öğrenci aktarımı) |
-| G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Bekliyor |
+| G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Sonuç, figür ve kod onaylandı (2026-12-31, öğrenci aktarımı); akademik rapor yazılınca ayrıca onaylanacak |
 
 > Test G3 onayından sonra bir kez ölçüldü (2026-12-26). Gold dosyası Aşama 10'da üretilir; yalnız offline değerlendirici okur.
 
@@ -233,7 +233,7 @@ Ek B kontrol listesi:
 
 **Üretilecek dosyalar:** `configs/rubric.yaml`, `src/make_review_form.py`, `results/14_eval/gold_references/` (private), `claims.csv`, `review_scores.csv`, `report_metrics.csv`, T2–T3 tabloları, `results/14_eval/stage_report.md`
 
-## 15 — Figürler, etik ve nihai teslim · Akademik rapor ve G5 bekliyor
+## 15 — Figürler, etik ve nihai teslim · Akademik rapor bekliyor
 
 - ☑ README, ortam, protokol ve değişiklik günlüğü.
 - ☑ Audit, split manifesti, preprocessing ve hash dosyaları.
@@ -249,7 +249,7 @@ Ek F son teslim kontrolü (bkz. tutarsızlık (a): F12 dahil edilmeli):
 - ☐ Gold referans, iki kör puanlayıcı, SRQS ve objektif metrikler *(İki kör puanlayıcı yok; diğerleri hazır)*
 - ☑ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
 - ☑ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
-- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı *(Yalnız G5 onayı bekleniyor)*
+- ☑ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı *(G5, 2026-12-31, öğrenci aktarımı; akademik rapor hariç)*
 - ☑ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
 
 **Üretilecek dosyalar:** `figures/F1–F12.{png,pdf}` (400 dpi + vektör) ve üretim kodu, `docs/ethics.md`, `docs/limitations.md`, `docs/AI_USAGE.md`, final akademik rapor, `results/15_final/stage_report.md`
