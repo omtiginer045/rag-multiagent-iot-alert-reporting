@@ -1,13 +1,14 @@
 # Etik ve Araştırma Bütünlüğü
 
-> Protokol Bölüm 15 "Etik ve araştırma bütünlüğü" esas alınır. `[TODO]` alanını yalnız öğrenci doldurabilir.
+> Protokol Bölüm 15 "Etik ve araştırma bütünlüğü" esas alınır.
 
 ## 1. Veri lisansı ve paylaşım yetkisi
 - Veri seti: CICIoT2023 (Neto et al., 2023; UNB CIC). Kullanılan sürüm: `CIC2023_FULL_MERGED.csv` (39 feature sürümü).
 - Lisans / kullanım koşulları (2026-12-31'de okundu): CICIoT2023'ün [resmi sayfasında](https://www.unb.ca/cic/datasets/iotdataset-2023.html) ayrı
   bir lisans metni yok; kaynak yayın olarak Neto et al. (2023) veriliyor. [CIC veri setleri sayfası](https://www.unb.ca/cic/datasets/index.html)
   genel olarak yeniden dağıtıma izin veriyor ve veri seti ile yayına atıf yapılmasını şart koşuyor.
-- Birleştirilmiş CSV'yi kimin hazırladığı ve nereden alındığı: `[TODO: öğrenci yazacak]`
+- Birleştirilmiş CSV'yi öğrenciye hocası gönderdi (öğrenci aktarımı, 2026-12-31). Dosyayı kimin, hangi kaynak dosyalardan birleştirdiği
+  bilinmiyor. Kullanılan dosyanın SHA-256 değeri `results/audit/audit_report.md` içindedir.
 - Ham veri Git'e girmez, üçüncü taraflarla paylaşılmaz.
 
 ## 2. Kişisel veri, IP ve cihaz kimlikleri

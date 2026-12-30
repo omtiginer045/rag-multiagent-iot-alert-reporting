@@ -46,7 +46,7 @@ Aşağıdaki `python` komutları bu ortamda `.venv\Scripts\python` ile çalışt
 
 ## Veri
 
-- Kaynak: `CIC2023_FULL_MERGED.csv` (≈45 milyon satır, 39 feature + `multiclass_label` + `binary_label`).
+- Kaynak: `CIC2023_FULL_MERGED.csv` (≈45 milyon satır, 39 feature + `multiclass_label` + `binary_label`); öğrenciye hocası gönderdi.
   Orijinal 46-feature CICIoT2023'ten farklı bir sürümdür (bkz. [`docs/limitations.md`](docs/limitations.md)).
 - Ham CSV **repoya kopyalanmaz ve Git'e girmez**; yolu [`configs/protocol.yaml`](configs/protocol.yaml) içindedir.
 - `binary_label` hedefi ifşa ettiği için model girdisinden dışlanır.

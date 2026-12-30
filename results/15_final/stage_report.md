@@ -1,6 +1,7 @@
 # Aşama 15 — Figürler, etik ve nihai teslim: aşama raporu
 
-> **TASLAK.** AI yardımıyla, depodaki dosyalar sayılarak yazıldı (2026-12-31). G5 onayı ve akademik rapor bekleniyor.
+> **TASLAK.** AI yardımıyla, depodaki dosyalar sayılarak yazıldı (2026-12-31). Danışman sonuçları, figürleri ve kodu 2026-12-31'de onayladı
+> (G5, öğrenci aktarımı). Akademik rapor bekleniyor.
 
 ## Projenin sonucu
 
@@ -30,9 +31,10 @@ Rapor kalitesi puanlarını yapay zekâ verdi, insan puanı yoktur. Tek batch (7
 | Sapma kaydı | ☑ | 14 kayıt, hepsinin onaylayanı yazılı (`docs/deviation_log.csv`) |
 | Rubrik, referans listesi, puanlar | ☑ | `configs/rubric.yaml`, `results/14_eval/` |
 | İki kör insan puanlayıcı | ☐ | Karşılanamadı; onaylı sapma (2026-12-30) |
-| Etik beyan | ☐ | `docs/ethics.md`; CSV'nin kaynağı ve hazırlanma geçmişi öğrenciden bekleniyor |
+| Etik beyan | ☑ | `docs/ethics.md`; CSV'nin hazırlanma adımları bilinmiyor, sınırlılık olarak yazıldı (L2) |
 | Akademik final raporu | ☐ | Öğrenci yazacak |
-| G5 onayı | ☐ | Danışmandan bekleniyor |
+| G5: sonuç, figür ve kod | ☑ | Danışman onayı, 2026-12-31 (öğrenci aktarımı) |
+| G5: akademik rapor | ☐ | Rapor yazıldıktan sonra |
 
 ## Çalışmanın başlıca sınırları
 
