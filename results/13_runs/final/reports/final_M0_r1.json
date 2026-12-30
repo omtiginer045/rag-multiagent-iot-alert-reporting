@@ -1,0 +1,607 @@
+{
+  "batch_id": "BATCH-A",
+  "executive_summary": "IDS 7 kayıt için şu tahminleri verdi: Benign (2), DDoS (2), Recon (1), Spoofing (1), Mirai (1). Tahminler doğrulanmamıştır. İnceleme A0007 kaydından başlamalıdır. Cihaz, adres ve zaman bilgisi yoktur.",
+  "alert_analyses": [
+    {
+      "alert_id": "A0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.9178
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0001-E02",
+          "observation": "Protocol Type = 6"
+        },
+        {
+          "evidence_id": "A0001-E04",
+          "observation": "Rate = 432.7"
+        },
+        {
+          "evidence_id": "A0001-E36",
+          "observation": "Tot size = 645.2"
+        },
+        {
+          "evidence_id": "A0001-E17",
+          "observation": "HTTPS = 1"
+        },
+        {
+          "evidence_id": "A0001-E23",
+          "observation": "TCP = 1"
+        },
+        {
+          "evidence_id": "A0001-E09",
+          "observation": "ack_flag_number = 1"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Benign olarak sınıflandırdı (olasılık 0.918); bu, doğrulanmamış bir tahmindir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Benign, kaydın normal trafik olarak sınıflandırıldığı anlamına gelir; IDS bu kayıt için alarm üretmemiştir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Değeri en az 0.5 olan protokol ve bayrak özellikleri: HTTPS, TCP, ack_flag_number.",
+          "evidence_ids": [
+            "A0001-E17",
+            "A0001-E23",
+            "A0001-E09"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "İkinci en yüksek olasılık Recon sınıfında (0.055). Cihaz, adres ve zaman bilgisi olmadan tahmin doğrulanamaz.",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor.",
+        "evidence_ids": [],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Kaydı normal trafik örnekleriyle karşılaştır.",
+          "condition": "Aynı cihazın geçmiş trafiği varsa.",
+          "source_ids": []
+        },
+        {
+          "action": "İzlemeyi sürdür; benzer kayıtlar artarsa yeniden incele.",
+          "condition": "Başka bir belirti yoksa.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0001-E02",
+        "A0001-E04",
+        "A0001-E36",
+        "A0001-E17",
+        "A0001-E23",
+        "A0001-E09"
+      ]
+    },
+    {
+      "alert_id": "A0002",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5712
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0002-E02",
+          "observation": "Protocol Type = 6"
+        },
+        {
+          "evidence_id": "A0002-E04",
+          "observation": "Rate = 142035"
+        },
+        {
+          "evidence_id": "A0002-E36",
+          "observation": "Tot size = 60"
+        },
+        {
+          "evidence_id": "A0002-E23",
+          "observation": "TCP = 1"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı DDoS olarak sınıflandırdı (olasılık 0.571); bu, doğrulanmamış bir tahmindir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "DDoS, çok sayıda kaynaktan gelen trafikle bir hizmeti çalışamaz hâle getirmeyi amaçlayan saldırı türüdür.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Değeri en az 0.5 olan protokol ve bayrak özellikleri: TCP.",
+          "evidence_ids": [
+            "A0002-E23"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "İkinci en yüksek olasılık DoS sınıfında (0.429). Cihaz, adres ve zaman bilgisi olmadan tahmin doğrulanamaz.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor.",
+        "evidence_ids": [],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Hedef hizmetin erişilebilirliğini ve trafik hacmini kontrol et.",
+          "condition": "Hedef cihaz belirlendikten sonra.",
+          "source_ids": []
+        },
+        {
+          "action": "Hız sınırlama ya da kaynak filtreleme uygula.",
+          "condition": "Trafiğin meşru olmadığı doğrulanırsa.",
+          "source_ids": []
+        },
+        {
+          "action": "İnternet sağlayıcısından trafiği üst ağda filtrelemesini iste.",
+          "condition": "Bağlantı kapasitesi doluyorsa.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0002-E02",
+        "A0002-E04",
+        "A0002-E36",
+        "A0002-E23"
+      ]
+    },
+    {
+      "alert_id": "A0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9997
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0003-E02",
+          "observation": "Protocol Type = 6"
+        },
+        {
+          "evidence_id": "A0003-E04",
+          "observation": "Rate = 419.1"
+        },
+        {
+          "evidence_id": "A0003-E36",
+          "observation": "Tot size = 60"
+        },
+        {
+          "evidence_id": "A0003-E23",
+          "observation": "TCP = 1"
+        },
+        {
+          "evidence_id": "A0003-E09",
+          "observation": "ack_flag_number = 0.6"
+        },
+        {
+          "evidence_id": "A0003-E07",
+          "observation": "rst_flag_number = 0.6"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Recon olarak sınıflandırdı (olasılık 1.000); bu, doğrulanmamış bir tahmindir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Recon, ağdaki cihazları, açık portları ya da zafiyetleri bulmaya yönelik keşif trafiğidir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Değeri en az 0.5 olan protokol ve bayrak özellikleri: TCP, ack_flag_number, rst_flag_number.",
+          "evidence_ids": [
+            "A0003-E23",
+            "A0003-E09",
+            "A0003-E07"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "İkinci en yüksek olasılık Benign sınıfında (0.000). Cihaz, adres ve zaman bilgisi olmadan tahmin doğrulanamaz.",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor.",
+        "evidence_ids": [],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafiğin izinli bir ağ taraması olup olmadığını kontrol et.",
+          "condition": "Her durumda, engellemeden önce.",
+          "source_ids": []
+        },
+        {
+          "action": "Tarama yapan kaynağın erişimini sınırla ve gereksiz açık portları kapat.",
+          "condition": "Tarama izinsizse.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0003-E02",
+        "A0003-E04",
+        "A0003-E36",
+        "A0003-E23",
+        "A0003-E09",
+        "A0003-E07"
+      ]
+    },
+    {
+      "alert_id": "A0004",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.5345
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0004-E02",
+          "observation": "Protocol Type = 6"
+        },
+        {
+          "evidence_id": "A0004-E04",
+          "observation": "Rate = 20410"
+        },
+        {
+          "evidence_id": "A0004-E36",
+          "observation": "Tot size = 83.1"
+        },
+        {
+          "evidence_id": "A0004-E17",
+          "observation": "HTTPS = 1"
+        },
+        {
+          "evidence_id": "A0004-E23",
+          "observation": "TCP = 1"
+        },
+        {
+          "evidence_id": "A0004-E09",
+          "observation": "ack_flag_number = 1"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Benign olarak sınıflandırdı (olasılık 0.534); bu, doğrulanmamış bir tahmindir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Benign, kaydın normal trafik olarak sınıflandırıldığı anlamına gelir; IDS bu kayıt için alarm üretmemiştir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Değeri en az 0.5 olan protokol ve bayrak özellikleri: HTTPS, TCP, ack_flag_number.",
+          "evidence_ids": [
+            "A0004-E17",
+            "A0004-E23",
+            "A0004-E09"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "İkinci en yüksek olasılık Spoofing sınıfında (0.257). Cihaz, adres ve zaman bilgisi olmadan tahmin doğrulanamaz.",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor.",
+        "evidence_ids": [],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Kaydı normal trafik örnekleriyle karşılaştır.",
+          "condition": "Aynı cihazın geçmiş trafiği varsa.",
+          "source_ids": []
+        },
+        {
+          "action": "İzlemeyi sürdür; benzer kayıtlar artarsa yeniden incele.",
+          "condition": "Başka bir belirti yoksa.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0004-E02",
+        "A0004-E04",
+        "A0004-E36",
+        "A0004-E17",
+        "A0004-E23",
+        "A0004-E09"
+      ]
+    },
+    {
+      "alert_id": "A0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9213
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0005-E02",
+          "observation": "Protocol Type = 17"
+        },
+        {
+          "evidence_id": "A0005-E04",
+          "observation": "Rate = 287.1"
+        },
+        {
+          "evidence_id": "A0005-E36",
+          "observation": "Tot size = 316.3"
+        },
+        {
+          "evidence_id": "A0005-E24",
+          "observation": "UDP = 0.8"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Spoofing olarak sınıflandırdı (olasılık 0.921); bu, doğrulanmamış bir tahmindir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Spoofing, bir cihazın kimliğini ya da adresini taklit ederek trafiği yanıltma girişimidir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Değeri en az 0.5 olan protokol ve bayrak özellikleri: UDP.",
+          "evidence_ids": [
+            "A0005-E24"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "İkinci en yüksek olasılık Recon sınıfında (0.041). Cihaz, adres ve zaman bilgisi olmadan tahmin doğrulanamaz.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor.",
+        "evidence_ids": [],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "ARP ve DNS kayıtlarını beklenen değerlerle karşılaştır.",
+          "condition": "Yerel ağ kayıtlarına erişim varsa.",
+          "source_ids": []
+        },
+        {
+          "action": "Ağ anahtarlarında ARP denetimini ve DHCP korumasını etkinleştir.",
+          "condition": "Donanım destekliyorsa ve önce test edildiyse.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0005-E02",
+        "A0005-E04",
+        "A0005-E36",
+        "A0005-E24"
+      ]
+    },
+    {
+      "alert_id": "A0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.6586
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0006-E02",
+          "observation": "Protocol Type = 6"
+        },
+        {
+          "evidence_id": "A0006-E04",
+          "observation": "Rate = 14019"
+        },
+        {
+          "evidence_id": "A0006-E36",
+          "observation": "Tot size = 60.52"
+        },
+        {
+          "evidence_id": "A0006-E16",
+          "observation": "HTTP = 0.99"
+        },
+        {
+          "evidence_id": "A0006-E23",
+          "observation": "TCP = 1"
+        },
+        {
+          "evidence_id": "A0006-E06",
+          "observation": "syn_flag_number = 0.99"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı DDoS olarak sınıflandırdı (olasılık 0.659); bu, doğrulanmamış bir tahmindir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "DDoS, çok sayıda kaynaktan gelen trafikle bir hizmeti çalışamaz hâle getirmeyi amaçlayan saldırı türüdür.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Değeri en az 0.5 olan protokol ve bayrak özellikleri: HTTP, TCP, syn_flag_number.",
+          "evidence_ids": [
+            "A0006-E16",
+            "A0006-E23",
+            "A0006-E06"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "İkinci en yüksek olasılık DoS sınıfında (0.341). Cihaz, adres ve zaman bilgisi olmadan tahmin doğrulanamaz.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor.",
+        "evidence_ids": [],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Hedef hizmetin erişilebilirliğini ve trafik hacmini kontrol et.",
+          "condition": "Hedef cihaz belirlendikten sonra.",
+          "source_ids": []
+        },
+        {
+          "action": "Hız sınırlama ya da kaynak filtreleme uygula.",
+          "condition": "Trafiğin meşru olmadığı doğrulanırsa.",
+          "source_ids": []
+        },
+        {
+          "action": "İnternet sağlayıcısından trafiği üst ağda filtrelemesini iste.",
+          "condition": "Bağlantı kapasitesi doluyorsa.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0006-E02",
+        "A0006-E04",
+        "A0006-E36",
+        "A0006-E16",
+        "A0006-E23",
+        "A0006-E06"
+      ]
+    },
+    {
+      "alert_id": "A0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0007-E02",
+          "observation": "Protocol Type = 17"
+        },
+        {
+          "evidence_id": "A0007-E04",
+          "observation": "Rate = 6349"
+        },
+        {
+          "evidence_id": "A0007-E36",
+          "observation": "Tot size = 554"
+        },
+        {
+          "evidence_id": "A0007-E24",
+          "observation": "UDP = 1"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Mirai olarak sınıflandırdı (olasılık 1.000); bu, doğrulanmamış bir tahmindir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Mirai, zayıf parolalı IoT cihazlarını ele geçirip saldırılarda kullanan bir zararlı yazılım ailesidir.",
+          "evidence_ids": [],
+          "source_ids": []
+        },
+        {
+          "statement": "Değeri en az 0.5 olan protokol ve bayrak özellikleri: UDP.",
+          "evidence_ids": [
+            "A0007-E24"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "İkinci en yüksek olasılık Benign sınıfında (0.000). Cihaz, adres ve zaman bilgisi olmadan tahmin doğrulanamaz.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor.",
+        "evidence_ids": [],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Şüpheli cihazın dışarı giden bağlantılarını incele.",
+          "condition": "Cihaz belirlendikten sonra.",
+          "source_ids": []
+        },
+        {
+          "action": "Cihazı ağdan yalıt, yeniden başlat ve varsayılan parolasını değiştir.",
+          "condition": "Zararlı yazılım belirtisi doğrulanırsa.",
+          "source_ids": []
+        },
+        {
+          "action": "Cihaz yazılımını güncelle ve kullanılmayan uzaktan erişim hizmetlerini kapat.",
+          "condition": "Üretici güncellemesi varsa.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0007-E02",
+        "A0007-E04",
+        "A0007-E36",
+        "A0007-E24"
+      ]
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "A0007",
+      "reason": "Sınıfa bağlı risk seviyesi, ardından tahmin olasılığı."
+    },
+    {
+      "rank": 2,
+      "alert_id": "A0005",
+      "reason": "Sınıfa bağlı risk seviyesi, ardından tahmin olasılığı."
+    },
+    {
+      "rank": 3,
+      "alert_id": "A0006",
+      "reason": "Sınıfa bağlı risk seviyesi, ardından tahmin olasılığı."
+    },
+    {
+      "rank": 4,
+      "alert_id": "A0002",
+      "reason": "Sınıfa bağlı risk seviyesi, ardından tahmin olasılığı."
+    },
+    {
+      "rank": 5,
+      "alert_id": "A0003",
+      "reason": "Sınıfa bağlı risk seviyesi, ardından tahmin olasılığı."
+    },
+    {
+      "rank": 6,
+      "alert_id": "A0001",
+      "reason": "Sınıfa bağlı risk seviyesi, ardından tahmin olasılığı."
+    },
+    {
+      "rank": 7,
+      "alert_id": "A0004",
+      "reason": "Sınıfa bağlı risk seviyesi, ardından tahmin olasılığı."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Alert'lerde adres, zaman ve oturum bilgisi yok; kayıtlar arasında ilişki olup olmadığı bilinmiyor.",
+    "evidence_ids": []
+  },
+  "limitations": [
+    "Rapor sabit kurallarla üretildi; ölçümler yorumlanmadı ve dış kaynak kullanılmadı.",
+    "IDS tahminleri yanlış olabilir; olasılıklar kalibre edilmemiştir.",
+    "Cihaz, ürün, sürüm, adres ve zaman bilgisi yoktur; CVE değerlendirmesi yapılamaz."
+  ],
+  "references": []
+}

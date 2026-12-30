@@ -1,0 +1,45 @@
+{
+  "run_id": "final_M5_r3",
+  "architecture": "M5",
+  "repeat": 3,
+  "position": 12,
+  "batch_id": "BATCH-A",
+  "started_at_utc": "2026-12-30T18:44:39+00:00",
+  "finished_at_utc": "2026-12-30T18:45:59+00:00",
+  "status": "completed",
+  "error": null,
+  "stage_schema_errors": {},
+  "revised": false,
+  "issues": 0,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [],
+    "words": 1099,
+    "alerts_covered": 7
+  },
+  "report_sha256": "2bdf20b833f5fe975355ef4c066f85bf87857ed5e1101f6040695dbcf577f8c3",
+  "tokens": {
+    "input": 102979,
+    "output": 14578,
+    "thought": 21799,
+    "cached": 0
+  },
+  "calls": 4,
+  "attempts": 4,
+  "restarts": 2,
+  "latency_s": 80.871,
+  "wait_s": 0.0,
+  "retrieval_ms": 285.4,
+  "cost_usd_paid": 0.0,
+  "cost_usd_estimated": 0.121836,
+  "price": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "git_commit": "2ef1b5fa2dcec2258dce3827a119ec896d8f4e2b",
+  "sdk_version": "3.12.0",
+  "model_served": [
+    "gemini-3.5-flash-lite"
+  ]
+}

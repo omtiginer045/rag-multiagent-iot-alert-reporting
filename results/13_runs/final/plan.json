@@ -1,0 +1,121 @@
+{
+  "plan_id": "agents_final_20261230T152536Z",
+  "created_at_utc": "2026-12-30T15:25:36+00:00",
+  "kind": "final",
+  "name": "final",
+  "git_commit": "2ef1b5fa2dcec2258dce3827a119ec896d8f4e2b",
+  "alerts": {
+    "path": "results/10_alerts/alerts_batch.json",
+    "sha256": "7b77ea063d6d96017fc4c3a78547d8bd737fa71b3a86417ae0ce763f70b1ddc4"
+  },
+  "retrieval_sha256": "dcd283f21ae8f85b9b36c0e5c29f0bdffbb84a6f6a88b3d81184456d351e4941",
+  "order_seed": 2026,
+  "runs": [
+    {
+      "run_id": "final_M4_r1",
+      "architecture": "M4",
+      "repeat": 1
+    },
+    {
+      "run_id": "final_M1_r1",
+      "architecture": "M1",
+      "repeat": 1
+    },
+    {
+      "run_id": "final_M3_r1",
+      "architecture": "M3",
+      "repeat": 1
+    },
+    {
+      "run_id": "final_M5_r1",
+      "architecture": "M5",
+      "repeat": 1
+    },
+    {
+      "run_id": "final_M2_r1",
+      "architecture": "M2",
+      "repeat": 1
+    },
+    {
+      "run_id": "final_M0_r1",
+      "architecture": "M0",
+      "repeat": 1
+    },
+    {
+      "run_id": "final_M1_r2",
+      "architecture": "M1",
+      "repeat": 2
+    },
+    {
+      "run_id": "final_M2_r2",
+      "architecture": "M2",
+      "repeat": 2
+    },
+    {
+      "run_id": "final_M3_r2",
+      "architecture": "M3",
+      "repeat": 2
+    },
+    {
+      "run_id": "final_M4_r2",
+      "architecture": "M4",
+      "repeat": 2
+    },
+    {
+      "run_id": "final_M5_r2",
+      "architecture": "M5",
+      "repeat": 2
+    },
+    {
+      "run_id": "final_M5_r3",
+      "architecture": "M5",
+      "repeat": 3
+    },
+    {
+      "run_id": "final_M4_r3",
+      "architecture": "M4",
+      "repeat": 3
+    },
+    {
+      "run_id": "final_M3_r3",
+      "architecture": "M3",
+      "repeat": 3
+    },
+    {
+      "run_id": "final_M1_r3",
+      "architecture": "M1",
+      "repeat": 3
+    },
+    {
+      "run_id": "final_M2_r3",
+      "architecture": "M2",
+      "repeat": 3
+    }
+  ],
+  "frozen": {
+    "configs/agents.yaml": "71bdea8cdab77acd8a5bf479a932d557968d6bf1bed5ebb499296e5f259fc44e",
+    "configs/protocol.yaml": "42e699d7ac6e93438570f1a2581fc2914960006c19b27b7ada32b2e2524dae71",
+    "configs/rag.yaml": "0eca70ec37a71836e744cb8a3a3e55d3333193e9c1f7437edf0373b6828a7070",
+    "configs/m0_templates.yaml": "7d756066a552d3f17fba10fa2bfd772d3c9967417032d202506ef312b20a51cc",
+    "configs/report_schema.json": "255807fc79c29a0b1654d439c3d45cbcbae9bb6345d8479b889a977c99a9174d",
+    "configs/supervisor_schema.json": "2deb496a92b01e509d8384933bb0a21ff8c07fad03390dda41103ecef238e29b",
+    "prompts/common.md": "02016b9e34ad8e8a787c0b85f53d02891cb7a8b545ff6876436d07aa0c86f83d",
+    "prompts/revision.md": "3d0f505147188e2619c26967e7ddfa09a4056c72c13ff78acb3b3765b9f34263",
+    "prompts/task_analysis.md": "a785cf382b23601894bb2e6ccf4c14fb5aca22b07ca8593e4d51bed64571d2db",
+    "prompts/task_remediation.md": "981f145b269343b5cbc49b5b84ea27670b2fe262564f5838ecabc3f38fdd7bd4",
+    "prompts/task_report.md": "8a244b886bcc706de77b07c8f1d47ce150786855f934e78411f914d0be3e31b7",
+    "prompts/task_supervision.md": "e590483cd007d631a54702a5033851d1d5d0244ee6c66426ab46f7d8723f5484",
+    "src/agents.py": "b960dd75057fb498389c1e45d9b9fcbacef69bae21171cdd36a37d9f8b9967ea",
+    "src/report.py": "78592a6643b1b0b32a6064b63bbef3f9e1a0681f0ba47d642cb6f4ef24014287",
+    "src/retrieval.py": "25e5d763345794ae40dc3d54631405262477ad7eb699eebd4821601622cae119",
+    "src/run_agents.py": "6ba2b438f4322b4f2dce1c5d8838cd9ea7109f2963c02aeccf44ef27e743563a"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "g4_approval": "Prof. Dr. Ayhan İstanbullu, 2026-12-30 (öğrenci aktarımı)",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  }
+}

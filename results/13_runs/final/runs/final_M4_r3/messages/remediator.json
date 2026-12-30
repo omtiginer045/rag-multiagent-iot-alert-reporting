@@ -1,0 +1,238 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "A0001",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS bu kaydı %91.78 olasılıkla Benign olarak sınıflandırmıştır. Ölçülen Rate değeri 432.7 ve HTTPS protokol kullanımı normal web trafiği ile uyumlu olabilir.",
+        "evidence_ids": [
+          "A0001-E04",
+          "A0001-E17"
+        ],
+        "source_ids": [
+          "attack-T1071.001#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Ağ izleme araçları üzerinden normal trafik akışının ve HTTPS bağlantılarının sürekliliğini doğrulayın.",
+          "condition": "Trafik akışında beklenmeyen bir artış veya anormallik gözlemlenmesi durumunda uygulanır.",
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0002",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı %57.12 olasılıkla DDoS olarak sınıflandırmıştır. Rate değerinin 142035 gibi çok yüksek seviyede ölçülmesi ve paketler arası sürenin çok kısa olması yoğun bir ağ taşkını ile uyumlu olabilir.",
+        "evidence_ids": [
+          "A0002-E04",
+          "A0002-E37"
+        ],
+        "source_ids": [
+          "attack-T1498.001#001",
+          "cisa-ddos#005"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Yüksek trafik üreten kaynak IP adreslerini ve ağ bant genişliği tüketimini inceleyin.",
+          "condition": "Ağ yavaşlaması veya hizmet kesintisi doğrulandığında uygulanır.",
+          "source_ids": [
+            "cisa-ddos#013"
+          ]
+        },
+        {
+          "action": "Kritik servislerde rate-limiting veya trafik filtreleme kurallarını devreye alın.",
+          "condition": "Hizmet sürekliliğini tehlikeye atan taşkın trafiği kesin olarak doğrulanırsa uygulanır.",
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0003",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı %99.97 olasılıkla Recon olarak sınıflandırmıştır. RST ve ACK bayrak oranlarının 0.6 düzeyinde olması aktif tarama faaliyetleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "A0003-E07",
+          "A0003-E09"
+        ],
+        "source_ids": [
+          "attack-T1595#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Güvenlik duvarı loglarını inceleyerek aktif tarama veya bağlantı denemelerinin kaynağını doğrulayın.",
+          "condition": "Şüpheli port tarama faaliyetleri ağ loglarında tespit edildiğinde uygulanır.",
+          "source_ids": [
+            "attack-T1595#001"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0004",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı %53.45 olasılıkla Benign olarak sınıflandırmış olsa da, Spoofing ve Recon sınıfları için de önemli olasılıklar bulunmaktadır. Rate değerinin 20410 olması normal dışı trafik ihtimalini akla getirmektedir.",
+        "evidence_ids": [
+          "A0004-E04",
+          "A0004-E17"
+        ],
+        "source_ids": [
+          "attack-T1071.001#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "MUD dosyaları veya ağ izleme araçları ile cihaz davranışlarının beklentilere uygun olup olmadığını kontrol edin.",
+          "condition": "Cihazın beklenmeyen ağ trafiği ürettiği doğrulanırsa uygulanır.",
+          "source_ids": [
+            "rfc8576#056"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0005",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı %92.13 olasılıkla Spoofing olarak sınıflandırmıştır. UDP ve ARP protokol nitelikleri, ortadaki adam veya DHCP spoofing teknikleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "A0005-E24",
+          "A0005-E26"
+        ],
+        "source_ids": [
+          "attack-T1557#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Ağ üzerindeki ARP tablolarını ve DHCP sunucu yetkilendirmelerini kontrol edin.",
+          "condition": "Sahte DHCP veya ARP yönlendirme faaliyetleri şüphesi doğrulanırsa uygulanır.",
+          "source_ids": [
+            "attack-T1557.003#001"
+          ]
+        },
+        {
+          "action": "Kritik DNS ve ağ yönlendirme ayarlarını gözden geçirin.",
+          "condition": "Ortadaki adam pozisyonu veya trafik yönlendirme sapması kesinleştirildiğinde uygulanır.",
+          "source_ids": [
+            "attack-T1557#001"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0006",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı %65.86 olasılıkla DDoS olarak sınıflandırmıştır. SYN bayrağının yoğun kullanımı ve yüksek SYN sayısı, TCP SYN flood saldırı biçimiyle uyumludur.",
+        "evidence_ids": [
+          "A0006-E06",
+          "A0006-E13"
+        ],
+        "source_ids": [
+          "rfc4987#002"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "SYN cookies mekanizmalarının etkin olup olmadığını ve sunucu kaynak kullanımını doğrulayın.",
+          "condition": "TCP SYN taşkın belirtileri veya yüksek kaynak tüketimi tespit edildiğinde uygulanır.",
+          "source_ids": [
+            "rfc4987#002"
+          ]
+        },
+        {
+          "action": "Ağ geçidinde SYN rate-limiting veya ingress filtering kurallarını güncelleyin.",
+          "condition": "Saldırı trafiğinin kalıcı olduğu doğrulanırsa uygulanır.",
+          "source_ids": [
+            "rfc4987#002"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0007",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı %100 oranında Mirai olarak sınıflandırmıştır. UDP protokolünün yoğun kullanımı ve sabit paket boyutları Mirai botnet faaliyetleri ile uyumlu olabilir.",
+        "evidence_ids": [
+          "A0007-E24",
+          "A0007-E32"
+        ],
+        "source_ids": [
+          "cisa-mirai#002"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "IoT cihazlarının varsayılan parola ve konfigürasyonlarını tarayarak zafiyetleri kontrol edin.",
+          "condition": "Cihaz kimlikleri doğrulandıktan sonra uygulanır.",
+          "source_ids": [
+            "cisa-mirai#002"
+          ]
+        },
+        {
+          "action": "Şüpheli IoT cihazlarını ağdan izole edin.",
+          "condition": "Mirai botnet enfeksiyonu veya yetkisiz erişim kesin olarak doğrulanırsa uygulanır.",
+          "source_ids": [
+            "cisa-mirai#002"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "A0007",
+      "reason": "Mirai botnet faaliyeti yüksek ölçekli DDoS riski taşıdığından en öncelikli kayıttır."
+    },
+    {
+      "rank": 2,
+      "alert_id": "A0002",
+      "reason": "Çok yüksek oranlı taşkın trafiği ve DDoS sınıflandırması nedeniyle kritik önceliktedir."
+    },
+    {
+      "rank": 3,
+      "alert_id": "A0006",
+      "reason": "TCP SYN flood göstergeleri ve yüksek trafik yoğunluğu nedeniyle acil incelenmelidir."
+    },
+    {
+      "rank": 4,
+      "alert_id": "A0005",
+      "reason": "Yüksek olasılıklı Spoofing ve ortadaki adam teknikleri potansiyel ağ manipülasyonu barındırır."
+    },
+    {
+      "rank": 5,
+      "alert_id": "A0003",
+      "reason": "Yüksek oranlı Recon sınıflandırması aktif tarama faaliyetlerine işaret etmektedir."
+    },
+    {
+      "rank": 6,
+      "alert_id": "A0004",
+      "reason": "Benign tahmini yapılsa da kararsız olasılık dağılımı ve yüksek oran nedeniyle ikincil inceleme gerektirir."
+    },
+    {
+      "rank": 7,
+      "alert_id": "A0001",
+      "reason": "Yüksek Benign olasılığı ve düşük risk seviyesi nedeniyle en son önceliklidir."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "needs_revision": true,
+  "issues": [
+    {
+      "alert_id": "A0007",
+      "field": "interpretation",
+      "issue_type": "overconfidence",
+      "problem": "A0007 kaydında 1.0 olasılık değeri 'tam bir olasılıkla' ifadesiyle kesinlik ölçüsü gibi sunulmuştur.",
+      "correction": "'tam bir olasılıkla' ifadesi kaldırılmalı, modelin uncalibrated softmax çıktısı olduğu gözetilerek 'IDS bu kaydı Mirai olarak sınıflandırmıştır' şeklinde düzenlenmelidir."
+    }
+  ]
+}

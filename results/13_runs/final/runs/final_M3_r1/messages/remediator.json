@@ -1,0 +1,229 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "A0001",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS bu kaydı Benign olarak sınıflandırmıştır; ölçülen düşük rate değeri (432.7) ve HTTPS trafiği normal bir web oturumuyla uyumludur.",
+        "evidence_ids": [
+          "A0001-E04",
+          "A0001-E09",
+          "A0001-E17",
+          "A0001-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafik akışını ve bağlantı istatistiklerini izleyin.",
+          "condition": "Normal web trafiği olduğunun doğrulanması için",
+          "source_ids": []
+        },
+        {
+          "action": "Güvenlik duvarı günlüklerini kontrol edin.",
+          "condition": "Benign sınıflandırmasının teyit edilmesi durumunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0002",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DDoS olarak sınıflandırmıştır; aşırı yüksek rate değeri (142035.4) ve 100 paketlik sabit boyutlu hacim yoğun bir saldırı ile uyumlu olabilir.",
+        "evidence_ids": [
+          "A0002-E04",
+          "A0002-E33",
+          "A0002-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Hedef IP ve port üzerindeki paket akışını ve yükünü doğrulayın.",
+          "condition": "DDoS saldırısının kesinleşmesinden önce",
+          "source_ids": []
+        },
+        {
+          "action": "Kaynak IP adreslerine yönelik oran sınırlaması (rate limiting) uygulayın.",
+          "condition": "Yüksek trafik oranının anormal olduğunun doğrulanması durumunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0003",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı yüksek bir olasılıkla Recon olarak sınıflandırmıştır; SYN ve RST sayaçlarının varlığı port tarama faaliyetleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "A0003-E04",
+          "A0003-E13",
+          "A0003-E15",
+          "A0003-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "İlgili portlardaki tarama girişimlerini IDS günlüklerinden doğrulayın.",
+          "condition": "Keşif faaliyetinin incelenmesi için",
+          "source_ids": []
+        },
+        {
+          "action": "Şüpheli kaynak IP adreslerini geçici olarak engelleyin.",
+          "condition": "Tarama faaliyetinin süreklilik arz ettiğinin doğrulanması durumunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0004",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Benign olarak sınıflandırmıştır, ancak Spoofing ve Recon sınıfları için de önemli olasılıklar bulunmaktadır; ölçülen rate değeri (20410.2) belirsizlik yaratmaktadır.",
+        "evidence_ids": [
+          "A0004-E04",
+          "A0004-E09",
+          "A0004-E17",
+          "A0004-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafik özelliklerini ve paket başlıklarını derinlemesine inceleyin.",
+          "condition": "Benign ve Spoofing sınıfları arasındaki belirsizliği gidermek için",
+          "source_ids": []
+        },
+        {
+          "action": "Anormal trafik artışı tespit edilirse ağ segmentini izole edin.",
+          "condition": "Saldırı olduğunun doğrulanması durumunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0005",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı yüksek bir olasılıkla Spoofing olarak sınıflandırmıştır; UDP protokolünün baskın olması bu durumla uyumlu olabilir.",
+        "evidence_ids": [
+          "A0005-E02",
+          "A0005-E04",
+          "A0005-E24",
+          "A0005-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Paket başlıklarındaki kaynak adres doğruluğunu kontrol edin.",
+          "condition": "Spoofing iddiasını doğrulamak için",
+          "source_ids": []
+        },
+        {
+          "action": "UDP tabanlı sahte trafik akışını engelleyecek filtreler uygulayın.",
+          "condition": "Sahte adres kullanımının teyit edilmesi durumunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0006",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DDoS olarak sınıflandırmıştır; yüksek rate (14019.3) ve yoğun SYN sayaçları hacimli bir saldırıya işaret etmektedir.",
+        "evidence_ids": [
+          "A0006-E04",
+          "A0006-E06",
+          "A0006-E13",
+          "A0006-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "SYN paketlerinin hedef sistem üzerindeki etkisini ve yükünü doğrulayın.",
+          "condition": "DDoS saldırısının doğrulanmasından önce",
+          "source_ids": []
+        },
+        {
+          "action": "SYN flood koruma mekanizmalarını (SYN cookies) etkinleştirin.",
+          "condition": "Saldırı akışının süreklilik gösterdiğinin doğrulanması durumunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0007",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı tam olasılıkla Mirai olarak sınıflandırmıştır; sabit paket boyutu ve yüksek UDP paket sayısı zararlı örüntüleriyle uyumludur.",
+        "evidence_ids": [
+          "A0007-E02",
+          "A0007-E04",
+          "A0007-E33",
+          "A0007-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "UDP tabanlı trafiğin hedef cihazlardaki varlığını doğrulayın.",
+          "condition": "Mirai aktivitesini incelemek için",
+          "source_ids": []
+        },
+        {
+          "action": "Zararlı imzası taşıyan UDP trafiğini güvenlik duvarında engelleyin.",
+          "condition": "Zararlı faaliyetin doğrulanması durumunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "A0002",
+      "reason": "Aşırı yüksek rate değeri (142035.4) ve 100 paketlik hacimle kritik seviyede DDoS şüphesi taşımaktadır."
+    },
+    {
+      "rank": 2,
+      "alert_id": "A0006",
+      "reason": "Yüksek rate değeri (14019.3) ve yoğun SYN paketleri ile hacimli DDoS saldırısı göstergesidir."
+    },
+    {
+      "rank": 3,
+      "alert_id": "A0007",
+      "reason": "Tam olasılıkla Mirai zararlısı olarak sınıflandırılmış olup yüksek UDP hacmine sahiptir."
+    },
+    {
+      "rank": 4,
+      "alert_id": "A0004",
+      "reason": "Benign, Spoofing ve Recon sınıfları arasında model belirsizliği ve yüksek rate değeri içermektedir."
+    },
+    {
+      "rank": 5,
+      "alert_id": "A0003",
+      "reason": "Yüksek olasılıklı Recon sınıflandırması ve port tarama göstergeleri barındırmaktadır."
+    },
+    {
+      "rank": 6,
+      "alert_id": "A0005",
+      "reason": "Spoofing sınıfında yüksek olasılık ve UDP protokol baskınlığı sergilemektedir."
+    },
+    {
+      "rank": 7,
+      "alert_id": "A0001",
+      "reason": "Düşük rate değeri ile güvenli (Benign) web trafiği niteliğindedir."
+    }
+  ]
+}

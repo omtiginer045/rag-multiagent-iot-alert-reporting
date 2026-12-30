@@ -1,0 +1,56 @@
+{
+  "run_id": "final_M4_r2",
+  "architecture": "M4",
+  "repeat": 2,
+  "position": 10,
+  "batch_id": "BATCH-A",
+  "started_at_utc": "2026-12-30T17:51:13+00:00",
+  "finished_at_utc": "2026-12-30T17:52:18+00:00",
+  "status": "completed",
+  "error": null,
+  "stage_schema_errors": {},
+  "revised": null,
+  "issues": null,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [
+      {
+        "type": "references_mismatch",
+        "alert_id": "REPORT",
+        "detail": "rfc8576#002"
+      },
+      {
+        "type": "references_mismatch",
+        "alert_id": "REPORT",
+        "detail": "rfc8576#056"
+      }
+    ],
+    "words": 996,
+    "alerts_covered": 7
+  },
+  "report_sha256": "b494ea81bc93f28ac2af7a12e21ff7b92a961cfd6dd2a5c61a1373fb132a42b7",
+  "tokens": {
+    "input": 74106,
+    "output": 14287,
+    "thought": 12535,
+    "cached": 0
+  },
+  "calls": 3,
+  "attempts": 3,
+  "restarts": 1,
+  "latency_s": 65.402,
+  "wait_s": 0.0,
+  "retrieval_ms": 285.4,
+  "cost_usd_paid": 0.0,
+  "cost_usd_estimated": 0.089287,
+  "price": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "git_commit": "2ef1b5fa2dcec2258dce3827a119ec896d8f4e2b",
+  "sdk_version": "3.12.0",
+  "model_served": [
+    "gemini-3.5-flash-lite"
+  ]
+}

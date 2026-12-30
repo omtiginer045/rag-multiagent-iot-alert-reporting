@@ -25,7 +25,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 10 | Test örnekleri ve JSON alert üretimi | **Tamamlandı** · final batch kilitli | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | **Tamamlandı** · pilot `pilot_v6`; G4 onayı verildi (2026-12-30) | G4 |
-| 13 | Agent deney yürütümü ve değerlendirme | **Devam ediyor** · final koşular başlıyor | **G4** (pilot) / G5 (final) |
+| 13 | Agent deney yürütümü ve değerlendirme | **Devam ediyor** · 16 final koşu tamamlandı, puanlama bekliyor | **G4** (pilot) / G5 (final) |
 | 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
 | 15 | Figürler, etik ve nihai teslim | Bekliyor | **G5** |
 
@@ -210,9 +210,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 ## 13 — Agent deney yürütümü ve değerlendirme · **Devam ediyor**
 
-- ☐ Pilot ve final alert setleri ayrıldı.
-- ☐ Bütün mimarilere aynı batch gönderildi (SHA-256 `alert_manifest.json` ile aynı; Aşama 10'dan devir).
-- ☐ Hata ve maliyet kayıtları tutuldu.
+- ☑ Pilot ve final alert setleri ayrıldı.
+- ☑ Bütün mimarilere aynı batch gönderildi (SHA-256 `alert_manifest.json` ile aynı; Aşama 10'dan devir).
+- ☑ Hata ve maliyet kayıtları tutuldu.
 - ☐ Tüm mimariler için aynı rubrik uygulandı.
 
 **Üretilecek dosyalar:** `results/13_runs/pilot/`, `results/13_runs/final/reports/*.json|md` (16 rapor), `run_log.csv`, `agent_messages/`, `retrieval_logs/`, `results/13_runs/stage_report.md`
@@ -225,7 +225,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 Ek B kontrol listesi:
 - ☐ Gold referans, rubrik ve ağırlıklar kilitli.
-- ☐ 16 rapor aynı batch ve şema üzerinden üretildi.
+- ☑ 16 rapor aynı batch ve şema üzerinden üretildi.
 - ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır. *(Karşılanamayacak: tek değerlendirici yapay zekâ, sapma önerisi 2026-12-30)*
 - ☐ Her oran için pay/payda, N/A ve hata sayıları kayıtlı.
 
