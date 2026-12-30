@@ -1,0 +1,732 @@
+{
+  "batch_id": "BATCH-P",
+  "executive_summary": "BATCH-P topluluğunda yedi IDS kaydı incelenmiştir. P0006 ve P0002 kayıtları yüksek oranlı DoS/DDoS taşkın saldırılarıyla, P0007 kaydı Mirai botnet faaliyetiyle uyumlu yüksek riskli bulgular sunmaktadır. P0003, P0004 ve P0005 orta riskli tarama, web tabanlı trafik ve spoofing belirtileri gösterirken, P0001 kaydı normal trafikle uyumludur. Öncelikli olarak P0006, P0002 ve P0007 kayıtlarındaki trafik hacmi ve botnet göstergeleri incelenmelidir. Cihaz kimlikleri, IP adresleri ve zaman damgaları eksik olduğundan olaylar arası kesin ilişki kurulamamakta ve olasılıklar kalibre edilmemiş softmax skorları olarak kalmaktadır.",
+  "alert_analyses": [
+    {
+      "alert_id": "P0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.6996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0001-E01",
+          "observation": "Header_Length değeri 25.6 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0001-E04",
+          "observation": "Rate değeri 80.17 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0001-E17",
+          "observation": "HTTPS protokolü için ölçüm değeri 0.8'dir."
+        },
+        {
+          "evidence_id": "P0001-E23",
+          "observation": "TCP protokolü için ölçüm değeri 0.8'dir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Trafiğin büyük ölçüde TCP ve HTTPS protokolleri üzerinden gerçekleştiği gözlenmektedir.",
+          "evidence_ids": [
+            "P0001-E17",
+            "P0001-E23"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 80.17 olması, olağan trafik seviyeleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0001-E04"
+          ],
+          "source_ids": [
+            "rfc8576#056"
+          ]
+        }
+      ],
+      "uncertainty": "Cihaz kimliği, ürün, sürüm ve zaman bilgisi bulunmadığından trafiğin bağlamı tam olarak doğrulanamamaktadır; ayrıca olasılıklar kalibre edilmemiş softmax değerleridir.",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS bu kaydı Benign olarak sınıflandırmıştır ve Rate değeri 80.17 olarak ölçülmüştür; bu durum olağan trafikle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0001-E01",
+          "P0001-E04",
+          "P0001-E17",
+          "P0001-E23"
+        ],
+        "source_ids": [
+          "rfc8576#056",
+          "attack-T1071.001#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Ağ izleme araçları kullanarak normal trafik taban çizgisi oluşturun.",
+          "condition": "Trafik akışının olağan davranışa uygun olduğunu doğrulamak için.",
+          "source_ids": [
+            "rfc4732#063"
+          ]
+        },
+        {
+          "action": "HTTPS ve web trafiği yönelimlerini gözlemleyin.",
+          "condition": "Beklenmeyen dış bağlantıların bulunmadığını teyit etmek için.",
+          "source_ids": [
+            "attack-T1071.001#002"
+          ]
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "P0001-E01",
+        "P0001-E04",
+        "P0001-E17",
+        "P0001-E23",
+        "rfc8576#056",
+        "attack-T1071.001#001",
+        "rfc4732#063",
+        "attack-T1071.001#002"
+      ]
+    },
+    {
+      "alert_id": "P0002",
+      "detector_prediction": {
+        "predicted_class": "DoS",
+        "probability": 0.69
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0002-E02",
+          "observation": "Protocol Type değeri 17 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0002-E04",
+          "observation": "Rate değeri 21350 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0002-E24",
+          "observation": "UDP protokolü kullanım oranı 1 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0002-E38",
+          "observation": "Paket sayısı 100 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "UDP protokolü ve yüksek paket sayısı, doğrudan ağsel bir taşkın faaliyetiyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0002-E02",
+            "P0002-E24",
+            "P0002-E38"
+          ],
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 21350 olması, hedef kaynakları tüketmeyi amaçlayan bir DoS saldırısına işaret edebilir.",
+          "evidence_ids": [
+            "P0002-E04"
+          ],
+          "source_ids": [
+            "cisa-ddos#006"
+          ]
+        }
+      ],
+      "uncertainty": "DDoS olasılığı 0.3099 ile yakın olduğundan, tekil veya dağıtık DoS ayrımı net değildir; varlık kimliği ve zaman bilgisi eksiktir.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DoS olarak sınıflandırmıştır; Rate değeri 21350 ve paket sayısı 100 olarak ölçülmüştür, bu durum taşkın faaliyetiyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0002-E02",
+          "P0002-E04",
+          "P0002-E24",
+          "P0002-E38"
+        ],
+        "source_ids": [
+          "attack-T1498.001#001",
+          "cisa-ddos#006"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "UDP tabanlı trafik akışını ve paket oranını inceleyin.",
+          "condition": "Yüksek hacimli taşkın belirtilerini doğrulamak için.",
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        },
+        {
+          "action": "Giriş filtreleme ve oran sınırlama kurallarını uygulayın.",
+          "condition": "Hedef kaynakların aşırı yüklenmesini önlemek için.",
+          "source_ids": [
+            "attack-T1498#001"
+          ]
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "P0002-E02",
+        "P0002-E04",
+        "P0002-E24",
+        "P0002-E38",
+        "attack-T1498.001#001",
+        "cisa-ddos#006",
+        "attack-T1498#001"
+      ]
+    },
+    {
+      "alert_id": "P0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0003-E02",
+          "observation": "Protocol Type değeri 6 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0003-E04",
+          "observation": "Rate değeri 390.8 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0003-E07",
+          "observation": "rst_flag_number değeri 0.9 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0003-E15",
+          "observation": "rst_count değeri 9 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "RST bayrak sayısı ve oranının yüksek olması, aktif tarama veya port yoklaması faaliyetleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0003-E07",
+            "P0003-E15"
+          ],
+          "source_ids": [
+            "attack-T1595#001"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 390.8 seviyesinde ölçülmesi, keşif amaçlı hedef yoklamalarını destekleyebilir.",
+          "evidence_ids": [
+            "P0003-E04"
+          ],
+          "source_ids": [
+            "attack-T1595.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Taramanın hedefi ve kökeni hakkında bilgi bulunmamaktadır; cihaz bağlamı ve zaman bilgisi eksiktir.",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Recon olarak sınıflandırmıştır; yüksek rst bayrak sayısı ve 390.8 oran değeri aktif tarama faaliyetleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0003-E04",
+          "P0003-E07",
+          "P0003-E15"
+        ],
+        "source_ids": [
+          "attack-T1595#001",
+          "attack-T1595.001#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Ağ günlüklerini inceleyerek kaynak IP adreslerini ve tarama hedeflerini doğrulayın.",
+          "condition": "Keşif faaliyetinin kapsamını belirlemek için.",
+          "source_ids": [
+            "attack-T1595#001"
+          ]
+        },
+        {
+          "action": "Şüpheli port yoklamalarına karşı güvenlik duvarı kurallarını sıkılaştırın.",
+          "condition": "Aktif tarama girişimlerini engellemek için.",
+          "source_ids": [
+            "attack-T1595.001#001"
+          ]
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "P0003-E02",
+        "P0003-E04",
+        "P0003-E07",
+        "P0003-E15",
+        "attack-T1595#001",
+        "attack-T1595.001#001"
+      ]
+    },
+    {
+      "alert_id": "P0004",
+      "detector_prediction": {
+        "predicted_class": "Web-Based",
+        "probability": 0.982
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0004-E04",
+          "observation": "Rate değeri 384.5 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0004-E16",
+          "observation": "HTTP protokolü kullanım değeri 1 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0004-E23",
+          "observation": "TCP protokolü kullanım değeri 1 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0004-E33",
+          "observation": "Maksimum paket boyutu 645 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "HTTP protokolünün aktif olması, web tabanlı trafik ve olası uygulama katmanı etkileşimleriyle uyumludur.",
+          "evidence_ids": [
+            "P0004-E16",
+            "P0004-E23"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 384.5 olması ve HTTP özelliklerinin varlığı, web tabanlı saldırı veya istekleri işaret edebilir.",
+          "evidence_ids": [
+            "P0004-E04"
+          ],
+          "source_ids": [
+            "owasp-dos#007"
+          ]
+        }
+      ],
+      "uncertainty": "İstek içeriği veya URL bilgisi olmadığından web tabanlı saldırının türü kesin olarak doğrulanamamaktadır.",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Web-Based olarak sınıflandırmıştır; HTTP protokolünün aktif olması ve 384.5 oran değeri uygulama katmanı etkileşimleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0004-E04",
+          "P0004-E16",
+          "P0004-E23",
+          "P0004-E33"
+        ],
+        "source_ids": [
+          "attack-T1071.001#001",
+          "owasp-dos#007"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Web sunucusu isteklerini ve yavaş HTTP istek kalıplarını inceleyin.",
+          "condition": "Uygulama katmanı kaynak tüketimini doğrulamak için.",
+          "source_ids": [
+            "owasp-dos#007"
+          ]
+        },
+        {
+          "action": "Uygulama güvenlik duvarı kurallarını gözden geçirin.",
+          "condition": "Web tabanlı saldırıları önlemek için.",
+          "source_ids": [
+            "attack-T1027.006#002"
+          ]
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "P0004-E04",
+        "P0004-E16",
+        "P0004-E23",
+        "P0004-E33",
+        "attack-T1071.001#001",
+        "owasp-dos#007",
+        "attack-T1027.006#002"
+      ]
+    },
+    {
+      "alert_id": "P0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9998
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0005-E04",
+          "observation": "Rate değeri 69.93 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0005-E09",
+          "observation": "ack_flag_number değeri 1 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0005-E12",
+          "observation": "ack_count değeri 10 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0005-E17",
+          "observation": "HTTPS protokolü kullanım değeri 1 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Yüksek ACK bayrak oranı, devam eden iletişimlere yönelik müdahale veya aldatma girişimleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0005-E09",
+            "P0005-E12"
+          ],
+          "source_ids": [
+            "rfc4732#019"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 69.93 olması, düşük yoğunluklu protokol manipülasyonları ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0005-E04"
+          ],
+          "source_ids": [
+            "attack-T1557.003#001"
+          ]
+        }
+      ],
+      "uncertainty": "Hangi parametrenin veya adresin spoof edildiğine dair kanıt bulunmamaktadır; cihaz ve ağ adresi bilgisi eksiktir.",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Spoofing olarak sınıflandırmıştır; yüksek ACK oranı ve 69.93 oran değeri iletişim müdahaleleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0005-E04",
+          "P0005-E09",
+          "P0005-E12",
+          "P0005-E17"
+        ],
+        "source_ids": [
+          "rfc4732#019",
+          "attack-T1557.003#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "TCP ve DHCP trafik akışlarını inceleyerek anormal ACK veya adres dağıtımlarını doğrulayın.",
+          "condition": "Aldatma girişiminin varlığını teyit etmek için.",
+          "source_ids": [
+            "attack-T1557.003#001"
+          ]
+        },
+        {
+          "action": "Kenar routerlarda RFC uyumlu giriş filtrelemesi uygulayın.",
+          "condition": "IP spoofing girişimlerini engellemek için.",
+          "source_ids": [
+            "owasp-dos#017"
+          ]
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "P0005-E04",
+        "P0005-E09",
+        "P0005-E12",
+        "P0005-E17",
+        "rfc4732#019",
+        "attack-T1557.003#001",
+        "owasp-dos#017"
+      ]
+    },
+    {
+      "alert_id": "P0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5222
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0006-E02",
+          "observation": "Protocol Type değeri 17 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0006-E04",
+          "observation": "Rate değeri 36750 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0006-E24",
+          "observation": "UDP protokolü kullanım değeri 1 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0006-E38",
+          "observation": "Paket sayısı 100 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Çok yüksek Rate ve UDP protokolü kullanımı, doğrudan ağ taşkın saldırılarıyla uyumludur.",
+          "evidence_ids": [
+            "P0006-E02",
+            "P0006-E04",
+            "P0006-E24"
+          ],
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        },
+        {
+          "statement": "DoS ve DDoS olasılıklarının birbirine çok yakın olması, tekil veya dağıtık kaynaklı taşkın ayrımını belirsiz kılmaktadır.",
+          "evidence_ids": [
+            "P0006-E38"
+          ],
+          "source_ids": [
+            "cisa-ddos#005"
+          ]
+        }
+      ],
+      "uncertainty": "Birden fazla kaynaktan gelip gelmediğini gösteren IP veya oturum bilgisi bulunmadığından DoS ve DDoS kesin olarak ayrılamamaktadır.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DDoS olarak sınıflandırmıştır; 36750 oran değeri ve UDP protokolü doğrudan ağ taşkın saldırılarıyla uyumludur.",
+        "evidence_ids": [
+          "P0006-E02",
+          "P0006-E04",
+          "P0006-E24",
+          "P0006-E38"
+        ],
+        "source_ids": [
+          "attack-T1498.001#001",
+          "cisa-ddos#005"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafik hacmini ve kaynak IP çeşitliliğini analiz edin.",
+          "condition": "DDoS saldırısının boyutunu ve kökenini doğrulamak için.",
+          "source_ids": [
+            "cisa-ddos#005"
+          ]
+        },
+        {
+          "action": "DDoS mitigation ve oran sınırlama sistemlerini devreye alın.",
+          "condition": "Bant genişliği tükenmesini önlemek için.",
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "P0006-E02",
+        "P0006-E04",
+        "P0006-E24",
+        "P0006-E38",
+        "attack-T1498.001#001",
+        "cisa-ddos#005"
+      ]
+    },
+    {
+      "alert_id": "P0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0007-E02",
+          "observation": "Protocol Type değeri 47 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0007-E04",
+          "observation": "Rate değeri 2135 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0007-E29",
+          "observation": "IPv kullanım değeri 0.98 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0007-E38",
+          "observation": "Paket sayısı 100 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Protokol tipi ve paket özellikleri, IoT cihazlarını hedef alan zararlı yazılım ve botnet faaliyetleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0007-E02",
+            "P0007-E29"
+          ],
+          "source_ids": [
+            "cisa-mirai#002"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 2135 olması, botnet kaynaklı tarama veya trafik üretimi belirtileriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0007-E04"
+          ],
+          "source_ids": [
+            "rfc8576#011"
+          ]
+        }
+      ],
+      "uncertainty": "Cihaz türü, üreticisi veya sürümü doğrulanmadığı için kaydın gerçekten Mirai botnetine ait olup olmadığı kesin olarak kanıtlanamamaktadır.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı Mirai olarak sınıflandırmıştır; 2135 oran değeri ve protokol özellikleri botnet faaliyetleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0007-E02",
+          "P0007-E04",
+          "P0007-E29",
+          "P0007-E38"
+        ],
+        "source_ids": [
+          "cisa-mirai#002",
+          "rfc8576#011"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "IoT cihazlarının zayıf veya varsayılan parolalarla yapılandırılıp yapılandırılmadığını denetleyin.",
+          "condition": "Botnet enfeksiyon riskini doğrulamak için.",
+          "source_ids": [
+            "cisa-mirai#002"
+          ]
+        },
+        {
+          "action": "Zararlı botnet iletişimini engellemek için ağ düzeyinde filtreleme uygulayın.",
+          "condition": "Cihazların botnet ağına dahil olmasını önlemek için.",
+          "source_ids": [
+            "rfc8576#011"
+          ]
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "P0007-E02",
+        "P0007-E04",
+        "P0007-E29",
+        "P0007-E38",
+        "cisa-mirai#002",
+        "rfc8576#011"
+      ]
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "P0006",
+      "reason": "Çok yüksek rate değeri ve doğrudan DDoS taşkın saldırısı göstergeleri nedeniyle en acil müdahale gerektiren kayıttır."
+    },
+    {
+      "rank": 2,
+      "alert_id": "P0002",
+      "reason": "Yüksek rate ile DoS taşkın faaliyeti belirtmesi nedeniyle yüksek önceliklidir."
+    },
+    {
+      "rank": 3,
+      "alert_id": "P0007",
+      "reason": "Mirai botnet olasılığının yüksek olması ve IoT ağlarında kritik risk oluşturması nedeniyle önceliklidir."
+    },
+    {
+      "rank": 4,
+      "alert_id": "P0003",
+      "reason": "Aktif tarama ve port yoklaması faaliyetlerine işaret eden yüksek RST bayrak oranları barındırmaktadır."
+    },
+    {
+      "rank": 5,
+      "alert_id": "P0004",
+      "reason": "Web tabanlı trafik ve uygulama katmanı etkileşimleri şüphesi taşımaktadır."
+    },
+    {
+      "rank": 6,
+      "alert_id": "P0005",
+      "reason": "İletişim müdahalesi ve spoofing potansiyeli içermektedir."
+    },
+    {
+      "rank": 7,
+      "alert_id": "P0001",
+      "reason": "Sınıflandırma Benign olup olağan trafikle uyumlu görünmektedir."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Kayıtlar arasında ortak oturum, zaman damgası veya IP adresi bilgisi bulunmadığından ve her kayıt bağımsız özellikler barındırdığından aralarında doğrulanmış bir ilişki kurulamamıştır.",
+    "evidence_ids": []
+  },
+  "limitations": [
+    "Cihaz kimliği, ürün, sürüm ve adres bilgileri mevcut değildir.",
+    "Zaman damgası veya oturum bilgisi bulunmadığından kayıtlar arası ilişki bilinmemektedir.",
+    "Olasılık değerleri kalibre edilmemiş ham softmax skorlarıdır.",
+    "Özellik değerleri ham veri seti değerleridir ve kaynak dosyada birimleri belirtilmemiştir."
+  ],
+  "references": [
+    {
+      "source_id": "rfc8576#056",
+      "title": "RFC 8576: IoT Security - State of the Art and Challenges"
+    },
+    {
+      "source_id": "attack-T1071.001#001",
+      "title": "MITRE ATT&CK T1071.001: Web Protocols"
+    },
+    {
+      "source_id": "rfc4732#063",
+      "title": "RFC 4732: Internet Denial-of-Service Considerations"
+    },
+    {
+      "source_id": "attack-T1071.001#002",
+      "title": "MITRE ATT&CK T1071.001: Web Protocols"
+    },
+    {
+      "source_id": "attack-T1498.001#001",
+      "title": "MITRE ATT&CK T1498.001: Direct Network Flood"
+    },
+    {
+      "source_id": "cisa-ddos#006",
+      "title": "Understanding and Responding to Distributed Denial-of-Service Attacks"
+    },
+    {
+      "source_id": "attack-T1498#001",
+      "title": "MITRE ATT&CK T1498: Network Denial of Service"
+    },
+    {
+      "source_id": "attack-T1595#001",
+      "title": "MITRE ATT&CK T1595: Active Scanning"
+    },
+    {
+      "source_id": "attack-T1595.001#001",
+      "title": "MITRE ATT&CK T1595.001: Scanning IP Blocks"
+    },
+    {
+      "source_id": "owasp-dos#007",
+      "title": "OWASP Denial of Service Cheat Sheet"
+    },
+    {
+      "source_id": "attack-T1027.006#002",
+      "title": "MITRE ATT&CK T1027.006: HTML Smuggling"
+    },
+    {
+      "source_id": "rfc4732#019",
+      "title": "RFC 4732: Internet Denial-of-Service Considerations"
+    },
+    {
+      "source_id": "attack-T1557.003#001",
+      "title": "MITRE ATT&CK T1557.003: DHCP Spoofing"
+    },
+    {
+      "source_id": "owasp-dos#017",
+      "title": "OWASP Denial of Service Cheat Sheet"
+    },
+    {
+      "source_id": "cisa-ddos#005",
+      "title": "Understanding and Responding to Distributed Denial-of-Service Attacks"
+    },
+    {
+      "source_id": "cisa-mirai#002",
+      "title": "TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets"
+    },
+    {
+      "source_id": "rfc8576#011",
+      "title": "RFC 8576: IoT Security - State of the Art and Challenges"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "P0001",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS bu kaydı Benign olarak sınıflandırmıştır ve Rate değeri 80.17 olarak ölçülmüştür; bu durum olağan trafikle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0001-E01",
+          "P0001-E04",
+          "P0001-E17",
+          "P0001-E23"
+        ],
+        "source_ids": [
+          "rfc8576#056",
+          "attack-T1071.001#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Ağ izleme araçları kullanarak normal trafik taban çizgisi oluşturun.",
+          "condition": "Trafik akışının olağan davranışa uygun olduğunu doğrulamak için.",
+          "source_ids": [
+            "rfc4732#063"
+          ]
+        },
+        {
+          "action": "HTTPS ve web trafiği yönelimlerini gözlemleyin.",
+          "condition": "Beklenmeyen dış bağlantıların bulunmadığını teyit etmek için.",
+          "source_ids": [
+            "attack-T1071.001#002"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0002",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DoS olarak sınıflandırmıştır; Rate değeri 21350 ve paket sayısı 100 olarak ölçülmüştür, bu durum taşkın faaliyetiyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0002-E02",
+          "P0002-E04",
+          "P0002-E24",
+          "P0002-E38"
+        ],
+        "source_ids": [
+          "attack-T1498.001#001",
+          "cisa-ddos#006"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "UDP tabanlı trafik akışını ve paket oranını inceleyin.",
+          "condition": "Yüksek hacimli taşkın belirtilerini doğrulamak için.",
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        },
+        {
+          "action": "Giriş filtreleme ve oran sınırlama kurallarını uygulayın.",
+          "condition": "Hedef kaynakların aşırı yüklenmesini önlemek için.",
+          "source_ids": [
+            "attack-T1498#001"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0003",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Recon olarak sınıflandırmıştır; yüksek rst bayrak sayısı ve 390.8 oran değeri aktif tarama faaliyetleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0003-E04",
+          "P0003-E07",
+          "P0003-E15"
+        ],
+        "source_ids": [
+          "attack-T1595#001",
+          "attack-T1595.001#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Ağ günlüklerini inceleyerek kaynak IP adreslerini ve tarama hedeflerini doğrulayın.",
+          "condition": "Keşif faaliyetinin kapsamını belirlemek için.",
+          "source_ids": [
+            "attack-T1595#001"
+          ]
+        },
+        {
+          "action": "Şüpheli port yoklamalarına karşı güvenlik duvarı kurallarını sıkılaştırın.",
+          "condition": "Aktif tarama girişimlerini engellemek için.",
+          "source_ids": [
+            "attack-T1595.001#001"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0004",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Web-Based olarak sınıflandırmıştır; HTTP protokolünün aktif olması ve 384.5 oran değeri uygulama katmanı etkileşimleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0004-E04",
+          "P0004-E16",
+          "P0004-E23",
+          "P0004-E33"
+        ],
+        "source_ids": [
+          "attack-T1071.001#001",
+          "owasp-dos#007"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Web sunucusu isteklerini ve yavaş HTTP istek kalıplarını inceleyin.",
+          "condition": "Uygulama katmanı kaynak tüketimini doğrulamak için.",
+          "source_ids": [
+            "owasp-dos#007"
+          ]
+        },
+        {
+          "action": "Uygulama güvenlik duvarı kurallarını gözden geçirin.",
+          "condition": "Web tabanlı saldırıları önlemek için.",
+          "source_ids": [
+            "attack-T1027.006#002"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0005",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Spoofing olarak sınıflandırmıştır; yüksek ACK oranı ve 69.93 oran değeri iletişim müdahaleleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0005-E04",
+          "P0005-E09",
+          "P0005-E12",
+          "P0005-E17"
+        ],
+        "source_ids": [
+          "rfc4732#019",
+          "attack-T1557.003#001"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "TCP ve DHCP trafik akışlarını inceleyerek anormal ACK veya adres dağıtımlarını doğrulayın.",
+          "condition": "Aldatma girişiminin varlığını teyit etmek için.",
+          "source_ids": [
+            "attack-T1557.003#001"
+          ]
+        },
+        {
+          "action": "Kenar routerlarda RFC uyumlu giriş filtrelemesi uygulayın.",
+          "condition": "IP spoofing girişimlerini engellemek için.",
+          "source_ids": [
+            "owasp-dos#017"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0006",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DDoS olarak sınıflandırmıştır; 36750 oran değeri ve UDP protokolü doğrudan ağ taşkın saldırılarıyla uyumludur.",
+        "evidence_ids": [
+          "P0006-E02",
+          "P0006-E04",
+          "P0006-E24",
+          "P0006-E38"
+        ],
+        "source_ids": [
+          "attack-T1498.001#001",
+          "cisa-ddos#005"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafik hacmini ve kaynak IP çeşitliliğini analiz edin.",
+          "condition": "DDoS saldırısının boyutunu ve kökenini doğrulamak için.",
+          "source_ids": [
+            "cisa-ddos#005"
+          ]
+        },
+        {
+          "action": "DDoS mitigation ve oran sınırlama sistemlerini devreye alın.",
+          "condition": "Bant genişliği tükenmesini önlemek için.",
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0007",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı Mirai olarak sınıflandırmıştır; 2135 oran değeri ve protokol özellikleri botnet faaliyetleriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "P0007-E02",
+          "P0007-E04",
+          "P0007-E29",
+          "P0007-E38"
+        ],
+        "source_ids": [
+          "cisa-mirai#002",
+          "rfc8576#011"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "IoT cihazlarının zayıf veya varsayılan parolalarla yapılandırılıp yapılandırılmadığını denetleyin.",
+          "condition": "Botnet enfeksiyon riskini doğrulamak için.",
+          "source_ids": [
+            "cisa-mirai#002"
+          ]
+        },
+        {
+          "action": "Zararlı botnet iletişimini engellemek için ağ düzeyinde filtreleme uygulayın.",
+          "condition": "Cihazların botnet ağına dahil olmasını önlemek için.",
+          "source_ids": [
+            "rfc8576#011"
+          ]
+        }
+      ],
+      "cve_candidates": []
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "P0006",
+      "reason": "Çok yüksek rate değeri (36750) ve doğrudan DDoS taşkın saldırısı göstergeleri nedeniyle en acil müdahale gerektiren kayıttır."
+    },
+    {
+      "rank": 2,
+      "alert_id": "P0002",
+      "reason": "Yüksek rate (21350) ile DoS taşkın faaliyeti belirtmesi nedeniyle yüksek önceliklidir."
+    },
+    {
+      "rank": 3,
+      "alert_id": "P0007",
+      "reason": "Mirai botnet olasılığının tam (1.0) olması ve IoT ağlarında kritik risk oluşturması nedeniyle önceliklidir."
+    },
+    {
+      "rank": 4,
+      "alert_id": "P0003",
+      "reason": "Aktif tarama ve port yoklaması faaliyetlerine işaret eden yüksek RST bayrak oranları barındırmaktadır."
+    },
+    {
+      "rank": 5,
+      "alert_id": "P0004",
+      "reason": "Web tabanlı trafik ve uygulama katmanı etkileşimleri şüphesi taşımaktadır."
+    },
+    {
+      "rank": 6,
+      "alert_id": "P0005",
+      "reason": "İletişim müdahalesi ve spoofing potansiyeli içermektedir."
+    },
+    {
+      "rank": 7,
+      "alert_id": "P0001",
+      "reason": "Sınıflandırma Benign olup olağan trafikle uyumlu görünmektedir."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "run_id": "pilot_v6_M2_r1",
+  "architecture": "M2",
+  "repeat": 1,
+  "position": 5,
+  "batch_id": "BATCH-P",
+  "started_at_utc": "2026-12-29T17:53:00+00:00",
+  "finished_at_utc": "2026-12-29T17:53:34+00:00",
+  "status": "completed",
+  "error": null,
+  "stage_schema_errors": {},
+  "revised": null,
+  "issues": null,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [],
+    "words": 812,
+    "alerts_covered": 7
+  },
+  "report_sha256": "6093d07d67747dbd92f32d3f64b686c342b55285f2ac8e762bc8e137a28a8a2b",
+  "tokens": {
+    "input": 23609,
+    "output": 6687,
+    "thought": 6296,
+    "cached": 0
+  },
+  "calls": 1,
+  "attempts": 1,
+  "restarts": 0,
+  "latency_s": 33.804,
+  "wait_s": 0.0,
+  "retrieval_ms": 245.9,
+  "cost_usd_paid": 0.0,
+  "cost_usd_estimated": 0.03954,
+  "price": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "git_commit": "599783b589bb2fde489da9209dc9eb4e53a55dbb",
+  "sdk_version": "3.12.0",
+  "model_served": [
+    "gemini-3.5-flash-lite"
+  ]
+}

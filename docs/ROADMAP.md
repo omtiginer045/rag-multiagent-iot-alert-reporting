@@ -24,7 +24,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | **Tamamlandı** · final batch kilitli | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
-| 12 | Karşılaştırılacak ajan mimarileri | **Devam ediyor** · kod ve prompt'lar yazıldı; pilot koşusu bekleniyor | G4 |
+| 12 | Karşılaştırılacak ajan mimarileri | **Devam ediyor** · pilot tamamlandı (`pilot_v6`); G4 onayı bekleniyor | G4 |
 | 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
 | 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
 | 15 | Figürler, etik ve nihai teslim | Bekliyor | **G5** |

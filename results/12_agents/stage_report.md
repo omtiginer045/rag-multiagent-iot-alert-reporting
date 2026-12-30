@@ -1,6 +1,6 @@
 # Aşama 12 — Karşılaştırılacak ajan mimarileri: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. LLM koşuları henüz yapılmadı; `—` alanları öğrencinin koşularından sonra doldurulur.
+> **TASLAK.** AI yardımıyla yazıldı. Pilot koşuları tamamlandı; final koşular G4 onayını bekliyor.
 
 ## Mimariler
 
@@ -81,7 +81,27 @@ Her deneme `calls.jsonl` dosyasına yazılır; yarım kalan denemeler silinmez v
 | `pilot_v3` | Tamamlanmadı: M4'ün ilk çağrısında 4/4 deneme HTTP 503 verdi, oturum durdu. Model değiştiği için sürdürülmeyecek |
 | `pilot_v4` (`gemini-3.5-flash-lite`) | Tamamlanmadı: M4'te Analyst (12,4 sn) ve Remediator (10,1 sn) yanıt verdi, Reporter isteği HTTP 400 ile reddedildi |
 | `pilot_v5` | 6/6 tamamlandı, hepsi şemaya uydu ve 7/7 kaydı kapsadı; ayrıntı aşağıda |
-| `pilot_v6` | Devam ediyor: M1, M3 ve M4 tamamlandı; M5 HTTP 503 yüzünden yarım kaldı, M0 ve M2 bekliyor (`results/12_agents/g4_package.md`) |
+| `pilot_v6` | 6/6 tamamlandı, hepsi şemaya uydu ve 7/7 kaydı kapsadı; ayrıntı aşağıda |
+
+### `pilot_v6` sonuçları
+
+Düşünme seviyesi `high`. M1, M3 ve M4 `96e1b0d`, M5, M2 ve M0 `599783b` commit'indeyken çalıştı; ajan kodu, ayarlar ve prompt'lar arada değişmedi
+(plandaki dosya hash'leri her başlangıçta denetlenir).
+
+| | M0 | M1 | M2 | M3 | M4 | M5 |
+|---|---|---|---|---|---|---|
+| Şema geçerli, 7/7 kayıt | evet | evet | evet | evet | evet | evet |
+| Süre (sn, beklemeler hariç) | 0,0 | 33,5 | 33,8 | 56,8 | 77,2 | 81,0 |
+| Toplam token | 0 | 27.526 | 36.592 | 72.076 | 108.669 | 136.464 |
+| Tahmini maliyet (USD, ücretli tarifeyle) | 0 | 0,035 | 0,040 | 0,070 | 0,104 | 0,110 |
+| Rapor kelimesi | 886 | 671 | 812 | 1.106 | 1.019 | 989 |
+| Otomatik denetim bulgusu | 0 | 1 | 0 | 0 | 2 | 0 |
+
+- `pilot_v5`'teki sorunlar azaldı: başka kayda ait kaynak kalmadı, her yanıtta düşünme token'ı var, analizler ölçümleri yorumluyor.
+- Türkçe harfsiz metin yine görüldü (M1, 21 metin). M4'te P0001'in atıf listesi metindeki atıflarla uyuşmadı.
+- M5'te 14/14, M3'te 6/14 öneride "koşul" alanına amaç yazıldı. M5 denetçisi, P0004'teki ilgisiz kaynağı (`attack-T1027.006#002`) fark etmedi.
+- Prompt'lar bu kuralları zaten içerdiği için yeni değişiklik yapılmadı; kusurlar final raporlarında puanlanır.
+- 49 isteğin 31'i HTTP 503 aldı. M5'in yarım kalan dört denemesi `calls.jsonl` içinde duruyor; token ve süre yalnız tamamlanan denemeye aittir.
 
 ### `pilot_v5` sonuçları
 

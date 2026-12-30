@@ -1,6 +1,6 @@
 # G4 onay paketi
 
-> **TASLAK.** AI yardımıyla yazıldı. `—` alanları `pilot_v6` bitince doldurulur. Onay verilmeden final koşular başlamaz.
+> AI yardımıyla yazıldı; pilot sonuçları tamamlandı (2026-12-30). Onay verilmeden final koşular başlamaz.
 
 ## Onayı istenen kararlar
 
@@ -23,17 +23,30 @@ Bu yüzden uyum ölçüsü (Cohen kappa) hesaplanamaz ve kalite puanları tek ki
 ## Pilot sonuçları
 
 `pilot_v5`'te altı mimarinin hepsi rapor üretti; raporların hepsi şemaya uydu ve 7/7 kaydı kapsadı. Bulunan sorunlar düzeltildi ve
-`pilot_v6` başlatıldı. Aşağıdaki değerler `pilot_v6`'ya aittir; mimari karşılaştırması olarak kullanılmaz.
+`pilot_v6` yapıldı; o da 6/6 tamamlandı. Aşağıdaki değerler `pilot_v6`'ya aittir; mimari karşılaştırması olarak kullanılmaz.
 
 | | M0 | M1 | M2 | M3 | M4 | M5 |
 |---|---|---|---|---|---|---|
-| Şema geçerli, 7/7 kayıt | — | evet | — | evet | evet | — |
-| Süre (sn, beklemeler hariç) | — | 33,5 | — | 56,8 | 77,2 | — |
-| Toplam token | — | 27.526 | — | 72.076 | 108.669 | — |
-| Otomatik denetim bulgusu | — | 1 | — | 0 | 2 | — |
+| Şema geçerli, 7/7 kayıt | evet | evet | evet | evet | evet | evet |
+| Süre (sn, beklemeler hariç) | 0,0 | 33,5 | 33,8 | 56,8 | 77,2 | 81,0 |
+| Toplam token | 0 | 27.526 | 36.592 | 72.076 | 108.669 | 136.464 |
+| Tahmini maliyet (USD, ücretli tarifeyle) | 0 | 0,035 | 0,040 | 0,070 | 0,104 | 0,110 |
+| Rapor kelimesi | 886 | 671 | 812 | 1.106 | 1.019 | 989 |
+| Otomatik denetim bulgusu | 0 | 1 | 0 | 0 | 2 | 0 |
 
-Bulgular: M1'de 21 metin Türkçe harf kullanılmadan yazıldı. M4'te bir kaydın atıf listesi metindeki atıflarla uyuşmadı. Kalan koşular Gemini
-sunucusunun yoğunluğu (HTTP 503) yüzünden bekliyor.
+Bulgular: M1'de 21 metin Türkçe harf kullanılmadan yazıldı. M4'te bir kaydın atıf listesi metindeki atıflarla uyuşmadı. Raporlarda
+uydurma ya da başka kayda ait kaynak ve CVE yok.
+
+Raporlar okununca görülen kusurlar:
+
+- M5'te 14 önerinin 14'ünde, M3'te 14 önerinin 6'sında "koşul" alanına koşul yerine amaç yazılmış ("… önlemek için").
+- M5, P0004 için güvenlik duvarı önerisine ilgisiz bir kaynak (HTML Smuggling) bağladı; denetçi ajan bunu fark etmedi ve düzeltme istemedi.
+
+Prompt'lar bu kuralları zaten yazıyor. Bu yüzden yeni prompt değişikliği yapılmadı: kusurlar mimarilerin çıktı kalitesidir ve final raporlarında
+rubrikle puanlanır. Düzeltme adımı `pilot_v5`'te çalıştığı için denenmiş durumdadır.
+
+**Sunucu yoğunluğu:** 49 isteğin 31'i HTTP 503 aldı. M5 dört kez yarım kaldı, beşinci denemede tamamlandı; pilot yaklaşık 3 saat sürdü.
+Final 13 yerine en çok 39 başarılı çağrı ister, aynı yoğunlukta uzun sürebilir.
 
 ## Rubrik özeti
 

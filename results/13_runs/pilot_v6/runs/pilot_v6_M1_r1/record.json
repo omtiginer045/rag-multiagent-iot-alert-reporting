@@ -1,0 +1,51 @@
+{
+  "run_id": "pilot_v6_M1_r1",
+  "architecture": "M1",
+  "repeat": 1,
+  "position": 2,
+  "batch_id": "BATCH-P",
+  "started_at_utc": "2026-12-29T14:57:00+00:00",
+  "finished_at_utc": "2026-12-29T14:58:39+00:00",
+  "status": "completed",
+  "error": null,
+  "stage_schema_errors": {},
+  "revised": null,
+  "issues": null,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [
+      {
+        "type": "no_turkish_letters",
+        "alert_id": "REPORT",
+        "detail": "21 metin"
+      }
+    ],
+    "words": 671,
+    "alerts_covered": 7
+  },
+  "report_sha256": "0b374e0d8bcc8f210171530b62e43a4318eb81646fabfacaef7849400b0b105d",
+  "tokens": {
+    "input": 15243,
+    "output": 3700,
+    "thought": 8583,
+    "cached": 0
+  },
+  "calls": 1,
+  "attempts": 2,
+  "restarts": 0,
+  "latency_s": 33.492,
+  "wait_s": 64.7,
+  "retrieval_ms": 0,
+  "cost_usd_paid": 0.0,
+  "cost_usd_estimated": 0.03528,
+  "price": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "git_commit": "96e1b0d167545e3391511a432d0c53204c542887",
+  "sdk_version": "3.12.0",
+  "model_served": [
+    "gemini-3.5-flash-lite"
+  ]
+}
