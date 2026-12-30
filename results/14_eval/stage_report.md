@@ -50,7 +50,7 @@ Token ve çağrı sayısı mimariyle birlikte değişir. Bu yüzden farklar yaln
 - ☑ Her oranın payı ve paydası kayıtlı (`report_metrics.csv`).
 - ☑ Betimleyici analiz hazır.
 - ☐ İnsan değerlendirmesi ve uyum raporu: karşılanamadı (sapma kaydı 2026-12-30).
-- ☐ Öğrenci gerekçeleri inceledi (`ai_puanlama.pdf`).
+- ☑ Öğrenci gerekçeleri okudu (`ai_puanlama.pdf`, 2026-12-31). Puanlar değiştirilmedi.
 
 ## Dosyalar (`results/14_eval/final/`)
 

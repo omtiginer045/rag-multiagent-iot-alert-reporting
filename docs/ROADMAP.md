@@ -26,7 +26,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | **Tamamlandı** · pilot `pilot_v6`; G4 onayı verildi (2026-12-30) | G4 |
 | 13 | Agent deney yürütümü ve değerlendirme | **Tamamlandı** · 16 final koşu, hepsi geçerli | **G4** (pilot) / G5 (final) |
-| 14 | Ground truth ve istatistiksel analiz | **Devam ediyor** · sonuçlar onaylandı (G5, 2026-12-31); öğrencinin gerekçe incelemesi kaldı | G5 |
+| 14 | Ground truth ve istatistiksel analiz | **Tamamlandı** · AI puanlaması; sonuçlar onaylandı (G5, 2026-12-31) | G5 |
 | 15 | Figürler, etik ve nihai teslim | **Devam ediyor** · sonuç, figür ve kod onaylandı (G5, 2026-12-31); akademik rapor bekliyor | **G5** |
 
 ## Onay kapıları (protokol Bölüm 16)
@@ -217,7 +217,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `results/13_runs/pilot/`, `results/13_runs/final/reports/*.json|md` (16 rapor), `run_log.csv`, `agent_messages/`, `retrieval_logs/`, `results/13_runs/stage_report.md`
 
-## 14 — Ground truth ve istatistiksel analiz · Sonuçlar hazır, gerekçeleri öğrenci inceliyor
+## 14 — Ground truth ve istatistiksel analiz · Tamamlandı (insan puanlaması yok)
 
 - ☐ Gold, judge ve test sistemleri ayrıldı.
 - ☐ İnsan değerlendirme ve agreement raporu hazır. *(Karşılanamayacak: puanları yapay zekâ verdi, uyum N/A; sapma kaydı 2026-12-30)*
