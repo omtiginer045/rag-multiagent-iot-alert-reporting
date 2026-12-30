@@ -249,7 +249,7 @@ Ek F son teslim kontrolü (bkz. tutarsızlık (a): F12 dahil edilmeli):
 - ☐ Gold referans, iki kör puanlayıcı, SRQS ve objektif metrikler *(İki kör puanlayıcı yok; diğerleri hazır)*
 - ☑ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
 - ☑ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
-- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı *(CSV kaynağı ve G5 onayı bekleniyor)*
+- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı *(Yalnız G5 onayı bekleniyor)*
 - ☑ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
 
 **Üretilecek dosyalar:** `figures/F1–F12.{png,pdf}` (400 dpi + vektör) ve üretim kodu, `docs/ethics.md`, `docs/limitations.md`, `docs/AI_USAGE.md`, final akademik rapor, `results/15_final/stage_report.md`

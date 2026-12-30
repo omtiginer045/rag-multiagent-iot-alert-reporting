@@ -31,7 +31,9 @@ eşleşme olmaması da sızıntıyı dışlamaz. Etiket okunmadığı için sın
 Kaynak dosya `CIC2023_FULL_MERGED.csv` ve ondan seçilen v2, orijinal 46-feature CICIoT2023 yayınından farklıdır:
 `flow_duration`, `Duration`, `Srate`, `Drate`, `urg_count`, `Magnitue`, `Radius`, `Covariance`, `Weight` sütunları **yoktur**;
 `Time_To_Live` ve `IGMP` sütunları **vardır**. Bu nedenle sonuçlar orijinal 46-feature sürümle yapılan çalışmalarla
-**doğrudan karşılaştırılamaz**. Sürümün hazırlanma geçmişi: `[TODO: kaynağı ve hazırlama adımları]`
+**doğrudan karşılaştırılamaz**. Dosyayı öğrenciye hocası gönderdi
+(öğrenci aktarımı, 2026-12-31); hangi kaynak dosyalardan, hangi adımlarla birleştirildiği bilinmiyor ve orijinal yayınla karşılaştırılıp
+doğrulanmadı.
 
 ### L3 — Feature-axis baselines (Aşama 05–06)
 1D-CNN, LSTM ve GRU girdisi (N, F, 1) biçimindedir; F ekseni **gerçek zaman adımı değildir**, feature sırasıdır.

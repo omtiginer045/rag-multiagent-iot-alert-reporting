@@ -30,7 +30,7 @@ Rapor kalitesi puanlarını yapay zekâ verdi, insan puanı yoktur. Tek batch (7
 | Sapma kaydı | ☑ | 14 kayıt, hepsinin onaylayanı yazılı (`docs/deviation_log.csv`) |
 | Rubrik, referans listesi, puanlar | ☑ | `configs/rubric.yaml`, `results/14_eval/` |
 | İki kör insan puanlayıcı | ☐ | Karşılanamadı; onaylı sapma (2026-12-30) |
-| Etik beyan | ☐ | `docs/ethics.md`; CSV'nin kaynağı ve hazırlanma geçmişi öğrenciden bekleniyor |
+| Etik beyan | ☑ | `docs/ethics.md`; CSV'nin hazırlanma adımları bilinmiyor, sınırlılık olarak yazıldı (L2) |
 | Akademik final raporu | ☐ | Öğrenci yazacak |
 | G5 onayı | ☐ | Danışmandan bekleniyor |
 
