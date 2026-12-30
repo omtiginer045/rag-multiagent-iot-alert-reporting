@@ -53,7 +53,7 @@ Bulgular raporları geçersiz kılmaz; raporlar düzeltilmedi ve koşular yinele
 - ☑ Pilot (BATCH-P) ve final (BATCH-A) alert setleri ayrı.
 - ☑ Bütün mimarilere aynı batch gönderildi; SHA-256 her oturumda plandakiyle karşılaştırıldı.
 - ☑ Hata, süre, token ve maliyet kayıtları tutuldu.
-- ☐ Bütün mimariler için aynı rubrik uygulandı (Aşama 14).
+- ☑ Bütün mimariler için aynı rubrik uygulandı (AI puanlaması, `results/14_eval/final/puan_ai.json`).
 
 ## Sınırlılıklar
 

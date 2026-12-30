@@ -1,0 +1,28 @@
+{
+  "run_id": "review_final_20261230T224427Z",
+  "created_at_utc": "2026-12-30T22:44:27+00:00",
+  "git_commit": "45b2fcdc587787d62479272d1d67cb669786d85b",
+  "plan_id": "agents_final_20261230T152536Z",
+  "kind": "final",
+  "order_seed": 2026,
+  "alerts_sha256": "7b77ea063d6d96017fc4c3a78547d8bd737fa71b3a86417ae0ce763f70b1ddc4",
+  "config_sha256": {
+    "configs/rubric.yaml": "5664e6075d3ee41c82a47a53babee7764d56b79bbf6165fb9cbfb77b3578e90c",
+    "results/14_eval/reference_draft.md": "cb8360efadcf111ea8186aab1e72203c684390a1c1cbdee908eacc4caef447c4",
+    "src/review_form.html": "88e3e263fe934967f7c52dd7c4037ad15c9cd17fb5f87e590f85ddaffaa5a8e1"
+  },
+  "reports": 16,
+  "claims": 360,
+  "not_scored": [],
+  "missing": [],
+  "files": {
+    "results/14_eval/final/review_form.html": "a90b56ca227a5691fd11b35c5513d19306dfb7cd1c710d52b849fec6ceff32d0",
+    "results/14_eval/final/blind_key.json": "436ae680819f237c9ece9c1300f3b2cfed39d04f3f5742eb65fa085ceb651948"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  }
+}
