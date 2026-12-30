@@ -1,0 +1,54 @@
+{
+  "form_id": "review_pilot_v6_20261230T142749Z",
+  "warning": "Bütün puanlar dışa aktarılıp commit edilmeden açılmaz.",
+  "codes": [
+    {
+      "code": "R01",
+      "part": 1,
+      "run_id": "pilot_v6_M2_r1",
+      "architecture": "M2",
+      "repeat": 1,
+      "report_file_sha256": "6093d07d67747dbd92f32d3f64b686c342b55285f2ac8e762bc8e137a28a8a2b"
+    },
+    {
+      "code": "R02",
+      "part": 1,
+      "run_id": "pilot_v6_M1_r1",
+      "architecture": "M1",
+      "repeat": 1,
+      "report_file_sha256": "0b374e0d8bcc8f210171530b62e43a4318eb81646fabfacaef7849400b0b105d"
+    },
+    {
+      "code": "R03",
+      "part": 1,
+      "run_id": "pilot_v6_M5_r1",
+      "architecture": "M5",
+      "repeat": 1,
+      "report_file_sha256": "e0e0370dc1c24e7613a7a7a40e833dd1f2c18db834a08a4b98dd7834d11fe3dc"
+    },
+    {
+      "code": "R04",
+      "part": 1,
+      "run_id": "pilot_v6_M0_r1",
+      "architecture": "M0",
+      "repeat": 1,
+      "report_file_sha256": "5cbc060334a633c4cb209774eedf24f0efde5021c5d9f0baddf28cb26f1a9bef"
+    },
+    {
+      "code": "R05",
+      "part": 1,
+      "run_id": "pilot_v6_M3_r1",
+      "architecture": "M3",
+      "repeat": 1,
+      "report_file_sha256": "94d253aa4d07da3898354d13bbcead52ec2ecf934d9bf1ee9a355ddea0330ef7"
+    },
+    {
+      "code": "R06",
+      "part": 1,
+      "run_id": "pilot_v6_M4_r1",
+      "architecture": "M4",
+      "repeat": 1,
+      "report_file_sha256": "da37590da12c247369522f0d6171fc4b1af69456cb2b2218bdbab881e6f76276"
+    }
+  ]
+}

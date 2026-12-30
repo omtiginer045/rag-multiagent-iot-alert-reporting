@@ -76,4 +76,4 @@ rules:                          # hesaplama kuralları; final sonuçlarından ö
   inference: "Tek batch olduğu için anlamlılık testi yapılmaz; sonuçlar betimleyicidir."
 
 form:
-  order_seed: 2026              # rapor kodlarının sırası
+  order_seed: 2026              # rapor kodlarının sırası; plan kimliğiyle birleştirilir, pilot ve final sırası farklı olur

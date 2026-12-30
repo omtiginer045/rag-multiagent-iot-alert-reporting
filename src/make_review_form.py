@@ -80,7 +80,8 @@ def main():
     if not usable:
         sys.exit("[DUR] Puanlanabilir rapor yok.")
 
-    rng, ordered = random.Random(rubric["form"]["order_seed"]), []
+    # Plan kimliği eklenmezse pilot ve final formunda aynı kod sırası çıkar; pilot anahtarı finaldekini ele verir
+    rng, ordered = random.Random(f"{rubric['form']['order_seed']}:{plan['plan_id']}"), []
     for part, block in ((1, [r for r in usable if r["repeat"] == 1]), (2, [r for r in usable if r["repeat"] > 1])):
         rng.shuffle(block)
         ordered += [(part, r) for r in block]
