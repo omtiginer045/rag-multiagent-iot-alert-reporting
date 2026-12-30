@@ -25,9 +25,9 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 10 | Test örnekleri ve JSON alert üretimi | **Tamamlandı** · final batch kilitli | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
 | 12 | Karşılaştırılacak ajan mimarileri | **Tamamlandı** · pilot `pilot_v6`; G4 onayı verildi (2026-12-30) | G4 |
-| 13 | Agent deney yürütümü ve değerlendirme | **Devam ediyor** · 16 final koşu tamamlandı, raporlar puanlandı (AI) | **G4** (pilot) / G5 (final) |
-| 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
-| 15 | Figürler, etik ve nihai teslim | Bekliyor | **G5** |
+| 13 | Agent deney yürütümü ve değerlendirme | **Tamamlandı** · 16 final koşu, hepsi geçerli | **G4** (pilot) / G5 (final) |
+| 14 | Ground truth ve istatistiksel analiz | **Devam ediyor** · AI puanları ve karşılaştırma hazır; öğrenci incelemesi ve G5 bekliyor | G5 |
+| 15 | Figürler, etik ve nihai teslim | **Devam ediyor** · figürler hazır; akademik rapor ve G5 bekliyor | **G5** |
 
 ## Onay kapıları (protokol Bölüm 16)
 
@@ -233,23 +233,23 @@ Ek B kontrol listesi:
 
 **Üretilecek dosyalar:** `configs/rubric.yaml`, `src/make_review_form.py`, `results/14_eval/gold_references/` (private), `claims.csv`, `review_scores.csv`, `report_metrics.csv`, T2–T3 tabloları, `results/14_eval/stage_report.md`
 
-## 15 — Figürler, etik ve nihai teslim · Bekliyor
+## 15 — Figürler, etik ve nihai teslim · Akademik rapor ve G5 bekliyor
 
-- ☐ README, ortam, protokol ve değişiklik günlüğü.
-- ☐ Audit, split manifesti, preprocessing ve hash dosyaları.
-- ☐ Random Search tüm trial'lar, 20 checkpoint, ham skorlar.
-- ☐ Dondurulmuş alert manifesti, RAG kaynakları, prompts ve raporlar.
-- ☐ Judge rubric, gold referans, insan puanları ve istatistik kodu.
-- ☐ 400 dpi figürler ve vektör kaynaklar, akademik final raporu.
+- ☑ README, ortam, protokol ve değişiklik günlüğü.
+- ☑ Audit, split manifesti, preprocessing ve hash dosyaları.
+- ☑ Random Search tüm trial'lar, 20 checkpoint, ham skorlar.
+- ☑ Dondurulmuş alert manifesti, RAG kaynakları, prompts ve raporlar.
+- ☐ Judge rubric, gold referans, insan puanları ve istatistik kodu. *(İnsan puanı yok; diğerleri hazır)*
+- ☐ 400 dpi figürler ve vektör kaynaklar, akademik final raporu. *(Figürler hazır; rapor yazılacak)*
 
 Ek F son teslim kontrolü (bkz. tutarsızlık (a): F12 dahil edilmeli):
-- ☐ 8 sınıf, sabit %70/%15/%15 split ve leakage audit
-- ☐ Sınırlandırılmış Random Search, 4 model × 5 seed, tüm split metrikleri
-- ☐ 7 test girdisi, tek batch, 16 konsolide rapor; final prompt ve RAG snapshot kilitli
-- ☐ Gold referans, iki kör puanlayıcı, SRQS ve objektif metrikler
-- ☐ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
-- ☐ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
-- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı
+- ☑ 8 sınıf, sabit %70/%15/%15 split ve leakage audit
+- ☑ Sınırlandırılmış Random Search, 4 model × 5 seed, tüm split metrikleri
+- ☑ 7 test girdisi, tek batch, 16 konsolide rapor; final prompt ve RAG snapshot kilitli
+- ☐ Gold referans, iki kör puanlayıcı, SRQS ve objektif metrikler *(İki kör puanlayıcı yok; diğerleri hazır)*
+- ☑ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
+- ☑ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
+- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı *(CSV kaynağı ve G5 onayı bekleniyor)*
 - ☑ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
 
 **Üretilecek dosyalar:** `figures/F1–F12.{png,pdf}` (400 dpi + vektör) ve üretim kodu, `docs/ethics.md`, `docs/limitations.md`, `docs/AI_USAGE.md`, final akademik rapor, `results/15_final/stage_report.md`

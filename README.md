@@ -5,8 +5,8 @@ Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi deney deposu.
 
 > **Deneyler öğrenci tarafından çalıştırılmıştır.** Bu depodaki tüm deney betikleri (veri denetimi, split,
 > ön işleme, eğitim, Random Search, test, alert üretimi, RAG/ajan koşuları, değerlendirme) öğrenci tarafından
-> çalıştırılmış; sonuçlar öğrenci tarafından üretilmiş ve doğrulanmıştır. Yapay zekâ yardımı kod ve doküman
-> taslağıyla sınırlıdır — ayrıntılar: [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+> çalıştırılmış; sonuçlar öğrenci tarafından üretilmiştir. Yapay zekâ kod ve doküman taslağı yazdı, ayrıca
+> **16 raporun kalite puanlarını verdi** (insan puanı yok) — ayrıntılar: [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
 
 ## Proje özeti
 
@@ -21,6 +21,12 @@ Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi deney deposu.
 
 Protokol: [`docs/protocol.md`](docs/protocol.md) (Deney Protokolü v2.1; bağlayıcı belge `docs/Omer_Deney_Protokolu_FINAL_v2_1.docx`)
 · Yol haritası: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+
+## Sonuçlar
+
+- **IDS (test, 5 seed ortalaması):** Macro-F1 GRU 0,7314 · LSTM 0,7307 · DNN 0,7225 · 1D-CNN 0,7048 ([rapor](results/09_ids/stage_report.md))
+- **Raporlama (SRQS, ilk tekrar, AI puanı):** M0 62 · M1 62 · M2 54 · **M3 73** · M4 71 · M5 61. Ajanlara bölmek daha yüksek puanla birlikte
+  görüldü; RAG ve Supervisor puanı artırmadı. Tek batch olduğu için sonuç betimleyicidir ([rapor](results/14_eval/stage_report.md)).
 
 ## Kurulum
 

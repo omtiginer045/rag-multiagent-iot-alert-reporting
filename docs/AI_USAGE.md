@@ -21,11 +21,13 @@ Protokol Bölüm 15 (Etik ve araştırma bütünlüğü): *"Yapay zekâ yardım�
 - Öğrencinin paylaştığı çıktıların yorumlanmasına yardım.
 - Aşama dallarını açmak (`asama-NN-<konu>`).
 - Commit başlığı/açıklaması ve aşama sonu PR başlığı/açıklaması metinlerinin yazımı.
+- **16 final raporunun (ve 6 pilot raporunun) rubriğe göre puanlanması** (Aşama 14, 2026-12-30/31; danışman talimatı, öğrenci aktarımı).
+  Puanlar AI puanı olarak etiketlidir; insan puanı yoktur.
 
 ### Yapay zekânın YAPMADIĞI
 - Hiçbir deney betiğini çalıştırmadı (veri denetimi, split, ön işleme, eğitim, Random Search, test, alert, RAG, ajan koşuları, değerlendirme).
 - Ham veri, split, tahmin veya gold dosyalarını açmadı/okumadı.
-- Sonuç, sayı veya metrik üretmedi/uydurmadı.
+- Sonuç, sayı veya metrik uydurmadı. Kendi ürettiği tek değerlendirme Aşama 14'teki AI puanlarıdır.
 - Danışman onayı gerektiren kararları vermedi.
 - Commit, push veya PR işlemi yapmadı (bunları öğrenci yapar).
 
@@ -120,3 +122,4 @@ Protokol Bölüm 15 (Etik ve araştırma bütünlüğü): *"Yapay zekâ yardım�
 | 2026-12-31 | 14 | 16 final raporunu Claude Opus 5.6 rubriğe göre puanladı: 360 iddia kararı, 128 kriter puanı ve gerekçeleri. Kod anahtarı açılmadı; puanlama yine de tam kör değildir (gerekçesi `puan_ai.json` içinde). | Puanlama formunu üretti; gerekçeleri inceleyecek. Sapma kayıtlarının onaylayan sütununu doldurdu. | results/14_eval/final/puan_ai.json, results/14_eval/final/ai_puanlama.pdf, results/13_runs/stage_report.md, docs/ROADMAP.md, docs/AI_USAGE.md |
 | 2026-12-31 | 14–15 | Mimari karşılaştırma betiği (T2, T3, F9–F12) ve F1, F2, F8 figür betiği yazıldı; yalnız sözdizimi ve kayıt alanları denetlendi, betikler çalıştırılmadı. | Puanları commit etti; betikleri çalıştıracak. | src/evaluate_reports.py, src/make_diagrams.py, README.md, docs/AI_USAGE.md |
 | 2026-12-31 | 14–15 | Karşılaştırma sonuçları yorumlandı, Aşama 14 raporu ve sınırlılıklar yazıldı. F8 düzeltildi (RAG kaynakları bütün ajanlara gider), F11 ve F12 etiketleri okunur hale getirildi. | `evaluate_reports.py` ve `make_diagrams.py` betiklerini çalıştırdı. | results/14_eval/stage_report.md, docs/limitations.md, docs/ROADMAP.md, src/evaluate_reports.py, src/make_diagrams.py, docs/AI_USAGE.md |
+| 2026-12-31 | 15 | Teslim dosyaları denetlendi; Aşama 15 raporu yazıldı, etik beyan tamamlandı (veri seti kullanım koşulları resmi CIC sayfalarından okundu). README ve bu belgedeki AI rolü, AI puanlamasını kapsayacak biçimde düzeltildi. | CSV'nin kaynağını yazacak; akademik raporu yazacak. | results/15_final/stage_report.md, docs/ethics.md, README.md, docs/ROADMAP.md, docs/AI_USAGE.md |
