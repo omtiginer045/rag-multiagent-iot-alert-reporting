@@ -24,8 +24,8 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | **Tamamlandı** · final batch kilitli | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
-| 12 | Karşılaştırılacak ajan mimarileri | **Devam ediyor** · pilot tamamlandı (`pilot_v6`); G4 onayı bekleniyor | G4 |
-| 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
+| 12 | Karşılaştırılacak ajan mimarileri | **Tamamlandı** · pilot `pilot_v6`; G4 onayı verildi (2026-12-30) | G4 |
+| 13 | Agent deney yürütümü ve değerlendirme | **Devam ediyor** · final koşular başlıyor | **G4** (pilot) / G5 (final) |
 | 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
 | 15 | Figürler, etik ve nihai teslim | Bekliyor | **G5** |
 
@@ -36,7 +36,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (v1 ve v2: 2026-12-23, öğrenci aktarımı) |
 | G2 | Model araması ve final konfigürasyon | 05–07 | **Onaylandı** (2026-12-25, öğrenci aktarımı) |
 | G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | **Onaylandı** (öğrenci aktarımı): checkpoint kilidi, testin açılması, alert seçim kuralı (2026-12-26); alert manifesti (2026-12-27) |
-| G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
+| G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | **Onaylandı** (2026-12-30, öğrenci aktarımı) |
 | G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Bekliyor |
 
 > Test G3 onayından sonra bir kez ölçüldü (2026-12-26). Gold dosyası Aşama 10'da üretilir; yalnız offline değerlendirici okur.
@@ -190,7 +190,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 > Snapshot `rag_snapshot_20261227T005347Z`, indeks `rag_index_20261227T011034Z`; yeniden üretim denetlendi. Kural:
 > `results/11_rag/retrieval_rule.md`. Pilotla seçilen ayar: 350 token, `single`, k = 5 (run `rag_choice_20261228T221151Z`).
-> Snapshot'ın danışman onayı G4'ün parçasıdır (Aşama 11–13 pilotu).
+> Snapshot'ın danışman onayı G4 ile verildi (2026-12-30, öğrenci aktarımı).
 
 - ☑ Kaynak snapshot ve indeks tekrar oluşturulabiliyor.
 - ☑ RAG ayarları validation pilotunda sabitlendi.
@@ -198,17 +198,17 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `knowledge/source_manifest.csv` (URL, ID, tarih, SHA-256, lisans), `knowledge/index_<boyut>/` (`chunks.jsonl`, `index.faiss`; Git dışında), `configs/rag.yaml`, `results/11_rag/` (`snapshot_manifest.json`, `index_manifest.json`, `index_report.md`, `excluded_chunks.csv`, `retrieval_rule.md`, `pilot/`, `stage_report.md`)
 
-## 12 — Karşılaştırılacak ajan mimarileri · **Devam ediyor**
+## 12 — Karşılaştırılacak ajan mimarileri · **Tamamlandı**
 
 > Tasarım ve hata kuralları: `results/12_agents/stage_report.md`. Raporlar Türkçe yazılır (öğrenci kararı, 2026-12-28).
 
-- ☐ Altı konfigürasyon aynı giriş ve final schema ile çalışıyor.
-- ☐ Model ve prompt sürümleri donduruldu. Gemini model ID, SDK, kota, anonimleştirme ve çağrı logları doğrulandı.
-- ☐ Gerçek ağda otomatik aksiyon yok.
+- ☑ Altı konfigürasyon aynı giriş ve final schema ile çalışıyor (`pilot_v6`, 6/6).
+- ☑ Model ve prompt sürümleri donduruldu. Gemini model ID, SDK, kota, anonimleştirme ve çağrı logları doğrulandı.
+- ☑ Gerçek ağda otomatik aksiyon yok.
 
 **Üretilecek dosyalar:** `src/agents.py` (M0–M5), `src/report.py`, `src/run_agents.py`, `configs/agents.yaml`, `configs/m0_templates.yaml`, `prompts/*.md`, `configs/report_schema.json`, `configs/supervisor_schema.json`, `results/12_agents/stage_report.md`, `results/12_agents/g4_package.md`
 
-## 13 — Agent deney yürütümü ve değerlendirme · Bekliyor
+## 13 — Agent deney yürütümü ve değerlendirme · **Devam ediyor**
 
 - ☐ Pilot ve final alert setleri ayrıldı.
 - ☐ Bütün mimarilere aynı batch gönderildi (SHA-256 `alert_manifest.json` ile aynı; Aşama 10'dan devir).

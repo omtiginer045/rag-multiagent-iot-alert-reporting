@@ -252,6 +252,9 @@ metinleri `prompts/` altındadır. API anahtarı `.env` dosyasında tutulur (ör
 .venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v6 --only M0
 # 3) Kalan mimariler (yarıda kalırsa aynı komut)
 .venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v6
+# 4) Final (G4 onayından sonra): plan, ardından 16 koşu
+.venv\Scripts\python src/run_agents.py --batch final --plan
+.venv\Scripts\python src/run_agents.py --batch final
 ```
 
 ## Aşama 14 — Kör puanlama formu

@@ -64,4 +64,4 @@ runs:
   pilot_repeats: 1                      # final tekrarları: configs/protocol.yaml -> agents.repeats
 
 final:
-  g4_approval: null                     # danışman onayı; örn. "YYYY-MM-DD, yazılı mesaj (öğrenci aktarımı)". Boşken final koşu başlamaz
+  g4_approval: "Prof. Dr. Ayhan İstanbullu, 2026-12-30 (öğrenci aktarımı)"                     # danışman onayı; örn. "YYYY-MM-DD, yazılı mesaj (öğrenci aktarımı)". Boşken final koşu başlamaz

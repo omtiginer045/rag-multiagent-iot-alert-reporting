@@ -1,6 +1,6 @@
 # Aşama 12 — Karşılaştırılacak ajan mimarileri: aşama raporu
 
-> **TASLAK.** AI yardımıyla yazıldı. Pilot koşuları tamamlandı; final koşular G4 onayını bekliyor.
+> **TASLAK.** AI yardımıyla yazıldı. Pilot koşuları tamamlandı; G4 onayı 2026-12-30'da verildi (öğrenci aktarımı). Final koşular Aşama 13'te yapılır.
 
 ## Mimariler
 

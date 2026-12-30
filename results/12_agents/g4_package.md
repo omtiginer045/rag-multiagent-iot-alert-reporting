@@ -1,6 +1,6 @@
 # G4 onay paketi
 
-> AI yardımıyla yazıldı; pilot sonuçları tamamlandı (2026-12-30). Onay verilmeden final koşular başlamaz.
+> AI yardımıyla yazıldı; pilot sonuçları tamamlandı (2026-12-30). G4 onayı 2026-12-30'da verildi (öğrenci aktarımı).
 
 ## Onayı istenen kararlar
 
@@ -78,4 +78,4 @@ risk değerlendirmesi 10, belirsizlik 5, açıklık 5. Her kritere kısa bir pua
 
 | Kapı | Karar | Onaylayan | Tarih |
 |---|---|---|---|
-| G4 (1–8) | — | — | — |
+| G4 (1–8) | Onaylandı | Prof. Dr. Ayhan İstanbullu (öğrenci aktarımı) | 2026-12-30 |

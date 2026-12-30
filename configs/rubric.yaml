@@ -1,6 +1,6 @@
 # Aşama 14 - rapor puanlama rubriği (protokol Ek A ve Ek B). Final raporları görülmeden kilitlenir; sonra değiştirilmez.
 version: 1
-approval: null                  # G4 onayından sonra öğrenci yazar (kim, tarih); boşken final formu üretilmez
+approval: "Prof. Dr. Ayhan İstanbullu, 2026-12-30, G4 (öğrenci aktarımı)"   # boşken final formu üretilmez
 
 anchors:                        # bütün kriterlerde ortak (protokol Ek B)
   0: Eksik veya tamamen yanlış
