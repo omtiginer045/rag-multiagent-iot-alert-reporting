@@ -17,6 +17,7 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 - Deney betiklerini **ASLA çalıştırma**: veri denetimi, split, preprocessing, model eğitimi,
   Random Search, test, alert üretimi, RAG indeksleme/sorgu, ajan koşuları, değerlendirme, istatistik.
   Kodu yaz, açıkla, çalıştırma komutunu ver; **çalıştıran öğrencidir.**
+  **Tek istisna (2026-12-30, öğrenci aktarımı):** Aşama 14'te raporları rubriğe göre Claude puanlar; puanlar AI puanı olarak etiketlenir.
 - Gerçek veri dosyalarını (ham CSV, Parquet, split dosyaları, tahmin/olasılık dosyaları, gold dosyaları)
   **okuma/açma**. Etiket listesi vb. bilgiler yalnız öğrencinin sohbette paylaştığı çıktılardan alınır.
 - Sonuç, sayı, metrik **UYDURMA**. Yalnız öğrencinin paylaştığı çıktıları yorumla.
@@ -59,7 +60,7 @@ Danışman talimatı: *"Deneyleri sen yap, Claude yapmasın asla."*
 | Konu | Etkilediği aşama | Cevap |
 |---|---|---|
 | GPU sunucusu erişimi | 08 | Gerek kalmadı; eğitimler laptop'ta yapıldı (2026-12-25) |
-| İkinci kör değerlendirici | 14 | Danışman; diğer değerlendirici öğrenci (2026-12-26) |
+| İkinci kör değerlendirici | 14 | Yok; danışman puanlamadan çekildi (2026-12-29). Süre yetmediği için raporları yapay zekâ (Claude) puanlar, öğrenci gerekçeleri inceler (2026-12-30, öğrenci aktarımı) |
 | Gemini ücretsiz API kullanımı (veri gönderimi/anonimleştirme) | 12–13 | Kullanılabilir; yalnız anonimleştirilmiş alert gönderilir (2026-12-26) |
 | Etik kurul gerekliliği | 15 (ve 12'de dış API) | Gerekmiyor (2026-12-26) |
 

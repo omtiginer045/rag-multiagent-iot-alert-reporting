@@ -5,8 +5,8 @@ Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi deney deposu.
 
 > **Deneyler öğrenci tarafından çalıştırılmıştır.** Bu depodaki tüm deney betikleri (veri denetimi, split,
 > ön işleme, eğitim, Random Search, test, alert üretimi, RAG/ajan koşuları, değerlendirme) öğrenci tarafından
-> çalıştırılmış; sonuçlar öğrenci tarafından üretilmiş ve doğrulanmıştır. Yapay zekâ yardımı kod ve doküman
-> taslağıyla sınırlıdır — ayrıntılar: [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+> çalıştırılmış; sonuçlar öğrenci tarafından üretilmiştir. Yapay zekâ kod ve doküman taslağı yazdı, ayrıca
+> **16 raporun kalite puanlarını verdi** (insan puanı yok) — ayrıntılar: [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
 
 ## Proje özeti
 
@@ -16,11 +16,17 @@ Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi deney deposu.
    split'ten önce 500.000'er satıra indirilir ([veri sürümü v2](docs/dataset_versions.md)).
 2. **Raporlama:** Seçilen sabit IDS checkpoint'inin 7 saldırı ailesinden birer test kaydı için ürettiği JSON alert'ler
    tek batch halinde altı mimariye verilir: M0 kural tabanlı, M1 tek LLM, M2 tek LLM + RAG, M3 çok ajan,
-   M4 çok ajan + RAG, M5 çok ajan + RAG + Supervisor. 16 konsolide rapor, kör insan değerlendirmesi ve
+   M4 çok ajan + RAG, M5 çok ajan + RAG + Supervisor. 16 konsolide rapor, yapay zekâ puanlaması (insan puanı yok, [sınırlılık](docs/limitations.md)) ve
    iddia bazlı metriklerle (unsupported claim rate, completeness, factual correctness) karşılaştırılır.
 
 Protokol: [`docs/protocol.md`](docs/protocol.md) (Deney Protokolü v2.1; bağlayıcı belge `docs/Omer_Deney_Protokolu_FINAL_v2_1.docx`)
 · Yol haritası: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+
+## Sonuçlar
+
+- **IDS (test, 5 seed ortalaması):** Macro-F1 GRU 0,7314 · LSTM 0,7307 · DNN 0,7225 · 1D-CNN 0,7048 ([rapor](results/09_ids/stage_report.md))
+- **Raporlama (SRQS, ilk tekrar, AI puanı):** M0 62 · M1 62 · M2 54 · **M3 73** · M4 71 · M5 61. Ajanlara bölmek daha yüksek puanla birlikte
+  görüldü; RAG ve Supervisor puanı artırmadı. Tek batch olduğu için sonuç betimleyicidir ([rapor](results/14_eval/stage_report.md)).
 
 ## Kurulum
 
@@ -239,6 +245,47 @@ Kaynak listesi ve ayarlar `configs/rag.yaml` içindedir. İnternet yalnız ilk i
 Ham belgeler (`knowledge/raw/`) ve indeksler (`knowledge/index_*/`) Git dışındadır; SHA-256 değerleri `knowledge/source_manifest.csv` ve
 `results/11_rag/` içindedir. This product uses the NVD API but is not endorsed or certified by the NVD. © 2026 The MITRE Corporation.
 This work is reproduced and distributed with the permission of The MITRE Corporation.
+
+## Aşama 12 — Ajan mimarileri
+
+`src/agents.py` M0–M5'i, `src/report.py` ortak rapor denetimini, `src/run_agents.py` koşuları içerir. Ayarlar `configs/agents.yaml`, görev
+metinleri `prompts/` altındadır. API anahtarı `.env` dosyasında tutulur (örnek: `.env.example`) ve Git'e girmez.
+
+```powershell
+# 1) Plan: sıra, dosya hash'leri ve RAG araması (API çağrısı yok; önce commit gerekir)
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v6 --plan
+# 2) LLM'siz deneme
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v6 --only M0
+# 3) Kalan mimariler (yarıda kalırsa aynı komut)
+.venv\Scripts\python src/run_agents.py --batch pilot --name pilot_v6
+# 4) Final (G4 onayından sonra): plan, ardından 16 koşu
+.venv\Scripts\python src/run_agents.py --batch final --plan
+.venv\Scripts\python src/run_agents.py --batch final
+```
+
+## Aşama 14 — Kör puanlama formu
+
+Rubrik `configs/rubric.yaml`, referans taslağı `results/14_eval/reference_draft.md` dosyasındadır. Betik, biten raporlardan internetsiz açılan tek bir
+HTML formu üretir. `blind_key.json` puanlama bitmeden açılmaz.
+
+```powershell
+# Deneme formu (pilot raporları)
+.venv\Scripts\python src/make_review_form.py --name pilot_v6 --allow-partial
+# Final formu (G4 onayından ve 16 koşudan sonra)
+.venv\Scripts\python src/make_review_form.py --name final
+```
+
+Puanlar commit edildikten sonra kod anahtarı açılır, tablolar (T2, T3) ve figürler (F9–F12) üretilir. Betik puan değiştirmez.
+
+```powershell
+.venv\Scripts\python src/evaluate_reports.py
+```
+
+## Aşama 15 — Akış, dağılım ve mimari figürleri (F1, F2, F8)
+
+```powershell
+.venv\Scripts\python src/make_diagrams.py
+```
 
 ## Kurallar
 

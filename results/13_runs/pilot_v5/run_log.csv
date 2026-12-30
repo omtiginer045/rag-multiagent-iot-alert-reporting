@@ -1,0 +1,7 @@
+run_id,batch_id,architecture,repeat,position,status,schema_valid,findings,alerts_covered,words,latency_s,wait_s,retrieval_ms,calls,attempts,restarts,input_tokens,output_tokens,thought_tokens,cost_usd_paid,cost_usd_estimated,revised,report_sha256,started_at_utc,error
+pilot_v5_M4_r1,BATCH-P,M4,1,1,completed,1,2,7,550,31.703,0.0,114.5,3,3,0,72537,9911,5211,0.0,0.059566,,d245712d6ce5a9bc35b381db4fd6e7aa4df0ad6ae91612a4ae2697a06c7e8198,2026-12-29T01:11:44+00:00,
+pilot_v5_M1_r1,BATCH-P,M1,1,2,completed,1,0,7,433,13.17,0.0,0,1,1,0,15135,3669,1312,0.0,0.016993,,d2dd4ffdb6df675b7f79a0bc0d94d3cfa3ce59fb470bde05e27553cf009c7ba6,2026-12-29T01:12:16+00:00,
+pilot_v5_M3_r1,BATCH-P,M3,1,3,completed,1,0,7,590,29.283,183.6,0,3,5,0,47914,7548,4526,0.0,0.044559,,592a4bc2644f3936b8e8465ae87f861c9a9909c5ea9d88a720d92b16119aee1e,2026-12-29T01:12:30+00:00,
+pilot_v5_M5_r1,BATCH-P,M5,1,4,completed,1,7,7,784,60.136,61.3,114.5,5,6,0,130833,17458,5067,0.0,0.095562,True,64d228227f5d12a1125cd18704cab1a2bb13fad131267a57afa55afa18bc5fc4,2026-12-29T01:16:03+00:00,
+pilot_v5_M2_r1,BATCH-P,M2,1,5,completed,1,3,7,596,17.171,0.0,114.5,1,1,0,23171,5594,0,0.0,0.020936,,d79c7bfbb8df60c7be31bfd0599b31294a51e43b165bd8fa0b5d4454fab96ece,2026-12-29T01:18:04+00:00,
+pilot_v5_M0_r1,BATCH-P,M0,1,6,completed,1,0,7,886,0.0,0,0,0,0,0,0,0,0,0,0.0,,5cbc060334a633c4cb209774eedf24f0efde5021c5d9f0baddf28cb26f1a9bef,2026-12-29T01:18:21+00:00,

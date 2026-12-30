@@ -1,0 +1,35 @@
+{
+  "run_id": "report_eval_20261230T231723Z",
+  "created_at_utc": "2026-12-30T23:17:23+00:00",
+  "git_commit": "8930e4737ca6f12184200c6f9729b81cb5a2dfc0",
+  "scores_locked_in_commit": "8930e4737ca6f12184200c6f9729b81cb5a2dfc0",
+  "form_id": "review_final_20261230T224427Z",
+  "reviewer": "claude-opus-5-6",
+  "reviewer_type": "AI",
+  "order_seed": 2026,
+  "reports": 16,
+  "claims": 360,
+  "inputs_sha256": {
+    "results/14_eval/final/puan_ai.json": "54bd75059c603f2de5f72eb007e38d0f0f6299e0371e9d82fffebf185d7790dd",
+    "results/14_eval/final/blind_key.json": "436ae680819f237c9ece9c1300f3b2cfed39d04f3f5742eb65fa085ceb651948",
+    "results/14_eval/final/form_manifest.json": "bf11b6d8c6f362a102238101929a2b84a217a616651c00f8cf78f63140698ef6",
+    "configs/rubric.yaml": "5664e6075d3ee41c82a47a53babee7764d56b79bbf6165fb9cbfb77b3578e90c",
+    "configs/protocol.yaml": "77a105d4ce536ab61298ee231c2f221b05938998a889c1f55f51e8ec0e6dceed",
+    "src/evaluate_reports.py": "1ea9d484dfae382275cc1ef5dc8bdcb7e637f2063dc9be80760502946f947e9d"
+  },
+  "files": {
+    "results/14_eval/final/claims.csv": "e4ba2cf0b9a62a5bb5581efc239172247ae83e2bfdddcc39eb868872facfcf31",
+    "results/14_eval/final/review_scores.csv": "5597d3223876bbb404c56c28bedac088b3c249c2db42e8730cadfa463cbc1ec1",
+    "results/14_eval/final/report_metrics.csv": "cfadd3c64e42bcf7848ab49715edcca0ea8a0cfe8683b9532699898d66164810",
+    "results/14_eval/final/T2_quality.csv": "c1c1ce6313724af9c256afc7cd8bcaa62ccb8139ac05319d626619e6732fbb09",
+    "results/14_eval/final/T3_reliability.csv": "e57671e9e66145c8edfffe8ad4e58fbe32d5d3b2c333a2a46843a93fb61617e3",
+    "results/14_eval/final/contrasts.csv": "39b7d0bd3949d39b6d48031284f93adb28818e669fd24961c4f24610ce674e9d",
+    "results/14_eval/final/evaluation_report.md": "bd40b90bd800196487a3486fb230d504cdbb8b55c1b3c95684fdb2872e0af8a4"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_gb": 16.78
+  }
+}

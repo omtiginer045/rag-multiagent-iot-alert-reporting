@@ -1,0 +1,279 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "P0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.6996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0001-E04",
+          "observation": "Rate değeri 80.17 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0001-E17",
+          "observation": "HTTPS kullanım oranı 0.8 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "P0001-E23",
+          "observation": "TCP protokolü 0.8 oranında gözlenmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin düşük olması yoğun bir trafik akışıyla çelişmektedir ve normal trafik olasılığını desteklemektedir.",
+          "evidence_ids": [
+            "P0001-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "HTTPS ve TCP kullanım oranlarının yüksek olması standart web tabanlı normal etkinliklerle uyumludur.",
+          "evidence_ids": [
+            "P0001-E17",
+            "P0001-E23"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Model Benign sınıfını 0.70 olasılıkla tahmin etmiştir, ancak Recon sınıfı için 0.2765 oranında ikinci bir olasılık bulunmaktadır. Trafiğin normal mi yoksa hafif bir keşif faaliyeti mi olduğunu netleştirmek için zaman damgası ve oturum bağlamı gereklidir."
+    },
+    {
+      "alert_id": "P0002",
+      "detector_prediction": {
+        "predicted_class": "DoS",
+        "probability": 0.69
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0002-E04",
+          "observation": "Rate değeri 21353.75 olarak çok yüksek ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0002-E24",
+          "observation": "UDP protokolü tam oranla (1) kullanılmaktadır."
+        },
+        {
+          "evidence_id": "P0002-E35",
+          "observation": "Standart sapma (Std) değeri 0 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin yüksekliği, DoS saldırılarıyla uyumlu olabilecek yoğun bir paket akışına işaret etmektedir.",
+          "evidence_ids": [
+            "P0002-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "UDP protokolünün tam oranla kullanılması ve standart sapmanın sıfır olması, tek tip ve hızlı bir paket taarruzunu desteklemektedir.",
+          "evidence_ids": [
+            "P0002-E24",
+            "P0002-E35"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Model DoS sınıfını 0.69 olasılıkla öngörmüş olsa da DDoS olasılığı da 0.3099 seviyesindedir. Saldırının tek kaynaktan mı yoksa dağıtık bir yapıdan mı geldiğini doğrulamak için kaynak IP bilgisi gereklidir."
+    },
+    {
+      "alert_id": "P0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0003-E07",
+          "observation": "rst_flag_number değeri 0.9 olarak gözlenmiştir."
+        },
+        {
+          "evidence_id": "P0003-E15",
+          "observation": "rst_count değeri 9 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "P0003-E04",
+          "observation": "Rate değeri 390.79 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "RST bayrak sayısı ve oranının yüksek olması, bağlantı reddetme ve port tarama faaliyetleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "P0003-E07",
+            "P0003-E15"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Rate değerinin orta seviyede ölçülmesi düzenli bir yoklama trafiğini desteklemektedir.",
+          "evidence_ids": [
+            "P0003-E04"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Model Recon sınıfı için yüksek bir olasılık üretmiştir ancak hedef varlığın ve taranan port aralığının doğrulanması için ek oturum bilgisi gereklidir."
+    },
+    {
+      "alert_id": "P0004",
+      "detector_prediction": {
+        "predicted_class": "Web-Based",
+        "probability": 0.982
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0004-E16",
+          "observation": "HTTP protokol özelliği 1 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0004-E04",
+          "observation": "Rate değeri 384.47 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "P0004-E33",
+          "observation": "Maksimum paket boyutu 645 birimdir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "HTTP özelliğinin aktif olması, trafiğin web tabanlı uygulamalarla doğrudan ilişkili olduğunu göstermektedir.",
+          "evidence_ids": [
+            "P0004-E16"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Rate ve maksimum paket boyutu değerleri tipik web istek trafiği nitelikleriyle uyumludur.",
+          "evidence_ids": [
+            "P0004-E04",
+            "P0004-E33"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Model Web-Based sınıfını yüksek olasılıkla tahmin etmiştir; ancak HTTP trafiğinin içeriğinde zararlı bir istek (örn. SQL injection) olup olmadığını anlamak için uygulama katmanı logları gereklidir."
+    },
+    {
+      "alert_id": "P0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9998
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0005-E09",
+          "observation": "ack_flag_number değeri 1 olarak gözlenmiştir."
+        },
+        {
+          "evidence_id": "P0005-E17",
+          "observation": "HTTPS protokol özelliği 1 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "P0005-E04",
+          "observation": "Rate değeri 69.93 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "ACK bayrak oranının tam olması oturum içi iletişimin varlığına işaret eder ancak tek başına sahtecilik kanıtı sunmaz.",
+          "evidence_ids": [
+            "P0005-E09"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Rate değerinin düşük ölçülmesi, yoğun bir saldırıdan ziyade normal veya taklit edilen düşük hızlı bir trafiği düşündürmektedir.",
+          "evidence_ids": [
+            "P0005-E04"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Model Spoofing sınıfı için yüksek olasılık verse de, IP ve MAC adres bağlamı bulunmadığından sahteciliğin türü ve kaynağı doğrulanamamaktadır."
+    },
+    {
+      "alert_id": "P0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5222
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0006-E04",
+          "observation": "Rate değeri 36750.23 olarak aşırı yüksek ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0006-E24",
+          "observation": "UDP protokolü tam oranla (1) kullanılmaktadır."
+        },
+        {
+          "evidence_id": "P0006-E35",
+          "observation": "Standart sapma (Std) değeri 0 olarak gözlenmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin aşırı yüksek olması dağıtık veya yoğun bir taarruz trafiğiyle uyumludur.",
+          "evidence_ids": [
+            "P0006-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "DoS sınıfı ile arasındaki olasılık farkı çok azdır, bu da tek veya çok kaynaklı olmasının özelliklerden tam ayırt edilemediğini gösterir.",
+          "evidence_ids": [
+            "P0006-E04"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "DDoS ve DoS sınıflarının olasılıkları birbirine çok yakındır (0.5222 ve 0.4777). Trafiğin gerçekten dağıtık olduğunu doğrulamak için farklı kaynak IP adreslerinin varlığı gereklidir."
+    },
+    {
+      "alert_id": "P0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0007-E02",
+          "observation": "Protokol tipi 47 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "P0007-E04",
+          "observation": "Rate değeri 2135.47 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "P0007-E33",
+          "observation": "Maksimum paket boyutu 592 birimdir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Protokol tipinin 47 olması Mirai botnet varyantlarının sıklıkla kullandığı tünelleme yapılarıyla uyumlu olabilir.",
+          "evidence_ids": [
+            "P0007-E02"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Rate değerinin orta-yüksek seviyede ölçülmesi bir botnet aktivite yoğunluğunu desteklemektedir.",
+          "evidence_ids": [
+            "P0007-E04"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Model sınıflandırmada kesin bir olasılık üretse de, etkilenen cihazların Mirai enfeksiyonu geçirdiğini doğrulamak için cihaz kimliği ve payload analizi gereklidir."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Kayıtlar arasında adres, zaman damgası veya oturum bilgisi bulunmamaktadır; aynı batch içerisinde yer almaları ve benzer tahminler üretmeleri aralarında doğrulanmış bir olay ilişkisi olduğunu kanıtlamaz.",
+    "evidence_ids": []
+  }
+}

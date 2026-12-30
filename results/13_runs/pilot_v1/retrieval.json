@@ -1,0 +1,318 @@
+{
+  "selected": {
+    "chunk_size": 350,
+    "query_mode": "single",
+    "k": 5
+  },
+  "index_run_id": "rag_index_20261227T011034Z",
+  "alerts": [
+    {
+      "alert_id": "P0001",
+      "queries": [
+        "normal IoT network traffic. Observed protocols: HTTPS, TCP. TCP flags: ACK. Baseline, monitoring and verification of suspicious traffic."
+      ],
+      "retrieval_ms": 36.9,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.744618,
+          "chunk_id": "rfc8576#056",
+          "title": "RFC 8576: IoT Security - State of the Art and Challenges",
+          "text_sha256": "b07b53b31dd8a9d3fd6a08f937dc7536fd863ec05e1c7ca05c5c2078ace7e1a8"
+        },
+        {
+          "rank": 2,
+          "score": 0.738151,
+          "chunk_id": "rfc8576#002",
+          "title": "RFC 8576: IoT Security - State of the Art and Challenges",
+          "text_sha256": "c98bfef55553305fc0744d8cacd990c56f83ef63bbf2514125a98a4c8f13ad81"
+        },
+        {
+          "rank": 3,
+          "score": 0.733365,
+          "chunk_id": "rfc4732#063",
+          "title": "RFC 4732: Internet Denial-of-Service Considerations",
+          "text_sha256": "63d1dbc22a2de6cb5ee34b6b41a540c437ce98a273c2ef767f9742eb9de5d6cd"
+        },
+        {
+          "rank": 4,
+          "score": 0.728567,
+          "chunk_id": "attack-T1071.001#001",
+          "title": "MITRE ATT&CK T1071.001: Web Protocols",
+          "text_sha256": "b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995"
+        },
+        {
+          "rank": 5,
+          "score": 0.719119,
+          "chunk_id": "attack-T1071.001#002",
+          "title": "MITRE ATT&CK T1071.001: Web Protocols",
+          "text_sha256": "a2a4ecbb9528516036d037b65aa6c664c9b66944649dbbc78100f0bbf49dc581"
+        }
+      ]
+    },
+    {
+      "alert_id": "P0002",
+      "queries": [
+        "denial of service (DoS) flooding attack. Observed protocols: UDP. How the attack works, detection and mitigation."
+      ],
+      "retrieval_ms": 38.7,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.825884,
+          "chunk_id": "rfc4732#002",
+          "title": "RFC 4732: Internet Denial-of-Service Considerations",
+          "text_sha256": "35ee4786c904de38b8336b47da164b42ecfd90ef2f3e86d7fe591c4c3a1ba899"
+        },
+        {
+          "rank": 2,
+          "score": 0.818254,
+          "chunk_id": "attack-T1498#001",
+          "title": "MITRE ATT&CK T1498: Network Denial of Service",
+          "text_sha256": "9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52"
+        },
+        {
+          "rank": 3,
+          "score": 0.811261,
+          "chunk_id": "attack-T1498.001#001",
+          "title": "MITRE ATT&CK T1498.001: Direct Network Flood",
+          "text_sha256": "bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7"
+        },
+        {
+          "rank": 4,
+          "score": 0.798785,
+          "chunk_id": "attack-T1499#001",
+          "title": "MITRE ATT&CK T1499: Endpoint Denial of Service",
+          "text_sha256": "80cf7b972b9d6a417aefdf936c5bf7e3e6b17410bf2692e79528d2471fc6775f"
+        },
+        {
+          "rank": 5,
+          "score": 0.796959,
+          "chunk_id": "cisa-ddos#006",
+          "title": "Understanding and Responding to Distributed Denial-of-Service Attacks",
+          "text_sha256": "770c2d906f4b0142deff94b77308f4b518886adbc47572fc1b9e488aa3e6180b"
+        }
+      ]
+    },
+    {
+      "alert_id": "P0003",
+      "queries": [
+        "network reconnaissance: port scanning, host discovery and vulnerability scanning. Observed protocols: TCP. TCP flags: ACK, RST. How the attack works, detection and mitigation."
+      ],
+      "retrieval_ms": 48.5,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.75845,
+          "chunk_id": "attack-T1595#001",
+          "title": "MITRE ATT&CK T1595: Active Scanning",
+          "text_sha256": "47540bde197acef381aa1fe2afe33c54a79be6d176ded0ddb17bf3e5cc8a6f66"
+        },
+        {
+          "rank": 2,
+          "score": 0.747703,
+          "chunk_id": "attack-T1595.002#001",
+          "title": "MITRE ATT&CK T1595.002: Vulnerability Scanning",
+          "text_sha256": "e0dc3d87570fb229916372b9d46742b6e25979b19ec925410d8693401d26ab82"
+        },
+        {
+          "rank": 3,
+          "score": 0.737304,
+          "chunk_id": "attack-T1018#001",
+          "title": "MITRE ATT&CK T1018: Remote System Discovery",
+          "text_sha256": "5263a6930cf4eef587eda59ef377f54a8aace08c38e42722822283eb59fbb39c"
+        },
+        {
+          "rank": 4,
+          "score": 0.735606,
+          "chunk_id": "attack-T1596.005#001",
+          "title": "MITRE ATT&CK T1596.005: Scan Databases",
+          "text_sha256": "5e30a0ac8d93bf781b0a65e57121416114f2ab91c96e0b178d31b1633747fdc1"
+        },
+        {
+          "rank": 5,
+          "score": 0.72982,
+          "chunk_id": "attack-T1595.001#001",
+          "title": "MITRE ATT&CK T1595.001: Scanning IP Blocks",
+          "text_sha256": "6a09b2b23384e0a352767ef1e9e8781b7de479899c2d203bdc565a46e5f7efa8"
+        }
+      ]
+    },
+    {
+      "alert_id": "P0004",
+      "queries": [
+        "web application attack: SQL injection, command injection, cross-site scripting, malicious file upload. Observed protocols: HTTP, TCP. TCP flags: ACK. How the attack works, detection and mitigation."
+      ],
+      "retrieval_ms": 48.2,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.773859,
+          "chunk_id": "owasp-sqli#001",
+          "title": "OWASP SQL Injection Prevention Cheat Sheet",
+          "text_sha256": "b3a428c5ba4d88df8e5859a3b565cf8ea13e838b7cf7b8c9b058427b5276c8ca"
+        },
+        {
+          "rank": 2,
+          "score": 0.748322,
+          "chunk_id": "owasp-cmdi#002",
+          "title": "OWASP OS Command Injection Defense Cheat Sheet",
+          "text_sha256": "d803dd7dc02e3bbca9943b4b8b8eb6f309e2db0c96ac9a07511478b77f7b2780"
+        },
+        {
+          "rank": 3,
+          "score": 0.748276,
+          "chunk_id": "attack-T1071.001#001",
+          "title": "MITRE ATT&CK T1071.001: Web Protocols",
+          "text_sha256": "b75db047894438f920bac1bb88506f22930510a10ff3235ac217997dd56f1995"
+        },
+        {
+          "rank": 4,
+          "score": 0.743088,
+          "chunk_id": "owasp-dos#007",
+          "title": "OWASP Denial of Service Cheat Sheet",
+          "text_sha256": "80176d8b2d5aad71a90fc1c19031e11011c8054d45ffc6e39a321c0d86baf7cd"
+        },
+        {
+          "rank": 5,
+          "score": 0.740792,
+          "chunk_id": "attack-T1027.006#002",
+          "title": "MITRE ATT&CK T1027.006: HTML Smuggling",
+          "text_sha256": "c0305b7ed3741b8bb4929b057c88842031a1105cce6dfa1bda421f1e9762e2c3"
+        }
+      ]
+    },
+    {
+      "alert_id": "P0005",
+      "queries": [
+        "ARP spoofing and DNS spoofing, adversary-in-the-middle attack. Observed protocols: HTTPS, TCP. TCP flags: ACK. How the attack works, detection and mitigation."
+      ],
+      "retrieval_ms": 50.3,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.786699,
+          "chunk_id": "rfc4732#019",
+          "title": "RFC 4732: Internet Denial-of-Service Considerations",
+          "text_sha256": "addecb75ab53f73e2f45831c554fb5240d015c14d15c8872f87198c7a3aae3ad"
+        },
+        {
+          "rank": 2,
+          "score": 0.767631,
+          "chunk_id": "attack-T1557.003#001",
+          "title": "MITRE ATT&CK T1557.003: DHCP Spoofing",
+          "text_sha256": "9aaba5f90b5accdb5476cc05f51349f638159e11c8f6537e0cf6edc68d2bf2bd"
+        },
+        {
+          "rank": 3,
+          "score": 0.751153,
+          "chunk_id": "rfc5452#027",
+          "title": "RFC 5452: Measures for Making DNS More Resilient against Forged Answers",
+          "text_sha256": "7de328fe258534447657c83681f3c14a2d59d353ec1beee86abd4881ca5fb4e2"
+        },
+        {
+          "rank": 4,
+          "score": 0.746263,
+          "chunk_id": "rfc2827#007",
+          "title": "RFC 2827: Network Ingress Filtering",
+          "text_sha256": "7b66cc201f066200cbc60e0ea9887db3adf93735123d03905b0ae56014847fdf"
+        },
+        {
+          "rank": 5,
+          "score": 0.74558,
+          "chunk_id": "owasp-dos#017",
+          "title": "OWASP Denial of Service Cheat Sheet",
+          "text_sha256": "b8bfe19e0e894bf0c8063d1f38bd0305b3dc0a4fb11e4167b24d161cacb4083e"
+        }
+      ]
+    },
+    {
+      "alert_id": "P0006",
+      "queries": [
+        "distributed denial of service (DDoS) flooding attack. Observed protocols: UDP. How the attack works, detection and mitigation."
+      ],
+      "retrieval_ms": 36.7,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.805881,
+          "chunk_id": "cisa-ddos#005",
+          "title": "Understanding and Responding to Distributed Denial-of-Service Attacks",
+          "text_sha256": "6d2a7416399783151eb2503b5e6015fd76d264c69c429914f11db36860f5c339"
+        },
+        {
+          "rank": 2,
+          "score": 0.7919,
+          "chunk_id": "cisa-ddos#004",
+          "title": "Understanding and Responding to Distributed Denial-of-Service Attacks",
+          "text_sha256": "e7a0e251260f802fba0de10efba14a5f43d5739c6162e73263b82d4a874861c1"
+        },
+        {
+          "rank": 3,
+          "score": 0.788348,
+          "chunk_id": "attack-T1498.001#001",
+          "title": "MITRE ATT&CK T1498.001: Direct Network Flood",
+          "text_sha256": "bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7"
+        },
+        {
+          "rank": 4,
+          "score": 0.77759,
+          "chunk_id": "attack-T1498#001",
+          "title": "MITRE ATT&CK T1498: Network Denial of Service",
+          "text_sha256": "9e8a4848f1bc75871aabfcaa3bc71dcf1232c955845c62d9177eb6149f1a5a52"
+        },
+        {
+          "rank": 5,
+          "score": 0.767902,
+          "chunk_id": "rfc4732#002",
+          "title": "RFC 4732: Internet Denial-of-Service Considerations",
+          "text_sha256": "35ee4786c904de38b8336b47da164b42ecfd90ef2f3e86d7fe591c4c3a1ba899"
+        }
+      ]
+    },
+    {
+      "alert_id": "P0007",
+      "queries": [
+        "Mirai IoT botnet malware and flooding attack. Observed protocols: GRE. How the attack works, detection and mitigation."
+      ],
+      "retrieval_ms": 36.3,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.784187,
+          "chunk_id": "cisa-mirai#002",
+          "title": "TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets",
+          "text_sha256": "4b2c147e421dfbf5e215a3f6231a792cdbfd5d3944a92eaf5756d620d341b5bb"
+        },
+        {
+          "rank": 2,
+          "score": 0.771623,
+          "chunk_id": "cisa-mirai#001",
+          "title": "TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets",
+          "text_sha256": "36b4981d4d975ec30c4a6d2beee800050ffe2dae5c23428fe1bdf8340d9813e5"
+        },
+        {
+          "rank": 3,
+          "score": 0.722149,
+          "chunk_id": "rfc8576#011",
+          "title": "RFC 8576: IoT Security - State of the Art and Challenges",
+          "text_sha256": "d9949ab85247e9fae865e39444684adec8b1489196957e57684edb2ecb0028d9"
+        },
+        {
+          "rank": 4,
+          "score": 0.713513,
+          "chunk_id": "rfc8576#012",
+          "title": "RFC 8576: IoT Security - State of the Art and Challenges",
+          "text_sha256": "c1b58223dc362d784519f468adf50da998b34892a4fdfcccc33da7f10ab0f13d"
+        },
+        {
+          "rank": 5,
+          "score": 0.707989,
+          "chunk_id": "attack-T1498.001#001",
+          "title": "MITRE ATT&CK T1498.001: Direct Network Flood",
+          "text_sha256": "bbc0caf7029f1e1a0246fe5fbc9db6142205cf0c1261207bcf1f817f12c973e7"
+        }
+      ]
+    }
+  ]
+}

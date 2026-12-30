@@ -1,0 +1,62 @@
+# M0: kural tabanlı rapor. LLM ve dış kaynak yok; metinler sınıfa göre sabittir, sayılar alert'ten alınır.
+# Risk seviyesi yalnız tahmin edilen sınıfa bağlıdır. Öncelik: seviye, sonra tahmin olasılığı.
+evidence_features: [Protocol Type, Rate, Tot size]   # her kayıtta yazılır; ardından gözlenen protokol ve TCP bayrakları eklenir
+
+classes:
+  Benign:
+    risk: low
+    meaning: "Benign, kaydın normal trafik olarak sınıflandırıldığı anlamına gelir; IDS bu kayıt için alarm üretmemiştir."
+    actions:
+      - {action: "Kaydı normal trafik örnekleriyle karşılaştır.", condition: "Aynı cihazın geçmiş trafiği varsa."}
+      - {action: "İzlemeyi sürdür; benzer kayıtlar artarsa yeniden incele.", condition: "Başka bir belirti yoksa."}
+  DDoS:
+    risk: high
+    meaning: "DDoS, çok sayıda kaynaktan gelen trafikle bir hizmeti çalışamaz hâle getirmeyi amaçlayan saldırı türüdür."
+    actions:
+      - {action: "Hedef hizmetin erişilebilirliğini ve trafik hacmini kontrol et.", condition: "Hedef cihaz belirlendikten sonra."}
+      - {action: "Hız sınırlama ya da kaynak filtreleme uygula.", condition: "Trafiğin meşru olmadığı doğrulanırsa."}
+      - {action: "İnternet sağlayıcısından trafiği üst ağda filtrelemesini iste.", condition: "Bağlantı kapasitesi doluyorsa."}
+  DoS:
+    risk: high
+    meaning: "DoS, bir hizmeti aşırı trafik ya da istekle çalışamaz hâle getirmeyi amaçlayan saldırı türüdür."
+    actions:
+      - {action: "Hedef hizmetin erişilebilirliğini ve kaynak kullanımını kontrol et.", condition: "Hedef cihaz belirlendikten sonra."}
+      - {action: "Trafiği üreten kaynağı sınırla ya da engelle.", condition: "Kaynağın meşru olmadığı doğrulanırsa."}
+  Mirai:
+    risk: high
+    meaning: "Mirai, zayıf parolalı IoT cihazlarını ele geçirip saldırılarda kullanan bir zararlı yazılım ailesidir."
+    actions:
+      - {action: "Şüpheli cihazın dışarı giden bağlantılarını incele.", condition: "Cihaz belirlendikten sonra."}
+      - {action: "Cihazı ağdan yalıt, yeniden başlat ve varsayılan parolasını değiştir.", condition: "Zararlı yazılım belirtisi doğrulanırsa."}
+      - {action: "Cihaz yazılımını güncelle ve kullanılmayan uzaktan erişim hizmetlerini kapat.", condition: "Üretici güncellemesi varsa."}
+  Recon:
+    risk: medium
+    meaning: "Recon, ağdaki cihazları, açık portları ya da zafiyetleri bulmaya yönelik keşif trafiğidir."
+    actions:
+      - {action: "Trafiğin izinli bir ağ taraması olup olmadığını kontrol et.", condition: "Her durumda, engellemeden önce."}
+      - {action: "Tarama yapan kaynağın erişimini sınırla ve gereksiz açık portları kapat.", condition: "Tarama izinsizse."}
+  Spoofing:
+    risk: high
+    meaning: "Spoofing, bir cihazın kimliğini ya da adresini taklit ederek trafiği yanıltma girişimidir."
+    actions:
+      - {action: "ARP ve DNS kayıtlarını beklenen değerlerle karşılaştır.", condition: "Yerel ağ kayıtlarına erişim varsa."}
+      - {action: "Ağ anahtarlarında ARP denetimini ve DHCP korumasını etkinleştir.", condition: "Donanım destekliyorsa ve önce test edildiyse."}
+  Web-Based:
+    risk: high
+    meaning: "Web-Based, web uygulamalarındaki açıkları hedefleyen saldırıları kapsar."
+    actions:
+      - {action: "Web sunucusu ve uygulama kayıtlarında olağan dışı istek ara.", condition: "Hedef uygulama belirlendikten sonra."}
+      - {action: "Girdi doğrulamasını gözden geçir ve web uygulaması güvenlik duvarı kuralı ekle.", condition: "Zararlı istek doğrulanırsa."}
+  Brute Force:
+    risk: high
+    meaning: "Brute Force, parolayı çok sayıda denemeyle bulma girişimidir."
+    actions:
+      - {action: "Oturum açma kayıtlarında başarısız denemeleri ve ardından gelen başarılı girişleri incele.", condition: "Hedef hizmetin kayıtları varsa."}
+      - {action: "Deneme sayısını sınırla ve çok faktörlü doğrulamayı aç.", condition: "Hizmet destekliyorsa."}
+
+risk_rationale: "Seviye yalnız tahmin edilen sınıfa göre sabit kuralla verildi; varlık bilgisi olmadığı için gerçek etki bilinmiyor."
+correlation: "Alert'lerde adres, zaman ve oturum bilgisi yok; kayıtlar arasında ilişki olup olmadığı bilinmiyor."
+limitations:
+  - "Rapor sabit kurallarla üretildi; ölçümler yorumlanmadı ve dış kaynak kullanılmadı."
+  - "IDS tahminleri yanlış olabilir; olasılıklar kalibre edilmemiştir."
+  - "Cihaz, ürün, sürüm, adres ve zaman bilgisi yoktur; CVE değerlendirmesi yapılamaz."

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapor puanlama formu</title>
+<style>
+:root { --bg:#f6f7f8; --card:#fff; --ink:#1c2328; --soft:#5b666e; --line:#d9dee2; --main:#0b5f73; --tint:#e3f0f3; --ok:#1d7044; --bad:#a83226; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:10px 20px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+header h1 { font-size:17px; margin:0; }
+#progress { color:var(--soft); margin-right:auto; }
+button, select { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); cursor:pointer; }
+button.primary { background:var(--main); border-color:var(--main); color:#fff; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #6bb3c4; outline-offset:1px; }
+main { max-width:980px; margin:0 auto; padding:20px; }
+nav { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:18px; }
+nav b { width:100%; font-size:14px; color:var(--soft); font-weight:600; margin-top:6px; }
+nav button[aria-current=true] { background:var(--tint); border-color:var(--main); font-weight:600; }
+nav button.done::after { content:" ✓"; color:var(--ok); }
+section, .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin-bottom:16px; }
+h2 { font-size:21px; margin:4px 0 12px; } h3 { font-size:17px; margin:0 0 8px; } h4 { font-size:15px; margin:16px 0 4px; }
+.soft { color:var(--soft); font-size:14px; } p { margin:6px 0; } ul { margin:4px 0; padding-left:22px; }
+summary { cursor:pointer; font-weight:600; }
+.claim { border-top:1px solid var(--line); padding:14px 0; } .claim:first-of-type { border-top:0; }
+.opts { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.opts label { border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; font-size:15px; }
+.opts label:has(input:checked) { background:var(--tint); border-color:var(--main); font-weight:600; }
+.opts label:focus-within { outline:3px solid #6bb3c4; }
+.opts input { margin:0 6px 0 0; }
+.cite { display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:start; padding:5px 0; font-size:15px; }
+.cite .opts { margin:0; } .cite .opts label { padding:1px 8px; font-size:14px; }
+.src { white-space:pre-wrap; font-size:14px; background:var(--bg); padding:10px; border-radius:6px; max-height:300px; overflow:auto; }
+textarea { width:100%; min-height:54px; font:inherit; font-size:15px; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); }
+table { border-collapse:collapse; font-size:14px; } td, th { border-bottom:1px solid var(--line); padding:3px 12px 3px 0; text-align:left; vertical-align:top; }
+.missing { border-left:4px solid var(--bad); padding-left:12px; }
+.note { background:var(--tint); border-radius:6px; padding:10px 14px; }
+pre.ref { white-space:pre-wrap; font:14px/1.5 "Segoe UI",system-ui,sans-serif; max-height:420px; overflow:auto; }
+@media (max-width:640px) { main { padding:12px; } .cite { grid-template-columns:1fr; } header { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rapor puanlama</h1>
+  <span id="progress" aria-live="polite"></span>
+  <button id="load">Yedekten yükle</button>
+  <button id="save" class="primary">Puanları indir</button>
+  <input type="file" id="file" accept=".json" hidden>
+</header>
+<main id="app"></main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent), $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LEVEL = {high:"Yüksek", medium:"Orta", low:"Düşük", undetermined:"Belirlenemedi"};
+const CORR = {supported:"Kanıt var", not_supported:"Kanıt yok", unknown:"Bilinmiyor"};
+const UNIT = {interpretation:"Analiz", risk_rationale:"Risk gerekçesi", cve:"CVE", correlation:"Kayıtlar arası ilişki"};
+const EV = {}; D.alerts.forEach(a => a.evidence.forEach(e => EV[e.evidence_id] = e));
+const who = "ogrenci", key = `${D.form_id}:${who}`;
+let state = {}, started = false, current = D.reports[0].code, showMissing = false;
+try { const s = JSON.parse(localStorage.getItem(key)); if (s) { state = s; started = true; } } catch {}
+
+const entry = code => state[code] ??= {claims:{}, criteria:{}};
+function persist() {
+  try { localStorage.setItem(key, JSON.stringify(state)); }
+  catch { $("#progress").textContent = "Tarayıcı kaydedemiyor. Kapatmadan önce puanları indir."; return; }
+  progress();
+}
+const citesOf = c => [...c.evidence, ...c.sources].filter((x, i, l) => l.indexOf(x) === i);
+function claimDone(c, v) {
+  if (!v?.verdict) return false;
+  if (["unsupported", "contradicted"].includes(v.verdict) && !v.note?.trim()) return false;
+  return v.verdict === "not_verifiable" || citesOf(c).every(x => v.cites?.[x]);
+}
+const critDone = v => v?.score !== undefined && !!v.note?.trim();
+function left(r) {
+  const e = state[r.code] ?? {claims:{}, criteria:{}};
+  return r.claims.filter(c => !claimDone(c, e.claims[c.id])).length + D.rubric.criteria.filter(c => !critDone(e.criteria[c.key])).length;
+}
+function progress() {
+  const done = D.reports.filter(r => !left(r)).length;
+  $("#progress").textContent = started ? `${done}/${D.reports.length} rapor bitti · ${current}: ${left(D.reports.find(r => r.code === current))} alan kaldı` : "";
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("done", !left(D.reports.find(r => r.code === b.dataset.code))));
+}
+const radios = (name, opts, val) => `<div class="opts" role="radiogroup">` + opts.map(([v, t]) =>
+  `<label><input type="radio" name="${esc(name)}" value="${esc(v)}" ${String(val) === String(v) ? "checked" : ""}>${esc(t)}</label>`).join("") + `</div>`;
+const ids = (...g) => { const l = g.flat(); return l.length ? ` <span class="soft">[${l.map(esc).join(", ")}]</span>` : ""; };
+
+function reportHtml(r) {
+  const x = r.report, rank = Object.fromEntries(x.risk_priorities.map(p => [p.alert_id, p]));
+  return `<h4>Yönetici özeti</h4><p>${esc(x.executive_summary)}</p>` + x.alert_analyses.map(a => `<h4>${esc(a.alert_id)} · ${esc(a.detector_prediction.predicted_class)}
+    (${esc(a.detector_prediction.probability)}) · Risk: ${LEVEL[a.risk_assessment.level]} · Sıra: ${esc(rank[a.alert_id]?.rank ?? "?")}</h4>
+    <ul>${a.interpretation.map(c => `<li>${esc(c.statement)}${ids(c.evidence_ids, c.source_ids)}</li>`).join("")}</ul>
+    <p><b>Kanıtlar:</b></p><ul>${a.observed_evidence.map(e => `<li>${esc(e.observation)}${ids([e.evidence_id])}</li>`).join("")}</ul>
+    <p><b>Risk gerekçesi:</b> ${esc(a.risk_assessment.rationale)}${ids(a.risk_assessment.evidence_ids, a.risk_assessment.source_ids)}</p>
+    <p><b>Öncelik nedeni:</b> ${esc(rank[a.alert_id]?.reason)}</p>
+    <p><b>CVE:</b> ${a.cve_candidates.length ? a.cve_candidates.map(c => `${esc(c.cve_id)}: ${esc(c.applicability)}${ids([c.source_id])}`).join("; ") : "Yok"}</p>
+    <p><b>Öneriler:</b></p><ul>${a.recommended_actions.map(o => `<li>${esc(o.action)} <i>Koşul:</i> ${esc(o.condition)}${ids(o.source_ids)}</li>`).join("")}</ul>
+    <p><b>Belirsizlik:</b> ${esc(a.uncertainty)}</p>`).join("") +
+    `<h4>Kayıtlar arası ilişki</h4><p><b>${CORR[x.incident_correlation.status]}.</b> ${esc(x.incident_correlation.explanation)}${ids(x.incident_correlation.evidence_ids)}</p>
+    <h4>Sınırlar</h4><ul>${x.limitations.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+    <h4>Kaynaklar</h4>${x.references.length ? `<ul>${x.references.map(s => `<li>${esc(s.title)}${ids([s.source_id])}</li>`).join("")}</ul>` : "<p>Dış kaynak kullanılmadı.</p>"}`;
+}
+function citeHtml(r, c, x, v) {
+  const e = EV[x], s = D.sources[x];
+  const body = e ? `<b>${esc(x)}</b> ${esc(e.feature)} = ${esc(e.value)}${c.alert !== "REPORT" && !x.startsWith(c.alert) ? " (başka kaydın ölçümü)" : ""}`
+    : s ? `<details><summary>${esc(x)} · ${esc(s.title)}</summary><div class="src">${esc(s.text)}</div></details>` : `<b>${esc(x)}</b> bulunamadı; böyle bir kanıt ya da kaynak yok`;
+  return `<div class="cite"><div>${body}</div>${radios(`cite|${c.id}|${x}`, [["yes", "Destekliyor"], ["no", "Desteklemiyor"]], v?.cites?.[x])}</div>`;
+}
+function claimHtml(r, c) {
+  const v = entry(r.code).claims[c.id], cites = citesOf(c), status = c.unit === "correlation" ? ` · Rapordaki durum: ${CORR[r.report.incident_correlation.status]}` : "";
+  return `<div class="claim ${showMissing && !claimDone(c, v) ? "missing" : ""}" data-claim="${c.id}"><p class="soft">${c.id} · ${UNIT[c.unit]}${status}</p><p>${esc(c.text)}</p>
+    ${cites.map(x => citeHtml(r, c, x, v)).join("") || `<p class="soft">Bu iddiada atıf yok.</p>`}
+    ${cites.length > 1 ? `<button data-all="${c.id}">Atıfların hepsi destekliyor</button>` : ""}
+    ${radios(`verdict|${c.id}`, Object.entries(D.rubric.claims.verdicts).map(([k, t]) => [k, t.split(" - ")[0]]), v?.verdict)}
+    <textarea data-note="claims|${c.id}" aria-label="${c.id} notu" placeholder="Not (desteksiz ve çelişkili kararlarında zorunlu)">${esc(v?.note)}</textarea></div>`;
+}
+function alertHtml(id) {
+  const a = D.alerts.find(a => a.alert_id === id);
+  if (!a) return "";
+  const p = Object.entries(a.probabilities).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(k)} ${v.toFixed(3)}`).join(" · ");
+  return `<details><summary>Kaydın bütün ölçümleri ve olasılıkları</summary><p class="soft">${p}</p><table>${a.evidence.map(e =>
+    `<tr><td>${esc(e.evidence_id)}</td><td>${esc(e.feature)}</td><td>${esc(e.value)}</td></tr>`).join("")}</table></details>`;
+}
+function render() {
+  if (!started) {
+    $("#app").innerHTML = `<section><h2>Başlamadan önce</h2><p>Puanlar bu tarayıcıda kendiliğinden saklanır; ara verirken <b>Puanları indir</b> ile yedek al.</p>
+      <ul><li>Raporu hangi sistemin yazdığını tahmin etmeye çalışma. <b>blind_key.json</b> dosyasını açma.</li>
+      <li>Önce raporu oku, sonra iddiaları işaretle, en son sekiz kriteri puanla.</li><li>Bölüm 1'i bitirmeden Bölüm 2'ye geçme.</li></ul>
+      <p><button id="start" class="primary">Puanlamaya başla</button></p></section>`;
+    $("#progress").textContent = ""; return;
+  }
+  const r = D.reports.find(r => r.code === current), e = entry(current), groups = [...new Set(r.claims.map(c => c.alert))], V = D.rubric.claims.verdicts;
+  $("#app").innerHTML = (D.final ? "" : `<p class="note">Bu bir deneme formudur. Puanlar sonuç olarak kullanılmaz.</p>`) +
+    `<nav aria-label="Raporlar">${[1, 2].map(p => { const l = D.reports.filter(x => x.part === p); return l.length ? `<b>Bölüm ${p}</b>` + l.map(x =>
+      `<button data-code="${x.code}" aria-current="${x.code === current}">${x.code}</button>`).join("") : ""; }).join("")}</nav>
+    <h2>${r.code}</h2>
+    <section><details open><summary>1. Raporu oku</summary>${reportHtml(r)}</details></section>
+    ${D.reference ? `<section><details><summary>Referans listesi</summary><pre class="ref">${esc(D.reference)}</pre></details></section>` : ""}
+    <section><h3>2. İddiaları değerlendir</h3><ul class="soft">${Object.values(V).map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
+    ${groups.map(g => `<section><h3>${g === "REPORT" ? "Rapor geneli" : esc(g)}</h3>${alertHtml(g)}${r.claims.filter(c => c.alert === g).map(c => claimHtml(r, c)).join("")}</section>`).join("")}
+    <section><h3>3. Sekiz kriteri puanla</h3><p class="soft">${Object.entries(D.rubric.anchors).map(([k, t]) => `<b>${k}</b> ${esc(t)}`).join(" · ")}</p>
+    ${D.rubric.criteria.map(c => { const v = e.criteria[c.key]; return `<div class="claim ${showMissing && !critDone(v) ? "missing" : ""}" data-crit="${c.key}"><p><b>${esc(c.name)}</b>
+      <span class="soft">%${c.weight}</span></p><p>${esc(c.question)}</p><p class="soft">${esc(c.guide)}</p>${radios(`score|${c.key}`, [0, 1, 2, 3, 4, 5].map(n => [n, n]), v?.score)}
+      <textarea data-note="criteria|${c.key}" aria-label="${esc(c.name)} gerekçesi" placeholder="Gerekçe ve örnek (kayıt ya da iddia no) — zorunlu">${esc(v?.note)}</textarea></div>`; }).join("")}</section>
+    <p><button id="check">Eksikleri göster</button> <button id="next" class="primary">Sonraki rapor</button></p>`;
+  progress();
+}
+function go(code) { current = code; showMissing = false; render(); scrollTo(0, 0); }
+
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.id === "file" && t.files[0]) {
+    t.files[0].text().then(s => {
+      const b = JSON.parse(s);
+      if (b.form_id !== D.form_id || b.reviewer !== who) throw new Error("Bu yedek başka bir forma ait.");
+      if (Object.keys(state).length && !confirm("Şu anki puanların yerine yedekteki puanlar yüklensin mi?")) return;
+      state = b.reviews; started = true; persist(); render();
+    }).catch(e => alert("Yedek yüklenemedi: " + e.message)).finally(() => t.value = "");
+  } else if (t.type === "radio") {
+    const [kind, id, x] = t.name.split("|"), e = entry(current);
+    if (kind === "score") (e.criteria[id] ??= {}).score = Number(t.value);
+    if (kind === "verdict") (e.claims[id] ??= {}).verdict = t.value;
+    if (kind === "cite") ((e.claims[id] ??= {}).cites ??= {})[x] = t.value;
+    persist();
+  }
+});
+document.addEventListener("input", ev => {
+  const n = ev.target.dataset?.note;
+  if (n) { const [k, id] = n.split("|"); (entry(current)[k][id] ??= {}).note = ev.target.value; persist(); }
+});
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.id === "start") { started = true; render(); }
+  else if (t.dataset.code) go(t.dataset.code);
+  else if (t.dataset.all) {
+    const c = D.reports.find(r => r.code === current).claims.find(c => c.id === t.dataset.all);
+    (entry(current).claims[c.id] ??= {}).cites = Object.fromEntries(citesOf(c).map(x => [x, "yes"]));
+    t.closest(".claim").querySelectorAll('.cite input[value="yes"]').forEach(i => i.checked = true); persist();
+  } else if (t.id === "check") { showMissing = true; render(); (document.querySelector(".missing") ?? $("h2")).scrollIntoView({block:"center"}); }
+  else if (t.id === "next") { const i = D.reports.findIndex(r => r.code === current); go(D.reports[(i + 1) % D.reports.length].code); }
+  else if (t.id === "load") $("#file").click();
+  else if (t.id === "save") {
+    const open = D.reports.filter(left).map(r => r.code);
+    const out = {form_id:D.form_id, reviewer:who, rubric_version:D.rubric.version, exported_at:new Date().toISOString(), complete:!open.length, incomplete:open, reviews:state};
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type:"application/json"}));
+    a.download = `puan_${who}_${D.form_id}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $("#progress").textContent = open.length ? `Yedek indirildi. Eksik raporlar: ${open.join(", ")}` : "Bütün puanlar indirildi.";
+  }
+});
+render();
+</script>
+</body>
+</html>

@@ -24,10 +24,10 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | 09 | IDS metrikleri ve sonuç tabloları | **Tamamlandı** · test G3 onayından sonra bir kez ölçüldü | G3 |
 | 10 | Test örnekleri ve JSON alert üretimi | **Tamamlandı** · final batch kilitli | **G3** |
 | 11 | RAG bilgi tabanı ve güncellik | **Tamamlandı** · retrieval ayarı pilotla seçildi; snapshot onayı G4'te | G4 |
-| 12 | Karşılaştırılacak ajan mimarileri | Bekliyor | G4 |
-| 13 | Agent deney yürütümü ve değerlendirme | Bekliyor | **G4** (pilot) / G5 (final) |
-| 14 | Ground truth ve istatistiksel analiz | Bekliyor | G5 |
-| 15 | Figürler, etik ve nihai teslim | Bekliyor | **G5** |
+| 12 | Karşılaştırılacak ajan mimarileri | **Tamamlandı** · pilot `pilot_v6`; G4 onayı verildi (2026-12-30) | G4 |
+| 13 | Agent deney yürütümü ve değerlendirme | **Tamamlandı** · 16 final koşu, hepsi geçerli | **G4** (pilot) / G5 (final) |
+| 14 | Ground truth ve istatistiksel analiz | **Devam ediyor** · AI puanları ve karşılaştırma hazır; öğrenci incelemesi ve G5 bekliyor | G5 |
+| 15 | Figürler, etik ve nihai teslim | **Devam ediyor** · figürler hazır; akademik rapor ve G5 bekliyor | **G5** |
 
 ## Onay kapıları (protokol Bölüm 16)
 
@@ -36,7 +36,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | G1 | Protokol, veri audit ve split | 01–04 | **Onaylandı** (v1 ve v2: 2026-12-23, öğrenci aktarımı) |
 | G2 | Model araması ve final konfigürasyon | 05–07 | **Onaylandı** (2026-12-25, öğrenci aktarımı) |
 | G3 | Checkpoint kilidi, test ve alert manifesti | 08–10 | **Onaylandı** (öğrenci aktarımı): checkpoint kilidi, testin açılması, alert seçim kuralı (2026-12-26); alert manifesti (2026-12-27) |
-| G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | Bekliyor |
+| G4 | RAG snapshot, prompt, rubrik ve pilot | 11–13 (pilot) | **Onaylandı** (2026-12-30, öğrenci aktarımı) |
 | G5 | Final sonuç, kod, figür ve akademik rapor | 13 (final)–15 | Bekliyor |
 
 > Test G3 onayından sonra bir kez ölçüldü (2026-12-26). Gold dosyası Aşama 10'da üretilir; yalnız offline değerlendirici okur.
@@ -50,7 +50,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 | v2 arama bütçesi: train'in %20'si, validation'ın tamamı, model başına 20 geçerli deneme, batch 512/1024, en çok 30 epoch, patience 5 | 07 | Onaylandı (2026-12-23, öğrenci aktarımı): Furkan Hoca onayladı; Prof. Dr. İstanbullu, Furkan Hoca'nın kararlarını onayladığını belirtti |
 | Final eğitimlerin epoch sınırı ve patience değeri | 08 | Onaylandı (2026-12-25, öğrenci aktarımı): protokoldeki gibi en çok 100 epoch, patience 12 |
 | GPU sunucusu erişimi (20 final eğitim) | 08 | Gerek kalmadı: danışman eğitimlerin laptop'ta yapılmasını onayladı (2026-12-25, öğrenci aktarımı) |
-| İkinci kör değerlendirici | 14 | Cevaplandı (2026-12-26, öğrenci aktarımı): raporları danışman da puanlayacak; iki değerlendirici danışman ve öğrenci |
+| İkinci kör değerlendirici | 14 | Değişti (2026-12-29, öğrenci aktarımı): danışman puanlamayacak. 2026-12-30: süre yetmediği için tek değerlendirici yapay zekâ (Claude); öğrenci gerekçeleri inceler. Sapma önerisi yazıldı |
 | Gemini ücretsiz API kullanımı | 12–13 | Onaylandı (2026-12-26, öğrenci aktarımı); yalnız anonimleştirilmiş alert gönderilir |
 | Etik kurul gerekliliği | 12, 15 | Gerekmiyor (2026-12-26, öğrenci aktarımı) |
 | Etiket eşlemesi onayı (`configs/label_mapping.csv`) | 03 | Onaylandı (2026-12-22) |
@@ -190,7 +190,7 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 > Snapshot `rag_snapshot_20261227T005347Z`, indeks `rag_index_20261227T011034Z`; yeniden üretim denetlendi. Kural:
 > `results/11_rag/retrieval_rule.md`. Pilotla seçilen ayar: 350 token, `single`, k = 5 (run `rag_choice_20261228T221151Z`).
-> Snapshot'ın danışman onayı G4'ün parçasıdır (Aşama 11–13 pilotu).
+> Snapshot'ın danışman onayı G4 ile verildi (2026-12-30, öğrenci aktarımı).
 
 - ☑ Kaynak snapshot ve indeks tekrar oluşturulabiliyor.
 - ☑ RAG ayarları validation pilotunda sabitlendi.
@@ -198,54 +198,58 @@ Durum değerleri: **Bekliyor** · **Devam ediyor** · **Tamamlandı**
 
 **Üretilecek dosyalar:** `knowledge/source_manifest.csv` (URL, ID, tarih, SHA-256, lisans), `knowledge/index_<boyut>/` (`chunks.jsonl`, `index.faiss`; Git dışında), `configs/rag.yaml`, `results/11_rag/` (`snapshot_manifest.json`, `index_manifest.json`, `index_report.md`, `excluded_chunks.csv`, `retrieval_rule.md`, `pilot/`, `stage_report.md`)
 
-## 12 — Karşılaştırılacak ajan mimarileri · Bekliyor
+## 12 — Karşılaştırılacak ajan mimarileri · **Tamamlandı**
 
-- ☐ Altı konfigürasyon aynı giriş ve final schema ile çalışıyor.
-- ☐ Model ve prompt sürümleri donduruldu. Gemini model ID, SDK, kota, anonimleştirme ve çağrı logları doğrulandı.
-- ☐ Gerçek ağda otomatik aksiyon yok.
+> Tasarım ve hata kuralları: `results/12_agents/stage_report.md`. Raporlar Türkçe yazılır (öğrenci kararı, 2026-12-28).
 
-**Üretilecek dosyalar:** `src/agents/` (M0–M5), `configs/agents.yaml`, `prompts/*.md`, `configs/report_schema.json`, `results/12_agents/stage_report.md`
+- ☑ Altı konfigürasyon aynı giriş ve final schema ile çalışıyor (`pilot_v6`, 6/6).
+- ☑ Model ve prompt sürümleri donduruldu. Gemini model ID, SDK, kota, anonimleştirme ve çağrı logları doğrulandı.
+- ☑ Gerçek ağda otomatik aksiyon yok.
 
-## 13 — Agent deney yürütümü ve değerlendirme · Bekliyor
+**Üretilecek dosyalar:** `src/agents.py` (M0–M5), `src/report.py`, `src/run_agents.py`, `configs/agents.yaml`, `configs/m0_templates.yaml`, `prompts/*.md`, `configs/report_schema.json`, `configs/supervisor_schema.json`, `results/12_agents/stage_report.md`, `results/12_agents/g4_package.md`
 
-- ☐ Pilot ve final alert setleri ayrıldı.
-- ☐ Bütün mimarilere aynı batch gönderildi (SHA-256 `alert_manifest.json` ile aynı; Aşama 10'dan devir).
-- ☐ Hata ve maliyet kayıtları tutuldu.
-- ☐ Tüm mimariler için aynı rubrik uygulandı.
+## 13 — Agent deney yürütümü ve değerlendirme · **Devam ediyor**
+
+- ☑ Pilot ve final alert setleri ayrıldı.
+- ☑ Bütün mimarilere aynı batch gönderildi (SHA-256 `alert_manifest.json` ile aynı; Aşama 10'dan devir).
+- ☑ Hata ve maliyet kayıtları tutuldu.
+- ☑ Tüm mimariler için aynı rubrik uygulandı.
 
 **Üretilecek dosyalar:** `results/13_runs/pilot/`, `results/13_runs/final/reports/*.json|md` (16 rapor), `run_log.csv`, `agent_messages/`, `retrieval_logs/`, `results/13_runs/stage_report.md`
 
-## 14 — Ground truth ve istatistiksel analiz · Bekliyor
+## 14 — Ground truth ve istatistiksel analiz · Sonuçlar hazır, gerekçeleri öğrenci inceliyor
 
 - ☐ Gold, judge ve test sistemleri ayrıldı.
-- ☐ İnsan değerlendirme ve agreement raporu hazır.
-- ☐ Pilot için betimleyici analiz; genişletilmiş deneyde eşleşmiş analiz planı hazır.
+- ☐ İnsan değerlendirme ve agreement raporu hazır. *(Karşılanamayacak: puanları yapay zekâ verdi, uyum N/A; sapma kaydı 2026-12-30)*
+- ☐ Pilot için betimleyici analiz; genişletilmiş deneyde eşleşmiş analiz planı hazır. *(Betimleyici analiz hazır; genişletme planı yazılmadı)*
 
 Ek B kontrol listesi:
-- ☐ Gold referans, rubrik ve ağırlıklar kilitli.
-- ☐ 16 rapor aynı batch ve şema üzerinden üretildi.
-- ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır.
-- ☐ Her oran için pay/payda, N/A ve hata sayıları kayıtlı.
+- ☑ Gold referans, rubrik ve ağırlıklar kilitli.
+- ☑ 16 rapor aynı batch ve şema üzerinden üretildi.
+- ☐ İki bağımsız kör puanlayıcı ve uyuşmazlık kayıtları hazır. *(Karşılanamayacak: tek değerlendirici yapay zekâ, sapma önerisi 2026-12-30)*
+- ☑ Her oran için pay/payda, N/A ve hata sayıları kayıtlı (`results/14_eval/final/report_metrics.csv`).
 
-**Üretilecek dosyalar:** `results/14_eval/gold_references/` (private), `claims.csv`, `review_scores.csv`, `agreement.json` (weighted kappa), `report_metrics.csv`, T2–T3 tabloları, `results/14_eval/stage_report.md`
+> Rubrik, referans taslağı ve puanlama formu G4 onayı için önceden hazırlandı (2026-12-29); puanlama Aşama 13'ten sonra yapılır.
 
-## 15 — Figürler, etik ve nihai teslim · Bekliyor
+**Üretilecek dosyalar:** `configs/rubric.yaml`, `src/make_review_form.py`, `results/14_eval/gold_references/` (private), `claims.csv`, `review_scores.csv`, `report_metrics.csv`, T2–T3 tabloları, `results/14_eval/stage_report.md`
 
-- ☐ README, ortam, protokol ve değişiklik günlüğü.
-- ☐ Audit, split manifesti, preprocessing ve hash dosyaları.
-- ☐ Random Search tüm trial'lar, 20 checkpoint, ham skorlar.
-- ☐ Dondurulmuş alert manifesti, RAG kaynakları, prompts ve raporlar.
-- ☐ Judge rubric, gold referans, insan puanları ve istatistik kodu.
-- ☐ 400 dpi figürler ve vektör kaynaklar, akademik final raporu.
+## 15 — Figürler, etik ve nihai teslim · Akademik rapor ve G5 bekliyor
+
+- ☑ README, ortam, protokol ve değişiklik günlüğü.
+- ☑ Audit, split manifesti, preprocessing ve hash dosyaları.
+- ☑ Random Search tüm trial'lar, 20 checkpoint, ham skorlar.
+- ☑ Dondurulmuş alert manifesti, RAG kaynakları, prompts ve raporlar.
+- ☐ Judge rubric, gold referans, insan puanları ve istatistik kodu. *(İnsan puanı yok; diğerleri hazır)*
+- ☐ 400 dpi figürler ve vektör kaynaklar, akademik final raporu. *(Figürler hazır; rapor yazılacak)*
 
 Ek F son teslim kontrolü (bkz. tutarsızlık (a): F12 dahil edilmeli):
-- ☐ 8 sınıf, sabit %70/%15/%15 split ve leakage audit
-- ☐ Sınırlandırılmış Random Search, 4 model × 5 seed, tüm split metrikleri
-- ☐ 7 test girdisi, tek batch, 16 konsolide rapor; final prompt ve RAG snapshot kilitli
-- ☐ Gold referans, iki kör puanlayıcı, SRQS ve objektif metrikler
-- ☐ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
-- ☐ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
-- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı
-- ☐ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
+- ☑ 8 sınıf, sabit %70/%15/%15 split ve leakage audit
+- ☑ Sınırlandırılmış Random Search, 4 model × 5 seed, tüm split metrikleri
+- ☑ 7 test girdisi, tek batch, 16 konsolide rapor; final prompt ve RAG snapshot kilitli
+- ☐ Gold referans, iki kör puanlayıcı, SRQS ve objektif metrikler *(İki kör puanlayıcı yok; diğerleri hazır)*
+- ☑ T1–T3 ve Bölüm 09 tam tabloları; F1–F11, 400 DPI ve vektör formatı
+- ☑ Tek batch pilot sınırı açık; yayın genişletmesi ayrı, bağımsız batch planı
+- ☐ Etik beyan, başarısız deney logu, yeniden çalıştırma komutları ve danışman onayı *(CSV kaynağı ve G5 onayı bekleniyor)*
+- ☑ F12 oluşturuldu ve okunabilirliği kontrol edildi (Ek G).
 
 **Üretilecek dosyalar:** `figures/F1–F12.{png,pdf}` (400 dpi + vektör) ve üretim kodu, `docs/ethics.md`, `docs/limitations.md`, `docs/AI_USAGE.md`, final akademik rapor, `results/15_final/stage_report.md`

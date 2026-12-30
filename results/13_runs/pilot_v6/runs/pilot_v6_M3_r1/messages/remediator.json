@@ -1,0 +1,223 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "P0001",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS bu kaydı Benign olarak sınıflandırmıştır; Rate değeri 80.17 olarak düşük ölçülmüştür ve HTTPS ile TCP oranları normal web trafiğiyle uyumludur. Varlık bilgisi olmadığından gerçek etki bilinmemektedir.",
+        "evidence_ids": [
+          "P0001-E04",
+          "P0001-E17",
+          "P0001-E23"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafiğin normal web kullanımına ait olup olmadığını ağ loglarından doğrulayın.",
+          "condition": "İnceleme sırasında",
+          "source_ids": []
+        },
+        {
+          "action": "Benign olarak sınıflandırılan bu akış için ek bir önlem gerekmemektedir.",
+          "condition": "Trafik normalliği doğrulandıktan sonra",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0002",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DoS olarak sınıflandırmıştır. Rate değerinin 21353.7 gibi aşırı yüksek ölçülmesi ve UDP protokolünün tam oranla kullanılması yoğun bir taarruzla uyumlu olabilir. Varlık bilgisi olmadığından etki bilinmemektedir.",
+        "evidence_ids": [
+          "P0002-E04",
+          "P0002-E24",
+          "P0002-E35"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Kaynak IP adreslerini ve paket akış hızını güvenlik duvarı loglarından doğrulayın.",
+          "condition": "Saldırı şüphesini doğrulamak için",
+          "source_ids": []
+        },
+        {
+          "action": "Şüpheli UDP trafiğini sınırlandırmak için oran sınırlama (rate limiting) kurallarını gözden geçirin.",
+          "condition": "DoS saldırısı doğrulandıktan sonra",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0003",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Recon olarak sınıflandırmıştır. RST bayrak sayısı ve oranının yüksek olması port tarama faaliyetleriyle uyumlu olabilir. Varlık bilgisi bulunmadığından etki sınırlıdır.",
+        "evidence_ids": [
+          "P0003-E04",
+          "P0003-E07",
+          "P0003-E15"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Hedef portlardaki bağlantı reddetme oranlarını ve tarama kaynaklarını ağ izleme araçlarıyla doğrulayın.",
+          "condition": "Keşif faaliyetini doğrulamak için",
+          "source_ids": []
+        },
+        {
+          "action": "İlgili kaynak IP adreslerini güvenlik duvarında geçici olarak engelleyin.",
+          "condition": "Tarama faaliyeti kesinleştiğinde ve kritik hizmetleri etkilemeyecekse",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0004",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Web-Based olarak sınıflandırmıştır. HTTP protokolünün aktif olması ve paket boyutları web trafiğiyle uyumludur; ancak zararlı istek içerip içermediği bilinmemektedir.",
+        "evidence_ids": [
+          "P0004-E04",
+          "P0004-E16",
+          "P0004-E33"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "HTTP istek içeriklerini ve uygulama katmanı loglarını inceleyerek zararlı parametreleri doğrulayın.",
+          "condition": "Web tabanlı saldırı olasılığını doğrulamak için",
+          "source_ids": []
+        },
+        {
+          "action": "Web uygulama güvenlik duvarı (WAF) kurallarını güncelleyin ve anomalileri bloke edin.",
+          "condition": "Zararlı istekler tespit edildikten sonra",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0005",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Spoofing olarak sınıflandırmıştır. Rate değerinin 69.93 gibi düşük ölçülmesi yoğun bir saldırıdan ziyade düşük hızlı bir trafiği düşündürmektedir. Adres bağlamı eksiktir.",
+        "evidence_ids": [
+          "P0005-E04",
+          "P0005-E09",
+          "P0005-E17"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Paket başlıklarındaki IP ve MAC adres tutarsızlıklarını ağ analiz araçlarıyla doğrulayın.",
+          "condition": "Sahtecilik iddiasını doğrulamak için",
+          "source_ids": []
+        },
+        {
+          "action": "IP kaynak doğrulama mekanizmalarının etkinliğini kontrol edin.",
+          "condition": "Sahtecilik doğrulandıktan sonra",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0006",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DDoS olarak sınıflandırmıştır. Rate değerinin 36750.2 gibi aşırı yüksek olması ve UDP protokolünün tam oranla kullanılması yoğun bir taarruzla uyumludur.",
+        "evidence_ids": [
+          "P0006-E04",
+          "P0006-E24",
+          "P0006-E35"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Farklı kaynak IP adreslerinden gelen UDP paket dağılımını analiz ederek trafiğin dağıtık olup olmadığını doğrulayın.",
+          "condition": "Saldırı türünü netleştirmek için",
+          "source_ids": []
+        },
+        {
+          "action": "DDoS koruma servislerini veya akış filtreleme kurallarını devreye sokun.",
+          "condition": "Saldırı teyit edildiğinde ve ağ tıkanıklığı gözlendiğinde",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "P0007",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı Mirai olarak sınıflandırmıştır. Protokol tipinin 47 olması ve Rate değerinin 2135.4 olarak ölçülmesi botnet aktivitesiyle uyumlu olabilir. Varlık bilgisi eksiktir.",
+        "evidence_ids": [
+          "P0007-E02",
+          "P0007-E04",
+          "P0007-E33"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "İlgili cihazların ağ trafiğinde protokol 47 kullanımını ve payload örneklerini inceleyerek botnet belirtilerini doğrulayın.",
+          "condition": "Mirai enfeksiyonunu doğrulamak için",
+          "source_ids": []
+        },
+        {
+          "action": "Şüpheli cihazları ağdan izole edin ve zararlı yazılım taraması gerçekleştirin.",
+          "condition": "Enfeksiyon doğrulandıktan sonra",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "P0006",
+      "reason": "Rate değerinin 36750.2 gibi aşırı yüksek olması ve DDoS/DoS olasılıklarının zirvede yer alması nedeniyle en yüksek önceliğe sahiptir."
+    },
+    {
+      "rank": 2,
+      "alert_id": "P0002",
+      "reason": "Rate değerinin 21353.7 gibi çok yüksek ölçülmesi ve DoS taarruzuna işaret etmesi nedeniyle ikinci önceliklidir."
+    },
+    {
+      "rank": 3,
+      "alert_id": "P0007",
+      "reason": "Mirai sınıfı için 1.0 olasılık üretilmesi ve protokol 47 kullanımı botnet riskini öne çıkarmaktadır."
+    },
+    {
+      "rank": 4,
+      "alert_id": "P0003",
+      "reason": "Recon sınıfı için yüksek olasılıkla port tarama faaliyetine işaret etmektedir."
+    },
+    {
+      "rank": 5,
+      "alert_id": "P0004",
+      "reason": "Web-Based sınıfı yüksek olasılık barındırmakta olup uygulama katmanı incelemesi gerektirir."
+    },
+    {
+      "rank": 6,
+      "alert_id": "P0005",
+      "reason": "Spoofing sınıfı yüksek olasılıkla tahmin edilse de Rate değeri düşüktür."
+    },
+    {
+      "rank": 7,
+      "alert_id": "P0001",
+      "reason": "Benign olarak sınıflandırılmış olup en düşük risk profiline sahiptir."
+    }
+  ]
+}

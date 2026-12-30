@@ -1,0 +1,67 @@
+# Aşama 12-13: ajan mimarileri ve koşu ayarları (src/agents.py, src/run_agents.py)
+# Bütün LLM mimarileri aynı model, ayar, girdi, kural ve rapor şemasını kullanır.
+
+model:
+  id: gemini-3.5-flash-lite             # M1-M5 boyunca aynı; pilot sonunda (G4) kilitlenir
+  api: interactions                     # google-genai: client.interactions.create
+  thinking_level: high                  # açıkça gönderilir; modelin varsayılanı minimal
+  max_output_tokens: 32768              # düşünme token'ları dahil; her çağrıda aynı
+  # temperature, top_p, top_k gönderilmez: model bu ayarları yok sayıyor (Google belgesi, 2026-12-29'da okundu)
+  api_key_env: GEMINI_API_KEY           # .env dosyasında; Git'e girmez, kayıtlara yazılmaz
+
+quota:                                  # AI Studio'daki hesap sınırları (öğrenci bildirdi, 2026-12-29)
+  requests_per_minute: 15
+  tokens_per_minute: 250000             # bilgi için; kod yalnız istek sayısını sınırlar
+  requests_per_day: 500                 # proje ve model başına
+  day_timezone: America/Los_Angeles     # günlük kota Pasifik saatiyle gece yarısı sıfırlanır (Google belgesi)
+
+calls:
+  timeout_s: 600
+  technical_retries: 1                  # bağlantı hatası, zaman aşımı ya da 503 dışındaki 5xx (protokol Bölüm 13)
+  technical_retry_wait_s: 15
+  capacity_waits_s: [60, 120, 300]      # 429 (kota) ve 503 (model yoğun): her çağrıda en çok bu beklemeler; sonra oturum durur, koşu baştan başlar
+
+price_usd_per_million:                  # ücretli katman tarifesi; gerçek ücret 0 (ücretsiz katman), rapora tahmini maliyet yazılır
+  source: "https://aistudio.google.com/docs/pricing (2026-12-29'da okundu)"
+  periods:                              # çıktı fiyatı düşünme token'larını kapsar; tarife değişirse {from: "YYYY-AA-GG", ...} satırı eklenir
+    - {input: 0.30, output: 2.50}
+
+report:
+  language: Türkçe
+  schema: configs/report_schema.json
+  supervisor_schema: configs/supervisor_schema.json
+  limits:                               # prompt'a yazılır; aşılırsa rapor geçersiz sayılmaz, aşım kaydedilir
+    summary_words: 120
+    evidence_per_alert: 6
+    claims_per_alert: 4
+    actions_per_alert: 4
+    limitations: 6
+    total_words: 3000
+
+# Görev metinleri bütün mimarilerde aynıdır: M1 üçünü tek çağrıda, M3-M5 ayrı ajanlarda alır
+roles:
+  single:     {name: "Tek ajan", tasks: [analysis, remediation, report], output: report}
+  analyst:    {name: "Analyst", tasks: [analysis], output: analysis}
+  remediator: {name: "Remediator", tasks: [remediation], output: remediation}
+  reporter:   {name: "Reporter", tasks: [report], output: report}
+  supervisor: {name: "Supervisor", tasks: [supervision], output: supervision}
+
+# Ara çıktılar rapor şemasının bu alanlarından kurulur
+stage_fields:
+  analysis:    {alert: [alert_id, detector_prediction, observed_evidence, interpretation, uncertainty], top: [incident_correlation]}
+  remediation: {alert: [alert_id, risk_assessment, recommended_actions, cve_candidates], top: [risk_priorities]}
+
+architectures:
+  M0: {steps: [], rag: false, supervisor: false}
+  M1: {steps: [single], rag: false, supervisor: false}
+  M2: {steps: [single], rag: true, supervisor: false}
+  M3: {steps: [analyst, remediator, reporter], rag: false, supervisor: false}
+  M4: {steps: [analyst, remediator, reporter], rag: true, supervisor: false}
+  M5: {steps: [analyst, remediator, reporter], rag: true, supervisor: true}   # en çok 1 revizyon
+
+runs:
+  order_seed: 2026                      # sıra her tekrar bloğunun içinde karıştırılır
+  pilot_repeats: 1                      # final tekrarları: configs/protocol.yaml -> agents.repeats
+
+final:
+  g4_approval: "Prof. Dr. Ayhan İstanbullu, 2026-12-30 (öğrenci aktarımı)"                     # danışman onayı; örn. "YYYY-MM-DD, yazılı mesaj (öğrenci aktarımı)". Boşken final koşu başlamaz

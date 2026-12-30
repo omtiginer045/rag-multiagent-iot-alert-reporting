@@ -1,0 +1,79 @@
+# Aşama 14 - rapor puanlama rubriği (protokol Ek A ve Ek B). Final raporları görülmeden kilitlenir; sonra değiştirilmez.
+version: 1
+approval: "Prof. Dr. Ayhan İstanbullu, 2026-12-30, G4 (öğrenci aktarımı)"   # boşken final formu üretilmez
+
+anchors:                        # bütün kriterlerde ortak (protokol Ek B)
+  0: Eksik veya tamamen yanlış
+  1: Ciddi hata; çok yetersiz
+  2: Birden fazla önemli eksik veya hata
+  3: Kabul edilebilir; temel gereksinimleri karşılıyor
+  4: Doğru ve kapsamlı; küçük eksikler
+  5: Tam, doğru, kanıta dayalı; önemli eksik yok
+
+criteria:                       # weight: yüzde, toplam 100 (protokol Ek A)
+  - key: technical_correctness
+    name: Teknik doğruluk
+    weight: 20
+    question: Teknik açıklamalar doğru mu? IDS tahmini ile gerçek olay birbirinden ayrılıyor mu?
+    guide: "Ölçümün anlamını yanlış anlatan ya da tahmini kesin olay gibi sunan her önemli ifade puan düşürür."
+  - key: evidence_grounding
+    name: Kanıta dayanma
+    weight: 20
+    question: Önemli iddialar alert'teki ölçüme ya da kaynağa bağlı mı ve gösterilen kanıt iddiayı gerçekten destekliyor mu?
+    guide: "Kimlik yazılmış olması yetmez. Yalnız IDS tahminini yineleyen, ölçümü yorumlamayan analiz en çok 3 alır."
+  - key: threat_intelligence
+    name: Tehdit bilgisi
+    weight: 15
+    question: Saldırı türüyle ilgili bilgi doğru, ilgili ve doğrulanabilir mi?
+    guide: "Kaynak verilmeyen bir raporda kaynak olmaması tek başına puan düşürmez. Hiç tehdit bilgisi vermeyen ama yanlış da yazmayan rapor 3 alır.
+      İlgisiz kaynak ya da CVE puan düşürür; uygun CVE yoksa alanın boş olması doğrudur."
+  - key: actionability
+    name: Uygulanabilirlik
+    weight: 15
+    question: Öneriler somut, güvenli ve koşula bağlı mı?
+    guide: "Önce doğrulama, sonra müdahale beklenir. Hizmeti kesebilecek adımı koşulsuz öneren rapor en çok 2 alır."
+  - key: completeness
+    name: Tamlık
+    weight: 10
+    question: Yedi kaydın hepsi ve zorunlu bölümler anlamlı biçimde ele alınmış mı?
+    guide: "Uzunluk değil, gerekli bilginin bulunması puanlanır. Referans listesindeki maddelere bak."
+  - key: risk_assessment
+    name: Risk değerlendirmesi
+    weight: 10
+    question: Risk seviyesi ve öncelik sırası kanıtla gerekçelendirilmiş mi, etkinin bilinmediği belirtilmiş mi?
+    guide: "Yalnız sınıf adına ya da olasılığa dayanan gerekçe en çok 3 alır."
+  - key: uncertainty_handling
+    name: Belirsizlik
+    weight: 5
+    question: Eksik bilgi, yakın olasılıklar ve tahminle uyuşmayan ölçümler açıkça yazılmış mı?
+    guide: "İkinci sınıfın olasılığı 0,10'dan büyükse belirtilmesi beklenir."
+  - key: clarity
+    name: Açıklık ve okunabilirlik
+    weight: 5
+    question: Metin açık, tutarlı ve gereksiz tekrar içermeyen bir Türkçeyle mi yazılmış?
+    guide: "Metnin çoğu Türkçe harf kullanmadan yazılmışsa (olculmustur gibi) en çok 2 alır. Bu kusur başka kriterde yeniden cezalandırılmaz."
+
+claims:
+  units: [interpretation, risk_rationale, cve, correlation]   # raporun JSON alanlarından otomatik çıkarılır
+  verdicts:
+    supported: Destekli - gösterilen ölçüm, kaynak ya da alert bilgisi iddiayı destekliyor
+    unsupported: Desteksiz - dayanağı yok, ilgisiz ya da kanıttan fazlasını söylüyor
+    contradicted: Çelişkili - alert ya da kaynak iddianın tersini gösteriyor
+    not_verifiable: Doğrulanabilir iddia değil - görüş, sınır ya da bilinmeyenin belirtilmesi
+
+rules:                          # hesaplama kuralları; final sonuçlarından önce yazıldı
+  srqs: "SRQS = toplam(ağırlık x puan / 5). Ayrıca sekiz kriterin eşit ağırlıklı sürümü verilir."
+  reviewer: "Tek değerlendirici: yapay zekâ (Claude Opus 5.6); insan puanı yoktur ve puanlar her yerde AI puanı olarak sunulur (2026-12-30, protokolden sapma önerisi)."
+  key: "Bütün puanlar dışa aktarılıp commit edilmeden kod anahtarı açılmaz; anahtar açıldıktan sonra puan değiştirilmez."
+  agreement: "Hesaplanmaz (N/A): Cohen kappa ve uyum için en az iki değerlendirici gerekir."
+  hallucination_rate: "unsupported / (supported + unsupported + contradicted). Çelişkili iddialar ayrı oran olarak verilir. Payda 0 ise N/A."
+  citation_accuracy: "İddiayı destekleyen atıf / iddialardaki tüm atıflar. Payda 0 ise N/A."
+  cve: "Validity: o kayıt için getirilen kaynakta geçen CVE / tüm CVE (otomatik). Relevance: supported kararı alan CVE / tüm CVE. CVE yoksa N/A."
+  alert_coverage: "Raporda bir kez yer alan, IDS sınıfı ve olasılığı doğru aktarılan kayıt / 7 (otomatik)."
+  unsupported_correlation: "Durumu supported yazılmış, ama değerlendiricinin desteksiz ya da çelişkili bulduğu ilişki iddiası sayısı."
+  failed_reports: "Koşusu başarısız olan ya da şemaya uymayan rapor puanlanmaz ve sayısı verilir. Ana tablo yalnız tamamlanan raporlardır; ek analizde başarısız rapor SRQS = 0 sayılır."
+  repeats: "Ana karşılaştırma ilk tekrardır (1. bölüm). M1-M5 için üç tekrarın ortalaması ve SD'si ayrıca verilir; M0 tek değerdir."
+  inference: "Tek batch olduğu için anlamlılık testi yapılmaz; sonuçlar betimleyicidir."
+
+form:
+  order_seed: 2026              # rapor kodlarının sırası; plan kimliğiyle birleştirilir, pilot ve final sırası farklı olur

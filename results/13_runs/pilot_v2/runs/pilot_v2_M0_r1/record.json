@@ -1,0 +1,39 @@
+{
+  "run_id": "pilot_v2_M0_r1",
+  "architecture": "M0",
+  "repeat": 1,
+  "position": 6,
+  "batch_id": "BATCH-P",
+  "started_at_utc": "2026-12-28T23:46:21+00:00",
+  "finished_at_utc": "2026-12-28T23:46:21+00:00",
+  "status": "completed",
+  "error": null,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [],
+    "words": 886,
+    "alerts_covered": 7
+  },
+  "report_sha256": "5cbc060334a633c4cb209774eedf24f0efde5021c5d9f0baddf28cb26f1a9bef",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "thought": 0,
+    "cached": 0
+  },
+  "calls": 0,
+  "attempts": 0,
+  "latency_s": 0.0,
+  "wait_s": 0,
+  "retrieval_ms": 0,
+  "cost_usd_paid": 0,
+  "cost_usd_estimated": 0.0,
+  "price": {
+    "input": 0.75,
+    "output": 3.75
+  },
+  "git_commit": "03440810d17ea331170d662d0615c20a20ab500f",
+  "sdk_version": null,
+  "model_served": []
+}

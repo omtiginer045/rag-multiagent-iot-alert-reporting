@@ -1,0 +1,534 @@
+{
+  "batch_id": "BATCH-A",
+  "executive_summary": "BATCH-A kapsamında 7 kayıt incelenmiştir. A0002, A0006 ve A0007 kayıtları yüksek oranlı DDoS ve Mirai botnet faaliyetleriyle uyumlu şüpheli trafik göstermektedir. A0003 kaydı port tarama (Recon) belirtileri taşırken, A0005 kaydı spoofing şüphesi içermektedir. A0001 ve A0004 normal (Benign) sınıflandırılmıştır ancak A0004 yüksek trafik hızı barındırmaktadır. Varlık ve zaman damgası bilgisi bulunmadığından olaylar arası kesin ilişki kurulamamaktadır. Öncelikli olarak yüksek riskli DDoS ve Mirai kayıtlarına odaklanılmalı, ağ bant genişliği ve UDP/SYN akışları denetlenmelidir.",
+  "alert_analyses": [
+    {
+      "alert_id": "A0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.9178
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0001-E04",
+          "observation": "Rate değeri 432.7 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0001-E09",
+          "observation": "ack_flag_number değeri 1 olarak belirlenmiştir."
+        },
+        {
+          "evidence_id": "A0001-E17",
+          "observation": "HTTPS protokolü etkin (1) olarak görülmektedir."
+        },
+        {
+          "evidence_id": "A0001-E34",
+          "observation": "Ortalama paket boyutu 645.2 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin 432.7 olması ve ACK bayrağının aktif bulunması normal trafik karakteristikleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "A0001-E04",
+            "A0001-E09"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "HTTPS trafiğinin varlığı ve ortalama paket boyutunun 645.2 olması, standart web trafiği belirtisi olarak değerlendirilebilir.",
+          "evidence_ids": [
+            "A0001-E17",
+            "A0001-E34"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Varlık bilgisi ve zaman damgası bulunmadığından trafik bağlamı kesin olarak bilinmemektedir; düşük olasılıklı Recon veya Spoofing ihtimalleri doğrulanamamaktadır.",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS kaydı normal (Benign) olarak sınıflandırmıştır ve ölçümler olağan dışı bir tehdit göstermemektedir.",
+        "evidence_ids": [
+          "A0001-E04",
+          "A0001-E17"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafik akışının olağan seviyelerde seyrettiğini izleyin.",
+          "condition": "Ağ izleme sistemleri aktifken",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0001-E04",
+        "A0001-E09",
+        "A0001-E17",
+        "A0001-E34"
+      ]
+    },
+    {
+      "alert_id": "A0002",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5712
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0002-E04",
+          "observation": "Rate değeri 142035.3 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0002-E33",
+          "observation": "Maksimum paket boyutu 60 olarak sabittir."
+        },
+        {
+          "evidence_id": "A0002-E37",
+          "observation": "Paketler arası süre (IAT) 0.000007041 olarak çok düşüktür."
+        },
+        {
+          "evidence_id": "A0002-E38",
+          "observation": "Paket sayısı 100 olarak kaydedilmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin çok yüksek olması ve IAT süresinin kısa olması yoğun bir trafik akışına işaret etmektedir.",
+          "evidence_ids": [
+            "A0002-E04",
+            "A0002-E37"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Paket boyutlarının ve varyansın 0 olması, monoton paket yapısının DDoS saldırılarıyla uyumlu olabileceğini gösterir.",
+          "evidence_ids": [
+            "A0002-E33",
+            "A0002-E38"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "DoS ve DDoS sınıfları arasında olasılıklar yakın olup, hedef varlık ve adres bilgisi eksiktir.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Yüksek trafik oranı ve kısa IAT süreleri potansiyel bir DDoS saldırısına işaret etmektedir.",
+        "evidence_ids": [
+          "A0002-E04",
+          "A0002-E37"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Ağ bant genişliğini ve gelen paket oranını inceleyin.",
+          "condition": "Şüpheli trafik artışı gözlemlendiğinde",
+          "source_ids": []
+        },
+        {
+          "action": "Gerekirse hız sınırlama veya filtreleme uygulayın.",
+          "condition": "Hizmet kesintisi riski değerlendirildikten sonra",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0002-E04",
+        "A0002-E33",
+        "A0002-E37",
+        "A0002-E38"
+      ]
+    },
+    {
+      "alert_id": "A0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9997
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0003-E06",
+          "observation": "syn_flag_number değeri 0.4 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0003-E07",
+          "observation": "rst_flag_number değeri 0.6 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0003-E13",
+          "observation": "syn_count değeri 4 adettir."
+        },
+        {
+          "evidence_id": "A0003-E15",
+          "observation": "rst_count değeri 6 adettir."
+        },
+        {
+          "evidence_id": "A0003-E32",
+          "observation": "Minimum paket boyutu 60 bayttır."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "SYN ve RST bayraklarının ve sayaçlarının eş zamanlı varlığı port tarama faaliyetleriyle uyumlu olabilir.",
+          "evidence_ids": [
+            "A0003-E06",
+            "A0003-E15"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Paket boyutlarının 60 bayt seviyesinde sabit kalması keşif amaçlı küçük sorgu trafiğini desteklemektedir.",
+          "evidence_ids": [
+            "A0003-E32"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Saldırının kaynağı ve hedefi bilinmemekte olup, taramanın yetkisiz bir keşif mi yoksa rutin bir denetim mi olduğu belirsizdir.",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "Yüksek olasılıklı keşif (Recon) sınıflandırması port tarama faaliyetine işaret etmektedir.",
+        "evidence_ids": [
+          "A0003-E06",
+          "A0003-E15"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Güvenlik duvarı loglarını tarama faaliyetleri açısından inceleyin.",
+          "condition": "İlgili IP adresleri tespit edildiğinde",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0003-E06",
+        "A0003-E07",
+        "A0003-E13",
+        "A0003-E15",
+        "A0003-E32"
+      ]
+    },
+    {
+      "alert_id": "A0004",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.5345
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0004-E04",
+          "observation": "Rate değeri 20410.2 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0004-E09",
+          "observation": "ack_flag_number değeri 1 olarak belirlenmiştir."
+        },
+        {
+          "evidence_id": "A0004-E17",
+          "observation": "HTTPS protokolü aktiftir."
+        },
+        {
+          "evidence_id": "A0004-E37",
+          "observation": "IAT değeri 0.00004909 olarak kaydedilmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin 20410.2 olması ve IAT süresinin kısa olması normal trafiğe kıyasla yüksek yoğunluk gösterse de model bunu Benign olarak değerlendirmiştir.",
+          "evidence_ids": [
+            "A0004-E04",
+            "A0004-E37"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Spoofing ve Recon sınıflarının olasılıkları sırasıyla 0.2574 ve 0.2032 ile dikkate değer seviyededir.",
+          "evidence_ids": [
+            "A0004-E04"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Model olasılıkları dağılım gösterdiğinden trafik karakteristiği kesin olarak normal değildir.",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "Yüksek paket oranı ve alternatif sınıfların olasılıkları şüpheli trafik barındırabileceğini göstermektedir.",
+        "evidence_ids": [
+          "A0004-E04"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafik akışındaki ani hız artışlarını ve bayrak dağılımlarını denetleyin.",
+          "condition": "Ağ performansında dalgalanma olduğunda",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0004-E04",
+        "A0004-E09",
+        "A0004-E17",
+        "A0004-E37"
+      ]
+    },
+    {
+      "alert_id": "A0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9213
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0005-E02",
+          "observation": "Protocol Type 17 (UDP) olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "A0005-E24",
+          "observation": "UDP protokol oranı 0.8 olarak yüksektir."
+        },
+        {
+          "evidence_id": "A0005-E29",
+          "observation": "IPv göstergesi 0.9 seviyesindedir."
+        },
+        {
+          "evidence_id": "A0005-E34",
+          "observation": "Ortalama paket boyutu 316.3 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0005-E35",
+          "observation": "Standart sapma 397.6 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "UDP protokolünün baskın olması ve başlık özelliklerinin dağılımı Spoofing sınıflandırmasını desteklemektedir.",
+          "evidence_ids": [
+            "A0005-E02",
+            "A0005-E24"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Paket boyutlarının değişkenliği tek tip olmayan bir trafik yapısına işaret eder.",
+          "evidence_ids": [
+            "A0005-E35"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Adres ve varlık bilgisi olmadığından IP veya protokol sahteciliğinin gerçek hedefi doğrulanamamaktadır.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Yüksek olasılıklı Spoofing tahmini, kimlik veya adres sahteciliği riskini işaret eder.",
+        "evidence_ids": [
+          "A0005-E02",
+          "A0005-E24"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Paket başlıklarını ve kaynak IP doğrulamalarını kontrol edin.",
+          "condition": "Sahte trafik şüphesi doğrulandığında",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0005-E02",
+        "A0005-E24",
+        "A0005-E29",
+        "A0005-E34",
+        "A0005-E35"
+      ]
+    },
+    {
+      "alert_id": "A0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.6586
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0006-E04",
+          "observation": "Rate değeri 14019.3 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0006-E06",
+          "observation": "syn_flag_number değeri 0.99 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0006-E13",
+          "observation": "syn_count değeri 99 adettir."
+        },
+        {
+          "evidence_id": "A0006-E16",
+          "observation": "HTTP protokol göstergesi 0.99 olarak kaydedilmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "SYN bayraklarının ve sayısının çok yüksek olması SYN tabanlı DDoS veya sel saldırılarıyla uyumludur.",
+          "evidence_ids": [
+            "A0006-E06",
+            "A0006-E13"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "HTTP oranının yüksekliği, saldırının web servislerini hedef alabileceğini düşündürmektedir.",
+          "evidence_ids": [
+            "A0006-E16"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "DoS sınıfı da önemli bir olasılığa sahip olup, saldırının hacmi ve etki alanı bilinmemektedir.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Yoğun SYN paketleri ve yüksek trafik oranı aktif bir DDoS tehdidine işaret etmektedir.",
+        "evidence_ids": [
+          "A0006-E04",
+          "A0006-E06"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "SYN flood koruma mekanizmalarını ve web sunucu yükünü denetleyin.",
+          "condition": "Ağ performansında yavaşlama tespit edildiğinde",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0006-E04",
+        "A0006-E06",
+        "A0006-E13",
+        "A0006-E16"
+      ]
+    },
+    {
+      "alert_id": "A0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0007-E02",
+          "observation": "Protocol Type 17 (UDP) olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "A0007-E24",
+          "observation": "UDP protokolü tam oranla (1) aktiftir."
+        },
+        {
+          "evidence_id": "A0007-E32",
+          "observation": "Min paket boyutu 554 olarak sabittir."
+        },
+        {
+          "evidence_id": "A0007-E38",
+          "observation": "Paket sayısı 100 olarak kaydedilmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "UDP protokolünün tam baskınlığı ve sabit paket boyutları Mirai zararlısının karakteristik UDP sel imzalarıyla uyumludur.",
+          "evidence_ids": [
+            "A0007-E24",
+            "A0007-E32"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Model olasılığının tam 1.0 olması bu kayıt için tipik bir botnet trafiği modeline tam uyum gösterdiğini belirtir.",
+          "evidence_ids": [
+            "A0007-E38"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Cihaz kimliği ve sürüm bilgisi bulunmadığından enfekte olan IoT cihazı doğrulanamamaktadır.",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "Mirai botnet imzasıyla tam eşleşen UDP trafiği yüksek risk taşımaktadır.",
+        "evidence_ids": [
+          "A0007-E24",
+          "A0007-E32"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "IoT cihazlarının ağ segmentini izole edin ve anormal UDP trafiğini bloklayın.",
+          "condition": "Zararlı trafik kaynağı tespit edildiğinde",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": [],
+      "citations": [
+        "A0007-E02",
+        "A0007-E24",
+        "A0007-E32",
+        "A0007-E38"
+      ]
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "A0007",
+      "reason": "Mirai botnet sınıfı için tam olasılık ve yüksek hacimli UDP trafiği barındırmaktadır."
+    },
+    {
+      "rank": 2,
+      "alert_id": "A0006",
+      "reason": "Yoğun SYN bayrakları ile yüksek oranlı DDoS şüphesi içermektedir."
+    },
+    {
+      "rank": 3,
+      "alert_id": "A0002",
+      "reason": "Çok yüksek trafik hızı ve kısa IAT süreleri ile DDoS belirtisi göstermektedir."
+    },
+    {
+      "rank": 4,
+      "alert_id": "A0005",
+      "reason": "Yüksek olasılıklı Spoofing sınıflandırmasına sahiptir."
+    },
+    {
+      "rank": 5,
+      "alert_id": "A0003",
+      "reason": "Port tarama (Recon) faaliyetleriyle uyumlu bayrak dağılımı barındırmaktadır."
+    },
+    {
+      "rank": 6,
+      "alert_id": "A0004",
+      "reason": "Normal sınıflandırılsa da yüksek hız ve alternatif şüpheli olasılıklar içermektedir."
+    },
+    {
+      "rank": 7,
+      "alert_id": "A0001",
+      "reason": "Normal (Benign) trafik olarak yüksek olasılıkla sınıflandırılmıştır."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Kayıtlar arasında zaman damgası, IP adresi veya oturum bilgisi bulunmadığından, aynı batch içerisinde yer almaları doğrudan bir saldırı korelasyonu için yeterli kanıt oluşturmamaktadır.",
+    "evidence_ids": []
+  },
+  "limitations": [
+    "Varlık kimliği, ürün ve sürüm bilgileri mevcut değildir.",
+    "Adres, zaman damgası ve oturum bilgisi bulunmadığından kayıtlar arası ilişki doğrulanamamaktadır.",
+    "Olasılık değerleri kalibre edilmemiş softmax skorlarıdır.",
+    "Özellik değerleri ham veri setinden alınmış olup birimleri belirtilmemiştir.",
+    "IDS tahminleri doğrulanmış olaylar olmayıp model çıkışlarıdır."
+  ],
+  "references": []
+}

@@ -35,6 +35,9 @@ artifacts/*_v2_sample/
 knowledge/raw/
 knowledge/index_*/
 
+# Puanlama formu (Aşama 14): kaynak metinlerini içerir; SHA-256'sı form_manifest.json'da
+results/14_eval/*/review_form.html
+
 # Büyük çıktılar
 artifacts/checkpoints/
 *.h5

@@ -1,0 +1,56 @@
+{
+  "run_id": "pilot_v5_M4_r1",
+  "architecture": "M4",
+  "repeat": 1,
+  "position": 1,
+  "batch_id": "BATCH-P",
+  "started_at_utc": "2026-12-29T01:11:44+00:00",
+  "finished_at_utc": "2026-12-29T01:12:16+00:00",
+  "status": "completed",
+  "error": null,
+  "stage_schema_errors": {},
+  "revised": null,
+  "issues": null,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0002",
+        "detail": "rfc2827#007"
+      },
+      {
+        "type": "no_turkish_letters",
+        "alert_id": "REPORT",
+        "detail": "22 metin"
+      }
+    ],
+    "words": 550,
+    "alerts_covered": 7
+  },
+  "report_sha256": "d245712d6ce5a9bc35b381db4fd6e7aa4df0ad6ae91612a4ae2697a06c7e8198",
+  "tokens": {
+    "input": 72537,
+    "output": 9911,
+    "thought": 5211,
+    "cached": 0
+  },
+  "calls": 3,
+  "attempts": 3,
+  "restarts": 0,
+  "latency_s": 31.703,
+  "wait_s": 0.0,
+  "retrieval_ms": 114.5,
+  "cost_usd_paid": 0.0,
+  "cost_usd_estimated": 0.059566,
+  "price": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "git_commit": "23c962b7aa4c9fc50bed728bc0c31a6a01c4ce21",
+  "sdk_version": "3.12.0",
+  "model_served": [
+    "gemini-3.5-flash-lite"
+  ]
+}

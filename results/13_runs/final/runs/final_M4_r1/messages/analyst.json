@@ -1,0 +1,327 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "A0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.9178
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0001-E04",
+          "observation": "Rate değeri 432.7 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0001-E03",
+          "observation": "Time_To_Live değeri 162.4 seviyesindedir."
+        },
+        {
+          "evidence_id": "A0001-E09",
+          "observation": "ack_flag_number değeri 1 olarak belirlenmiştir."
+        },
+        {
+          "evidence_id": "A0001-E17",
+          "observation": "HTTPS protokolü aktiftir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin 432.7 olması yoğun olmayan normal trafik özellikleri ile uyumludur.",
+          "evidence_ids": [
+            "A0001-E04"
+          ],
+          "source_ids": [
+            "rfc4732#063"
+          ]
+        },
+        {
+          "statement": "HTTPS ve ACK bayrağının etkin olması standart web iletişimiyle uyumlu olup Benign sınıfını destekler.",
+          "evidence_ids": [
+            "A0001-E09",
+            "A0001-E17"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Cihaz kimliği, zaman damgası ve adres bilgisi bulunmamaktadır; olasılıklar kalibre edilmemiş softmax değerleridir. Yakın olasılıklı Recon sınıfı gözlemlenmiştir ancak kanıtlar genel olarak normal trafiği göstermektedir."
+    },
+    {
+      "alert_id": "A0002",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5712
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0002-E04",
+          "observation": "Rate değeri 142000 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0002-E38",
+          "observation": "Number değeri 100 olarak belirtilmiştir."
+        },
+        {
+          "evidence_id": "A0002-E34",
+          "observation": "AVG paket boyutu 60 olarak kaydedilmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Rate değerinin 142000 seviyesinde çok yüksek olması doğrudan ağ trafiği taşkını ile uyumludur.",
+          "evidence_ids": [
+            "A0002-E04"
+          ],
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        },
+        {
+          "statement": "Paket sayısının ve ortalama boyutun bu seviyede olması yoğun istek akışını gösterir ve DDoS tahminini destekler.",
+          "evidence_ids": [
+            "A0002-E34",
+            "A0002-E38"
+          ],
+          "source_ids": [
+            "cisa-ddos#005"
+          ]
+        }
+      ],
+      "uncertainty": "DoS ve DDoS sınıfları arasında yakın olasılıklar bulunmakta olup belirsizlik yüksektir; saldırının dağıtık yapısını doğrulamak için kaynak IP çeşitliliği gereklidir."
+    },
+    {
+      "alert_id": "A0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9997
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0003-E04",
+          "observation": "Rate değeri 419.1 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0003-E13",
+          "observation": "syn_count değeri 4 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "A0003-E15",
+          "observation": "rst_count değeri 6 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "SYN ve RST sayaçlarının sırasıyla 4 ve 6 olması aktif tarama faaliyetleriyle uyumludur.",
+          "evidence_ids": [
+            "A0003-E13",
+            "A0003-E15"
+          ],
+          "source_ids": [
+            "attack-T1595#001"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 419.1 seviyesinde kalması keşif taramalarının düşük hız karakteristikleriyle uyuşmaktadır.",
+          "evidence_ids": [
+            "A0003-E04"
+          ],
+          "source_ids": [
+            "attack-T1595.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Model Recon sınıfına çok yüksek güven vermiştir, ancak hedef varlık kimliği bilinmediği için taramanın kapsamı ve amacı belirsizdir."
+    },
+    {
+      "alert_id": "A0004",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.5345
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0004-E04",
+          "observation": "Rate değeri 20400 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0004-E03",
+          "observation": "Time_To_Live değeri 244 seviyesindedir."
+        },
+        {
+          "evidence_id": "A0004-E17",
+          "observation": "HTTPS protokolü aktiftir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "HTTPS trafiğinin aktif olması ve TTL değerinin 244 olması standart ağ iletişimi ile uyumludur.",
+          "evidence_ids": [
+            "A0004-E03",
+            "A0004-E17"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 20400 olması Benign sınıfını desteklemekle birlikte alternatif sınıfların olasılıklarını artırmaktadır.",
+          "evidence_ids": [
+            "A0004-E04"
+          ],
+          "source_ids": [
+            "rfc4732#063"
+          ]
+        }
+      ],
+      "uncertainty": "Benign tahmini dar bir marjla öndedir; Spoofing ve Recon sınıfları yüksek olasılıklara sahip olup model kararsızlığı göstermektedir."
+    },
+    {
+      "alert_id": "A0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9213
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0005-E02",
+          "observation": "Protocol Type değeri 17 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0005-E24",
+          "observation": "UDP özelliği 0.8 değerindedir."
+        },
+        {
+          "evidence_id": "A0005-E26",
+          "observation": "ARP özelliği 0.1 değerindedir."
+        },
+        {
+          "evidence_id": "A0005-E04",
+          "observation": "Rate değeri 287.1 olarak kaydedilmiştir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Protokol tipinin 17 (UDP) olması ve UDP özelliğinin yüksek değer alması protokol tabanlı sapmaları destekler.",
+          "evidence_ids": [
+            "A0005-E02",
+            "A0005-E24"
+          ],
+          "source_ids": [
+            "attack-T1557#001"
+          ]
+        },
+        {
+          "statement": "ARP özelliğinin 0.1 değerinde görünmesi olası bir adres aldatmaca faaliyeti ile uyumludur.",
+          "evidence_ids": [
+            "A0005-E26"
+          ],
+          "source_ids": [
+            "attack-T1557.003#001"
+          ]
+        }
+      ],
+      "uncertainty": "Model Spoofing lehine yüksek olasılık vermiştir, ancak ağ adresi ve cihaz bilgisi eksik olduğu için aldatmacanın türü doğrulanamamaktadır."
+    },
+    {
+      "alert_id": "A0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.6586
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0006-E04",
+          "observation": "Rate değeri 14000 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0006-E13",
+          "observation": "syn_count değeri 99 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "A0006-E16",
+          "observation": "HTTP özelliği 0.99 değerindedir."
+        },
+        {
+          "evidence_id": "A0006-E03",
+          "observation": "Time_To_Live değeri 64 seviyesindedir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "SYN sayısının 99 ve Rate değerinin 14000 olması yoğun TCP SYN taşkını göstergesidir.",
+          "evidence_ids": [
+            "A0006-E04",
+            "A0006-E13"
+          ],
+          "source_ids": [
+            "rfc4987#002"
+          ]
+        },
+        {
+          "statement": "HTTP özelliğinin 0.99 olması web servislerine yönelik hizmet engelleme saldırısı ile uyumludur.",
+          "evidence_ids": [
+            "A0006-E16"
+          ],
+          "source_ids": [
+            "attack-T1499.002#001"
+          ]
+        }
+      ],
+      "uncertainty": "DDoS ve DoS sınıfları arasında yakınlaşma vardır; saldırının dağıtık nitelikte olduğunu kesinleştirmek için kaynak IP çeşitliliği bilinmelidir."
+    },
+    {
+      "alert_id": "A0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "A0007-E04",
+          "observation": "Rate değeri 6349 olarak ölçülmüştür."
+        },
+        {
+          "evidence_id": "A0007-E24",
+          "observation": "UDP özelliği 1 değerindedir."
+        },
+        {
+          "evidence_id": "A0007-E34",
+          "observation": "AVG paket boyutu 554 olarak kaydedilmiştir."
+        },
+        {
+          "evidence_id": "A0007-E31",
+          "observation": "Tot sum değeri 55400 olarak ölçülmüştür."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "Protokolün UDP olması ve ortalama paket boyutunun 554 bayt olması Mirai botnet trafiği ile uyumludur.",
+          "evidence_ids": [
+            "A0007-E24",
+            "A0007-E34"
+          ],
+          "source_ids": [
+            "cisa-mirai#002"
+          ]
+        },
+        {
+          "statement": "Rate değerinin 6349 ve toplam boyutun 55400 olması yüksek hacimli UDP taşkın faaliyetini destekler.",
+          "evidence_ids": [
+            "A0007-E04",
+            "A0007-E31"
+          ],
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Model Mirai için tam olasılık vermiştir, ancak etkilenen cihazın kimliği, ürün bilgisi ve varsayılan parola durumu bilinmemektedir."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Kayıtlar arasında zaman damgası, oturum veya adres bilgisi bulunmadığından ve kanıtlar bağımsız ağ olaylarını yansıttığından olaylar arası ilişki bilinmemektedir.",
+    "evidence_ids": []
+  }
+}

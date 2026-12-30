@@ -1,0 +1,61 @@
+{
+  "run_id": "pilot_v5_M2_r1",
+  "architecture": "M2",
+  "repeat": 1,
+  "position": 5,
+  "batch_id": "BATCH-P",
+  "started_at_utc": "2026-12-29T01:18:04+00:00",
+  "finished_at_utc": "2026-12-29T01:18:21+00:00",
+  "status": "completed",
+  "error": null,
+  "stage_schema_errors": {},
+  "revised": null,
+  "issues": null,
+  "check": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "findings": [
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0002",
+        "detail": "owasp-dos#017"
+      },
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0004",
+        "detail": "attack-T1071.001#002"
+      },
+      {
+        "type": "unknown_source_id",
+        "alert_id": "P0006",
+        "detail": "owasp-dos#017"
+      }
+    ],
+    "words": 596,
+    "alerts_covered": 7
+  },
+  "report_sha256": "d79c7bfbb8df60c7be31bfd0599b31294a51e43b165bd8fa0b5d4454fab96ece",
+  "tokens": {
+    "input": 23171,
+    "output": 5594,
+    "thought": 0,
+    "cached": 0
+  },
+  "calls": 1,
+  "attempts": 1,
+  "restarts": 0,
+  "latency_s": 17.171,
+  "wait_s": 0.0,
+  "retrieval_ms": 114.5,
+  "cost_usd_paid": 0.0,
+  "cost_usd_estimated": 0.020936,
+  "price": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "git_commit": "23c962b7aa4c9fc50bed728bc0c31a6a01c4ce21",
+  "sdk_version": "3.12.0",
+  "model_served": [
+    "gemini-3.5-flash-lite"
+  ]
+}

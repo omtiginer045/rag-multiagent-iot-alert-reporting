@@ -1,0 +1,430 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "P0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.6996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0001-E02",
+          "observation": "Protokol tipi degeri 6 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0001-E17",
+          "observation": "HTTPS orani 0.8 olarak kaydedilmistir."
+        },
+        {
+          "evidence_id": "P0001-E23",
+          "observation": "TCP orani 0.8 duzeyindedir."
+        },
+        {
+          "evidence_id": "P0001-E04",
+          "observation": "Paket iletim hizi (Rate) 80.17187726984272 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0001-E09",
+          "observation": "ACK bayrak orani 0.8 ve ACK sayisi 8 dir."
+        },
+        {
+          "evidence_id": "P0001-E33",
+          "observation": "Maksimum paket boyutu 2954 birimdir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi Benign olarak siniflandirmistir; olculen nispeten dusuk paket hizi normal iletisim akisi ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0001-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Trafigin agirlikli bolumu TCP ve HTTPS uzerinden gerceklesmektedir.",
+          "evidence_ids": [
+            "P0001-E02",
+            "P0001-E17",
+            "P0001-E23"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Genis paket boyutu dagilimi (minimum 60, maksimum 2954) tipik web oturumu trafigi ozelligi sergilemektedir.",
+          "evidence_ids": [
+            "P0001-E32",
+            "P0001-E33",
+            "P0001-E34"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Kalibre edilmemis softmax skorlarinda Recon sinifi 0.2765 olasiliga sahiptir; kaynak/hedef IP ve cihaz bilgisi olmadan normal trafik kesin olarak dogrulanamaz."
+    },
+    {
+      "alert_id": "P0002",
+      "detector_prediction": {
+        "predicted_class": "DoS",
+        "probability": 0.69
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0002-E02",
+          "observation": "Protokol tipi degeri 17 (UDP) olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0002-E24",
+          "observation": "UDP orani 1 dir."
+        },
+        {
+          "evidence_id": "P0002-E04",
+          "observation": "Paket iletim hizi (Rate) 21353.75216373078 seviyesindedir."
+        },
+        {
+          "evidence_id": "P0002-E34",
+          "observation": "Ortalama paket boyutu 60 birimdir."
+        },
+        {
+          "evidence_id": "P0002-E35",
+          "observation": "Paket boyutu standart sapmasi 0 dir."
+        },
+        {
+          "evidence_id": "P0002-E37",
+          "observation": "Paketler arasi varis suresi (IAT) 4.68301773071289e-05 dir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi DoS olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0002-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Trafik tamamen UDP paketlerinden olusmaktadir ve degismez bicimde 60 birim boyutundadir.",
+          "evidence_ids": [
+            "P0002-E02",
+            "P0002-E24",
+            "P0002-E34",
+            "P0002-E35"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Cok yuksek paket hizi ve son derece kisa paketler arasi sure bir UDP sel (flood) saldirisi ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0002-E04",
+            "P0002-E37"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "DDoS olasiligi 0.3099 duzeyindedir; kaynak adresleri bulunmadigindan saldirinin tek kaynaktan (DoS) mi yoksa cok kaynaktan (DDoS) mi geldigi dogrulanamamaktadir."
+    },
+    {
+      "alert_id": "P0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0003-E02",
+          "observation": "Protokol tipi degeri 6 (TCP) olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0003-E07",
+          "observation": "RST bayrak orani 0.9 olarak kaydedilmistir."
+        },
+        {
+          "evidence_id": "P0003-E09",
+          "observation": "ACK bayrak orani 0.9 dur."
+        },
+        {
+          "evidence_id": "P0003-E15",
+          "observation": "RST bayragi sayisi 9 dur."
+        },
+        {
+          "evidence_id": "P0003-E23",
+          "observation": "TCP orani 1 dir."
+        },
+        {
+          "evidence_id": "P0003-E34",
+          "observation": "Ortalama paket boyutu 60 birim ve standart sapma 0 dir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi Recon olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0003-E07",
+            "P0003-E15"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "TCP akisinda RST ve ACK bayraklarinin yogunlugu ve sabit kucuk paket boyutu kapali port yanitlari veya port taramasi faaliyeti ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0003-E02",
+            "P0003-E07",
+            "P0003-E09",
+            "P0003-E15",
+            "P0003-E34"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Taranan hedef portlar, IP adresleri ve trafigin yonu (gelen/giden) bilinmemektedir."
+    },
+    {
+      "alert_id": "P0004",
+      "detector_prediction": {
+        "predicted_class": "Web-Based",
+        "probability": 0.982
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0004-E02",
+          "observation": "Protokol tipi 6 (TCP) olarak kaydedilmistir."
+        },
+        {
+          "evidence_id": "P0004-E16",
+          "observation": "HTTP orani 1 dir."
+        },
+        {
+          "evidence_id": "P0004-E23",
+          "observation": "TCP orani 1 dir."
+        },
+        {
+          "evidence_id": "P0004-E04",
+          "observation": "Paket hizi (Rate) 384.4669734357527 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0004-E33",
+          "observation": "Maksimum paket boyutu 645 birimdir."
+        },
+        {
+          "evidence_id": "P0004-E34",
+          "observation": "Ortalama paket boyutu 158.4 birimdir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi Web-Based sinifina atamistir.",
+          "evidence_ids": [
+            "P0004-E16"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Trafigin tamami HTTP ve TCP protokolleri uzerinde calismaktadir.",
+          "evidence_ids": [
+            "P0004-E02",
+            "P0004-E16",
+            "P0004-E23"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Paket boyutlarindaki degiskenlik HTTP istek ve yanit trafigi yapisi ile uyumluluk gostermektedir.",
+          "evidence_ids": [
+            "P0004-E32",
+            "P0004-E33",
+            "P0004-E34"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "HTTP metotlari, URI patikalari ve paket icerigi (payload) verilmedigi icin web tabanli saldiri iddiasi teyit edilememektedir."
+    },
+    {
+      "alert_id": "P0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9998
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0005-E02",
+          "observation": "Protokol tipi 6 (TCP) olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0005-E17",
+          "observation": "HTTPS orani 1 dir."
+        },
+        {
+          "evidence_id": "P0005-E23",
+          "observation": "TCP orani 1 dir."
+        },
+        {
+          "evidence_id": "P0005-E04",
+          "observation": "Paket hizi 69.93012496144452 seviyesindedir."
+        },
+        {
+          "evidence_id": "P0005-E09",
+          "observation": "ACK bayrak orani 1 ve ACK sayisi 10 dur."
+        },
+        {
+          "evidence_id": "P0005-E33",
+          "observation": "Maksimum paket boyutu 1500 birimdir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi Spoofing olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0005-E09"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Trafik duzenli ACK bayraklari ve tipik MTU sinirinda (1500) paketlerle standart HTTPS oturumu gorunumu sergilemektedir.",
+          "evidence_ids": [
+            "P0005-E09",
+            "P0005-E17",
+            "P0005-E23",
+            "P0005-E33"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Mevcut akis parametrelerinde kimlik sahtekarligini (spoofing) dogrudan dogrulayan acik bir anomali gorulmemektedir; model yanilmis olabilir.",
+          "evidence_ids": [
+            "P0005-E04",
+            "P0005-E09",
+            "P0005-E17"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Kaynak/hedef MAC veya IP adresleri ve ARP tablolari saglanmadigindan Spoofing tahmini dogrulanamaz."
+    },
+    {
+      "alert_id": "P0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5222
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0006-E02",
+          "observation": "Protokol tipi degeri 17 (UDP) dir."
+        },
+        {
+          "evidence_id": "P0006-E24",
+          "observation": "UDP orani 1 dir."
+        },
+        {
+          "evidence_id": "P0006-E04",
+          "observation": "Paket iletim hizi 36750.23219136073 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0006-E34",
+          "observation": "Ortalama paket boyutu 60 birimdir."
+        },
+        {
+          "evidence_id": "P0006-E35",
+          "observation": "Paket boyutu standart sapmasi 0 dir."
+        },
+        {
+          "evidence_id": "P0006-E37",
+          "observation": "Paketler arasi varis suresi (IAT) 2.722978591918945e-05 dir."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi DDoS olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0006-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Trafik degismez 60 birim boyutundaki UDP paketlerinden olusmaktadir.",
+          "evidence_ids": [
+            "P0006-E02",
+            "P0006-E24",
+            "P0006-E34",
+            "P0006-E35"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "36750 degerini asan paket hizi ve mikro-saniye duzeyindeki IAT degeri yogun bir sel saldirisi ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0006-E04",
+            "P0006-E37"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "DDoS (0.5222) ve DoS (0.4777) olasiliklari birbirine cok yakindir; kaynak IP sayisi bilinmediginden saldirinin dagitik mi tek kaynakli mi oldugu belirlenemez."
+    },
+    {
+      "alert_id": "P0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0007-E01",
+          "observation": "Header_Length degeri 0 olarak olculmustur."
+        },
+        {
+          "evidence_id": "P0007-E02",
+          "observation": "Protokol tipi degeri 47 dir."
+        },
+        {
+          "evidence_id": "P0007-E04",
+          "observation": "Paket hizi 2135.4730641359192 seviyesindedir."
+        },
+        {
+          "evidence_id": "P0007-E29",
+          "observation": "IPv orani 0.98 dir."
+        },
+        {
+          "evidence_id": "P0007-E34",
+          "observation": "Ortalama paket boyutu 581.36 birimdir."
+        },
+        {
+          "evidence_id": "P0007-E37",
+          "observation": "Paketler arasi varis suresi (IAT) 0.0004682898521423 tur."
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydi Mirai olarak siniflandirmistir.",
+          "evidence_ids": [
+            "P0007-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Protokol tipi 47 (GRE tunelleme) olarak gozlenmis ve baslik uzunlugu 0 olarak olculmustur.",
+          "evidence_ids": [
+            "P0007-E01",
+            "P0007-E02"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Yuksek paket hizi ve tunellenmis trafik Mirai botnet faaliyeti veya GRE tabanli saldiri trafigi ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0007-E02",
+            "P0007-E04",
+            "P0007-E37"
+          ],
+          "source_ids": []
+        }
+      ],
+      "uncertainty": "Cihaz modeli, isletim sistemi, komuta-kontrol (C2) iletisimi veya botnet zararlisi varligi dogrulanamamistir; 1.0 olasiligi kalibre edilmemis model ciktisidir."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Kayitlar arasinda IP adresi, port numaralari, oturum kimlikleri veya zaman damgalari yer almamaktadir; bu nedenle alertlerin ayni saldiri kampanyasina veya iliskili bir olaya ait olup olmadigi dogrulanamamaktadir.",
+    "evidence_ids": []
+  }
+}

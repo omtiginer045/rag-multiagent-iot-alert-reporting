@@ -1,0 +1,220 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "A0001",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS bu kaydı Benign olarak sınıflandırmıştır; ölçülen Rate değeri 432.7 ve IAT değeri 0.0023 normal web trafiğiyle uyumlu olabilir.",
+        "evidence_ids": [
+          "A0001-E04",
+          "A0001-E09",
+          "A0001-E17",
+          "A0001-E37"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Normal web trafiği istatistiklerini ve bağlantı parametrelerini izleyin.",
+          "condition": "Cihaz ve oturum bilgileri doğrulandığında.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0002",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DDoS olarak sınıflandırmıştır; 142000 seviyesindeki yüksek Rate ve sıfır standart sapma değeri yoğun trafik akışı ile uyumlu olabilir.",
+        "evidence_ids": [
+          "A0002-E04",
+          "A0002-E35",
+          "A0002-E37",
+          "A0002-E38"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Trafik akışını ve paket oranlarını doğrulayın.",
+          "condition": "Anormal trafik artışı gözlemlendiğinde.",
+          "source_ids": []
+        },
+        {
+          "action": "Şüpheli IP kaynaklarına karşı hız sınırlama uygulayın.",
+          "condition": "DDoS saldırısı teyit edildiğinde.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0003",
+      "risk_assessment": {
+        "level": "medium",
+        "rationale": "IDS bu kaydı Recon olarak sınıflandırmıştır; SYN ve RST bayraklarının varlığı bağlantı denemeleri ve tarama faaliyeti ile uyumlu olabilir.",
+        "evidence_ids": [
+          "A0003-E04",
+          "A0003-E06",
+          "A0003-E07",
+          "A0003-E13"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Port taraması loglarını ve bağlantı denemelerini inceleyin.",
+          "condition": "Tarama faaliyeti şüphesi olduğunda.",
+          "source_ids": []
+        },
+        {
+          "action": "Gereksiz açık portları ve servisleri kapatın.",
+          "condition": "Yetkisiz erişim riski doğrulandığında.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0004",
+      "risk_assessment": {
+        "level": "low",
+        "rationale": "IDS bu kaydı Benign olarak sınıflandırmıştır; Rate değeri ve ACK bayrağı normal oturum trafiğini desteklese de alternatif sınıf olasılıkları mevcuttur.",
+        "evidence_ids": [
+          "A0004-E04",
+          "A0004-E09",
+          "A0004-E17",
+          "A0004-E37"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Oturum ve paket analizini doğrulayın.",
+          "condition": "Alternatif sınıf olasılıkları incelenirken.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0005",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı Spoofing olarak sınıflandırmıştır; UDP protokolünün ve IP katmanı metriklerinin baskın olması ağ katmanı anomalileriyle uyumlu olabilir.",
+        "evidence_ids": [
+          "A0005-E02",
+          "A0005-E24",
+          "A0005-E26",
+          "A0005-E29"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "ARP ve IP adres eşleşmelerini doğrulayın.",
+          "condition": "Ağ katmanı anomalisi tespit edildiğinde.",
+          "source_ids": []
+        },
+        {
+          "action": "Statik ARP tabloları kullanın ve IP spoofing korumalarını etkinleştirin.",
+          "condition": "Spoofing faaliyeti doğrulandığında.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0006",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı DDoS olarak sınıflandırmıştır; yoğun SYN bayrakları ve yüksek Rate değeri SYN tabanlı saldırı aktivitesiyle uyumlu olabilir.",
+        "evidence_ids": [
+          "A0006-E04",
+          "A0006-E06",
+          "A0006-E13",
+          "A0006-E16"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "SYN flood loglarını ve bağlantı kuyruklarını kontrol edin.",
+          "condition": "Trafik artışı gözlemlendiğinde.",
+          "source_ids": []
+        },
+        {
+          "action": "SYN cookies mekanizmasını aktif hale getirin.",
+          "condition": "SYN tabanlı saldırı doğrulandığında.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    },
+    {
+      "alert_id": "A0007",
+      "risk_assessment": {
+        "level": "high",
+        "rationale": "IDS bu kaydı Mirai olarak sınıflandırmıştır; UDP protokolünün kullanılması ve sabit paket boyutları otomatize edilmiş botnet trafiğiyle uyumlu olabilir.",
+        "evidence_ids": [
+          "A0007-E02",
+          "A0007-E24",
+          "A0007-E31",
+          "A0007-E32"
+        ],
+        "source_ids": []
+      },
+      "recommended_actions": [
+        {
+          "action": "Cihaz üzerindeki zararlı yazılım taramalarını ve ağ trafiğini doğrulayın.",
+          "condition": "Botnet faaliyeti şüphesi olduğunda.",
+          "source_ids": []
+        },
+        {
+          "action": "Etkilenen cihazı ağdan izole edin.",
+          "condition": "Mirai enfeksiyonu kesin olarak doğrulandığında.",
+          "source_ids": []
+        }
+      ],
+      "cve_candidates": []
+    }
+  ],
+  "risk_priorities": [
+    {
+      "rank": 1,
+      "alert_id": "A0007",
+      "reason": "Yüksek güven skorlu Mirai botnet aktivitesi potansiyel kritik risk oluşturduğu için en önceliklidir."
+    },
+    {
+      "rank": 2,
+      "alert_id": "A0002",
+      "reason": "Çok yüksek rate değerine sahip DDoS tahmini ciddi trafik yoğunluğu riski taşımaktadır."
+    },
+    {
+      "rank": 3,
+      "alert_id": "A0006",
+      "reason": "Yoğun SYN paketleri içeren DDoS tahmini aktif saldırı belirtisi olabilir."
+    },
+    {
+      "rank": 4,
+      "alert_id": "A0005",
+      "reason": "Ağ katmanı anomalileri ve Spoofing tahmini güvenlik riski barındırmaktadır."
+    },
+    {
+      "rank": 5,
+      "alert_id": "A0003",
+      "reason": "Recon tahmini keşif ve tarama faaliyetlerine işaret etmektedir."
+    },
+    {
+      "rank": 6,
+      "alert_id": "A0004",
+      "reason": "Benign sınıflandırılmasına rağmen alternatif olasılıklar içermektedir."
+    },
+    {
+      "rank": 7,
+      "alert_id": "A0001",
+      "reason": "Yüksek Benign olasılığına sahip normal trafik niteliğindedir."
+    }
+  ]
+}

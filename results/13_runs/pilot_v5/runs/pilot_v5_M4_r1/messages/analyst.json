@@ -1,0 +1,237 @@
+{
+  "alert_analyses": [
+    {
+      "alert_id": "P0001",
+      "detector_prediction": {
+        "predicted_class": "Benign",
+        "probability": 0.6996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0001-E04",
+          "observation": "Rate değeri 80.17 olarak ölçülmüştür"
+        },
+        {
+          "evidence_id": "P0001-E17",
+          "observation": "HTTPS aktivitesi 0.8 seviyesindedir"
+        },
+        {
+          "evidence_id": "P0001-E23",
+          "observation": "TCP protokolü 0.8 oranında görülmektedir"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Benign olarak sınıflandırmıştır ancak bu kesin bir doğrulama değildir.",
+          "evidence_ids": [
+            "P0001-E04"
+          ],
+          "source_ids": []
+        },
+        {
+          "statement": "Trafik HTTPS ve TCP protokol özellikleri barındırmaktadır.",
+          "evidence_ids": [
+            "P0001-E17",
+            "P0001-E23"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Cihaz kimliği, ürün, sürüm ve zaman bilgisi bulunmamaktadır. Olasılıklar kalibre edilmemiş softmax değerleridir."
+    },
+    {
+      "alert_id": "P0002",
+      "detector_prediction": {
+        "predicted_class": "DoS",
+        "probability": 0.69
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0002-E04",
+          "observation": "Rate değeri 21353.75 seviyesindedir"
+        },
+        {
+          "evidence_id": "P0002-E24",
+          "observation": "UDP protokol kullanımı 1 olarak ölçülmüştür"
+        },
+        {
+          "evidence_id": "P0002-E38",
+          "observation": "Paket sayısı 100 olarak bildirilmiştir"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı DoS olarak sınıflandırmıştır ve bu durum yüksek UDP trafiği ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0002-E04",
+            "P0002-E24"
+          ],
+          "source_ids": [
+            "attack-T1498.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Varlık kimliği ve IP adresi bilinmemektedir. DDoS olasılığı da 0.3099 seviyesindedir."
+    },
+    {
+      "alert_id": "P0003",
+      "detector_prediction": {
+        "predicted_class": "Recon",
+        "probability": 0.9996
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0003-E07",
+          "observation": "rst_flag_number değeri 0.9 olarak ölçülmüştür"
+        },
+        {
+          "evidence_id": "P0003-E09",
+          "observation": "ack_flag_number değeri 0.9 seviyesindedir"
+        },
+        {
+          "evidence_id": "P0003-E15",
+          "observation": "rst_count değeri 9 olarak bildirilmiştir"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Recon olarak sınıflandırmıştır ve TCP bayrak dağılımı tarama faaliyetleri ile uyumlu olabilir.",
+          "evidence_ids": [
+            "P0003-E07",
+            "P0003-E15"
+          ],
+          "source_ids": [
+            "attack-T1595#001"
+          ]
+        }
+      ],
+      "uncertainty": "Cihaz ve ağ bağlamı eksiktir, saldırının kesin olarak gerçekleştiği doğrulanamaz."
+    },
+    {
+      "alert_id": "P0004",
+      "detector_prediction": {
+        "predicted_class": "Web-Based",
+        "probability": 0.982
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0004-E16",
+          "observation": "HTTP protokol değeri 1 olarak ölçülmüştür"
+        },
+        {
+          "evidence_id": "P0004-E23",
+          "observation": "TCP protokol kullanımı 1'dir"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Web-Based olarak sınıflandırmıştır ve HTTP trafiği ile uyumludur.",
+          "evidence_ids": [
+            "P0004-E16",
+            "P0004-E23"
+          ],
+          "source_ids": [
+            "attack-T1071.001#001"
+          ]
+        }
+      ],
+      "uncertainty": "Uygulama sürümü ve hedef adres bilinmemektedir."
+    },
+    {
+      "alert_id": "P0005",
+      "detector_prediction": {
+        "predicted_class": "Spoofing",
+        "probability": 0.9998
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0005-E09",
+          "observation": "ack_flag_number değeri 1 olarak ölçülmüştür"
+        },
+        {
+          "evidence_id": "P0005-E17",
+          "observation": "HTTPS değeri 1'dir"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Spoofing olarak sınıflandırmıştır.",
+          "evidence_ids": [
+            "P0005-E09"
+          ],
+          "source_ids": [
+            "attack-T1557.003#001"
+          ]
+        }
+      ],
+      "uncertainty": "Adres ve zaman bilgisi bulunmadığından spoofing türü doğrulanamamaktadır."
+    },
+    {
+      "alert_id": "P0006",
+      "detector_prediction": {
+        "predicted_class": "DDoS",
+        "probability": 0.5222
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0006-E04",
+          "observation": "Rate değeri 36750.23 olarak ölçülmüştür"
+        },
+        {
+          "evidence_id": "P0006-E24",
+          "observation": "UDP protokolü 1 olarak bildirilmiştir"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı DDoS olarak sınıflandırmıştır ve yüksek paket oranı bu sınıfı desteklemektedir.",
+          "evidence_ids": [
+            "P0006-E04",
+            "P0006-E24"
+          ],
+          "source_ids": [
+            "attack-T1498#001"
+          ]
+        }
+      ],
+      "uncertainty": "DoS olasılığı da 0.4777 ile çok yakındır, iki sınıf arasında belirsizlik vardır."
+    },
+    {
+      "alert_id": "P0007",
+      "detector_prediction": {
+        "predicted_class": "Mirai",
+        "probability": 1.0
+      },
+      "observed_evidence": [
+        {
+          "evidence_id": "P0007-E02",
+          "observation": "Protocol Type değeri 47 olarak ölçülmüştür"
+        },
+        {
+          "evidence_id": "P0007-E04",
+          "observation": "Rate değeri 2135.47'dir"
+        }
+      ],
+      "interpretation": [
+        {
+          "statement": "IDS bu kaydı Mirai olarak sınıflandırmıştır.",
+          "evidence_ids": [
+            "P0007-E02",
+            "P0007-E04"
+          ],
+          "source_ids": [
+            "cisa-mirai#002"
+          ]
+        }
+      ],
+      "uncertainty": "Cihaz ve ürün bilgisi mevcut değildir, Mirai bulaşması kesinleştirilemez."
+    }
+  ],
+  "incident_correlation": {
+    "status": "unknown",
+    "explanation": "Kayıtlar arasında ortak adres, zaman veya oturum bilgisi bulunmadığından ilişkileri doğrulanamamaktadır.",
+    "evidence_ids": []
+  }
+}

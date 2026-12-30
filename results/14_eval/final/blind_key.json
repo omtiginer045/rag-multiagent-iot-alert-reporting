@@ -1,0 +1,134 @@
+{
+  "form_id": "review_final_20261230T224427Z",
+  "warning": "Bütün puanlar dışa aktarılıp commit edilmeden açılmaz.",
+  "codes": [
+    {
+      "code": "R01",
+      "part": 1,
+      "run_id": "final_M4_r1",
+      "architecture": "M4",
+      "repeat": 1,
+      "report_file_sha256": "a986570274dac497cc5541817013a15780964ea5996559c3d43ec6ea9c17fd04"
+    },
+    {
+      "code": "R02",
+      "part": 1,
+      "run_id": "final_M5_r1",
+      "architecture": "M5",
+      "repeat": 1,
+      "report_file_sha256": "423912de71196c5ca50eaef4524ba384a37eea59f97d39729925b808c9641d24"
+    },
+    {
+      "code": "R03",
+      "part": 1,
+      "run_id": "final_M0_r1",
+      "architecture": "M0",
+      "repeat": 1,
+      "report_file_sha256": "610af8329ef50939686a677b10634325964b401c49ec9752c390d72240f6022a"
+    },
+    {
+      "code": "R04",
+      "part": 1,
+      "run_id": "final_M2_r1",
+      "architecture": "M2",
+      "repeat": 1,
+      "report_file_sha256": "294b020223c7fc4bac0f3faff5e246b80aa7c02b128b22cccfca97f25e60070c"
+    },
+    {
+      "code": "R05",
+      "part": 1,
+      "run_id": "final_M1_r1",
+      "architecture": "M1",
+      "repeat": 1,
+      "report_file_sha256": "64295476fa643a2d5d0ba10406012469250061e4a9c15136e78a778d778e731e"
+    },
+    {
+      "code": "R06",
+      "part": 1,
+      "run_id": "final_M3_r1",
+      "architecture": "M3",
+      "repeat": 1,
+      "report_file_sha256": "693f1f84f43be60066bf26511b0c6b9a786aca977db7050d098913272628eee4"
+    },
+    {
+      "code": "R07",
+      "part": 2,
+      "run_id": "final_M2_r3",
+      "architecture": "M2",
+      "repeat": 3,
+      "report_file_sha256": "9fa85f9565cebcb189f6156a6bc7779a35f60c2c615a262a83015ab40293baf4"
+    },
+    {
+      "code": "R08",
+      "part": 2,
+      "run_id": "final_M2_r2",
+      "architecture": "M2",
+      "repeat": 2,
+      "report_file_sha256": "43485a2cfaf214a752f10d716634232ccb4a64de9e9a95e1c169b8c4e33ac6fc"
+    },
+    {
+      "code": "R09",
+      "part": 2,
+      "run_id": "final_M5_r3",
+      "architecture": "M5",
+      "repeat": 3,
+      "report_file_sha256": "2bdf20b833f5fe975355ef4c066f85bf87857ed5e1101f6040695dbcf577f8c3"
+    },
+    {
+      "code": "R10",
+      "part": 2,
+      "run_id": "final_M1_r3",
+      "architecture": "M1",
+      "repeat": 3,
+      "report_file_sha256": "a80f028854b5eb8663788c91253a86988a942f5fe15759349a6bd20eaa3d148e"
+    },
+    {
+      "code": "R11",
+      "part": 2,
+      "run_id": "final_M3_r2",
+      "architecture": "M3",
+      "repeat": 2,
+      "report_file_sha256": "a8b77cfedb6c41b76e77a4acb06289ad85047dec6972c334f0a5123c9fae197f"
+    },
+    {
+      "code": "R12",
+      "part": 2,
+      "run_id": "final_M4_r3",
+      "architecture": "M4",
+      "repeat": 3,
+      "report_file_sha256": "aef4cd107228174c74e9fcf2d20dc4cba9ac41775242edeb30210c421520f9d1"
+    },
+    {
+      "code": "R13",
+      "part": 2,
+      "run_id": "final_M5_r2",
+      "architecture": "M5",
+      "repeat": 2,
+      "report_file_sha256": "23c39e3ffcc1a0a00cd42c1aa6ad4e79cc3bcd9c46b03e3fb879a5ebc883e19c"
+    },
+    {
+      "code": "R14",
+      "part": 2,
+      "run_id": "final_M1_r2",
+      "architecture": "M1",
+      "repeat": 2,
+      "report_file_sha256": "9546b0e71751788b04e9b66e6d9404eacf091b385dae4a49e99155955d66148d"
+    },
+    {
+      "code": "R15",
+      "part": 2,
+      "run_id": "final_M4_r2",
+      "architecture": "M4",
+      "repeat": 2,
+      "report_file_sha256": "b494ea81bc93f28ac2af7a12e21ff7b92a961cfd6dd2a5c61a1373fb132a42b7"
+    },
+    {
+      "code": "R16",
+      "part": 2,
+      "run_id": "final_M3_r3",
+      "architecture": "M3",
+      "repeat": 3,
+      "report_file_sha256": "81938bf1f5445094f304ace2d142468bca32001073d073e687e630495a1c2c13"
+    }
+  ]
+}

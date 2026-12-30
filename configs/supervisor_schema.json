@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supervisor review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["needs_revision", "issues"],
+  "properties": {
+    "needs_revision": {"type": "boolean"},
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alert_id", "field", "issue_type", "problem", "correction"],
+        "properties": {
+          "alert_id": {"type": "string", "description": "Alert ID, or REPORT for a report-level issue"},
+          "field": {"type": "string"},
+          "issue_type": {
+            "type": "string",
+            "enum": ["contradicts_evidence", "unsupported_claim", "invalid_cve", "invalid_citation", "overconfidence", "missing_content"]
+          },
+          "problem": {"type": "string"},
+          "correction": {"type": "string"}
+        }
+      }
+    }
+  }
+}
